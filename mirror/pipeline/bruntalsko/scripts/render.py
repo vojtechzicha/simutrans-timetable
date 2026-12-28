@@ -47,6 +47,11 @@ def clock(Q, r, real=None):
     ts = sorted(t % 1440 for t in range(r, r + 1440, Q))
     if Q == 480: return ' · '.join(f'<b>{hm(t)}</b>' if real is not None and t in real else hm(t) for t in ts)
     return ' · '.join(hm(t) for t in ts if 720 <= t < 1200)
+def really(z):
+    """the real departure behind a typed one of another hour; on a row timed at a stop on the way (knot) the real trip may start there"""
+    g = next(y for y in S[z['card']]['sim'] if y['name'] == z['sim'])['legs'][z['leg']]; k = g.get('knot'); t = z['real'][0]
+    if not k: return t
+    h, m = map(int, t.split(':')); return f'{hm(h * 60 + m + k["rt"])} from {k["stop"].split(", ", 1)[-1] if k["stop"].split(", ")[0] == g["fr"].split(", ")[0] else k["stop"]}'
 SL = {}
 for z in K['slots']: SL.setdefault((z['card'], z['sim'], z['leg']), []).append(z)
 SP = {}
@@ -60,7 +65,7 @@ def fit(card_, y, i, g):
     ls = [lab(z) for z in sorted(own, key=lambda z: z['own']['dep'])]
     if P == 480:
         if own: out.append('; '.join(['the real minutes'] + [f'{hm(z["t"])} is the ' + ('real ' if ' from ' not in lab(z) else '') + lab(z) for z in own if (z['own']['off'] or ' from ' in lab(z)) and z['t'] % 1440 not in {m % 1440 for m in here(g)}]))      # a real departure from this very stop needs no note
-        for z in sp: out.append(f'{z["t"]}: no bus at that hour' + (f', the real trip leaves at {z["real"][0]}' if z['real'] else ''))
+        for z in sp: out.append(f'{z["t"]}: no bus at that hour' + (f', the real trip is the {really(z)}' if z['real'] else ''))
     else:
         if own: out.append(('real: ' if bent <= 3 else f'bent by up to {bent} min; real: ') + ', '.join(ls))
         if sp: out.append('no real bus: ' + ', '.join(z['t'] for z in sp))
@@ -161,7 +166,7 @@ def sec_checks():
     def one(k, zs):
         by = collections.OrderedDict()
         for z in zs:
-            w = CF['spare_why'].get(f'{z["sim"]}|{z["t"]}'); by.setdefault(z['fr'], []).append(z['t'] + (f' ({w})' if w else f' (really {z["real"][0]})' if z['real'] else ''))
+            w = CF['spare_why'].get(f'{z["sim"]}|{z["t"]}'); by.setdefault(z['fr'], []).append(z['t'] + (f' ({w})' if w else f' (really {really(z)})' if z['real'] else ''))
         return f'<li>{link(*k)}: ' + '; '.join(f'{E(f)} {", ".join(v)}' for f, v in by.items()) + '.</li>'
     host = {L: L for L, x in S.items() if x['sim']}; host.update(HOST); th = ''.join(f'<li>{E(x["text"])}</li>' for x in CF.get('thin_stops', []))
     import glob                                                            # and over all pages of the kraj: registers/MSK/kraj_check.py

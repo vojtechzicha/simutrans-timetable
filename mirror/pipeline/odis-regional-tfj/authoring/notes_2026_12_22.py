@@ -88,13 +88,13 @@ NOTES = {
  '776': 'Hyundai shift bus from Jablunkov by Třinec.',
  '781': 'Návsí station – Jablunkov – Mosty u Jablunkova, Šance every hour. 781 Hrčava: Třinec – Mosty – Hrčava, three rounds.',
  '782': 'Návsí station – Jablunkov, Radvanov, one round; the bus runs back to Návsí empty.',
- '783': 'Třinec – Jablunkov – Písek – Bukovec every hour. The short trips Třinec – Jablunkov are on 732 + 783, which runs on from Třinec as 732 to Havířov without a change of bus. In reality only four afternoon buses do so, the 16:27 from Havířov and the 11:57, 12:57 and 19:02 from Jablunkov; here it is every hour, up to half an hour from those (card 732). 783 Návsí and 783 Písečná: from the Návsí station to Bukovec and to Písečná. 783 Ski areál: one bus, from Bukovec by Hraniční přechod to Třinec, to the Ski areál and back to Jablunkov. The real 14:05 and 16:20 from Třinec come from Místek as 752 without a change of bus; here change at Třinec.',
+ '783': 'Třinec – Jablunkov – Písek – Bukovec every hour. The short trips Třinec – Jablunkov are on 732 + 783, which runs on from Třinec as 732 to Havířov without a change of bus. In reality only four afternoon buses do so, the 16:27 from Havířov and the 11:57, 12:57 and 19:02 from Jablunkov; here it is every hour, up to half an hour from those (card 732). 783 Návsí and 783 Písečná: from the Návsí station to Bukovec, by the Ski areál both ways as some of the real buses do, and to Písečná. 783 Ski areál: one bus, from Bukovec by Hraniční přechod to Třinec, to the Ski areál and back to Jablunkov. The real 14:05 and 16:20 from Třinec come from Místek as 752 without a change of bus; here change at Třinec.',
  '784': 'Třinec – Jablunkov – Dolní Lomná – Horní Lomná, Horní Přelač. Later than 14:31 the real trips run only to and from the Návsí station.',
  '786': 'Jablunkov – Bocanovice – Milíkov – Košařiska – Třinec, one round. 786 + 787: two small rounds from Jablunkov by Bocanovice, out as 786 and back as 787; on the first one passengers stay on.',
- '787': 'Třinec – Bystřice – Milíkov – Návsí – Jablunkov every hour. 787 Košařiska: Bystřice – Košařiska, Milíř. The real 14:30, 15:40 and 18:30 from Třinec reach Milíř without a change; here change at Bystřice. Some real trips run only part of the way.',
+ '787': 'Třinec – Bystřice – Milíkov – Košařiska, Milíř – Návsí – Jablunkov every hour, by Milíř both ways as the real 15:40 and 18:30 from Třinec and the 20:30 from Jablunkov; the other through trips of the afternoon run straight through Milíkov. 787 Košařiska: Bystřice – Košařiska, Milíř, on the minutes of the real 15:14 and 15:38, half an hour from 787 on the way out. Some real trips run only part of the way.',
  '788': 'Jablunkov – Lísky, one round.',
- '980': 'Ostrava – Frýdek-Místek – Frenštát – Rožnov every 30. At some of these minutes the real bus is a 985 or runs only to Frenštát. Some real trips go by Paskov; here 351 does, and 985 towards Ostrava.',
- '985': 'Ostrava – Metylovice – Frenštát, and 985 Rožnov on to Rožnov. The real buses leave Ostrava every 30 at 14:33–16:03 and seldom otherwise. The 14:42 from Frenštát comes through from Kunčice pod Ondřejníkem as 651, and the 16:03 from Ostrava is the same bus back: both are on card 651 of Novojičínsko.',
+ '980': 'Ostrava – Frýdek-Místek – Frenštát – Rožnov every 30. At some of these minutes the real bus is a 985 or runs only to Frenštát. Some real trips go by Paskov; here 351, 985 Rožnov and 985 Frenštát towards Ostrava do.',
+ '985': 'Ostrava – Metylovice – Frenštát, and 985 Rožnov on to Rožnov, by Paskov and Sviadnov both ways, out as the real 12:20. The real buses leave Ostrava every 30 at 14:33–16:03 and seldom otherwise. The 14:42 from Frenštát comes through from Kunčice pod Ondřejníkem as 651, and the 16:03 from Ostrava is the same bus back: both are on card 651 of Novojičínsko.',
 }
 LEFT = {
  'frydek-mistek': [('315', 'Its afternoon trips are the way out of the 316 bus: card 316.'),
@@ -102,7 +102,7 @@ LEFT = {
  'trinec': [],
  'frydecko-tesinsko': [('349', 'Every trip is the end of a 348 bus: card 348.'), ('398', 'No timetable from 13 Dec 2026.'),
                        ('746', 'Two trips a day (7:00, 11:51), none in the afternoon; its stops are on 735 and 745.'),
-                       ('979', 'Rožnov – Bílá, the only bus of Bílá, Mezivodí, Slaná, hájenka and Hlavatá, belongs to Zlínský kraj.')],
+                       ('979', 'Rožnov – Bílá, the only bus of Bílá, Mezivodí, Slaná, hájenka and Hlavatá, is on Vsetínsko · Valašsko.')],
 }
 # stops served at 13:00-19:00 that lose one direction on the typed lines: (stop, line, why); found by kraj/tfj_stops.py (data/tfj_cover.json)
 ONEWAY = [
@@ -113,7 +113,6 @@ ONEWAY = [
  ('Frýdlant, zahradnictví', '347', 'towards Metylovice only by the 14:20; 340, 341 and 344 stop here.'),
  ('Kozlovice, Měrkovice', '304', 'towards Kozlovice only by the 15:17; 304 passes on the way from Kozlovice to Frýdek.'),
  ('Třinec, Pod Borkem', '707', 'from Líštná towards the železniční stanice only by the 12:45, 14:35 and 17:35; the others go to the station first.'),
- ('Bukovec, Ski areál', '783', 'towards Bukovec by the 13:00 and 14:35 from Třinec and the 16:00 from Návsí; 783 Ski areál ends there.'),
  ('Metylovice, Mužný and Palkovice, Tomis parkoviště', '347', 'towards Palkovice by the evening trips that end at Tomis; the others stop at restaurace U Tomisů next to it.'),
  ('Nýdek, náměstí and Nýdek, Hluchová', '771', 'towards Hluchová only by the 14:50 from Třinec; from Hluchová the 15:42 ends at náměstí, the others run on to Bystřice.'),
  ('Ostrava, Hrabová, PZ sever', '980', 'towards Rožnov only by the 14:05 of 980; 351 Frýdek and 354 stop here.'),

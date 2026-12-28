@@ -181,8 +181,8 @@ card('891', 'Malá Morávka, Ovčárna – Karlova Studánka, Hvězda – dolní
      'the way back takes 43 minutes, so one bus cannot do both.',
      sim('891', row(OVC, KSD, ['15:30'], ('891', 18), notvia=[MMP]), row(KSD, OVC, ['15:50'], ('891', 33), starts=True), every=60),
      sim('891 pila', row(OVC, MMP, ['17:30'], ('891', 20), only=['17:30']), row(MMP, OVC, ['8:32'], ('891', 5), only=['8:32'])))
-card('907', 'Vrbno – Mnichov – Heřmanovice – Zlaté Hory, three rounds in the afternoon, one bus (907), and one evening round to Mnichov (907 Mnichov). They run on the diversion timetable, valid to 11 Dec 2027: rozcestí Ludvíkov is out, and all but the 12:50 also leave out Železná, rozcestí.',
-     sim('907', row(VZS, ZH, ['12:50', '15:15', '17:30'], ('907', 21)), row(ZH, VZS, ['14:25', '16:30', '18:20'], ('907', 20))),
+card('907', 'Vrbno – Mnichov – Heřmanovice – Zlaté Hory, three rounds in the afternoon, one bus (907), and one evening round to Mnichov (907 Mnichov). They run on the diversion timetable, valid to 11 Dec 2027: rozcestí Ludvíkov is out, and in the afternoon really only the 12:50 stops at Železná, rozcestí; here all three on the way out do.',
+     sim('907', row(VZS, ZH, ['12:50', '15:15', '17:30'], ('907', 13)), row(ZH, VZS, ['14:25', '16:30', '18:20'], ('907', 20))),
      sim('907 Mnichov', row(VZS, MNI, ['19:50'], ('907', 31), notvia=[ZH]), row(MNI, VZS, ['20:05'], ('907', 32), lay=0, starts=True)))
 # ================================================================ Rýmařovsko
 card('876', 'Rýmařov – Břidličná – Ryžoviště: one round at midday (Rýmařov 11:55, Ryžoviště 12:44).',
@@ -202,9 +202,9 @@ card('909', 'Bruntál – Razová – Bílčice – Dvorce – Moravský Beroun 
      sim('909', row(BZS, MBZ, ['13:45'], stops=path(('909', 23), BZS, MBN) + path(('909', next(t['sp'] for t in T['909'] if hm(t['dep']) == '22:25')), MBN, MBZ)[1:], core_to=DVO, rt=71),
                 row(MBZ, BZS, ['17:15'], stops=path(('909', 18), MBZ, MBN) + path(('909', 16), MBN, BZS)[1:], knot=MBN, core_to=BIL, rt=59), every=90),
      sim('909 Leskovec', row(BZS, LBO, ['12:25', '15:10', '18:35'], ('909', 25)), row(LBO, BZS, ['12:50', '15:43', '19:05'], ('909', 14))))
-card('910', 'Bruntál – Valšov – Roudno – Dvorce – Moravský Beroun station. Simplified to every 80 minutes, six trips each way as in reality: the short trips to and from Dvorce and the one to Moravskoslezský Kočov count as its departures. The way back goes past Kočov, as three of the six do; 877 stops there every hour. Most trips really turn at the square, '
+card('910', 'Bruntál – Valšov – Roudno – Dvorce – Moravský Beroun station. Simplified to every 80 minutes, six trips each way as in reality: the short trips to and from Dvorce and the one to Moravskoslezský Kočov count as its departures. Both ways through Moravskoslezský Kočov, as three of the six real buses back do. Most trips really turn at the square, '
      '5 minutes before the station.',
-     sim('910', row(BZS, MBZ, ['15:23'], ('910', 19), core_to=MBN, rt=66), row(MBZ, BZS, ['15:48'], stops=path(('910', 24), MBZ, MBN) + path(('910', 14), MBN, BZS)[1:], knot=MBN, rt=58), every=80))
+     sim('910', row(BZS, MBZ, ['15:23'], ('910', 19), core_to=MBN, rt=66), row(MBZ, BZS, ['15:43'], ('910', 12), knot=MBN, rt=63), every=80))
 card('911', 'Bruntál – Lomnice – Dětřichov – Moravský Beroun, Granitol every 4 hours, one bus (911), and one round from Bruntál, Seliko to Dětřichov, škola and back to the station (911 Dětřichov).',
      sim('911', row(BZS, GRA, ['12:58'], ('911', 7)), row(GRA, BZS, ['14:15'], ('911', 10)), every=240),
      sim('911 Dětřichov', row(SEL, DSK, ['14:45'], ('911', 11)), row(DSK, BZS, ['15:15'], ('911', 12), starts=True), back(BZS, SEL, ('909', 15) if False else ('865', 9))))
@@ -218,9 +218,9 @@ card('914', 'Bruntál – Lomnice – Dětřichov – Šternberk – Olomouc: on
 card('921', 'Rýmařov – Břidličná – Huzová – Šternberk – Olomouc, one return in the afternoon (921), and the shift bus Břidličná, Kovohutě – Huzová, two rounds (921 Huzová).',
      sim('921', row(RAS, OLO, ['12:25'], ('921', 59)), row(OLO, RAS, ['16:55'], ('921', 64))),
      sim('921 Huzová', row(BRK, HUZ, ['14:28', '16:10'], ('921', 61), knot=BRA, notvia=[OLO]), row(HUZ, BRA, ['14:55', '16:30'], ('921', 60), core_to=RYZ, lay=0, starts=True), back(BRA, BRK, ('877', 19))))
-card('922', 'Rýmařov station – bus station – Horní Město – Tvrdkov – Ruda, three rounds in the afternoon, one bus (922), one trip on to Uničov and back (922 Uničov) and one short round to Horní Město (922 Horní Město). 922 starts and ends at '
+card('922', 'Rýmařov station – bus station – Horní Město – Tvrdkov – Ruda, four rounds with one bus (922; the first is the 11:20 from the bus station), one trip on to Uničov and back (922 Uničov) and one short round to Horní Město (922 Horní Město). 922 starts and ends at '
      'Rýmařov station, 5 min before the bus station, as the 13:50 and the 15:45 do.',
-     sim('922', row(RZS, RUD, ['13:55', '15:50', '17:25'], ('922', 65), knot=RAS, notvia=[UNI]), row(RUD, RZS, ['14:20', '16:20', '17:50'], ('922', 80), core_to=RAS, starts=True)),
+     sim('922', row(RZS, RUD, ['11:20', '13:55', '15:50', '17:25'], ('922', 65), knot=RAS, notvia=[UNI]), row(RUD, RZS, ['11:53', '14:20', '16:20', '17:50'], ('922', 80), core_to=RAS, starts=True)),
      sim('922 Uničov', row(RAS, UNI, ['12:30'], ('922', 63)), row(UNI, RZS, ['15:09'], ('922', 74), core_to=RAS), back(RZS, RAS, ('880', 19), rt=5)),
      sim('922 Horní Město', row(RAS, HMK, ['14:30'], ('922', 67), notvia=[RUD, 'Tvrdkov, kostel']), row(HMK, RAS, ['14:50'], ('922', 70), starts=True)))
 # ================================================================ coach
@@ -230,18 +230,25 @@ card('152', 'Coach Krnov – Bruntál – Šternberk – Olomouc – Brno (Zden�
 c['cycle_lay'] = 2
 c['cross_trips'] = {n: 'data/derived/joined.json' for n in JT}
 c['lines'] = L
+# cards changed after they were published (version 5, 28 Dec 2026): old -> new, for the owner who may have built them (the page is not in the register of built lines)
+c['changed'] = {
+ '907': 'stop in on the way to Zlaté Hory: <b>Vrbno p.Prad., Železná, rozcestí</b>, between Dřevokombinát and Mnichov, Rákosí. The values stay.',
+ '910': 'Moravský Beroun, železniční stanice: every 80, Offset 2 → <b>77</b> (five minutes earlier). Stops in on the way to Bruntál: <b>Moravskoslezský Kočov, viadukt – točna – střed – restaurace – řadovka – zastávka – Bruntál, restaurace Sport</b>, between Valšov, železniční stanice and Bruntál, autobusová stanice. Bruntál stays at 62.',
+ '922': 'a fourth round with the same bus. Rýmařov, železniční stanice: every 480, Offset 19, also at 289, 404 → also at <b>134</b>, 289, 404. Tvrdkov, Ruda, restaurace: Offset 49, also at 319, 439 → also at <b>172</b>, 319, 439.'}
 c['unmodelled'] = {
  '803': 'Krnov town line průmyslová zóna – nemocnice – station – Albert: four trips a day (4:40, 6:37, 21:29, 22:08), none between 12:00 and 20:00. Its stops are on 801 and 802.',
  '806': 'No timetable from 13 Dec 2026: Krnov renumbered its town lines. Its Cvilín end is on 802, its trips to the state border on 801 (801 CLO).',
  '151': 'Coach Karlova Studánka – Rýmařov – Olomouc – Brno: no timetable from 13 Dec 2026.'}
 c['other_page'] = {'260': 'Opavsko', '920': 'Opavsko'}
-c['owner_checks'] = []
+c['owner_checks'] = [
+ ('832', 'Slezské Rudoltice, Koberno has two buses a day (6:02 and 8:21) and none here; the narrow-gauge train stops there.', 'the bus of 833 Hlinka also runs 832 by Koberno, one bus as now: every 480, Osoblaha Offset 429 to Slezské Rudoltice, náměstí and Slezské Rudoltice Offset 296 to Osoblaha, with an empty run back after the first and one out before the second.'),
+ ('817', 'the round of 11:40 from Krnov by Býkov and Úvalno is not typed, because it leaves before 12:00.', 'a fourth row on 817, Krnov, autobusová stanice Offset 159, with the stops of the 14:00; one bus as now.')]
 # real trips 12:00-20:00 that get no typed departure of their own (scripts/check_trips.py), where more than "the next bus is near" is to say
 c['no_slot_why'] = {
  '885/6': '891 leaves Ovčárna at the same minute, over the same road',
  '885/7': '891 leaves Karlova Studánka, dolní parkoviště at 12:50 and 13:50 and passes Hvězda about 10 minutes later',
  '851/15': 'the 851 bus is on its round from the station then, and that round does not stop at nový hřbitov. The 12:50 from the station does',
- '910/26': '877 stops there every hour on the way to Bruntál; the way back of 910 goes past Kočov',
+ '910/26': '910 passes there on its way back, and 877 stops there every hour',
  '891/32': 'one bus cannot do both this and the 17:30. 891 leaves at the same minute as far as dolní parkoviště; 862 goes on to Malá Morávka',
  '901/60': 'the 901 slots at Zlaté Hory are 11:44 and 13:44; the 11:44 is the real 12:17 from Holčovice'}
 # typed departures with no real trip of their own: what they are

@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.join(PIPE, 'kraj')); os.chdir(os.path.join(PIPE, 'kra
 import build as B
 from adapters import opavsko as A
 import vehicles as VE
+import texts_1222 as TX
 bad = []
 def fail(*a): bad.append(a); print('  FAIL', *a)
 PG = {'opava': 'Opava.html', 'opavsko': 'Opavsko - Hlucinsko.html'}; H = {p: open(os.path.join(ROOT, f), encoding='utf-8').read() for p, f in PG.items()}
@@ -64,7 +65,7 @@ for L, n, g in (('075', '075', '800075 '), ('290', '290', '800290 '), ('292', '2
     if [(q, sorted(v)) for q, v in val(L, n)] != want and n != '290': fail(n, 'values differ from the game and are not on the change list')
 if game('800290 ')[0] != (120, [23, 48, 103, 118]) or val('290', '290')[0] != (120, [23, 53, 103, 118]) or val('290', '290')[1] != game('800290 ')[1]: fail('290 change list')
 gm = re.search(r'<h2 id="game">[\s\S]*?(?=<h2)', H['opavsko']).group(0)
-if re.findall(r'id="chg-l-(\w+)"', gm) != ['075', '290', '292']: fail('change list ids', re.findall(r'id="chg-([\w-]+)"', gm))
+if re.findall(r'id="chg-l-(\w+)"', gm) != ['075', '290', '292'] + list(TX.CHANGED): fail('change list ids', re.findall(r'id="chg-([\w-]+)"', gm))
 if 'id="game"' in H['opava'] or sum('class="chgbox"' in c for _, c in cards.values()) != 3: fail('change boxes')
 # 1
 ST = json.load(open(os.path.join(PIPE, 'cr-plan', 'data', 'derived', 'structure.json'), encoding='utf-8'))['sheets']

@@ -59,16 +59,15 @@
     NO SLOT 15:16 Vítkov, autobusová stanice > Opava, Bílovecká TQM 16:14 [902240/59]
     NO SLOT 16:34 Opava, Bílovecká TQM > Vítkov, autobusová stanice 17:37 [903240/16]
     near    13:19 Opava, Bílovecká TQM > Hradec n.Moravicí, Domoradovice [902240/62] 6 min from 240 13:25
-241: real 7/7 typed 8/8
+241: real 7/7 typed 9/9
     LESS back real 2 typed 1: Melč, Mokřinky, Melč, rozcestí Mokřinky, Vítkov, Lhotka, střed, Vítkov, Nové Těch., Vítkov, Zálužné, Vítkov, Zálužné, rozcestí
     LESS out real 1 typed 0: Štáblovice, Lipina, střed
-    LESS out real 2 typed 1: Štáblovice, Vendelín, rozcestí, Štáblovice, zámek
     NO SLOT 13:03 Vítkov, autobusová stanice > Opava, Bílovecká TQM 13:59 [903241/9]
     NO SLOT 14:03 Opava, Bílovecká TQM > Štáblovice, U Křížku 14:27 [902241/58]
     NO SLOT 14:51 Vítkov, autobusová stanice > Opava, Bílovecká TQM 15:47 [903241/13]
-    NO SLOT 15:59 Opava, Bílovecká TQM > Melč, střed 16:50 [903241/16]
     NO SLOT 18:40 Opava, Bílovecká TQM > Vítkov, autobusová stanice 19:39 [903241/18]
     NO SLOT 18:47 Vítkov, autobusová stanice > Opava, Bílovecká TQM 19:42 [903241/19]
+    cut     15:59 Opava, Bílovecká TQM > Melč, střed [903241/16] on 241 Lipina 15:59: not to Štáblovice, Vendelín, rozcestí, Štáblovice, zámek, Štáblovice, U Křížku, Mikolajice, střed, Melč, škola, Melč, střed
 242: real 6/5 typed 8/8
     LESS back real 1 typed 0: Hradec n.Moravicí, Kajlovec, lom, Vítkov, Jelenice, střed
     LESS out real 1 typed 0: Vítkov, Jelenice, střed
@@ -86,7 +85,6 @@
     LESS back real 4 typed 2: Dolní Životice, hor.konec
     LESS back real 2 typed 0: Dolní Životice, střed
     LESS back real 1 typed 0: Hlavnice, střed, Jakartovice, Deštné, střed
-    LESS back real 3 typed 0: Mladecko, točna
     LESS out real 2 typed 0: Dolní Životice, Hertice, rozcestí, Dolní Životice, U Sušárny
     NO SLOT 12:50 Opava, Bílovecká TQM > Jakartovice, hor.konec 13:41 [902246/15]
     NO SLOT 13:20 Opava, Bílovecká TQM > Jakartovice, Hoř.Kunčice, točna 14:12 [902246/21]
@@ -98,10 +96,8 @@
     near    14:43 Opava, Bílovecká TQM > Jakartovice, Hoř.Kunčice, točna [902246/27] 10 min from 246 14:33
     near    15:44 Jakartovice, Hoř.Kunčice, točna > Opava, Bílovecká TQM [902246/32] 9 min from 246 15:35
     near    19:23 Opava, Bílovecká TQM > Jakartovice, Hoř.Kunčice, točna [902246/37] 10 min from 246 19:33
-247: real 5/3 typed 5/3
-    LESS out real 4 typed 3: Jezdkovice, restaurace, Litultovice, Choltice, rozcestí, Litultovice, střed
-    LESS out real 5 typed 4: Lhotka u Litultovic, Hory, rozcestí, Lhotka u Litultovic, Hory, střed, Lhotka u Litultovic, střed, Litultovice, Pilný Mlýn, železniční stanice, Litultovice, točna, Opava, Jaktař, Opava, Jaktař, STS, Opava, Jaktař, U Jaktarky, Opava, Nákladní - Witzenmann, Opava, Stará silnice, Opava, Zlatníky, rozcestí, Opava, Šeděnkova, Stěbořice, ZD, Stěbořice, střed, Stěbořice, škola
-    LESS out real 2 typed 0: Opava, Jaktař, škola
+247: real 5/3 typed 6/3
+    LESS out real 2 typed 1: Opava, Jaktař, škola
 248: real 6/7 typed 9/11
     NO SLOT 12:30 Svobodné Heřmanice, rozcestí > Opava, Bílovecká TQM 13:13 [902248/20]
     NO SLOT 14:25 Stěbořice, škola > Opava, Bílovecká TQM 14:47 [902248/26]
@@ -235,7 +231,6 @@
 275: real 3/1 typed 3/3
     NO SLOT 15:21 Opava, Bílovecká TQM > Hlučín, autobusové nádraží 16:12 [902275/17]
 281: real 14/8 typed 13/14  THIN
-    LESS back real 2 typed 0: Rohov, restaurace, Strahovice, kaple
     LESS out real 5 typed 4: Bolatice, škola
     LESS out real 9 typed 8: Kobeřice, autobusová stanice, Kobeřice, most
     NO SLOT 12:46 Třebom, náměstí > Sudice, náměstí 12:52 [904281/41]
@@ -246,6 +241,7 @@
     NO SLOT 14:45 Ostrava, Mor.Ostrava, Muglinovská > Třebom, náměstí 15:53 [904281/46]
     NO SLOT 15:45 Ostrava, Mor.Ostrava, Muglinovská > Strahovice, kaple 16:50 [904281/50]
     NO SLOT 19:37 Třebom, náměstí > Ostrava, Přívoz, sad B.Němcové 20:49 [904281/57]
+    near    14:11 Kobeřice, autobusová stanice > Ostrava, Přívoz, sad B.Němcové [904281/45] 9 min from 281 13:58
     near    15:43 Bolatice, Borová, Bělská > Ostrava, Přívoz, sad B.Němcové [904281/51] 8 min from 281 Kobeřice 14:48
     near    16:10 Ostrava, Mor.Ostrava, Muglinovská > Strahovice, kaple [904281/56] 5 min from 281 16:15
     near    17:16 Třebom, náměstí > Ostrava, Přívoz, sad B.Němcové [904281/53] 9 min from 281 Kobeřice 17:47
@@ -330,12 +326,10 @@
     LESS back real 3 typed 0: Bruntál, autobusová stanice
     LESS back real 4 typed 0: Bruntál, nemocnice
     LESS back real 3 typed 1: Holasovice, Kamenec, rozcestí, Holasovice, Štemplovec, rozcestí, Neplachovice, Zadky, Opava, Praskova, Opava, Vlaštovičky, střed, Opava, Východní nádraží, Velké Heraltice, hosp.družstvo
-    LESS back real 2 typed 1: Rýmařov, Jamartice, hřbitov
     LESS out real 11 typed 10: Bruntál, Dukelská, Bruntál, železniční stanice
     LESS out real 5 typed 0: Bruntál, nemocnice
     LESS out real 2 typed 0: Opava, Bílovecká TQM, Opava, Praskova, Opava, Východní nádraží
     LESS out real 9 typed 8: Opava, Nákladní - Witzenmann, Opava, Stará silnice
-    LESS out real 4 typed 1: Rýmařov, Jamartice, hřbitov
     NO SLOT 12:17 Ostrava, Svinov, nádraží > Bruntál, autobusová stanice 13:53 [902920/19]
     NO SLOT 13:17 Ostrava, Svinov, nádraží > Rýmařov, autobusová stanice 15:18 [902920/25]
     NO SLOT 13:24 Opava, Bílovecká TQM > Rýmařov, autobusová stanice 14:50 [902920/23]
@@ -408,9 +402,9 @@
 [241 Zálužné] every 480, 2 rows x 1, need 1, waits [[327], [32]]
     Opava, Bílovecká TQM > Vítkov, autobusová stanice (66): 15:04
     Vítkov, autobusová stanice > Opava, Bílovecká TQM (55): 13:37
-[241 Lipina] every 480, 2 rows x 1, need 1, waits [[0], [420]]
-    Opava, Bílovecká TQM > Štáblovice, Lipina, střed (33): 14:28
-    Štáblovice, Lipina, střed > Opava, Bílovecká TQM (27): 15:01
+[241 Lipina] every 480, 2 rows x 2, need 1, waits [[2, 0], [327, 31]]
+    Opava, Bílovecká TQM > Štáblovice, Lipina, střed (33): 14:28 15:59
+    Štáblovice, Lipina, střed > Opava, Bílovecká TQM (27): 15:01 16:34(-)
 [242] every 60, 2 rows x 1, need 2, waits [[3], [9]]
     Opava, Bílovecká TQM > Vítkov, autobusová stanice (57): 12:33 13:33(-) 14:33 15:33 16:33 17:33(-) 18:33 19:33(-)
     Vítkov, autobusová stanice > Opava, Bílovecká TQM (51): 12:33(-) 13:33(-) 14:33 15:33 16:33(-) 17:33(-) 18:33(-) 19:33(-)
@@ -428,18 +422,19 @@
     Hradec n.Moravicí, Benkovice, střed > Hradec n.Moravicí, zámek (11): 13:15
     Hradec n.Moravicí, zámek > Hradec n.Moravicí, Benkovice, střed (11): 13:52
     Hradec n.Moravicí, Benkovice, střed > Opava, Bílovecká TQM (35): 14:05
-[246] every 60, 2 rows x 1, need 2, waits [[2], [10]]
+[246] every 60, 2 rows x 1, need 2, waits [[2], [8]]
     Opava, Bílovecká TQM > Jakartovice, Hoř.Kunčice, točna (60): 12:33(-) 13:33(-) 14:33 15:33(-) 16:33 17:33(-) 18:33 19:33
-    Jakartovice, Hoř.Kunčice, točna > Opava, Bílovecká TQM (48): 12:35(-) 13:35 14:35 15:35 16:35(-) 17:35 18:35(-) 19:35
+    Jakartovice, Hoř.Kunčice, točna > Opava, Bílovecká TQM (50): 12:35(-) 13:35 14:35 15:35 16:35(-) 17:35 18:35(-) 19:35
 [246 Dolní Životice] every 480, 2 rows x 2, need 1, waits [[0, 0], [6, 366]]
     Opava, Bílovecká TQM > Dolní Životice, hor.konec (29): 13:18 14:18
     Dolní Životice, hor.konec > Opava, Bílovecká TQM (25): 13:47 14:47
 [247] every 480, 2 rows x 2, need 1, waits [[39, 38], [48, 89]]
     Opava, Bílovecká TQM > Kružberk, Proletář (67): 15:00 18:40
     Kružberk, Proletář > Opava, Bílovecká TQM (66): 12:25 16:46
-[247 + 233] every 480, 3 rows x 1, need 1, waits [[0], [415], [24]]
+[247 + 233] every 480, 4 rows x 1, need 1, waits [[0], [332], [1], [24]]
     Litultovice, točna > Moravice, střed (15): 13:30
-    Moravice, střed > Melč, střed (6+7): 13:45
+    Moravice, střed > Melč, střed (6+32): 13:45
+    Opava, Bílovecká TQM > Moravice, střed (57): 19:55(=11:55)
     Moravice, střed > Litultovice, točna (13): 12:53
 [247 + 267] every 480, 4 rows x 1, need 1, waits [[1], [25], [2], [301]]
     Opava, Bílovecká TQM > Jezdkovice, rozcestí (35): 15:39
@@ -556,9 +551,9 @@
 [923] every 480, 2 rows x 1, need 1, waits [[97], [139]]
     Opava, Bílovecká TQM > Olomouc, autobusové nádraží (123): 14:20
     Olomouc, autobusové nádraží > Opava, Bílovecká TQM (121): 18:00
-[281] every 60, 2 rows x 1, need 3, waits [[26], [17]]
+[281] every 60, 2 rows x 1, need 3, waits [[26], [12]]
     Ostrava, Mor.Ostrava, Muglinovská > Třebom, náměstí (77): 12:15(-) 13:15 14:15 15:15 16:15 17:15 18:15(-) 19:15(-)
-    Třebom, náměstí > Ostrava, Přívoz, sad B.Němcové (58+2): 12:58(=4:57) 13:58 14:58 15:58 16:58(-) 17:58(-) 18:58(-) 19:58(-)
+    Třebom, náměstí > Ostrava, Přívoz, sad B.Němcové (63+2): 12:58(=4:57) 13:58 14:58 15:58 16:58(-) 17:58(-) 18:58(-) 19:58(-)
 [281 Kobeřice] every 120, 2 rows x 1, need 1, waits [[2], [10]]
     Ostrava, Mor.Ostrava, Muglinovská > Kobeřice, autobusová stanice (57): 12:48 14:48 16:48(-) 18:48
     Kobeřice, autobusová stanice > Ostrava, Přívoz, sad B.Němcové (49+2): 13:47(-) 15:47(-) 17:47 19:47(-)
@@ -601,4 +596,4 @@
 [293 ŽD] every 480, 2 rows x 1, need 1, waits [[27], [367]]
     Hlučín, autobusové nádraží > Bohumín, Nový Bohumín, ŽD vrát.III (41): 13:05
     Bohumín, Nový Bohumín, ŽD vrát.III > Hlučín, autobusové nádraží (45): 14:13
-opavsko: 79 Simutrans lines, 114 vehicles; thin: ['261', '263', '281', '292', '678', '920']; trips with no slot: 160
+opavsko: 79 Simutrans lines, 114 vehicles; thin: ['261', '263', '281', '292', '678', '920']; trips with no slot: 159

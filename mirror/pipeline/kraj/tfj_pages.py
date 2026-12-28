@@ -92,7 +92,7 @@ def simplified(H):
 HOW = ['<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7). Offsets count '
        'from 01:00 and every terminal is a loop, so each value is the departure minus 61 (mod the interval); the time itself is under it.',
        '<b>Stops.</b> Each Simutrans line lists its stops in the order to type them, there and back. Bold = a timed entry.',
-       '<b>Buses.</b> Green: seen on the line on the ODIS live map, on 22 Dec 2026 or on 20 Oct 2026. The others are free buses of the same operator, or extra ones it does not have.']
+       '<b>Buses.</b> Green: seen on the line on the ODIS live map, on 22 or 23 Dec or on 20 Oct 2026. The others are free buses of the same operator, or extra ones it does not have.']
 def fleet(ls):
     """operators and pak128 objects of the page's buses (registers/MSK, tfj_buses.py)"""
     import tfj_buses as tb
@@ -124,10 +124,10 @@ def oneway(ls):
     return dict(id='oneway', nav='Stops', html='<h2 id="oneway">Stops served one way only</h2><p class="sub">Every stop the real lines serve at 13:00–19:00 is on a card. These lose one direction, because only the trips named here serve it.</p>'
                 '<ul class="sub" style="padding-left:20px">' + ''.join(f'<li><b>{E(z)}</b>: {E(t)}</li>' for z, t in it) + '</ul>')
 page('frydek-mistek', 'Frýdek-Místek', 'Moravskoslezský kraj · city sheet · timetable of Tuesday 15 Dec 2026',
-     'The town buses of Frýdek-Místek (Transdev Slezsko) on the timetable of Tuesday 15 Dec 2026, with the buses seen on 22 Dec and 20 Oct 2026.', [G('town', 'Town buses', 'Town buses', 'town', fm, 'frydek-mistek')],
+     'The town buses of Frýdek-Místek (Transdev Slezsko) on the timetable of Tuesday 15 Dec 2026, with the buses seen on 22 and 23 Dec and 20 Oct 2026.', [G('town', 'Town buses', 'Town buses', 'town', fm, 'frydek-mistek')],
      [section_checks(fm), oneway(fm), section_left(LEFT['frydek-mistek']), *fleet(fm)])
 page('trinec', 'Třinec', 'Moravskoslezský kraj · city sheet · timetable of Tuesday 15 Dec 2026',
-     'The town buses of Třinec (ARRIVA autobusy) on the timetable of Tuesday 15 Dec 2026, with the buses seen on 22 Dec and 20 Oct 2026. The bus station has two stands, autobusová stanice and autobusová stanice pod Kanadou; the stop lists say which.',
+     'The town buses of Třinec (ARRIVA autobusy) on the timetable of Tuesday 15 Dec 2026, with the buses seen on 22 and 23 Dec and 20 Oct 2026. The bus station has two stands, autobusová stanice and autobusová stanice pod Kanadou; the stop lists say which.',
      [G('town', 'Town buses', 'Town buses', 'town', tr, 'trinec')], [section_checks(tr), oneway(tr), section_left(LEFT['trinec']), *fleet(tr)])
 rf = os.path.join(HERE, 'data', 'frydecko-tesinsko_rail.json'); RAIL = {}
 if os.path.exists(rf):
@@ -137,13 +137,12 @@ chg = dict(id='chg', nav='In the game', place='top', html='<h2 id="chg">In the g
            '<li id="chg-l383"><a href="#l383">383</a>: the game’s line 800383 has one old time to remove (Řepiště, U Kříže: All off, every 60, Offset 0) and no buses: build this card.</li>'
            '<li id="chg-l387"><a href="#l387">387</a>: the game’s line 800387 has no times and one bus: build this card.</li>'
            + ''.join(f'<li id="chg-t-{c["id"].removeprefix("chg-").removeprefix("t-")}"><a href="#t-{c["id"].removeprefix("chg-").removeprefix("t-")}">{c["line"]}</a>: {c["text"]}</li>' for c in RAIL.get('changes', [])) + '</ul>')
-PASKOV = ['Paskov, towards Frýdek-Místek: 14 real buses at 12:00–20:00, 11 here (<a href="#l-351">351</a> and 351 Frýdek). The real <a href="#l-980">980</a> and <a href="#l-985">985</a> that go by Paskov run straight here.']
 THROUGH = ''.join(f'<li>{x}</li>' for x in NOLINE)
 page('frydecko-tesinsko', 'Frýdecko · Těšínsko', 'Moravskoslezský kraj · okresy Frýdek-Místek and Karviná (Těšínsko) · timetable of Tuesday 15 Dec 2026',
-     'The regional buses of Frýdecko-Místecko, Frýdlantsko, Jablunkovsko, Třinecko and Českotěšínsko, the town buses of Český Těšín and the trains of the area. Buses: timetable of Tuesday 15 Dec 2026, vehicles as seen on 22 Dec and 20 Oct 2026; trains: 11–15 Jan 2027.',
+     'The regional buses of Frýdecko-Místecko, Frýdlantsko, Jablunkovsko, Třinecko and Českotěšínsko, the town buses of Český Těšín and the trains of the area. Buses: timetable of Tuesday 15 Dec 2026, vehicles as seen on 22 and 23 Dec and 20 Oct 2026; trains: 11–15 Jan 2027.',
      [G('town', 'Town', 'Town buses of Český Těšín', 'town', ct, 'frydecko-tesinsko'), G('bus', 'Regional buses', 'Regional buses', 'bus', reg, 'frydecko-tesinsko'),
       dict(id='rail', label='Trains', title='Trains', mode='rail', cards=rail)],
-     [chg, section_checks(ct + reg, PASKOV), oneway(ct + reg),
+     [chg, section_checks(ct + reg), oneway(ct + reg),
       dict(id='through', nav='Through buses', html='<h2 id="through">Buses that run on as another line</h2><p class="sub">Passengers stay on in all of these; the time is the real second trip. The first ones are one Simutrans line, on the card named. The others are two lines here, both trips on their own cards.</p><ul class="sub" style="padding-left:20px">' + THROUGH + '</ul>'),
       section_left(LEFT['frydecko-tesinsko'], '<p class="sub">On other pages: 365–369, 460, 461 and 463 on Karvinsko · Orlovsko · Havířovsko; 331, 370, 371, 372, 374, 376, 379, 621, 651, 655, 657, 662, 670, 690 and 698 on Novojičínsko.</p>'
                    + (f'<h3>Trains</h3><ul class="sub" style="padding-left:20px">{RAIL["sections"]["unmodelled"]}</ul>' if RAIL.get('sections', {}).get('unmodelled') else '')),

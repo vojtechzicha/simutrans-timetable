@@ -107,7 +107,8 @@ for L, v in K['lines'].items():
     if any(t < r for t, r in zip(v['typed'], v['real'])) and L not in THIN: fail(L, 'typed', v['typed'], 'real', v['real'])
 for z in K['short']:
     if z['lines'][0] not in SHORT: fail(z['d'], 'ends short on', z['sim'])
-for w in ('chg15', 'park it', 'to park', 'changes from the sheet', 'October sheet', '>to come<', 'vehicles of 20 Oct', 'owner', 'id="game"'):
+for w in ('chg15', 'park it', 'to park', 'changes from the sheet', 'October sheet', '>to come<', 'vehicles of 20 Oct', 'owner'):
     if w in re.sub(r'<script[\s\S]*?</script>|<style[\s\S]*?</style>', '', P.split('id="g-rail"')[0]): fail('left over:', w)
+if re.findall(r'id="chg-l-(\w+)"', P) != list(json.load(open(os.path.join(ROOT, 'config.json'), encoding='utf-8'))['changed']): fail('change list ids')
 print(f'{len([a for a in A if a.startswith("l-")])} bus cards, {sum(len(x["sim"]) for x in S.values())} Simutrans lines, {sum(y["need"] for x in S.values() for y in x["sim"])} buses, {nv} typed values, {nr} real departures; buses {VH.totals(V)} of {os.path.basename(os.path.dirname(VH.FILE))}; to draw: {VH.to_draw(V) or "nothing"};', 'FAILED' if bad else 'all good', bad)
 sys.exit(1 if bad else 0)

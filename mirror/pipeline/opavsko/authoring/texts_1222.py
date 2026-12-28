@@ -12,13 +12,22 @@ GAME = {
             '292S from Strahovice to Ostrava: stop out <b>Chuchelná, železniční stanice</b>, stop in <b>Chuchelná, LNH vodárna</b>. The real buses go to the station only on the way out.',
             'New beside them, on this card: <b>292 B</b> (every 160, 1 bus) and <b>292 Hlučín</b> (every 480, 2 buses).'],
 }
+# lines whose card changed after it was published (version 5, 28 Dec 2026): old -> new, for the owner who may have built them (the page is not in the register of built lines)
+CHANGED = {
+    '241': '<b>241 Lipina</b>, a second round with the same bus. Opava, Bílovecká TQM: every 480, Offset 327, new <b>also at 418</b>. Štáblovice, Lipina, střed: Offset 360, new <b>also at 453</b>.',
+    '246': 'Stop in on the way to Opava: <b>Mladecko, točna</b>, between Jakartovice, Deštné, rozcestí and Mladecko, železniční stanice. The values stay.',
+    '247': '<b>247 + 233</b>, one entry more with the same bus. After Melč, střed the bus goes empty to <b>Opava, Bílovecká TQM</b> (before: to Moravice) and leaves there every 480, <b>Offset 174</b>, for Moravice, střed, with the 21 stops between them on the card. The other values stay.',
+    '281': '<b>281</b>, stops in on the way to Ostrava: <b>Rohov, restaurace – Strahovice, kaple – Rohov, restaurace</b>, between Sudice, náměstí and Rohov, křižovatka. The values stay.',
+    '920': '<b>920</b>, stop in both ways: <b>Rýmařov, Jamartice, hřbitov</b>, between Malá Štáhle, restaurace and Rýmařov, závod RD. The values stay.',
+}
+OLD923 = '<a href="#l-923">923</a>: the game has two old lines Opava – Olomouc without times, 700923 (3 buses) and 800923 (2 buses). Build this card and the 923 of Olomoucko instead, then delete them.'
 GAME_NAME = {'075': '800075 Hlučín, sídl. OKD – Ostrava, Studentská', '290': '800290 Ostrava – Hať', '292': '800292 Ostrava – Chuchelná and 800292S Ostrava – Strahovice'}
 UNMODELLED = {
     '555': 'Bohumín – Ostrava, Náměstí Republiky: on the Karvinsko page, with 558.',
     '255 and 267': 'no card of their own. 255 is the 252 bus running on from Kobeřice (card 252); the afternoon trips of 267 are 247 buses coming back (card 247).',
     '140 (900140)': 'the replacement buses of S11 and S12, with the Kravaře – Kouty shuttle: among the trains (S11 NAD, S12 NAD, NAD Kouty).',
-    '930 (920930)': 'Přerov – Hranice – Opava, a line of Olomoucký kraj.',
-    '901 (950901)': 'Jeseník – Krnov – Ostrava, a line of Olomoucký kraj.',
+    '930 (920930)': 'Přerov – Hranice – Opava, on Přerovsko.',
+    '901 (950901)': 'Jeseník – Krnov – Ostrava, on Šumpersko · Jesenicko.',
     '375 (721375)': 'Brno – Opava, one of the Brno buses.',
     '615, 620, 691, 692, 693': 'on the Novojičínsko page. The 692 of 11:45 from Bílovec (licence 902692) runs on at Těškovice as the 12:05 of 263 without a change; that trip is a departure of 263 here.',
     'Bruntál, nemocnice': 'the 920 buses that turn at Bruntál stop there; 920 runs through here, and the stop is on the lines of the Bruntálsko page.',

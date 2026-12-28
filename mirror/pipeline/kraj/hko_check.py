@@ -230,7 +230,10 @@ if __name__ == '__main__':
                 if not g['untimed'] and sorted((v - 61) % s['every'] for v in g['real']) != sorted(g['set']): fail('offset is not real - 61', s['name'])
     srv, on, one = cover()
     print('stops served 13:00-19:00:', len(srv), '| on a line:', len(set(srv) & on), '| in one direction only:', {q: sorted(v) for q, v in one.items()})
-    for q in set(srv) - on: fail('stop on no line', q, sorted(srv[q]))
+    TF = json.load(open(os.path.join(HERE, 'data', 'tfj_stops.json'), encoding='utf-8')); away = {z: k for k, v in TF.items() for g in v if not g['untimed'] for z in g['stops']}      # rows of Frýdecko · Těšínsko
+    for q in sorted(set(srv) - on):
+        if q in away: print('  on Frýdecko · Těšínsko:', q, away[q], sorted(srv[q]))
+        else: fail('stop on no line', q, sorted(srv[q]))
     print('stops with fewer typed than real buses 12:00-20:00:', {p: [f'{q} {b}/{a}' for q, a, b in thin_stops(p)] for p in FOLD})
     print('Simutrans lines', {p: sum(len(x['sim']) for L, x in S.items() if PAGE[L] == p) for p in FOLD}, 'buses', {p: sum(s['need'] for L, x in S.items() if PAGE[L] == p for s in x['sim']) for p in FOLD})
     if '--table' in sys.argv:
@@ -243,7 +246,7 @@ if __name__ == '__main__':
     for name in a_:
         sp = json.load(open(os.path.join(HERE, 'sheets', name + '.json'), encoding='utf-8')); page = open(os.path.join(b.ROOT, sp['output']), encoding='utf-8').read(); cd = cards(page); k = co = 0; src = collections.Counter(); CO = json.load(open(os.path.join(HERE, 'data', 'karvinsko_coaches.json'), encoding='utf-8'))['cards']
         for w in ('Changed since the sheet of 20 Oct', 'not needed from 15 Dec', 'park it', 'coordinator', 'undefined', 'None', 'no bus picked yet', 'chosen: not seen'):
-            if w in b.text_of(page): fail(name, 'text left over:', w)
+            if w in b.text_of(re.sub(r'<!--lineno-->[\s\S]*?<!--/lineno-->', '', page)): fail(name, 'text left over:', w)          # None is a button of the Board tab in the Line number blocks
         for g in sp['groups']:
             for cc in g['cards']:
                 if not cc[0].startswith('%'): continue
@@ -268,7 +271,8 @@ if __name__ == '__main__':
                         if x['stops'][i][0] != x['ends'][i] or x['stops'][i][-1] != x['ends'][1 - i]: fail(cid, 'ends of the stop list')
                     rows = [[b.text_of(re.sub(r'<small[\s\S]*?</small>', '', q)) for q in re.findall(r'<td[^>]*>([\s\S]*?)</td>', tr)] for tr in re.findall(r'<tr>([\s\S]*?)</tr>', re.search(r'<tbody>([\s\S]*?)</tbody>', a).group(1))]
                     if [(int(q[1]), [int(q[2])] + [int(v) for v in re.findall(r'\d+', q[3])]) for q in rows] != [(P, list(v)) for v in x['typed']]: fail(cid, 'typed values on the page')
-                    st = [html.unescape(re.sub(r'<[^>]+>', '', z)) for z in re.findall(r'<li>(.*?)</li>', re.search(r'<ol>([\s\S]*?)</ol>', a).group(1))]
+                    st = [html.unescape(re.sub(r' <small>\(only this way\)</small>|<[^>]+>', '', z)) for z in re.findall(r'<li>(.*?)</li>', re.search(r'<ol>([\s\S]*?)</ol>', a).group(1))]
+                    if x.get('export') and [html.unescape(re.sub(r'<[^>]+>', '', z)) for z in re.findall(r'<li>(.*?) <small>\(only this way\)</small></li>', a)] != [q for q in st if (q in x['stops'][0]) != (q in x['stops'][1])]: fail(cid, 'marks of the one-way stops')
                     if st != x['stops'][0][:-1] + x['stops'][1][:-1]: fail(cid, 'stop list on the page')
                     for v in x['vehicles']:
                         if not hb.pak(v)[1]: fail(cid, v['num'], 'has no object in the game:', v['pak'])

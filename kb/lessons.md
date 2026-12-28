@@ -1086,3 +1086,12 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   cost one bus more and keep 400 and 400 Varnsdorf apart (once in 8 hours the Rumburk bus still joins one of them; the card says where). When a line gets denser, look at the other lines of the same number and road at every main stop, in both directions, before taking the plain interval.
 - **A count of real against typed buses per stop must keep the directions apart.** The first count over Mělnicko named 23 lines as thin; of the ten read by hand, five were right as typed (351, 377, 473, 476, 857). Print the real and typed times side by side before calling a line thin.
 
+## 28 Dec — Moravskoslezský version 5
+- **A linked folder is no copy.** A working copy with links to the shared scripts wrote into the live pipeline: Python runs a script from its real path, and `05_schedule.py` finds its sheet from there. Ten files were changed and restored from the snapshot. Copy the folders whose scripts run (`cp -Rc`), and run them in a sandbox that may not write
+  outside (`sandbox-exec` with `deny file-write*` on the OneDrive and repo folders). A snapshot comes before the first run, not before the first edit.
+- **A diff that shows nothing after a change is a finding.** That is how the wrong folder came out.
+- **An audit's values are proposals.** Its free slot for the fast 531 (:55) was the minute of the built 534, its "about half of the real buses" was 4 of 14, and its fourth row on 368 made a five-row card for a town that already had seven buses for five. Check each value against the other lines at the stop and each sentence against the trips.
+- **A line sent through a village can catch up with the village's own line.** 787 by Milíř ran five minutes before 787 Košařiska. When a road gets a second line, look at both lines' minutes there, both ways.
+- **A time worked back to the terminal is not a real departure.** Rows timed at a stop on the way now list the real minutes at that stop.
+- **"Not read yet" held back what was known.** The coach cards waited five days for the types of a few coaches, while ten coaches that nobody has recorded for years stayed on the page. A missing detail is shown as missing (plate, "type not known", stand-in object); it does not stop the rest.
+- **An object ordered under one name and shown under another stays "to draw" for ever.** Two Královéhradecký buses had an automatic name on the page. When the pakset says "installed", look at the page, not only at the list.

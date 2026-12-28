@@ -42,6 +42,7 @@ gaps = ('<details id="gaps"><summary>Stops with a gap</summary><p class="sub">Ev
 checks = ('<h2 id="checks">To check</h2><p class="sub">Lines with four or more real buses each way run at even intervals here, so many departures are not the real minute. '
           f'{SL["nstops"] - len(few)} of the {SL["nstops"]} stops have at least as many departures as in reality; the other {len(few)} are under Stops with a gap. The first table lists the real buses between 12:00 and 20:00 that have no departure here within '
           '3 minutes, and the departures here with no real bus. "Really 5:13" = a real bus at that time in the morning or evening, eight or sixteen hours apart.</p>'
+          '<p class="sub"><b>677:</b> three real buses an afternoon (15:01, 16:02 and 18:02) take Klimkovice, Josefovice to Studénka and Nový Jičín; here none does. The other way, with the same 3 buses: every 120, four rows instead of two, from Nový Jičín at Offset 65 and 5, from Svinov at 34 by Josefovice and at 94 by Bravantice.</p>'
           '<details><summary>Line by line</summary><div class="types"><table class="tlist"><thead><tr><th>Line</th><th>Real buses with no departure here</th><th>Departures with no real bus</th></tr></thead><tbody>' + tr + '</tbody></table></div></details>' + gaps)
 
 # ---------------------------------------------------------------------------------------- trains, In the game, Left out, Stops with a gap
@@ -54,7 +55,7 @@ if RL and RL.get('changes'):
            '<ul class="sub" style="padding-left:20px">' + ''.join(f'<li id="chg-t-{c["id"].removeprefix("chg-")}"><a href="#t-{c["id"].removeprefix("chg-")}">{E(c["line"])}</a>: {E(c["text"])}</li>' for c in RL['changes']) + '</ul>')
 lo = [f'<b>{E(L)}:</b> {E(w)}' for L, w in sorted(CF['unmodelled'].items())] + [f'<b>{E(k)}:</b> on the card of <a href="#l-{v}">{E(v)}</a>.' for k, v in sorted(CF['on_card'].items())]
 lo += [f'<b>{E(a)}:</b> {E(b)}' for st, a, b in CF['network_state'] if st == 'out']
-unm = full(''.join(f'<li>{x}</li>' for x in lo)) + ((RL.get('sections') or {}).get('unmodelled') or RL.get('not_modelled_html') or '' if RL else '').replace(' (Přerovsko)', '')      # no page of that name
+unm = full(''.join(f'<li>{x}</li>' for x in lo)) + ((RL.get('sections') or {}).get('unmodelled') or RL.get('not_modelled_html') or '' if RL else '')
 # ---------------------------------------------------------------------------------------- Operators and Pak128 objects, from the same buses
 ops = collections.defaultdict(list); pk = collections.Counter()
 for n, v in BUS: ops[v['operator'], 'extra' if v['src'] == 'extra' else v['garage']].append((n, v)); pk[v['type'], v['paint'], VE.pak(v)] += 1

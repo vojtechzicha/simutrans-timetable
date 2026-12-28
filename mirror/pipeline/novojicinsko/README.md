@@ -19,3 +19,6 @@ The sheet of 20 Oct 2026 (`../odis-regional-novojicinsko`) is left as it is and 
   **Check:** `python3 -X utf8 novojicinsko/scripts/07_page_check.py && (cd kraj && python3 check.py novojicinsko)`.
 - An untimed row carries `note`: `through` (the bus runs straight on as another number, passengers stay on) or `empty`. Minutes of empty runs are estimates.
 - Method check: `method-check-2026-12-22.md` (that of 12 Dec is the draft's).
+
+## Version 5, 28 Dec 2026
+Only sentences (971, 975 and 929 name their pages) and one stop name (Hranice, Cement závod). To check on the page, not typed: 677 by Klimkovice, Josefovice.

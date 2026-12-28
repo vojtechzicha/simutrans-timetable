@@ -1536,7 +1536,8 @@
        "fr": "Opava, Bílovecká TQM",
        "to": "Štáblovice, Lipina, střed",
        "at": [
-        "14:28"
+        "14:28",
+        "15:59"
        ],
        "lay": 2,
        "stops": [
@@ -1557,7 +1558,8 @@
        "fr": "Štáblovice, Lipina, střed",
        "to": "Opava, Bílovecká TQM",
        "at": [
-        "15:01"
+        "15:01",
+        "16:34"
        ],
        "lay": 0,
        "stops": [
@@ -1581,7 +1583,7 @@
      ]
     }
    ],
-   "note": "Opava – Štáblovice – Melč – Vítkov. Simplified: every 80 minutes by Radkov both ways; real trips that end at Štáblovice or Melč run all the way here. 241 Zálužné is the road by Mokřinky and Zálužné, the real 15:04 from Opava and 13:37 from Vítkov (the 15:15 back goes by Radkov here); 241 Lipina is the short line to Lipina. Zálužné and Lipina have no other bus. 241 no longer stops at Opava, Psychiatrická léčebna."
+   "note": "Opava – Štáblovice – Melč – Vítkov. Simplified: every 80 minutes by Radkov both ways; real trips that end at Štáblovice or Melč run all the way here. 241 Zálužné is the road by Mokřinky and Zálužné, the real 15:04 from Opava and 13:37 from Vítkov (the 15:15 back goes by Radkov here); 241 Lipina is the short line to Lipina, two rounds: the real 14:28 and 15:59 from Opava; the 15:59 really goes on from Lipina to Melč, here the bus goes back. Zálužné and Lipina have no other bus. 241 no longer stops at Opava, Psychiatrická léčebna."
   },
   "242": {
    "core": [
@@ -2034,6 +2036,7 @@
         "Jakartovice, mateřská škola",
         "Jakartovice, střed",
         "Jakartovice, Deštné, rozcestí",
+        "Mladecko, točna",
         "Mladecko, železniční stanice",
         "Litultovice, točna",
         "Litultovice, střed",
@@ -2047,7 +2050,7 @@
         "Opava, Východní nádraží",
         "Opava, Bílovecká TQM"
        ],
-       "rt": 48
+       "rt": 50
       }
      ]
     },
@@ -2107,7 +2110,7 @@
      ]
     }
    ],
-   "note": "Opava – Litultovice – Jakartovice – Hořejší Kunčice. Simplified: every hour, all the way; the real buses run at uneven times and some turn at Litultovice, Hlavnice or Jakartovice. Two trips in the early afternoon turn at Dolní Životice (246 Dolní Životice)."
+   "note": "Opava – Litultovice – Jakartovice – Hořejší Kunčice. Simplified: every hour, all the way; the real buses run at uneven times and some turn at Litultovice, Hlavnice or Jakartovice. Both ways by Mladecko, točna, as three of the five real buses back do. Two trips in the early afternoon turn at Dolní Životice (246 Dolní Životice)."
   },
   "247": {
    "core": [
@@ -2243,14 +2246,48 @@
       },
       {
        "fr": "Melč, střed",
-       "to": "Moravice, střed",
+       "to": "Opava, Bílovecká TQM",
        "untimed": true,
-       "rt": 7,
+       "rt": 32,
        "stops": [
         "Melč, střed",
-        "Moravice, střed"
+        "Opava, Bílovecká TQM"
        ],
        "note": "empty run, everyone gets off before it"
+      },
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Moravice, střed",
+       "at": [
+        "11:55"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Praskova",
+        "Opava, Nákladní - Witzenmann",
+        "Opava, Stará silnice",
+        "Opava, Šeděnkova",
+        "Opava, Jaktař, U Jaktarky",
+        "Opava, Jaktař",
+        "Opava, Jaktař, škola",
+        "Opava, Jaktař, STS",
+        "Opava, Zlatníky, rozcestí",
+        "Stěbořice, škola",
+        "Stěbořice, střed",
+        "Stěbořice, ZD",
+        "Jezdkovice, restaurace",
+        "Litultovice, Choltice, rozcestí",
+        "Litultovice, střed",
+        "Litultovice, točna",
+        "Litultovice, Pilný Mlýn, železniční stanice",
+        "Lhotka u Litultovic, střed",
+        "Lhotka u Litultovic, Hory, střed",
+        "Lhotka u Litultovic, Hory, rozcestí",
+        "Moravice, střed"
+       ],
+       "rt": 57
       },
       {
        "fr": "Moravice, střed",
@@ -2258,7 +2295,7 @@
        "at": [
         "12:53"
        ],
-       "lay": 2,
+       "lay": 1,
        "stops": [
         "Moravice, střed",
         "Lhotka u Litultovic, Hory, rozcestí",
@@ -2399,7 +2436,7 @@
      ]
     }
    ],
-   "note": "Opava – Stěbořice – Litultovice – Moravice – Kružberk. The real 15:00 from Opava ends at Moravice; back, the real 17:00 starts at Moravice and the 12:57 at Litultovice; here all run from and to Kružberk. 247 + 233 is one bus on the short trips: Litultovice – Moravice as 247, on to Melč as 233 (everyone gets off at Moravice), and back from Moravice. 247 + 267 is one bus that goes out as 247 and comes back as 267 by Dolní Životice, first from Jezdkovice, rozcestí, then from Nové Lublice."
+   "note": "Opava – Stěbořice – Litultovice – Moravice – Kružberk. The real 15:00 from Opava ends at Moravice; back, the real 17:00 starts at Moravice and the 12:57 at Litultovice; here all run from and to Kružberk. 247 + 233 is one bus on the short trips: Litultovice – Moravice as 247, on to Melč as 233 (in reality everyone changes at Moravice), then empty to Opava and as the 247 of 11:55 to Moravice, and back to Litultovice. 247 + 267 is one bus that goes out as 247 and comes back as 267 by Dolní Životice, first from Jezdkovice, rozcestí, then from Nové Lublice."
   },
   "248": {
    "core": [
@@ -5228,6 +5265,7 @@
         "Bruntál, Seliko",
         "Václavov, střed",
         "Malá Štáhle, restaurace",
+        "Rýmařov, Jamartice, hřbitov",
         "Rýmařov, závod RD",
         "Rýmařov, Opavská Hedva",
         "Rýmařov, autobusová stanice"
@@ -5245,6 +5283,7 @@
         "Rýmařov, autobusová stanice",
         "Rýmařov, Opavská Hedva",
         "Rýmařov, závod RD",
+        "Rýmařov, Jamartice, hřbitov",
         "Malá Štáhle, restaurace",
         "Václavov, střed",
         "Bruntál, Seliko",
@@ -5386,7 +5425,7 @@
      ]
     }
    ],
-   "note": "Ostrava, Svinov – Opava – Bruntál – Rýmařov, and three times each way on to Šumperk (920 Šumperk), the trips of both operators. Simplified: 920 every 90 minutes, all the way; many real buses run only Opava – Bruntál, Opava – Rýmařov or Bruntál – Rýmařov. The 15:17 from Svinov, here at 15:03, is the 678 bus from Fulnek running on without a change; the 16:21 from Bruntál is the 260 bus (260 + 920, on 260). Bruntál, nemocnice, where the buses that end at Bruntál stop, is on the Bruntálsko page."
+   "note": "Ostrava, Svinov – Opava – Bruntál – Rýmařov, and three times each way on to Šumperk (920 Šumperk), the trips of both operators. Simplified: 920 every 90 minutes, all the way, by Rýmařov, Jamartice, hřbitov as the real buses between Bruntál and Rýmařov; many real buses run only Opava – Bruntál, Opava – Rýmařov or Bruntál – Rýmařov. The 15:17 from Svinov, here at 15:03, is the 678 bus from Fulnek running on without a change; the 16:21 from Bruntál is the 260 bus (260 + 920, on 260). Bruntál, nemocnice, where the buses that end at Bruntál stop, is on the Bruntálsko page."
   },
   "923": {
    "core": [
@@ -5561,6 +5600,9 @@
        "stops": [
         "Třebom, náměstí",
         "Sudice, náměstí",
+        "Rohov, restaurace",
+        "Strahovice, kaple",
+        "Rohov, restaurace",
         "Rohov, křižovatka",
         "Kobeřice, most",
         "Kobeřice, autobusová stanice",
@@ -5582,7 +5624,7 @@
         "Ostrava, Přívoz, Důl Odra",
         "Ostrava, Přívoz, sad B.Němcové"
        ],
-       "rt": 58
+       "rt": 63
       },
       {
        "fr": "Ostrava, Přívoz, sad B.Němcové",
@@ -5786,7 +5828,7 @@
      ]
     }
    ],
-   "note": "Třebom – Kobeřice – Bolatice – Hlučín – Ostrava. Simplified: every hour, all the way, out by Strahovice, where the real 15:45 and 16:10 end. 281 Kobeřice runs every 2 hours with one bus by Bolatice, Borová to Kobeřice, where the real 12:45 ends; the real short trips to Borová start at Hlučín (13:40, 14:40, 15:10; the last two are 075 buses going on). The 14:30 from Dolní Benešov runs on at Bolatice as 254 to Strahovice without a change, and the morning bus back does the same (281 + 254)."
+   "note": "Třebom – Kobeřice – Bolatice – Hlučín – Ostrava. Simplified: every hour, all the way, by Strahovice both ways: out the real 15:45 and 16:10 end there, back the real 17:16 and 19:37 from Třebom go through. 281 Kobeřice runs every 2 hours with one bus by Bolatice, Borová to Kobeřice, where the real 12:45 ends; the real short trips to Borová start at Hlučín (13:40, 14:40, 15:10; the last two are 075 buses going on). The 14:30 from Dolní Benešov runs on at Bolatice as 254 to Strahovice without a change, and the morning bus back does the same (281 + 254)."
   },
   "282": {
    "core": [
@@ -6777,8 +6819,8 @@
   "555": "Bohumín – Ostrava, Náměstí Republiky: on the Karvinsko page, with 558.",
   "255 and 267": "no card of their own. 255 is the 252 bus running on from Kobeřice (card 252); the afternoon trips of 267 are 247 buses coming back (card 247).",
   "140 (900140)": "the replacement buses of S11 and S12, with the Kravaře – Kouty shuttle: among the trains (S11 NAD, S12 NAD, NAD Kouty).",
-  "930 (920930)": "Přerov – Hranice – Opava, a line of Olomoucký kraj.",
-  "901 (950901)": "Jeseník – Krnov – Ostrava, a line of Olomoucký kraj.",
+  "930 (920930)": "Přerov – Hranice – Opava, on Přerovsko.",
+  "901 (950901)": "Jeseník – Krnov – Ostrava, on Šumpersko · Jesenicko.",
   "375 (721375)": "Brno – Opava, one of the Brno buses.",
   "615, 620, 691, 692, 693": "on the Novojičínsko page. The 692 of 11:45 from Bílovec (licence 902692) runs on at Těškovice as the 12:05 of 263 without a change; that trip is a departure of 263 here.",
   "Bruntál, nemocnice": "the 920 buses that turn at Bruntál stop there; 920 runs through here, and the stop is on the lines of the Bruntálsko page."

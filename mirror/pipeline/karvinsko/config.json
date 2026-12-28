@@ -1568,9 +1568,9 @@
    "core": [
     "Frýdek-Místek, Místek, Anenská",
     "Havířov, Podlesí, autobusové nádraží",
-    "Havířov, Podlesí, Těšínská"
+    "Havířov, Město, železniční stanice"
    ],
-   "note": "Frýdek-Místek – Sedliště – Bruzovice – Žermanice – Havířov at the real minutes. In reality the 15:40 and 18:24 from Těšínská come in from Frýdek-Místek as 369 without a change. Simplified: every bus back takes the road of the 18:24 by Bruzovice, Zámostí; the real 12:28 and 15:40 go by Žermanice, Zbytky.",
+   "note": "Frýdek-Místek – Sedliště – Bruzovice – Žermanice – Havířov at the real minutes. In reality the 15:27 and 18:12 from Město, železniční stanice come in from Frýdek-Místek as 369 without a change. Simplified: every bus back goes by Žermanice, Zbytky, as the real 12:28 and 15:40 do; the 18:24 really goes by Lučina.",
    "sim": [
     {
      "name": "367",
@@ -1589,22 +1589,65 @@
        ]
       },
       {
-       "fr": "Havířov, Podlesí, Těšínská",
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Havířov, Město, železniční stanice",
+       "untimed": true,
+       "rt": 10,
+       "stops": [
+        "Havířov, Podlesí, autobusové nádraží",
+        "Havířov, Město, železniční stanice"
+       ],
+       "empty": true,
+       "note": "empty, everyone gets off before",
+       "lines": [
+        "367"
+       ]
+      },
+      {
+       "fr": "Havířov, Město, železniční stanice",
        "to": "Frýdek-Místek, Místek, Anenská",
-       "at": [
+       "at": [],
+       "knot": "Havířov, Podlesí, Těšínská",
+       "knot_at": [
         "12:28",
         "15:40",
         "18:24"
        ],
-       "stops_via": [
-        "Bruzovice, Zámostí"
-       ],
+       "knot_rt": 13,
        "lines": [
         "367"
+       ],
+       "stops": [
+        "Havířov, Město, železniční stanice",
+        "Havířov, Město, Magistrát",
+        "Havířov, Město, střed",
+        "Havířov, Podlesí, Úřad práce",
+        "Havířov, Podlesí, Těšínská",
+        "Havířov, Bludovice, škola Frýdecká",
+        "Havířov, Bludovice, u lipek",
+        "Horní Bludovice, statek",
+        "Horní Bludovice, restaurace U Mokrošů",
+        "Horní Bludovice, Nová Dědina",
+        "Žermanice, rozcestí",
+        "Žermanice, pod hrází",
+        "Žermanice, Zbytky",
+        "Bruzovice, rozcestí Pazderná",
+        "Bruzovice, Křístek",
+        "Bruzovice, kostel",
+        "Bruzovice, restaurace U Smolíků",
+        "Bruzovice, Velicesta",
+        "Sedliště, pošta",
+        "Sedliště, Černá zem",
+        "Frýdek-Místek, Frýdek, myslivna",
+        "Frýdek-Místek, Frýdek, Bruzovská",
+        "Frýdek-Místek, Frýdek, magistrát",
+        "Frýdek-Místek, Frýdek, autobusové nádraží",
+        "Frýdek-Místek, Místek, poliklinika",
+        "Frýdek-Místek, Místek, Anenská"
        ]
       }
      ],
-     "why": "",
+     "why": "The bus back starts at Město, železniční stanice, 13 minutes before Těšínská, as two of the real ones do; the 12:28 really starts at Těšínská.",
      "window": [
       "12:00",
       "20:00"
@@ -1699,20 +1742,22 @@
   },
   "465": {
    "core": [
-    "Havířov, Podlesí, Těšínská",
+    "Havířov, Město, železniční stanice",
     "Třanovice, křižovatka",
     "Havířov, Podlesí, autobusové nádraží"
    ],
-   "note": "Třanovice – Dolní Domaslavice – Soběšovice – Žermanice – Havířov at the real minutes. In reality the 16:06 from Třanovice runs on from Havířov as 369 without a change, the 19:24 from Těšínská comes in as 369, and the school bus of 12:29 from Dolní Domaslavice, škola runs on from Žermanice as 366. Simplified: the real 14:45 from Havířov ends at Třanovice, U Paverů, and the 12:29 is the 12:11 from Třanovice (the real 20:11). The 13:35 from Vidíkov to Žermanice is on card 366.",
+   "note": "Třanovice – Dolní Domaslavice – Soběšovice – Žermanice – Havířov at the real minutes. In reality the 16:06 from Třanovice runs on from Havířov as 369 without a change, the 19:12 from Město, železniční stanice comes in as 369, and the school bus of 12:29 from Dolní Domaslavice, škola runs on from Žermanice as 366. Simplified: the real 14:45 from Havířov ends at Třanovice, U Paverů, and the 12:29 is the 12:11 from Třanovice (the real 20:11). The 13:35 from Vidíkov to Žermanice is on card 366.",
    "sim": [
     {
      "name": "465",
      "every": 480,
      "legs": [
       {
-       "fr": "Havířov, Podlesí, Těšínská",
+       "fr": "Havířov, Město, železniční stanice",
        "to": "Třanovice, křižovatka",
-       "at": [
+       "at": [],
+       "knot": "Havířov, Podlesí, Těšínská",
+       "knot_at": [
         "13:40",
         "14:45",
         "15:30",
@@ -1721,6 +1766,33 @@
        "core_to": "Třanovice, U Paverů",
        "lines": [
         "465"
+       ],
+       "stops": [
+        "Havířov, Město, železniční stanice",
+        "Havířov, Město, Magistrát",
+        "Havířov, Město, střed",
+        "Havířov, Podlesí, Úřad práce",
+        "Havířov, Podlesí, Těšínská",
+        "Havířov, Bludovice, škola Frýdecká",
+        "Havířov, Bludovice, u lipek",
+        "Horní Bludovice, statek",
+        "Horní Bludovice, restaurace U Mokrošů",
+        "Horní Bludovice, Nová Dědina",
+        "Žermanice, rozcestí",
+        "Soběšovice, Pitrov",
+        "Soběšovice, Na husarůvce",
+        "Dolní Domaslavice, u kříže",
+        "Dolní Domaslavice, u Číže",
+        "Dolní Domaslavice, škola",
+        "Dolní Domaslavice, Vidíkov",
+        "Dolní Domaslavice, obecní úřad",
+        "Dolní Domaslavice, střed",
+        "Dolní Domaslavice, Zvonek",
+        "Dolní Domaslavice, Závadovice",
+        "Třanovice, U Paverů",
+        "Třanovice, Zadky",
+        "Třanovice, Podnikatelské centrum",
+        "Třanovice, křižovatka"
        ]
       },
       {
@@ -1736,9 +1808,24 @@
        "lines": [
         "465"
        ]
+      },
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Havířov, Město, železniční stanice",
+       "untimed": true,
+       "rt": 10,
+       "stops": [
+        "Havířov, Podlesí, autobusové nádraží",
+        "Havířov, Město, železniční stanice"
+       ],
+       "empty": true,
+       "note": "empty, everyone gets off before",
+       "lines": [
+        "465"
+       ]
       }
      ],
-     "why": "",
+     "why": "From Město, železniční stanice, 12 minutes before Těšínská, as the real 19:12. The other three really start at Těšínská.",
      "window": [
       "12:00",
       "20:00"
@@ -2844,7 +2931,7 @@
     "Ostrava, Hranečník",
     "Karviná, Fryštát, autobusové nádraží"
    ],
-   "note": "Karviná – Orlová – Petřvald – Ostrava, Hranečník every 30 minutes. Simplified: from 15:40 the real :40 from Hranečník and the 16:01 and 17:01 from Karviná take the fast road without Petřvald and Orlová.",
+   "note": "Karviná – Orlová – Petřvald – Ostrava, Hranečník every 30 minutes, and the fast bus without Petřvald and Orlová every hour (531 rychlík). In reality the fast buses are the 15:40, 16:40, 17:40 and 18:40 from Hranečník and the 8:01, 16:01 and 17:01 from Karviná, in the place of a slow one; here they leave between the slow ones.",
    "sim": [
     {
      "name": "531",
@@ -2881,6 +2968,70 @@
      "window": [
       "13:00",
       "17:00"
+     ]
+    },
+    {
+     "name": "531 rychlík",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Ostrava, Hranečník",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        53
+       ],
+       "notvia": [
+        "Petřvald, pošta"
+       ],
+       "rt": 40,
+       "lines": [
+        "531"
+       ],
+       "stops": [
+        "Ostrava, Hranečník",
+        "Karviná, Nové Město, obchodní dům",
+        "Karviná, Fryštát, univerzita",
+        "Karviná, Ráj, nemocnice",
+        "Karviná, Ráj, Kosmonautů",
+        "Karviná, Mizerov, urnový háj",
+        "Karviná, Hranice, bazén",
+        "Karviná, Nové Město, koupaliště",
+        "Karviná, Nové Město, stadion házené",
+        "Karviná, Nové Město, ČSAD",
+        "Karviná, Fryštát, autobusové nádraží"
+       ]
+      },
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Ostrava, Hranečník",
+       "at": [
+        46
+       ],
+       "notvia": [
+        "Petřvald, pošta"
+       ],
+       "rt": 40,
+       "lines": [
+        "531"
+       ],
+       "stops": [
+        "Karviná, Fryštát, autobusové nádraží",
+        "Karviná, Nové Město, ČSAD",
+        "Karviná, Nové Město, stadion házené",
+        "Karviná, Hranice, bazén",
+        "Karviná, Mizerov, urnový háj",
+        "Karviná, Ráj, Kosmonautů",
+        "Karviná, Ráj, nemocnice",
+        "Karviná, Fryštát, univerzita",
+        "Karviná, Nové Město, obchodní dům",
+        "Ostrava, Hranečník"
+       ]
+      }
+     ],
+     "why": "The fast bus: no stop between Hranečník and Karviná, Nové Město, obchodní dům. It leaves Hranečník two minutes before 534.",
+     "window": [
+      "15:30",
+      "19:00"
      ]
     }
    ]

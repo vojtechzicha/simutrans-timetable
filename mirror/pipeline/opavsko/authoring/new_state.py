@@ -73,14 +73,16 @@ def roads(base, L, spec):
                 t = next(t for l in g.get('lines', [L]) for t in T[l] if f"{t['lic']}/{t['sp']}" == best[3]); i = t['st'].index(g['fr']); a = t['st'].index(g['pre'])
                 stops = t['st'][a:i] + stops; offs = [x - t['tm'][i] for x in t['tm'][a:i]] + offs
             for z, m in g.get('ext', []): stops.append(z); offs.append(offs[-1] + m)
+            for after, z, m, more in g.get('add', []):                     # a stop most of the row's real trips have and the named trip hasn't: (after this stop, stop, minutes on, minutes the row gets longer)
+                i = stops.index(after); stops.insert(i + 1, z); offs = offs[:i + 1] + [offs[i] + m] + [x + more for x in offs[i + 1:]]
             wait = 0
             if g.get('untimed') and came is not None: wait = best[0] - came; wait = wait if 0 <= wait <= 16 else 0      # the real stand where the number changes
             if 'rt' in g: offs = [round(x * g['rt'] / offs[-1]) for x in offs]
-            g['stops'] = stops; g['rt'] = offs[-1] + wait; o.append(dict(offs=[x + wait for x in offs], trip=best[3], d=hm(best[0]), wait=wait))
+            g['stops'] = stops; g['rt'] = offs[-1] + wait; o.append(dict(offs=[x + wait for x in offs], trip=best[3], d=hm(best[0]), wait=wait, **({'plus': [z for _, z, _, _ in g['add']]} if g.get('add') else {})))
             arr = [x + g['rt'] for x in slots]; came = best[0] + best[1][-1]
             for k in ('road', 'ext', 'pre'): g.pop(k, None)
         for g in s['legs']:
-            for k in ('road', 'ext', 'pre'): g.pop(k, None)
+            for k in ('road', 'ext', 'pre', 'add'): g.pop(k, None)
     return out
 
 def lines_for(base, specs):

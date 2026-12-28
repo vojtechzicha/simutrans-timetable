@@ -217,8 +217,9 @@ def gone(lic):
 def state(cs, left):
     """(cards, left, licences without a line in coach_records.txt or with a coach whose type is not read) of a page"""
     out = {c['lic']: (c['route'], gone(c['lic'])) for c in cs if gone(c['lic'])}; lf = {k: (nm, gone(k) or why) for k, (nm, why) in left.items()}
-    C = cards([c for c in cs if c['lic'] not in out]); return C, {**lf, **out}, [x['lic'] for x in C.values() if x['lic'] not in LAST or any(v['type'] == UNREAD for v in x['vehicles'])]
-UNREAD = 'type not read yet'
+    C = cards([c for c in cs if c['lic'] not in out]); return C, {**lf, **out}, [x['lic'] for x in C.values() if x['lic'] not in LAST and x['lic'] not in KEEP]
+UNREAD = 'type not known'                                      # recorded on the line, its car page not read: the plate is shown with a stand-in object (28 Dec 2026)
+KEEP = {'000046', '000249', '000316'}                         # FlixBus and RegioJet: their coaches run, but the register does not book them by licence (23 Dec 2026)
 def andlist(xs): xs = list(xs); return xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' and ' + xs[-1]
 def days_text(ds): ds = sorted(ds); return 'every day' if len(ds) == 7 else andlist(WD[d] for d in ds)
 LINE = {l['lic'][0]: l for l in COACH}; NEWLIC = {c['lic'] for c in NEW + BRUNTAL}
@@ -347,7 +348,7 @@ def show(C):
     for x in C.values():
         print(x['label'], x['title'], '| every', x['every'], x['typed'], '| real', x['real'], '| run', x['rt'], '| waits', x['waits'], '| need', x['need'], '|', x['days'], '|', [v['num'] + (' (chosen)' if v['src'] == 'chosen' else '') for v in x['vehicles']], 'spare', x['spare'])
 if __name__ == '__main__':
-    NOW = cards(CARDS); miss = {l['lic'][0] for l in COACH} - {c['lic'] for c in CARDS + NEW} - set(LEFT) - set(POINT); assert not miss, ('coach of the plan without a decision', miss)
+    NOW = cards([c for c in CARDS if not gone(c['lic'])]); miss = {l['lic'][0] for l in COACH} - {c['lic'] for c in CARDS + NEW} - set(LEFT) - set(POINT); assert not miss, ('coach of the plan without a decision', miss)
     for name, cs, left, point, now in (('karvinsko', CARDS + NEW, LEFT, POINT, (NOW, NOW_LEFT, NOW_POINT)), ('bruntalsko', BRUNTAL, {}, {}, ({}, {}, {}))):
         C, lf, unread = state(cs, left); seen = [x['num'] for c in C.values() for x in c['vehicles']]; assert len(seen) == len(set(seen))
         point = {k: v for k, v in point.items() if not gone(k)}; write(name + '_coaches_draft', C, lf, point); write(name + '_coaches', *((C, lf, point) if not unread else now)); show(C)

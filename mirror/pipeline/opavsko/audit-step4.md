@@ -1,8 +1,8 @@
 # Step 4 audit, ODIS regional sheets
 
-Timed legs: 170; ok 79, EMPTY 67, MORE 0, FEWER 24; failing legs FIXABLE 75, IRREGULAR 16. (-) = window slot without a real departure within 3 min.
+Timed legs: 171; ok 78, EMPTY 69, MORE 0, FEWER 24; failing legs FIXABLE 77, IRREGULAR 16. (-) = window slot without a real departure within 3 min.
 
-## opavsko: 170 timed legs, 79 ok, 67 EMPTY, 0 MORE, 24 FEWER (0 auto, 170 hand); failing: 75 FIXABLE, 16 IRREGULAR
+## opavsko: 171 timed legs, 78 ok, 69 EMPTY, 0 MORE, 24 FEWER (0 auto, 171 hand); failing: 77 FIXABLE, 16 IRREGULAR
 
 | Line | Simutrans line | Every | Entry | Class | Fit | Window slots | Real in window | Passing candidate |
 |---|---|---|---|---|---|---|---|---|
@@ -27,6 +27,7 @@ Timed legs: 170; ok 79, EMPTY 67, MORE 0, FEWER 24; failing legs FIXABLE 75, IRR
 | 240 | 240 + 233 | 480 | Opava, Bílovecká TQM → střed | FEWER | hand | 14:24 | 14:06 14:24 14:58 16:34 | FIXABLE: every 480 0:34 6:06 6:24 6:58 (4 exact over the day) |
 | 240 | 240 + 233 | 480 | Vítkov, autobusová stanice → střed | FEWER | hand | 18:35 | 12:00 14:45 16:15 18:35 | FIXABLE: every 480 0:15 2:35 4:00 6:45 (4 exact over the day) |
 | 241 | 241 | 80 | Opava, Bílovecká TQM → autobusová stanice | EMPTY | hand | 14:13 15:33(-) | 14:14 | FIXABLE: every 480 6:14 (1 exact over the day) |
+| 241 | 241 Lipina | 480 | Štáblovice, Lipina, střed → Bílovecká TQM | EMPTY | hand | 15:01 16:34(-) | 15:01 | FIXABLE: every 480 7:01 (1 exact over the day) |
 | 242 | 242 | 60 | Opava, Bílovecká TQM → autobusová stanice | FEWER | hand | 14:33 15:33 | 14:35 14:45 15:30 16:25 | FIXABLE: every 360 2:35 2:45 3:30 4:25 (5 exact over the day) |
 | 243 | 243 | 480 | Budišov n.Bud., autobusová stanice → Bílovecká TQM | EMPTY | hand | 12:10 14:35(-) | 12:10 | FIXABLE: every 480 4:10 (1 exact over the day) |
 | 244 | 244 | 480 | Opava, Východní nádraží → továrna | EMPTY | hand | 12:54(-) |  | IRREGULAR |
@@ -39,6 +40,7 @@ Timed legs: 170; ok 79, EMPTY 67, MORE 0, FEWER 24; failing legs FIXABLE 75, IRR
 | 247 | 247 | 480 | Kružberk, Proletář → Bílovecká TQM | EMPTY | hand | 12:25(-) 16:46(-) |  | IRREGULAR |
 | 247 | 247 + 233 | 480 | Litultovice, točna → střed | FEWER | hand | 13:30 | 12:34 13:30 15:44 17:34 19:17 | FIXABLE: every 480 1:34 3:17 4:34 5:30 7:44 (5 exact over the day) |
 | 247 | 247 + 233 | 480 | Moravice, střed → střed | FEWER | hand | 13:45 | 12:31 13:45 15:20 16:50 19:06 | FIXABLE: every 480 0:50 3:06 4:31 5:45 7:20 (5 exact over the day) |
+| 247 | 247 + 233 | 480 | Opava, Bílovecká TQM → střed | EMPTY | hand | 19:55(-) | 15:00 17:00 18:40 | FIXABLE: every 480 1:00 2:40 7:00 (3 exact over the day) |
 | 248 | 248 | 60 | Svobodné Heřmanice, rozcestí → Bílovecká TQM | EMPTY | hand | 13:47(-) 14:47 | 14:45 | FIXABLE: every 180 2:45 (2 exact over the day) |
 | 248 | 248 + 249 Stěbořice | 480 | Stěbořice, Nový Dvůr, ARBORETUM → škola | FEWER | hand | 13:30 | 12:47 13:30 15:02 16:02 18:10 | FIXABLE: every 480 0:02 2:10 4:47 5:30 7:02 (5 exact over the day) |
 | 248 | 248 + 249 Stěbořice | 480 | Stěbořice, škola → škola | FEWER | hand | 13:55 | 12:04 13:55 15:14 | FIXABLE: every 480 4:04 5:55 7:14 (3 exact over the day) |

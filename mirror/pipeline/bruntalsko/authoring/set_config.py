@@ -38,5 +38,6 @@ c['stop_name_fixed'] = {'Krnov,žel.st.Cvilín': 'Krnov,žel.st. Cvilín'}   # t
 # lines of Olomoucký kraj that run here without a card: the stops only they serve between 13:00 and 19:00 (checked against every licence: 02d_other_buses.py, make_spec.py)
 c['other_kraj'] = {'950904': ['Vrbno p.Prad., Vidly, konečná', 'Vrbno p.Prad., Bílý Potok'], '950901': ['Brumovice, Skrochovice, rozcestí']}
 c['texts'] = dict(c.get('texts', {}), eyebrow='ODIS regional and town buses · Krnovsko · Bruntálsko · Rýmařovsko · MHD Krnov · MHD Bruntál')
+c['stop_name_expansions'] = [['Dl.Voda', 'Dlouhá Voda']] + [x for x in c['stop_name_expansions'] if x[0] != 'Dl.Voda']          # as Šumpersko · Jesenicko writes it
 json.dump(c, open(os.path.join(ROOT, 'config.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('config.json written; lines', len(c.get('lines', {})))

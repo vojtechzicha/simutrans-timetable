@@ -18,7 +18,7 @@ sys.path.insert(0, AUTH); import texts_1222 as TX, vehicles as VE
 UNIT = {'201': 'trolleybus', '202': 'trolleybus', '203': 'trolleybus', '204': 'trolleybus'}
 ON_CARD = {'237': '237', '255': '252', '267': '247'}          # numbers without a card of their own
 OPS = {'902': 'Z-Group bus', '903': 'Z-Group bus', '904': 'Transdev Slezsko', '905': 'Městský dopravní podnik Opava', '882': 'Transdev Morava', '884': 'Transdev Morava', '853': 'Transdev Morava', '854': 'Transdev Morava'}
-FULL = [('n.Bud.', 'nad Budišovkou'), ('n.Moravicí', 'nad Moravicí'), ('Mor.Ostrava', 'Moravská Ostrava'), ('n.Opavou', 'nad Opavou'), ('n.Odrou', 'nad Odrou'), ('N.Jičína', 'Nového Jičína'), ('Kom.Chal.', 'Komárovské Chaloupky, '),
+FULL = [('č.46', 'č. 46'), ('n.Bud.', 'nad Budišovkou'), ('n.Moravicí', 'nad Moravicí'), ('Mor.Ostrava', 'Moravská Ostrava'), ('n.Opavou', 'nad Opavou'), ('n.Odrou', 'nad Odrou'), ('N.Jičína', 'Nového Jičína'), ('Kom.Chal.', 'Komárovské Chaloupky, '),
         ('Kom.Chaloupky', 'Komárovské Chaloupky'), ('Hoř.Kunčice', 'Hořejší Kunčice'), ('Malé Heral.', 'Malé Heraltice'), ('Mor.Harty', 'Moravské Harty'), ('Drůb.záv.', 'Drůbežářské závody'), ('has.zbroj.', 'hasičská zbrojnice'), ('hor.konec', 'horní konec'),
         ('dol.konec', 'dolní konec'), ('St.Oldřůvky', 'Staré Oldřůvky'), ('nem.', 'nemocnice'), ('hl.nádr.', 'hlavní nádraží'), ('Tř.', 'Třída '), ('Zem.tech.', 'Zemědělsko-technická '), ('rekr.stř.', 'rekreační středisko'), ('zdrav.stř.', 'zdravotní středisko'),
         ('Nové Těch.', 'Nové Těchanovice'), ('n.Des.', 'nad Desnou'), ('ObÚ', 'obecní úřad'), ('u konečné žst', 'u konečné železniční stanice'), ('hosp.', 'hospodářské '), ('B.Němcové', 'Boženy Němcové'), ('sv.Mikuláše', 'svatého Mikuláše'), ('vrát.', 'vrátnice '), ('Hor.Lhota', 'Horní Lhota')]
@@ -106,7 +106,7 @@ def stops(L, b, s):
     assert n < 256, (s['name'], n)
     rd = [r for r in ROADS[b.folder][L][s['name']]]; say = []
     for g, r in zip(legs, rd):
-        if not g['untimed'] and r.get('trip'): say.append(f'{r["d"]} from {E(short(g["fr"]))}')
+        if not g['untimed'] and r.get('trip'): say.append(f'{r["d"]} from {E(short(g["fr"]))}' + (f' (it skips {E(", ".join(nice(z) for z in r["plus"]))}, where others stop)' if r.get('plus') else ''))
     first = legs[0]['stops'][0]; end = next(g for g in reversed(legs) if not (g['untimed'] and not is_on(g)))['stops'][-1]
     back = f'<p>Then {E(nice(first))} again, stop 1.</p>'
     return f'<div class="stops"><h5>Stops to build, in order ({n}) · bold = timed</h5><ol>{li}</ol>{back}' + (f'<p>These are the stops of the real {", ".join(dict.fromkeys(say))}.</p>' if say else '') + '</div>'

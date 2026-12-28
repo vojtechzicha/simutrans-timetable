@@ -28,6 +28,10 @@ class Sheet(regional.Region):
                 for g, c in zip(y['legs'], cf['legs']):
                     g['through'], g['empty'], g['fill'] = bool(c.get('through')), bool(c.get('empty')), c.get('fill', [])
                     if one: g['lines'] = g['lines'][:1]           # a second number read for the trips only (514 / 513, 535 / 534) is not a change of number
+    def day(s, g):
+        """the real departures; a row timed at a stop on the way (config `knot`) shows them there: its real trips do not all start where the row does"""
+        if not g.get('knot'): return super().day(g)
+        return ' '.join(super(Sheet, s).day(dict(g, trips=[dict(t, d=t['d'])])).replace(hm(t['d']), hm(t['d'] + g['knot']['rt'])) for t in sorted(g.get('trips', []), key=lambda t: t['d']) if 300 <= t['d'] < 1380)
     def rows(s, y):
         P = y['every']; out = ''; multi = len({g['lines'][0] for g in y['legs']}) > 1
         for g in y['legs']:
@@ -41,7 +45,7 @@ class Sheet(regional.Region):
             cell = lambda v: f'<span class="sv">{v}</span><small class="real">{regional.clock(Q, (v + 61) % Q)}</small>'
             import hko_check as k                                 # the same reading as the To check list: a typed departure without a real bus of its own
             st = g['stat']; emp = [v for v in g['window']['slots'] if not any((y['name'], g['fr'], v + q) in k.OWN for q in (-1, 0, 1))]; n = st['n']
-            fit = (f'{st["exact"]} of {n} real departures on the minute, {st["w3"]} within 3 min; ' if n else '') + f'{g["rt"]} min' + (f'<small>no real bus near {", ".join(hm(t) for t in emp)}</small>' if emp else '')
+            fit = (f'{st["exact"]} of {n} real departures on the minute, {st["w3"]} within 3 min' + (f', at {E(g["knot"]["stop"].split(", ")[-1])}' if g.get('knot') else '') + '; ' if n else '') + f'{g["rt"]} min' + (f'<small>no real bus near {", ".join(hm(t) for t in emp)}</small>' if emp else '')
             out += f'<tr><td>{ent}</td><td class="n sv">{Q}</td><td class="n">{cell(sets[0])}</td><td>{" ".join(cell(v) for v in sets[1:]) or "–"}</td><td class="fit">{fit}</td></tr>'
         return out
     def stops(s, y):
@@ -76,7 +80,7 @@ class Sheet(regional.Region):
             body += (f'<div class="sched"><h4>Simutrans line {E(y["name"])} · every {y["every"]} min · {pl(y["need"])}</h4>' + (f'<p class="lnote">{E(y["why"])}</p>' if y.get('why') else '')
                      + f'<div class="tw0"><table class="st2"><thead><tr><th>Entry</th><th class="n">Every</th><th class="n">Offset</th><th>Also at</th><th>Fit</th></tr></thead><tbody>{s.rows(y)}</tbody></table></div>'
                      + f'<p class="need">Waits at the ends: {w}.</p>' + s.stops(y)
-                     + '<details><summary>Real departures, whole day</summary>' + ''.join(f'<p><b>{E(g["fr"])} →</b> {s.day(g)}</p>' for g in y['legs'] if not g['untimed']) + '<p class="win">Bold = on the minute, orange = more than 3 min off.</p></details></div>')
+                     + '<details><summary>Real departures, whole day</summary>' + ''.join(f'<p><b>{E(g["knot"]["stop"] if g.get("knot") else g["fr"])} →</b> {s.day(g)}</p>' for g in y['legs'] if not g['untimed']) + '<p class="win">Bold = on the minute, orange = more than 3 min off.</p></details></div>')
             body += f'<!--buses {E(y["name"])}-->'
         return title or s.CF['lines'][l].get('badge', l), E(s.title(l)), f'{E(", ".join(ops))} · licence {", ".join(sorted(c["lics"]))} · {c["trips"]} trips on the day, {c["first"]}–{c["last"]}', need, body
 

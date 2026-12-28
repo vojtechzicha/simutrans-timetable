@@ -1,8 +1,8 @@
 # Step 4 audit, ODIS regional sheets
 
-Timed legs: 151; ok 96, EMPTY 55, MORE 0, FEWER 0; failing legs FIXABLE 46, IRREGULAR 9. (-) = window slot without a real departure within 3 min.
+Timed legs: 151; ok 94, EMPTY 57, MORE 0, FEWER 0; failing legs FIXABLE 48, IRREGULAR 9. (-) = window slot without a real departure within 3 min.
 
-## bruntalsko: 151 timed legs, 96 ok, 55 EMPTY, 0 MORE, 0 FEWER (0 auto, 151 hand); failing: 46 FIXABLE, 9 IRREGULAR
+## bruntalsko: 151 timed legs, 94 ok, 57 EMPTY, 0 MORE, 0 FEWER (0 auto, 151 hand); failing: 48 FIXABLE, 9 IRREGULAR
 
 | Line | Simutrans line | Every | Entry | Class | Fit | Window slots | Real in window | Passing candidate |
 |---|---|---|---|---|---|---|---|---|
@@ -56,8 +56,10 @@ Timed legs: 151; ok 96, EMPTY 55, MORE 0, FEWER 0; failing legs FIXABLE 46, IRRE
 | 909 | 909 | 90 | Moravský Beroun, železniční stanice → železniční stanice | EMPTY | hand | 12:40(-) 14:10(-) 15:40(-) 17:10 18:40(-) | 13:25 14:20 15:05 17:10 | FIXABLE: every 360 1:25 2:20 3:05 5:10 (5 exact over the day) |
 | 909 | 909 Leskovec | 480 | Leskovec n.Moravicí, rozcestí Bohdanovice → železniční stanice | EMPTY | hand | 12:50 15:43(-) 19:05 | 12:50 19:05 | FIXABLE: every 480 3:05 4:50 (2 exact over the day) |
 | 910 | 910 | 80 | Bruntál, železniční stanice → železniční stanice | EMPTY | hand | 12:43 14:03 15:23(-) 16:43 18:03(-) 19:23(-) | 12:45 14:00 16:45 18:25 | FIXABLE: every 480 0:45 2:25 4:45 6:00 (4 exact over the day) |
-| 910 | 910 | 80 | Moravský Beroun, železniční stanice → železniční stanice | EMPTY | hand | 13:03(-) 14:23 15:43 17:03(-) 18:23(-) 19:43(-) | 14:25 15:45 16:25 18:15 | FIXABLE: every 480 0:25 2:15 6:25 7:45 (4 exact over the day) |
+| 910 | 910 | 80 | Moravský Beroun, železniční stanice → železniční stanice | EMPTY | hand | 12:58(-) 14:18(-) 15:38(-) 16:58(-) 18:18 19:38(-) | 14:25 15:45 16:25 18:15 | FIXABLE: every 480 0:25 2:15 6:25 7:45 (4 exact over the day) |
 | 913 | 913 | 480 | Krnov, autobusová stanice → autobusové nádraží | EMPTY | hand | 13:55(-) |  | IRREGULAR |
 | 914 | 914 | 480 | Bruntál, železniční stanice → autobusové nádraží | EMPTY | hand | 14:35(-) |  | IRREGULAR |
 | 914 | 914 | 480 | Olomouc, autobusové nádraží → železniční stanice | EMPTY | hand | 19:50(-) |  | IRREGULAR |
+| 922 | 922 | 480 | Rýmařov, železniční stanice → restaurace | EMPTY | hand | 13:50 15:45 17:20 19:15(-) | 13:50 15:45 17:20 | FIXABLE: every 480 1:20 5:50 7:45 (3 exact over the day) |
+| 922 | 922 | 480 | Tvrdkov, Ruda, restaurace → železniční stanice | EMPTY | hand | 14:20 16:20 17:50 19:53(-) | 14:20 16:20 17:50 | FIXABLE: every 480 0:20 1:50 6:20 (3 exact over the day) |
 | 152 | 152 | 480 | Krnov, Opavská sídliště → ÚAN Zvonařka | EMPTY | hand | 13:50(-) |  | IRREGULAR |

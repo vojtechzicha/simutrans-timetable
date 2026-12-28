@@ -100,3 +100,8 @@ Buses and pak objects: `kraj/tfj_buses.py` (`kraj/data/pak_MSK.json` first, then
 Both states write `ODIS Tesinsko Trinecko Frydecko.html`: run the 20 Oct state (`--base odis-regional-tfj`) first if you need it, the 15 Dec state last.
 Reasons and counts per line: `method-check-2026-12-22.md` (`method-check-2026-12-15.md` is the 12 Dec draft, replaced).
 On these pages: 355, 383 and 387 (383 and 387 keep their register place on the Ostrava bus sheet); not on them: 365 (Karvinsko), 371 and 662 (Novojičínsko).
+
+### Version 5, 28 Dec 2026 (thin places)
+- **787** by Košařiska, Milíř both ways: out put together from two real trips (12:35 to Milíkov, pila, then the 15:40), so that Třinec, Lyžbice, škola stays; back the road of the real 20:30, 55 minutes. **787 Košařiska** moved from :49 / :23 to :14 / :38, or it had followed 787 to Milíř five minutes behind all day.
+- **985 Rožnov** out by Paskov and Sviadnov, the road of the 12:20. **783 Návsí** by the Ski areál both ways (4 of 14 real buses out and 3 of 12 back do).
+- Run `kraj/tfj_build.py` from a real copy of the pipeline, never through linked folders: `05_schedule.py` finds its base from its own real path.

@@ -44,3 +44,8 @@ python3 -X utf8 bruntalsko/scripts/make_spec.py && python3 kraj/build.py bruntal
   to Valšov, u Malovaných (13:01), which would have fewer buses 12:00–20:00 than in reality without it (Nové Dvorce 2 of 4), and it is the only bus from Horní Loděnice to Dětřichov, Lomnice and Bruntál.
 - **Stop lists** follow the row's own trip; 811 comes back by Dubnice, pohostinství and 832 by Rudoltice, Víno (their only buses); only the 14:25 of 833 stops at Město Albrechtice, rozcestí Dakon.
 - **Left out:** 803 (no trip 12:00–20:00), 806 and 151 (no timetable). 260 and 920 are on the Opavsko page.
+
+## Version 5, 28 Dec 2026 (thin places; change list on the page, `changed` in `set_lines.py`)
+- 910 back through Moravskoslezský Kočov (the whole road of the real 11:55, 63 minutes, so it leaves Moravský Beroun five minutes earlier); 907 out by Železná, rozcestí; 922 has a fourth round (11:15 / 11:53). No line needs another bus.
+- To check on the page, not typed: 832 by Slezské Rudoltice, Koberno and a fourth row on 817.
+- The page is not in the register of built lines, so its changed cards have a change list although none of the lines had times in the save of 22 Dec.

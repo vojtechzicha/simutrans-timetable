@@ -29,3 +29,8 @@ They replace the ODIS Opavsko · Vítkovsko · Hlučínsko sheet (`../odis-regio
 
 `method-check-2026-12-15.md` has what the 13 Dec timetable changed since October. Its line designs are superseded.
 Evidence tools: `authoring/through_1215.py` (Navaznosti rows), `chains_2010.py` (plates of 20 Oct), `tripdiff_1215.py`, `days_1215.py`.
+
+## Version 5, 28 Dec 2026 (thin places; change list on the page, `CHANGED` in `texts_1222.py`)
+- 920 stops at Rýmařov, Jamartice, hřbitov; 246 back at Mladecko, točna; 281 back by Strahovice; 241 Lipina has a second round (15:59, back 16:34); 247 + 233 comes from Opava at 11:55 (four timed rows, one bus). No line needs another bus.
+- `R(..., add=[(after, stop, minutes on, minutes longer)])` puts a stop between two of the named trip's.
+- The save's old lines 700923 and 800923 Opava – Olomouc have no times: named under In the game.

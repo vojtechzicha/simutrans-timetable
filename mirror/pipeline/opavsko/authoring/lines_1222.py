@@ -3,7 +3,8 @@
 
 R(from, to, times, ...) is one row: the real departures at `from` (12:00-20:00, or a real departure of another hour, which is the same slot of
 an every-480 line). Options: line='255' (another line's number), road='H:MM' (the stop list is that trip's; else the road most of the row's own
-trips run), lay (minimum turn before this row; 2 unless a real bus turns faster), ext=[(stop, minutes)] (stops after the road's end).
+trips run), lay (minimum turn before this row; 2 unless a real bus turns faster), ext=[(stop, minutes)] (stops after the road's end),
+add=[(after, stop, minutes on, minutes longer)] (a stop between two of the road's).
 ON(from, to, line) = the bus runs on under another number (or trip) with the passengers on board: no timetable. EMPTY(from, to, min) = an empty run."""
 O, OV, V, OD = 'Opava, Bílovecká TQM', 'Opava, Východní nádraží', 'Vítkov, autobusová stanice', 'Odry, autobusová stanice'
 FZ, FN, BIL, NJ = 'Fulnek, železniční stanice', 'Fulnek, náměstí', 'Bílovec, železniční stanice', 'Nový Jičín, autobusové nádraží'
@@ -27,6 +28,7 @@ SUD, DOB, SMO, BOA, ZDV = 'Sudice, náměstí', 'Dobroslavice', 'Háj ve Slezsku
 RIC, MU, SB, MYT, BES = 'Šilheřovice, Ricka', 'Ostrava, Mor.Ostrava, Muglinovská', 'Ostrava, Přívoz, sad B.Němcové', 'Píšť, Mýto', 'Bílovec, restaurace Beseda'
 OLO, HAT, HSI, STU = 'Olomouc, autobusové nádraží', 'Hať, točna', 'Hlučín, sídliště OKD', 'Ostrava, Poruba, Studentská'
 MHZ, BON = 'Mokré Lazce, has.zbroj.', 'Bolatice, náměstí'
+JMT = 'Rýmařov, Jamartice, hřbitov'
 RUNS_ON = 'runs on with the passengers on board'
 def R(fr, to, times, line=None, lay=2, **k):
     g = dict(fr=fr, to=to, at=times.split(), lay=lay, **k)
@@ -82,9 +84,9 @@ LINES = {
          'and 233 from Melč to Vítkov, and the bus for it comes from Vítkov at 17:22 (245 + 240 + 233).'),
 '241': L(X('241', R(O, V, '12:53', road='14:14'), R(V, O, '12:38', road='14:51'), every=80),
          X('241 Zálužné', R(O, V, '15:04', road='15:04'), R(V, O, '13:37', road='13:37')),
-         X('241 Lipina', R(O, LIP, '14:28'), R(LIP, O, '15:01', lay=0)), core=[O, MEL, V],
+         X('241 Lipina', R(O, LIP, '14:28 15:59'), R(LIP, O, '15:01 16:34', lay=0)), core=[O, MEL, V],
     note='Opava – Štáblovice – Melč – Vítkov. Simplified: every 80 minutes by Radkov both ways; real trips that end at Štáblovice or Melč run all the way here. 241 Zálužné is the road by Mokřinky and Zálužné, the real 15:04 from Opava and 13:37 from Vítkov (the 15:15 back goes by Radkov here); '
-         '241 Lipina is the short line to Lipina. Zálužné and Lipina have no other bus. 241 no longer stops at Opava, Psychiatrická léčebna.'),
+         '241 Lipina is the short line to Lipina, two rounds: the real 14:28 and 15:59 from Opava; the 15:59 really goes on from Lipina to Melč, here the bus goes back. Zálužné and Lipina have no other bus. 241 no longer stops at Opava, Psychiatrická léčebna.'),
 '242': L(X('242', R(O, V, '16:33', road='14:35'), R(V, O, '15:33', road='14:15'), every=60), core=[O, BRE, V],
     note='Opava – Hradec – Březová – Větřkovice – Vítkov. Simplified: every hour; the real buses run at uneven times, and one trip each way (Opava 14:45, Vítkov 14:30) is a fast bus with few stops. '
          'Březová, střed has no bus until 28 Feb 2027 (works).'),
@@ -96,15 +98,15 @@ LINES = {
          X('245 + 262', R(O, BEN, '12:48'), R(BEN, ZAM, '13:15'), R(ZAM, BEN, '13:52'), R(BEN, BRA, '14:05'), ON(BRA, O, '262', road='14:20')), core=[O, BEN],
     note='Opava – Hradec – Benkovice. 245 + 262 is one early-afternoon bus: to Benkovice, to the castle and back, and to Opava; that last trip runs on at Branka, továrna as 262 by Otice, Rybníčky with the passengers on board. '
          'The 18:23 from Opava runs on as 240 and 233 to Vítkov; it is on 240.'),
-'246': L(X('246', R(O, KUN, '16:33', road='16:30'), R(KUN, O, '14:35', road='14:35'), every=60),
+'246': L(X('246', R(O, KUN, '16:33', road='16:30'), R(KUN, O, '14:35', road='14:35', add=[('Jakartovice, Deštné, rozcestí', MLA, 4, 2)]), every=60),
          X('246 Dolní Životice', R(O, DZ, '13:18 14:18'), R(DZ, O, '13:47 14:47', lay=0)), core=[O, DZ, KUN],
-    note='Opava – Litultovice – Jakartovice – Hořejší Kunčice. Simplified: every hour, all the way; the real buses run at uneven times and some turn at Litultovice, Hlavnice or Jakartovice. '
+    note='Opava – Litultovice – Jakartovice – Hořejší Kunčice. Simplified: every hour, all the way; the real buses run at uneven times and some turn at Litultovice, Hlavnice or Jakartovice. Both ways by Mladecko, točna, as three of the five real buses back do. '
          'Two trips in the early afternoon turn at Dolní Životice (246 Dolní Životice).'),
 '247': L(X('247', R(O, KRU, '15:00 18:40'), R(KRU, O, '12:25 16:46', road='4:05')),
-         X('247 + 233', R(LIT, MOR, '13:30'), R(MOR, MEL, '13:45', line='233', lay=0), EMPTY(MEL, MOR, 7), R(MOR, LIT, '12:53')),
+         X('247 + 233', R(LIT, MOR, '13:30'), R(MOR, MEL, '13:45', line='233', lay=0), EMPTY(MEL, O, 32), R(O, MOR, '11:55'), R(MOR, LIT, '12:53', lay=1)),
          X('247 + 267', R(O, JEZ, '15:39'), R(JEZ, O, '16:15', line='267', lay=1), R(O, NL, '17:00'), R(NL, O, '18:02', line='267')), core=[O, LIT, MOR, KRU],
     note='Opava – Stěbořice – Litultovice – Moravice – Kružberk. The real 15:00 from Opava ends at Moravice; back, the real 17:00 starts at Moravice and the 12:57 at Litultovice; here all run from and to Kružberk. '
-         '247 + 233 is one bus on the short trips: Litultovice – Moravice as 247, on to Melč as 233 (everyone gets off at Moravice), and back from Moravice. '
+         '247 + 233 is one bus on the short trips: Litultovice – Moravice as 247, on to Melč as 233 (in reality everyone changes at Moravice), then empty to Opava and as the 247 of 11:55 to Moravice, and back to Litultovice. '
          '247 + 267 is one bus that goes out as 247 and comes back as 267 by Dolní Životice, first from Jezdkovice, rozcestí, then from Nové Lublice.'),
 '248': L(X('248', R(O, SHE, '14:53', road='13:53'), R(SHE, O, '15:47', road='14:45'), every=60),
          X('248 + 249 Stěbořice', R(ARB, STS, '13:30'), ON(STS, MIL, '248', road='13:40'), R(MIL, STS, '13:45', lay=1), R(STS, STS, '13:55', line='249', core_to=JAM, rt=15, stops=[STS, JAM, 'Stěbořice, Nový Dvůr, Březová', STS]),
@@ -171,16 +173,16 @@ LINES = {
          X('678 Fulnek', R(SVI, FN, '5:15 15:55', road='5:15'), R(FN, SVI, '14:20 9:55', road='14:20')), core=[SVI, BIL, FN, V],
     note='Ostrava, Svinov – Klimkovice – Bílovec – Fulnek – Vítkov, the trips of both operators. Simplified: every 80 minutes, all the way, by Poruba. 678 Fulnek is one bus for the trips that turn at Fulnek: it stops at Bravantice, Lidl both ways and comes back by Polanka. '
          'The 14:20 from Fulnek runs on at Svinov as the 15:17 of 920 to Rýmařov without a change.'),
-'920': L(X('920', R(SVI, RYM, '12:03', road='19:02'), R(RYM, SVI, '12:48', road='17:32'), every=90),
+'920': L(X('920', R(SVI, RYM, '12:03', road='19:02', add=[('Malá Štáhle, restaurace', JMT, 2, 0)]), R(RYM, SVI, '12:48', road='17:32', add=[('Rýmařov, závod RD', JMT, 3, 0)]), every=90),
          X('920 Šumperk', R(SVI, SUM, '14:17 16:47 10:17'), R(SUM, SVI, '12:35 14:35 18:35')), core=[SVI, O, BRN, RYM, SUM],
-    note='Ostrava, Svinov – Opava – Bruntál – Rýmařov, and three times each way on to Šumperk (920 Šumperk), the trips of both operators. Simplified: 920 every 90 minutes, all the way; '
+    note='Ostrava, Svinov – Opava – Bruntál – Rýmařov, and three times each way on to Šumperk (920 Šumperk), the trips of both operators. Simplified: 920 every 90 minutes, all the way, by Rýmařov, Jamartice, hřbitov as the real buses between Bruntál and Rýmařov; '
          'many real buses run only Opava – Bruntál, Opava – Rýmařov or Bruntál – Rýmařov. The 15:17 from Svinov, here at 15:03, is the 678 bus from Fulnek running on without a change; the 16:21 from Bruntál is the 260 bus (260 + 920, on 260). '
          'Bruntál, nemocnice, where the buses that end at Bruntál stop, is on the Bruntálsko page.'),
 '923': L(X('923', R(O, OLO, '14:20'), R(OLO, O, '18:00')), core=[O, OLO], note='Opava – Dvorce – Šternberk – Olomouc, 1 bus. The Opava 17:30 and Olomouc 14:30 are run by another operator; a line of Olomoucký kraj.'),
-'281': L(X('281', R(MU, TRE, '14:15', road='13:40'), R(TRE, SB, '14:58', road='15:01'), EMPTY(SB, MU, 2), every=60),
+'281': L(X('281', R(MU, TRE, '14:15', road='13:40'), R(TRE, SB, '14:58', road='17:16'), EMPTY(SB, MU, 2), every=60),
          X('281 Kobeřice', R(MU, KOB, '12:48', road='15:45'), R(KOB, SB, '13:47', road='20:00'), EMPTY(SB, MU, 2), every=120),
          X('281 + 254', R(DBZ, BOL, '14:30'), ON(BOL, STR, '254', road='14:40'), R(STR, BON, '4:58', line='254'), ON(BON, HLU, '281', road='5:15'), EMPTY(HLU, DBZ, 9)), core=[TRE, KOB, HLU, SB],
-    note='Třebom – Kobeřice – Bolatice – Hlučín – Ostrava. Simplified: every hour, all the way, out by Strahovice, where the real 15:45 and 16:10 end. 281 Kobeřice runs every 2 hours with one bus by Bolatice, Borová to Kobeřice, where the real 12:45 ends; '
+    note='Třebom – Kobeřice – Bolatice – Hlučín – Ostrava. Simplified: every hour, all the way, by Strahovice both ways: out the real 15:45 and 16:10 end there, back the real 17:16 and 19:37 from Třebom go through. 281 Kobeřice runs every 2 hours with one bus by Bolatice, Borová to Kobeřice, where the real 12:45 ends; '
          'the real short trips to Borová start at Hlučín (13:40, 14:40, 15:10; the last two are 075 buses going on). The 14:30 from Dolní Benešov runs on at Bolatice as 254 to Strahovice without a change, and the morning bus back does the same (281 + 254).'),
 '282': L(X('282', R(MU, PIS, '14:15', road='14:50'), R(PIS, SB, '15:55', road='15:55'), EMPTY(SB, MU, 2), every=160),
          X('282 Hlučín', R(HLU, PIS, '12:58', road='16:10'), R(PIS, HLU, '12:25', road='17:55'), every=90), core=[PIS, ZAV, HLU, SB],

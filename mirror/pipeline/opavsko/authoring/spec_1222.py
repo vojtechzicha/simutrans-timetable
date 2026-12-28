@@ -112,7 +112,9 @@ def sections(b, Ls, city, rail=None):
         items = [f'<li id="chg-l-{L}"><a href="#l-{L}">{L}</a> · {E(TX.GAME_NAME[L])}<ul>' + ''.join(f'<li>{i}</li>' for i in TX.GAME[L]) + '</ul></li>' for L in TX.GAME]
         if rail:
             for x in rail.get('changes', []): items.append(f'<li id="chg-t-{x["id"].removeprefix("chg-")}"><a href="#t-{x["id"].removeprefix("chg-")}">{E(x["line"])}</a>: {E(x["text"])}</li>')
-        out.append(dict(id='game', nav='In the game', place='top', html='<h2 id="game">In the game</h2><p class="sub">Your save of 22 Dec 2026 has times on these bus lines' + (' and the trains below' if rail else '') + '. Every other bus card is a line to build as it stands.</p><ul class="sub" style="padding-left:20px">' + ''.join(items) + '</ul>'))
+        out.append(dict(id='game', nav='In the game', place='top', html='<h2 id="game">In the game</h2><p class="sub">Your save of 22 Dec 2026 has times on these bus lines' + (' and the trains below' if rail else '') + '. Every other bus card is a line to build as it stands.</p><ul class="sub" style="padding-left:20px">' + ''.join(items) + '</ul>'
+                   '<h3>Cards changed on 28 Dec 2026</h3><p class="sub">Only for a line you had already built from this page. No line needs another bus.</p><ul class="sub" style="padding-left:20px">'
+                   + ''.join(f'<li id="chg-l-{L}"><a href="#l-{L}">{L}</a> · {x}</li>' for L, x in TX.CHANGED.items()) + '</ul><h3>Old lines to delete</h3><p class="sub">' + TX.OLD923 + '</p>'))
     lo = [f'<b>{E(k)}:</b> {E(v)}' for k, v in b.CF['unmodelled'].items()] + (TX.RUN_ON_CITY if city else TX.RUN_ON)
     lo += [f'<b>{E(A.nice(s))}</b> ({E(", ".join(v["lines"]))}): {E(v.get("why") or "")}' for s, v in b.cov['uncovered'].items()]
     h = '<h2 id="unmodelled">Left out</h2><ul class="sub" style="padding-left:20px">' + ''.join(f'<li>{x}</li>' for x in lo) + ((rail or {}).get('not_modelled_html') or '') + '</ul>' + ''.join(f'<p class="sub">{x}</p>' for x in (TX.NETWORK_CITY if city else TX.NETWORK))

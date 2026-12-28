@@ -82,17 +82,19 @@ line('366', 'Frýdek-Místek – Dobrá – Lučina – Žermanice – Havířov
      sim('366', 60, row(FM, AN, [10], core_to=TES), row(TES, FM, [20]), window=['13:00', '19:15']),
      sim('366 + 365 + 465', 480, row(FM, ZER, ['12:35'], only=['12:35']), thru(ZER, VID, '365'), row(VID, ZER, ['13:35'], line='465', only=['13:35']), thru(ZER, FM, '366'),
          why='The bus to Vidíkov by Žermanice: 366, then 365, and back as 465 and 366. Passengers stay on at Žermanice both times.'))
-line('367', 'Frýdek-Místek – Sedliště – Bruzovice – Žermanice – Havířov at the real minutes. In reality the 15:40 and 18:24 from Těšínská come in from Frýdek-Místek as 369 without a change. '
-     'Simplified: every bus back takes the road of the 18:24 by Bruzovice, Zámostí; the real 12:28 and 15:40 go by Žermanice, Zbytky.',
-     sim('367', 480, row(FM, AN, ['13:25', '14:20', '16:35']), row(TES, FM, ['12:28', '15:40', '18:24'], stops_via=['Bruzovice, Zámostí'])))
+line('367', 'Frýdek-Místek – Sedliště – Bruzovice – Žermanice – Havířov at the real minutes. In reality the 15:27 and 18:12 from Město, železniční stanice come in from Frýdek-Místek as 369 without a change. '
+     'Simplified: every bus back goes by Žermanice, Zbytky, as the real 12:28 and 15:40 do; the 18:24 really goes by Lučina.',
+     sim('367', 480, row(FM, AN, ['13:25', '14:20', '16:35']), empty(AN, MZS, 10), row(MZS, FM, [], knot=TES, knot_at=['12:28', '15:40', '18:24'], knot_rt=13, stops_of=[('367', '15:27')]),
+         why='The bus back starts at Město, železniční stanice, 13 minutes before Těšínská, as two of the real ones do; the 12:28 really starts at Těšínská.'))
 line('368', 'Frýdek-Místek – Sedliště – Bruzovice – Horní Bludovice – Havířov at the real minutes. In reality the 16:35 from Těšínská comes in from Frýdek-Místek as 369 without a change.',
      sim('368', 480, row(FM, AN, ['12:40', '15:30']), row(TES, FM, ['13:35', '16:35'])))
 line('369', 'Frýdek-Místek – Sedliště – Šenov – Havířov every hour. In reality the 14:45 and 17:30 from Frýdek-Místek run on from Havířov as 367 without a change, the 15:40 as 368, the 16:30 as 365 and the 18:30 as 465, '
      'and the buses back at 12:45 and 18:45 come in as 365, at 14:10 and 17:45 as 366 and at 16:40 as 465. Simplified: five of the real buses from Frýdek-Místek end at Město, železniční stanice, and the 14:25 is a school bus to Kaňovice.',
      sim('369', 60, row(FM, AN, [30], core_to=MZS), row(TES, FM, [45]), window=['12:00', '19:00']))
-line('465', 'Třanovice – Dolní Domaslavice – Soběšovice – Žermanice – Havířov at the real minutes. In reality the 16:06 from Třanovice runs on from Havířov as 369 without a change, the 19:24 from Těšínská comes in as 369, '
+line('465', 'Třanovice – Dolní Domaslavice – Soběšovice – Žermanice – Havířov at the real minutes. In reality the 16:06 from Třanovice runs on from Havířov as 369 without a change, the 19:12 from Město, železniční stanice comes in as 369, '
      'and the school bus of 12:29 from Dolní Domaslavice, škola runs on from Žermanice as 366. Simplified: the real 14:45 from Havířov ends at Třanovice, U Paverů, and the 12:29 is the 12:11 from Třanovice (the real 20:11). The 13:35 from Vidíkov to Žermanice is on card 366.',
-     sim('465', 480, row(TES, TRA, ['13:40', '14:45', '15:30', '19:24'], core_to='Třanovice, U Paverů'), row(TRA, AN, ['12:11', '13:16', '14:16', '16:06'], core_to=TES)))
+     sim('465', 480, row(MZS, TRA, [], knot=TES, knot_at=['13:40', '14:45', '15:30', '19:24'], core_to='Třanovice, U Paverů', stops_of=[('465', '19:12')]), row(TRA, AN, ['12:11', '13:16', '14:16', '16:06'], core_to=TES), empty(AN, MZS, 10),
+         why='From Město, železniční stanice, 12 minutes before Těšínská, as the real 19:12. The other three really start at Těšínská.'))
 # ================================================================ Havířov – Ostrava
 line('440', 'Havířov, Šumbark – Šenov – Ostrava, Hranečník every 30 minutes, a second road by Bartovice and Kunčice every two hours, and the shift bus to Vratimov, Kartonážka. '
      'Simplified: by Bartovice the real buses leave Šumbark at 12:45 and 16:47 and Hranečník at 13:48, 14:13, 14:28, 17:43, 18:18 and 18:58.',
@@ -139,8 +141,10 @@ line('461', 'Shift buses Havířov – Nošovice, Hyundai: one from Šumbark, on
      sim('461 Magistrát', 480, row(MAG, HYU, ['12:49'], starts=True), row(HYU, MAG, ['14:24'], notvia=[SU2]), why='By Horní Bludovice, Lučina and Dobrá.'))
 line('463', 'Shift bus Horní Suchá – Havířov – Nošovice, Hyundai.', sim('463', 480, row(HSD, HYU, ['12:40']), row(HYU, HSD, ['14:20'])))
 # ================================================================ Karviná
-line('531', 'Karviná – Orlová – Petřvald – Ostrava, Hranečník every 30 minutes. Simplified: from 15:40 the real :40 from Hranečník and the 16:01 and 17:01 from Karviná take the fast road without Petřvald and Orlová.',
-     sim('531', 30, row(HRN, FAN, [10], stops_via=['Petřvald, pošta']), row(FAN, HRN, [1], stops_via=['Petřvald, pošta']), window=['13:00', '17:00']))
+line('531', 'Karviná – Orlová – Petřvald – Ostrava, Hranečník every 30 minutes, and the fast bus without Petřvald and Orlová every hour (531 rychlík). In reality the fast buses are the 15:40, 16:40, 17:40 and 18:40 from Hranečník and the 8:01, 16:01 and 17:01 from Karviná, in the place of a slow one; here they leave between the slow ones.',
+     sim('531', 30, row(HRN, FAN, [10], stops_via=['Petřvald, pošta']), row(FAN, HRN, [1], stops_via=['Petřvald, pošta']), window=['13:00', '17:00']),
+     sim('531 rychlík', 60, row(HRN, FAN, [53], notvia=['Petřvald, pošta'], stops_of=[('531', '15:40')], rt=40), row(FAN, HRN, [46], notvia=['Petřvald, pošta'], stops_of=[('531', '16:01')], rt=40), window=['15:30', '19:00'],
+         why='The fast bus: no stop between Hranečník and Karviná, Nové Město, obchodní dům. It leaves Hranečník two minutes before 534.'))
 line('532', 'Karviná – Orlová – Ostrava, Náměstí Republiky every hour, and the shift buses by PZ Rudná. Simplified: from Karviná the real buses leave at :03, :20, :38 and :51.',
      sim('532', 60, row(REP, FAN, [39]), row(FAN, REP, [38]), window=['13:00', '17:00']),
      sim('532 PZ Rudná', 480, row(FAN, REP, ['12:33'], via=['Ostrava, Vítkovice, PZ Rudná']), row(REP, FAN, ['14:09'], via=['Ostrava, Vítkovice, PZ Rudná']), why='The shift bus by Vítkovice, PZ Rudná.'))

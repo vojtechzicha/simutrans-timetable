@@ -290,7 +290,7 @@ def build():
     line(L, sim(L, '782', 480, (NV, 'Radvanov, konec', '14:55'), ('Radvanov, konec', JB, '15:05'), (JB, NV, 'empty', dict(rt=3))))
     L = '783'
     line(L, sim(L, '783', 60, (TR, 'Bukovec, škola', '12:13', dict(road='15:13')), ('Bukovec, škola', TR, '12:32', dict(notvia=['Hraniční přechod']))),
-         sim(L, '783 Návsí', 60, (NV, 'Bukovec, škola', '12:05'), ('Bukovec, škola', NV, '12:37')),
+         sim(L, '783 Návsí', 60, (NV, 'Bukovec, škola', '12:05', dict(road='16:00')), ('Bukovec, škola', NV, '12:37', dict(road='15:15'))),
          sim(L, '783 Písečná', 60, (NV, 'točna Písečná', '12:30'), ('točna Písečná', NV, '12:50')),
          sim(L, '783 Ski areál', 480, ('Bukovec, škola', TR, '13:00', dict(via=['Hraniční přechod'])), (TR, 'Ski areál - Kempaland', '14:00', dict(notvia=['Bukovec, škola'])),
                 ('Ski areál - Kempaland', JB, '15:05', dict(notvia=['Bukovec, škola'])), (JB, 'Bukovec, škola', 'empty', dict(rt=15))))
@@ -300,8 +300,8 @@ def build():
     line(L, sim(L, '786', 480, (JB, TR, '13:38'), (TR, JB, '14:33')),
          sim(L, '786 + 787', 480, (JB, NV, '14:35', dict(lines=['786+787'])), (NV, JB, 'empty', dict(rt=3)), (JB, 'Milíkov, Centrum', '15:30', dict(notvia=[TR])), ('Milíkov, Centrum', JB, '15:49', dict(lines=['787']))))
     L = '787'
-    line(L, sim(L, '787', 60, (TR, JB, '12:30'), (JB, TR, '12:25', dict(k='Bystřice, Na Paseky'))),
-         sim(L, '787 Košařiska', 60, (BY, 'Košařiska, Milíř', '12:49'), ('Košařiska, Milíř', BY, '12:23', dict(k='Bystřice, Na Paseky'))))
+    line(L, sim(L, '787', 60, (TR, JB, '12:30', dict(rt=53, parts=[('787', TR, 'Milíkov, pila', '12:35'), ('787', 'Milíkov, pila', JB, '16:05')])), (JB, TR, '12:25', dict(k='Bystřice, Na Paseky', road='20:30', rt=55))),
+         sim(L, '787 Košařiska', 60, (BY, 'Košařiska, Milíř', '12:14'), ('Košařiska, Milíř', BY, '12:38', dict(k='Bystřice, Na Paseky'))))
     L = '788'
     line(L, sim(L, '788', 480, (JB, 'Lísky, konečná', '15:12'), ('Lísky, konečná', JB, '15:20')))
     # --- Ostrava – Rožnov
@@ -310,7 +310,7 @@ def build():
     line(L, sim(L, '980', 30, (OS, RO, '12:23', dict(road='13:40')), (RO, OS, '12:05', dict(road='14:05'))))
     L = '985'
     line(L, sim(L, '985 Frenštát', 90, (OS, FN, '12:28', dict(notvia=[RO], road='14:33')), (FN, OS, '12:37', dict(notvia=[RO], road='12:47'))),
-         sim(L, '985 Rožnov', 120, (OS, RO, '13:07', dict(road='13:13')), (RO, OS, '13:30')))
+         sim(L, '985 Rožnov', 120, (OS, RO, '13:07', dict(road='12:20')), (RO, OS, '13:30')))
     return LINES
 
 def apply(c):
