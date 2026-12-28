@@ -299,6 +299,7 @@ modelled, or why not (the receiving trip is a slot of a periodic line, a garage 
   Praha-západ 340 is not rebuilt for 1469: the line is built, and the save has 1469 as a Crossway LE CITY, the same kind of bus. Its card gets the type with the page's next version, with nothing to type.
 - **Built lines since these pins were written:** Mělnicko is being built since 27 Dec 2026. `pin_north` and `pin_north_first` call it "not built"; run `pnpm built` before a new recording goes in.
 - **400 (Mělnicko), real frequency:** 12:00–20:00 really 12 buses leave Letňany and 8 come back; typed were 8 and 9, and between Nový Bor and Varnsdorf 4 and 5 of 8. Now 400 has two minutes at each end (Letňany :30 every hour; Nový Bor :25 in even and :55 in odd hours, the real 13:55), 6 buses;
-  400 Varnsdorf is unchanged; 400 Rumburk also types the way back (Letňany 9:10, 17:10); new 400 Nový Bor – Varnsdorf every 120 (13:05, 13:45), 1 bus. Nový Bor every 60 at :25 or :20 was turned down: towards Praha it would run 5 minutes behind the Varnsdorf bus or together with it, which the real buses never do.
+  400 Varnsdorf is unchanged; 400 Rumburk also types the way back (Letňany 9:30, the real one); new 400 Nový Bor – Varnsdorf every 120 (13:05, 13:45), 1 bus. Nový Bor every 60 at :25 or :20 was turned down: towards Praha it would run 5 minutes behind the Varnsdorf bus or together with it, which the real buses never do.
+  Two buses still leave together once in 8 hours: Letňany 9:30 / 17:30, Nový Bor 14:25, Varnsdorf 13:45 (400 Rumburk with another 400; named on the card).
   Buses: 1090, 1088, 1085 (400) and 1087 (short line), from the live map of 15 Dec, pinned in `data/pins_2026-12-28.json`.
 

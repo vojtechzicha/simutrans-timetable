@@ -1083,6 +1083,6 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **seznam-autobusu.cz shows a browser check to our sessions**, and on 28 Dec three of them stopped there. Nothing waits for that site now: vehicles come from the live maps and the lists on disk, a bus without a plate is shown as chosen,
   and pages that would help are on one list for the owner, who may save them by hand (`registers/_coordinate/resume/REGISTER_PAGES.md` in the pipeline folder).
 - **400 on Mělnicko: the plainest interval would have made buses run in pairs.** Praha – Nový Bor needed every 60 instead of every 120. Every 60 at both ends put 400 towards Praha 5 minutes behind the Varnsdorf bus of the same number, all day. Two minutes in one direction (:25 in even, :55 in odd hours, both real)
-  cost one bus more and keep the buses apart. When a line gets denser, look at the other lines of the same number and road at every main stop, in both directions, before taking the plain interval.
+  cost one bus more and keep 400 and 400 Varnsdorf apart (once in 8 hours the Rumburk bus still joins one of them; the card says where). When a line gets denser, look at the other lines of the same number and road at every main stop, in both directions, before taking the plain interval.
 - **A count of real against typed buses per stop must keep the directions apart.** The first count over Mělnicko named 23 lines as thin; of the ten read by hand, five were right as typed (351, 377, 473, 476, 857). Print the real and typed times side by side before calling a line thin.
 
