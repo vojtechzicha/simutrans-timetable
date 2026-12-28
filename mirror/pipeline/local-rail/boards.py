@@ -159,6 +159,10 @@ def numbers(sec, cid, full=None):
                 if w and tok:
                     al = [x for x in al if (tok.group(0),) in x[1]]
                 best = [x for x in al if x[2]] or al
+                if any(len({x[1][i][0] for x in best if x[1][i]}) > 1 for i in range(len(leg) - 1)):      # two lines share a stretch: the trains that begin and end where the leg does decide
+                    own = lambda x: (T[x[0]][0][0] == leg[0]) + (T[x[0]][0][-1] == leg[-1])
+                    top = max(map(own, best))
+                    best = [x for x in best if own(x) == top]
                 if not best:
                     continue
                 votes = [collections.Counter(x[1][i][0] for x in best if x[1][i]) for i in range(len(leg) - 1)]
@@ -415,9 +419,15 @@ def make_data():
     import build_012_014_235 as b
     full = {}      # the abbreviations every part writes out on its own
     for f in sorted(glob.glob(os.path.join(HERE, 'jr27_*.py'))):
-        for n in ast.walk(ast.parse(open(f, encoding='utf-8').read())):
+        tree = ast.parse(open(f, encoding='utf-8').read())
+        own = next((n.value for n in tree.body if isinstance(n, ast.Assign) and any(getattr(t, 'id', '') == 'FULL' for t in n.targets)), None)
+        for n in ast.walk(tree):
             if isinstance(n, ast.Call) and ast.unparse(n.func).endswith('FULL.update'):
-                for k, v in ast.literal_eval(n.args[0]).items():
+                try:
+                    lit = ast.literal_eval(n.args[0])
+                except ValueError:      # update({... for ... in FULL.items()}): the file's own FULL has the names (jr27_litomericko.py)
+                    lit = ast.literal_eval(own)
+                for k, v in lit.items():
                     if full.setdefault(k, v) != v:
                         print('two spellings:', k, full[k], v, os.path.basename(f))
     b.FULL.update(full)
