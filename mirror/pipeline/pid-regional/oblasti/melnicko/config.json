@@ -654,7 +654,7 @@
     "Varnsdorf, autobusové nádraží",
     "Rumburk, železniční stanice"
    ],
-   "note": "Praha, Letňany – Mělník – Liběchov – Dubá – Česká Lípa – Nový Bor – Varnsdorf – Rumburk (ČSAD Liberec and ČSAD Střední Čechy). Letňany :30 hourly to Nový Bor via Dubá (13:30–17:30) and :10 hourly to Varnsdorf direct via Medonosy (14:10–17:10; beyond Nový Bor via Svor, Jiřetín pod Jedlovou, Lesné and Dolní Podluží); back Nový Bor 12:25, 13:55, 16:25 and Varnsdorf 12:45, 14:45 and 16:45 (these two via Dubá), 17:45; Rumburk 13:30. Fewer trips come back to Prague than leave it (at Česká Lípa, 13:00–19:00: 7 towards Prague, 10 away), so each end is timed at its inbound rate, one trip per 2 hours, and the other departures out of Prague are off the pattern. Listed: the Nový Bor – Varnsdorf local trips (15:05, 15:45), over stops of 400 Varnsdorf. The Rumburk stops (Ústecký kraj) have only the 13:30: their own line every 480.",
+   "note": "Praha, Letňany – Mělník – Liběchov – Dubá – Česká Lípa – Nový Bor – Varnsdorf – Rumburk (ČSAD Liberec and ČSAD Střední Čechy). Out of Letňany 12 buses run 12:00–20:00: at :30 to Nový Bor via Dubá (13:30–17:30, and 19:40 on to Cvikov), at :10 direct via Medonosy to Varnsdorf (12:40, 14:10–17:10; beyond Nový Bor via Svor, Jiřetín pod Jedlovou, Lesné and Dolní Podluží) and 18:40 to Rumburk. Back run eight: Nový Bor 12:25, 13:55, 16:25, Varnsdorf 12:45, 14:45, 16:45, 17:45 and Rumburk 13:30. So 400 leaves Letňany every hour, and towards Praha more buses run here than really. Between Nový Bor and Varnsdorf a bus runs about every hour each way: 400 Varnsdorf and, in the hours between, 400 Nový Bor – Varnsdorf. The real short buses leave Nový Bor at 15:05 and Varnsdorf at 15:45 and 18:50; the others come from Praha. Rumburk has a line of its own every 480. Cvikov is not served.",
    "sim": [
     {
      "name": "400",
@@ -670,7 +670,8 @@
         "Varnsdorf, autobusové nádraží"
        ],
        "at": [
-        "15:30"
+        "15:30",
+        "16:30"
        ]
       },
       {
@@ -687,11 +688,12 @@
         "Nový Bor, Pihel, pošta"
        ],
        "at": [
+        "15:55",
         "16:25"
        ]
       }
      ],
-     "why": "Letňany 15:30 (13:30, 17:30) → Mělník → Liběchov → Medonosy → Dubá → Jestřebí → Česká Lípa → Nový Bor, autobusové nádraží, 125 min; Nový Bor 16:25 → Pihel → Česká Lípa → Jestřebí → Dubá → Mělník → Letňany (its own path), 125 min. 3 buses."
+     "why": "Letňany 12:30, 13:30 … 19:30 → Mělník → Liběchov → Medonosy → Dubá → Jestřebí → Česká Lípa → Nový Bor, autobusové nádraží, 125 min; Nový Bor 12:25, 14:25, 16:25, 18:25 and 13:55, 15:55, 17:55, 19:55 → Pihel → Česká Lípa → Jestřebí → Dubá → Mělník → Letňany, 125 min. 6 buses."
     },
     {
      "name": "400 Varnsdorf",
@@ -734,10 +736,40 @@
       {
        "fr": "Praha, Letňany",
        "to": "Rumburk, železniční stanice",
-       "untimed": true
+       "at": [
+        "17:10"
+       ]
       }
      ],
-     "why": "Rumburk, železniční stanice 13:30 → Varnsdorf → Nový Bor → Česká Lípa → Letňany (the real 13:30), 175 min; back untimed, an empty return allowed because Rumburk, Bytex 01, Krásnolipská and Varnsdorf, Studánka have no other line (the real trips out are 9:30 and 18:40). Every 480. 1 bus."
+     "why": "Rumburk 13:30 → Varnsdorf → Nový Bor → Česká Lípa → Letňany, 175 min; back Letňany 9:10 and 17:10, by Dubá, 180 min (the real buses to Rumburk leave at 9:30 and 18:40). Every 480, 1 bus."
+    },
+    {
+     "name": "400 Nový Bor – Varnsdorf",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Nový Bor, autobusové nádraží",
+       "to": "Varnsdorf, autobusové nádraží",
+       "at": [
+        "15:05"
+       ],
+       "only": [
+        "15:05"
+       ]
+      },
+      {
+       "fr": "Varnsdorf, autobusové nádraží",
+       "to": "Nový Bor, autobusové nádraží",
+       "at": [
+        "15:45"
+       ],
+       "only": [
+        "15:45",
+        "18:50"
+       ]
+      }
+     ],
+     "why": "Nový Bor 13:05, 15:05, 17:05, 19:05 → Svor → Jiřetín p.Jedlovou, Lesné → Dolní Podluží → Varnsdorf, 35 min; Varnsdorf 13:45, 15:45, 17:45, 19:45 back, 35 min. Every 120, 1 bus."
     }
    ]
   },
