@@ -63,6 +63,7 @@ SHEETS = {
 # filled by parts.py-style registration below (kept in one place so the completeness check sees every part)
 # jr27_parts/*.json, read in file-name order (one file per group of parts, so parallel work never edits one file):
 # {"sheet": key, "parts": [[script, title, intro, [old files]], ...], "old": {...}, "gone": {...}}
+SAY = {}  # save_say: {"<new id>": {"<list item>": "<what to say instead>"}}: the owner changed the line on purpose (28 Dec 2026)
 UNITS = {}  # save_units: {"<new id>": ["<object every train of the line must have>", "<what to exchange>"]} (28 Dec 2026)
 GONE, OLD, SAVE, KEEP, DELETE = {}, {}, {}, {}, {}  # save_delete: {"<sheet key>": {"<save line id>": why}}  # keep: "<new id>": {"<save stop name start>": "what to type there"} (owner additions kept)  # save: "<new id>": [save line ids] (the lines in the save this card stands for)  # gone: "<old file>#<old id>": [sheet key, what to do in the game]; old: "<new id>": ["<old file>#<old id>", ...]
 PDIR = os.path.join(HERE, 'jr27_parts')
@@ -75,6 +76,7 @@ for fn in sorted(os.listdir(PDIR)):
         SAVE.update(frag.get('save', {}))
         KEEP.update(frag.get('save_keep', {}))
         UNITS.update(frag.get('save_units', {}))
+        SAY.update(frag.get('save_say', {}))
         for lid, why in frag.get('save_delete', {}).items():
             DELETE.setdefault(frag['sheet'], {})[lid] = why
 
@@ -525,6 +527,7 @@ def changes_for(key, built_parts, new_cards):
                     rest = [i for i in rest if not i.startswith(('stops on the card that the save line lacks', 'stops in the save line that the card lacks'))]
                 rec['save_items'] = route + rest
             rec['save_items'] = rec.get('save_items', []) + board_items(p, x['id']) if x['id'] in SAVE else []
+            rec['save_items'] = [SAY.get(x['id'], {}).get(i, i) for i in rec['save_items']]
             if x['id'] in SAVE and x['id'] in UNITS:
                 obj, todo_ = UNITS[x['id']]
                 have_ = ' | '.join(SAVE_LINES.get(str(l), {}).get('units', '') for l in SAVE[x['id']]).split(' | ')
