@@ -53,7 +53,7 @@ LINES = [
                         ('out', BT): 'crossing with the train to Plzeň', ('in', BT): 'crossing with the train to Karlovy Vary'},
         'real_nums': [(PL, KV, '1660 1664 1666 1668 1670 1672'), (KV, PL, '1661 1663 1665 1667 1669 1671')],
         'notes': ['Every 2 h from Plzeň hl. n. at L:08 and from Karlovy Vary at S:23, one unit the whole way. It is the only stopping train Plzeň – Stříbro – Planá – Mariánské Lázně by day.',
-                  'The line belongs to the Karlovarský kraj.',
+                  'The other stopping trains Cheb – Karlovy Vary are U2 on Karlovarsko.',
                   'Real: from Plzeň 13:08, 15:08, 17:08 and 19:08, from Karlovy Vary 12:23, 14:23 and 16:23.',
                   'The train turns round at Cheb. It crosses the other train of the line at Brod nad Tichou and Ex6 at Vranov u Stříbra.',
                   'It stops at Milíkov on request; in reality Milíkov has only an early and a late train (4:29 to Plzeň, 23:23 to Svojšín).',
@@ -74,7 +74,7 @@ NOT_MODELLED = [
     '<b>P1Z:</b> Plzeň hl. n. 6:12 – Stříbro and Stříbro 6:57 – Plzeň (school days), Planá u Mariánských Lázní 5:45 – Karlovy Vary and Cheb 20:09 – Planá.',
     '<b>Svojšín – Bor</b> (Skviřín, Holostřevy): only an Sp Plzeň – Bělá nad Radbuzou on Saturdays from May to October.',
     '<b>On other pages:</b> P22 Stupno on Plzeň-sever · Rokycansko; P33 Domažlice – Tachov, which serves Bor, on Domažlicko; P1J Kozolupy – Blovice on Plzeň-jih.',
-    '<b>Ex6 Praha – Plzeň – Stříbro – Planá – Cheb</b> and the local trains Mariánské Lázně – Cheb and Cheb – Karlovy Vary: belong to the Karlovarský kraj, which has no page yet. Ex6 stands on Trains: long distance as far as Rokycany.',
+    '<b>Ex6 Praha – Plzeň – Stříbro – Planá – Cheb</b> and the local trains Mariánské Lázně – Cheb are on Chebsko, the trains Cheb – Karlovy Vary (U2) on Karlovarsko. The built part of Ex6, up to Rokycany, is on Trains: long distance.',
 ]
 SHARED = {
     A_P13: ['Plzeň – Kozolupy: P13 + P22 and P1J Kozolupy – Blovice (Plzeň-jih), each every 2 h. Plzeň – Chrást – Stupno: P13 + P22 and P22 Stupno (Plzeň-sever · Rokycansko), each every 2 h, in turn.'],

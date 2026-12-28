@@ -151,7 +151,7 @@ NOT_MODELLED = [
     '<b>P21:</b> Mirošov 6:17 – Příkosice (school days). The Sp Plzeň hl. n. 13:25 – Nezvěstice and Nezvěstice 6:33 – Plzeň hl. n. and the late trains from and to Plzeň run on the P21 card without their Plzeň end. In reality a second 844 joins the 13:25 at Rokycany.',
     '<b>Rakovník – Kralovice u Rakovníka</b> (your empty Os162): trains only at weekends and on holidays.',
     '<b>On other pages:</b> S70 Beroun – Rokycany and Os Hořovice – Rokycany on Trains: PID, the built parts of P2 and P2 Hořovice; R16 on Klatovsko, its built part on Trains: long distance; P22 to Radnice on Tachovsko; P1J on Plzeň-jih; S57 Rakovník – Blatno u Jesenice on Berounsko · Rakovnicko.',
-    '<b>R25 Plzeň – Plasy – Žihle – Blatno u Jesenice – Most:</b> belongs to the Ústecký kraj (Lounsko · Chomutovsko). <b>Ex6 Praha – Plzeň – Cheb:</b> runs to Rokycany on Trains: long distance; the rest belongs to the Karlovarský kraj, which has no page yet.',
+    '<b>R25 Plzeň – Plasy – Žihle – Blatno u Jesenice – Most:</b> belongs to the Ústecký kraj (Lounsko · Chomutovsko). <b>Ex6 Praha – Plzeň – Cheb:</b> the whole line is on Chebsko, the built part, up to Rokycany, on Trains: long distance.',
 ]
 SHARED = {
     A_P2: ['Rokycany – Plzeň every hour: the Os at :03 (P2 in odd hours, P2 Hořovice in even hours), the Sp at :42 (P2 Hořovice). Back from Plzeň hl. n. at :41 (Os) and :03 (Sp). R16, Ex6 and Ex36 use the same track.', 'Plzeň – Přeštice every hour: from Plzeň hl. n. at :20, from Přeštice at :08. R16 (Klatovsko) runs there every hour too.'],

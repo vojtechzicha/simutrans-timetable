@@ -239,4 +239,4 @@ UNMOD = {
 STATE = [['in', 'Timetables valid from 13 December 2026, with the changes of 4 January 2027', 'The stop Město Touškov is called Město Touškov, centrum, and 368, 371, 534 and 535 have a new stop Město Touškov, Malesická.'],
          ['out', 'The bus Plzeň, NC Karlovarská – Košutka – Třemošná (440070)', 'It is on the Plzeň page.'],
          ['out', '404 (Praha – Rakovník – Kralovice), 545 to 548, 571 to 575 and the Kralovice bus of 570', 'They are on the page Berounsko · Rakovnicko.'],
-         ['out', 'Manětín – Žlutice (460353) and Podbořany – Jesenice – Kralovice (562766)', 'Their kraje have no page with them yet.']]
+         ['out', 'Manětín – Žlutice (460353) and Podbořany – Jesenice – Kralovice (562766)', '460353 is on Karlovarsko, 562766 (766) on Lounsko · Chomutovsko.']]
