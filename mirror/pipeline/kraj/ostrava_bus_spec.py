@@ -185,6 +185,6 @@ spec = dict(slug='ostrava-bus', page_title='Ostrava: buses', output='Ostrava bus
             groups=groups,
             sections=[dict(id='chg', nav='In the game', place='top', html=ingame), dict(id='tocheck', nav='To check', place='top', html=tocheck),
                       dict(id='net', nav='Network state', place='top', html=network), dict(id='hubs', nav='Hranečník, sad B. Němcové', html=hubs), dict(id='switch', nav='Changing line', html=switching),
-                      dict(id='leftout', nav='Not here', html=leftout), dict(id='pak', nav='Pak objects', html=pak), dict(id='fleet', nav='Vehicle types', html=fleet)])
+                      dict(id='leftout', nav='Not here', html=leftout), dict(id='stations', nav='Stations and stops', html=json.load(open(os.path.join(PIPE, 'registers', 'MSK', 'stations.json'), encoding='utf-8'))['ostrava-bus']), dict(id='pak', nav='Pak objects', html=pak), dict(id='fleet', nav='Vehicle types', html=fleet)])
 json.dump(spec, open(os.path.join(HERE, 'sheets', 'ostrava-bus.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('cards', sum(len(g['cards']) for g in spec['groups']), '| to type', [c for c, _ in typed], '| Simutrans lines', nsim, '| buses', nbus, '| uncovered', unc)

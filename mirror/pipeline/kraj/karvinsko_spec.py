@@ -63,7 +63,7 @@ sections = [dict(id='chg', nav='In the game', place='top', html='<h2 id="chg">In
             dict(id='partners', nav='Through buses', html=ul('partners', 'Buses that run on as another line', ''.join(f'<li>{x}</li>' for x in partners))),
             dict(id='lines', nav='Lines', html=ul('lines', 'Every line of the okres', ''.join(x if x.startswith('<li') else f'<li>{x}</li>' for x in li)))]
 UN = hb.units('karvinsko', [L for L in sorted(KC['lines'])]) + [(v, None, CO[c]['label']) for c in COACHES for v in CO[c]['vehicles']]
-sections += hb.sections(UN)
+sections += [dict(id='stations', nav='Stations and stops', html=json.load(open(os.path.join(PIPE, 'registers', 'MSK', 'stations.json'), encoding='utf-8'))['karvinsko'])] + hb.sections(UN)
 spec = dict(slug='karvinsko', page_title='Karvinsko · Orlovsko · Havířovsko', output='Karvinsko - Orlovsko - Havířovsko.html', title='Karvinsko · Orlovsko · Havířovsko',
             eyebrow='Moravskoslezský kraj · okres Karviná and the Havířov regional lines · timetable of Tuesday 15 Dec 2026',
             lede='The town buses of Karviná and Orlová, the regional buses of Havířovsko, Karvinsko and Orlovsko, the coaches of Ostrava and Karviná and the trains of the okres. Timetable of Tuesday 15 Dec 2026, vehicles as seen on ' + hb.seen_days() + '. Each bus card lists its stops in the order to build them.',

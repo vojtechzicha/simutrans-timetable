@@ -119,7 +119,7 @@ def sections(b, Ls, city, rail=None):
     lo += [f'<b>{E(A.nice(s))}</b> ({E(", ".join(v["lines"]))}): {E(v.get("why") or "")}' for s, v in b.cov['uncovered'].items()]
     h = '<h2 id="unmodelled">Left out</h2><ul class="sub" style="padding-left:20px">' + ''.join(f'<li>{x}</li>' for x in lo) + ((rail or {}).get('not_modelled_html') or '') + '</ul>' + ''.join(f'<p class="sub">{x}</p>' for x in (TX.NETWORK_CITY if city else TX.NETWORK))
     ops, pak = operators_and_pak(b, Ls)
-    return out + [dict(id='unmodelled', nav='Left out', html=h), dict(id='depots', nav='Operators', html=ops), dict(id='pak', nav='Pak128 objects', html=pak)]
+    return out + [dict(id='unmodelled', nav='Left out', html=h), dict(id='stations', nav='Stations and stops', html=json.load(open(os.path.join(PIPE, 'registers', 'MSK', 'stations.json'), encoding='utf-8'))['opava' if city else 'opavsko']), dict(id='depots', nav='Operators', html=ops), dict(id='pak', nav='Pak128 objects', html=pak)]
 HOW = ['<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.',
        '<b>Stops:</b> each Simutrans line lists its stops in the order to type them.',
        f'<b>Vehicles:</b> as seen on {VE.days()} (ODIS live map) and 20 Oct 2026. A green frame is one seen on the line (or on it in the game), a dashed one is chosen.']

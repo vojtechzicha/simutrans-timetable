@@ -61,6 +61,7 @@ spec = dict(
               dict(id='game', nav='In the game', place='top', html='<h2 id="game">In the game: cards changed on 28 Dec 2026</h2><p class="sub">Only for a line you had already built from this page. No line needs another bus.</p><ul class="sub" style="padding-left:20px">'
                    + ''.join(f'<li id="chg-l-{L}"><a href="#l-{L}">{L}</a>: {x}</li>' for L, x in R.CF['changed'].items()) + '</ul>'),
               dict(id='unmodelled', nav='Left out', html=R.sec_leftout([OLK, EARLY, THROUGH, TRAINS_OUT])),
+              dict(id='stations', nav='Stations and stops', html=json.load(open(os.path.join(PIPE, 'registers', 'MSK', 'stations.json'), encoding='utf-8'))['bruntalsko']),
               dict(id='depots', nav='Operators', html=R.sec_ops() + OPS220),
               dict(id='pak', nav='Pak128 objects', html=R.sec_pak())])
 out = os.path.join(PIPE, 'kraj', 'sheets', 'bruntalsko.json')

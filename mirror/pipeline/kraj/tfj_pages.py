@@ -110,6 +110,7 @@ def fleet(ls):
           + ''.join(f'<tr><td>{E(t)}<br><span class="pak">{E(p)}</span></td><td class="mono">{E(o) if there else ("to draw: " if near is not None else "drawn, not installed yet: ") + E(o) + (f"<br>until then ≈ {E(near)}" if near else "")}</td><td class="n">{k}</td></tr>'
                     for (t, p, o, there, near), k in sorted(n.items(), key=lambda q: (q[0][3], -q[1]))) + '</tbody></table></div>')
     return [dict(id='depots', nav='Operators', html=ops), dict(id='pak', nav='Pak128 objects', html=pk)]
+stations = lambda p: dict(id='stations', nav='Stations and stops', html=json.load(open(os.path.join(PIPE, 'registers', 'MSK', 'stations.json'), encoding='utf-8'))[p])          # registers/MSK/stations_page.py
 def page(name, title, eyebrow, lede, groups, sections):
     json.dump(dict(slug=name, page_title=title, output=f'{title}.html', title=title, eyebrow=eyebrow, lede=lede, stats=[[str(sum(s['need'] for g in groups for c in g['cards'] if c[0].startswith('%') for s in S[re.search(r'\d+', c[1]).group(0)]['sim'])), 'buses needed']],
                    how=HOW, groups=groups, sections=[x for x in sections if x]), open(os.path.join(HERE, 'sheets', name + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -125,10 +126,10 @@ def oneway(ls):
                 '<ul class="sub" style="padding-left:20px">' + ''.join(f'<li><b>{E(z)}</b>: {E(t)}</li>' for z, t in it) + '</ul>')
 page('frydek-mistek', 'Frýdek-Místek', 'Moravskoslezský kraj · city sheet · timetable of Tuesday 15 Dec 2026',
      'The town buses of Frýdek-Místek (Transdev Slezsko) on the timetable of Tuesday 15 Dec 2026, with the buses seen on 22 and 23 Dec and 20 Oct 2026.', [G('town', 'Town buses', 'Town buses', 'town', fm, 'frydek-mistek')],
-     [section_checks(fm), oneway(fm), section_left(LEFT['frydek-mistek']), *fleet(fm)])
+     [section_checks(fm), oneway(fm), section_left(LEFT['frydek-mistek']), stations('frydek-mistek'), *fleet(fm)])
 page('trinec', 'Třinec', 'Moravskoslezský kraj · city sheet · timetable of Tuesday 15 Dec 2026',
      'The town buses of Třinec (ARRIVA autobusy) on the timetable of Tuesday 15 Dec 2026, with the buses seen on 22 and 23 Dec and 20 Oct 2026. The bus station has two stands, autobusová stanice and autobusová stanice pod Kanadou; the stop lists say which.',
-     [G('town', 'Town buses', 'Town buses', 'town', tr, 'trinec')], [section_checks(tr), oneway(tr), section_left(LEFT['trinec']), *fleet(tr)])
+     [G('town', 'Town buses', 'Town buses', 'town', tr, 'trinec')], [section_checks(tr), oneway(tr), section_left(LEFT['trinec']), stations('trinec'), *fleet(tr)])
 rf = os.path.join(HERE, 'data', 'frydecko-tesinsko_rail.json'); RAIL = {}
 if os.path.exists(rf):
     RAIL = json.load(open(rf, encoding='utf-8')); R = RAIL; rail = [list(c) for c in R.get('moved', [])] + [['@frydecko-tesinsko_rail', l['id'], {}] for l in R['lines'] if not l['id'].endswith('-built')]
@@ -146,4 +147,4 @@ page('frydecko-tesinsko', 'Frýdecko · Těšínsko', 'Moravskoslezský kraj · 
       dict(id='through', nav='Through buses', html='<h2 id="through">Buses that run on as another line</h2><p class="sub">Passengers stay on in all of these; the time is the real second trip. The first ones are one Simutrans line, on the card named. The others are two lines here, both trips on their own cards.</p><ul class="sub" style="padding-left:20px">' + THROUGH + '</ul>'),
       section_left(LEFT['frydecko-tesinsko'], '<p class="sub">On other pages: 365–369, 460, 461 and 463 on Karvinsko · Orlovsko · Havířovsko; 331, 370, 371, 372, 374, 376, 379, 621, 651, 655, 657, 662, 670, 690 and 698 on Novojičínsko.</p>'
                    + (f'<h3>Trains</h3><ul class="sub" style="padding-left:20px">{RAIL["sections"]["unmodelled"]}</ul>' if RAIL.get('sections', {}).get('unmodelled') else '')),
-      *fleet(ct + reg)])
+      stations('frydecko-tesinsko'), *fleet(ct + reg)])

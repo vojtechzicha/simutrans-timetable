@@ -190,6 +190,7 @@ spec['sections'] = [
          '<li><b>Tram 14:</b> a few trips for the shift change (Hlavní nádraží – Kunčice, Nová huť jižní brána, between 13:00 and 15:00), none in the peak. All its stops are on other cards.</li>'
          '<li><b>Night lines:</b> trams 18 and 19, trolleybuses 111, 112 and 113 (no afternoon trips).</li>'
          '<li><b>Depot runs</b> to Moravská Ostrava, Plynárny (10, 13), Poruba, vozovna (5) and the Vozovna trolejbusů: folded into the line’s row, as each card says.</li></ul>'),
+    dict(id='stations', nav='Stations and stops', html=json.load(open(os.path.join(PIPE, 'registers', 'MSK', 'stations.json'), encoding='utf-8'))['ostrava-koleje']),
     dict(id='network', nav='Network state', html=
          '<h2 id="network">Network state, 15 Dec 2026</h2><ul class="sub" style="padding-left:20px">'
          '<li><b>Hlučínská underpass closed</b> 15 Apr 2026 – 31 Oct 2027: line 8 ends alternately at Hlavní nádraží and Moravská Ostrava, Plynárny; 14 has no tram in the peak. The cards have it so.</li>'

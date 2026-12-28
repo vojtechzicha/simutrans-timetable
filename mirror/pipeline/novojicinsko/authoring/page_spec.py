@@ -83,7 +83,7 @@ spec = dict(slug='novojicinsko', page_title='Novojičínsko', output='Novojičí
                  f'<b>Buses:</b> as seen on {VE.days()} (ODIS live map) and 20 Oct 2026.'],
             groups=groups,
             sections=[dict(id='checks', nav='To check', place='top', html=full(checks))] + ([dict(id='changes', nav='In the game', place='top', html=chg)] if chg else [])
-                     + [dict(id='unmodelled', nav='Left out', html=f'<h2 id="unmodelled">Left out</h2><ul class="sub" style="padding-left:20px">{unm}</ul>'), dict(id='depots', nav='Operators', html=opsh), dict(id='pak', nav='Pak128 objects', html=pakh)])
+                     + [dict(id='unmodelled', nav='Left out', html=f'<h2 id="unmodelled">Left out</h2><ul class="sub" style="padding-left:20px">{unm}</ul>'), dict(id='stations', nav='Stations and stops', html=json.load(open(os.path.join(PIPE, 'registers', 'MSK', 'stations.json'), encoding='utf-8'))['novojicinsko']), dict(id='depots', nav='Operators', html=opsh), dict(id='pak', nav='Pak128 objects', html=pakh)])
 json.dump(spec, open(os.path.join(PIPE, 'kraj', 'sheets', 'novojicinsko.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('sheets/novojicinsko.json:', {g['id']: len(g['cards']) for g in groups}, 'Simutrans lines', len(sims), 'buses', need, dict(src), 'from', os.path.relpath(VE.FILE, PIPE))
 print('no object in the game:', [(t, p, c, VE.pak_text(*o)) for (t, p, o), c in pk.items() if not o[1]] or 'none')
