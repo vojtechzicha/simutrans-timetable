@@ -6,6 +6,21 @@ DC, RU, VD, MK, SA = 'Děčín hl. n.', 'Rumburk', 'Varnsdorf', 'Mikulášovice 
 JE, MV, SB = 'Jedlová', 'Markvartice', 'Sebnitz (Sachs)'
 A_081, A_083 = 'Děčín – Česká Kamenice – Rybniště – Rumburk / Varnsdorf', 'Děčín – Bad Schandau – Sebnitz – Mikulášovice – Rumburk'
 X = 'crossing with the train the other way'
+PH, UL, BS, IMP, A_090 = 'Praha hl. n.', 'Ústí nad Labem hl. n.', 'Bad Schandau', 'important station', 'Praha – Ústí nad Labem – Děčín – Bad Schandau'
+JIH, J_OUT, J_IN = 'Praha ONJ - skupina C', 'Vl.01435 PHAjih odj.', 'Vl.01435 PHAjih vj.'  # the depot Praha Jih, as the game names it, and its two places in JR2027 (jr27_ld_north.py)
+u.base.DEPOTS.add(JIH)
+
+
+def dep_out(num, loc):
+    return {'raw': (num, loc, PH), 'route': ['DEPOT', PH], 'name': JIH}
+
+
+def dep_in(num, loc):
+    return {'raw': (num, PH, loc), 'route': [PH, 'DEPOT'], 'name': JIH}
+
+
+DEPOT_TYPES = {(JIH, PH): 'all_off', (PH, JIH): 'all_off'}  # as they stand in the save
+FULL_OF = {'r20f': 'r20', 'ex5f': 'ex5'}  # full lines of cards of another sheet: drawn on those cards, no cards of their own
 WORKS_R = 'Works: Správa železnic plans buses Krásná Lípa – Rumburk from 11 to 20 October 2027.'
 VEH = f"Vehicles: ČD 642 Desiro, one unit of two cars (2027 formation; {u.OBJ['ČD 642']})."
 
@@ -73,6 +88,33 @@ LINES = [
         'works': 'Works: on Mondays until 8 November 2027 (not on 29 March and 17 May) buses run Děčín – Bad Schandau from about 10:30 to 17:00; the trains Děčín – Schöna still run. This card shows the other days.',
         'game': {'new': 'none of its stations is built.'},
     },
+    # the full lines of R20 and Ex5 (cards of Trains: long distance, built as far as Ústí nad Labem hl. n.), for when the track goes on to Děčín and Bad Schandau (28 Dec 2026)
+    {
+        'id': 'r20f', 'name': 'R20', 'area': A_090, 'svc': '20', 'every': 60, 'terminal': [DC], 'types': DEPOT_TYPES,
+        'legs': [dep_out('684', J_OUT), {'cut': ('684', PH, DC)}, {'cut': ('693', DC, PH)}, dep_in('695', J_IN)], 'turns': [5, 10, 5, 10],
+        'tracks': {(UL, DC): '3/2'},  # as the owner's Ex5/3 Praha - Berlin: 3/2 to the north, 3/1 to the south
+        'wait_points': {(n, s): IMP for n in (f'684 {PH} – {DC}', f'693 {DC} – {PH}') for s in ('Kralupy nad Vltavou', 'Lovosice', UL)},
+        'real_ends': {(PH, DC): [(PH, DC)], (DC, PH): [(DC, PH)]},
+        'notes': [
+            'The whole line for when Ústí nad Labem – Děčín is built: every hour Praha – Ústí nad Labem – Děčín. Until then the built part stays.',
+            'The same minutes as the built part. 6 trains instead of 5.',
+            'In reality two of the eight trains between 12:00 and 20:00 end at Ústí nad Labem.',
+            'Turns: 53 min at Děčín.', u.ASIS],
+        'game': {'line': '112', 'first': 'Only when the track Ústí nad Labem hl. n. – Děčín is built.'},
+    },
+    {
+        'id': 'ex5f', 'name': 'Ex5', 'area': A_090, 'svc': ['5', None], 'every': 120, 'terminal': [BS], 'types': DEPOT_TYPES,
+        'legs': [dep_out('176', J_OUT), {'cut': ('176', PH, BS)}, {'cut': ('383', BS, PH)}, dep_in('173', J_OUT)], 'turns': [5, 10, 5, 10],
+        'tracks': {(UL, DC): '3/2'},
+        'wait_points': {(f'176 {PH} – {BS}', UL): IMP, (f'383 {BS} – {PH}', UL): IMP},
+        'real_ends': {(PH, BS): [(PH, BS)], (BS, PH): [(BS, PH)]},
+        'notes': [
+            'The line for when Ústí nad Labem – Děčín – Bad Schandau is built: every 2 h Praha – Děčín – Bad Schandau. The real trains go on to Dresden and Berlin.',
+            'The same minutes as the built part. 3 trains instead of 2.',
+            'Turns: 1 h 18 min at Bad Schandau.', u.ASIS],
+        'works': 'Works: on Mondays until 8 November 2027 the real trains end at Děčín.',
+        'game': {'line': '47', 'first': 'Only when the track Ústí nad Labem hl. n. – Děčín – Bad Schandau is built.'},
+    },
 ]
 LEFT_OUT = {
     'EC Kúty, Břeclav – Bad Schandau: in the minutes of Ex5 at Ústí nad Labem (Trains: long distance)': '174 175 177 250 251',
@@ -89,6 +131,7 @@ NOT_MODELLED = [
 SHARED = {
     A_081: ['Děčín hl. n. – Benešov nad Ploučnicí also has L2 and R14: out of Děčín at :42 to :45 and in at :10 most hours. U8 is out at :35 and in at :19.',
             'Rybniště – Rumburk also has L4 and R22, each every 2 h.'],
+    A_090: ['Ústí nad Labem hl. n. – Děčín hl. n. also has U1 every hour, U3 every 2 h (Teplicko · Mostecko) and R14 every 2 h (Českolipsko); Děčín – Bad Schandau has U28 every 2 h.'],
     A_083: ['Děčín hl. n. also has U1 every hour and U3 every 2 h (Teplicko · Mostecko), R20 and Ex5 (Trains: long distance).'],
 }
 INV = {'4008', '4028'}

@@ -9,6 +9,8 @@ Shared part, build commands and checks: `jr27_notes/litomericko.md`. Build: `pyt
 | U8 Varnsdorf, Děčín – Varnsdorf | 240 | 4 h | 1 | nothing built |
 | U8 Varnsdorf + Rumburk | 480 | 8 h | 1 | nothing built |
 | U28 Děčín – Rumburk, with Rumburk – Mikulášovice dolní nádraží and Děčín – Schöna | 120 | 6 h | 3 | nothing built |
+| R20, full line Praha – Děčín (on the card of Trains: long distance) | 60 | 6 h | 6 | built to Ústí nad Labem, 5 trains |
+| Ex5, full line Praha – Bad Schandau (the same) | 120 | 6 h | 3 | built to Ústí nad Labem, 2 trains |
 
 #### Why so
 - **U8 is three lines with 4 trains (28 Dec).** The real trains leave Děčín at :35 to Rumburk, Varnsdorf, Rumburk, Varnsdorf, Rumburk, Rumburk, Rumburk (12:35 to 18:35). One round of both branches (3 trains, the design of 23 Dec) gives each branch every second hour: 4 trains Rybniště – Rumburk between 12:00 and 20:00 where 5 run. "Also at" can't
