@@ -1,0 +1,63 @@
+======== jihlava 25 legs read at a midpoint
+[ok] B: Hlavní nádraží -> Motorpal hala (core_to Jihlava, Na Dolech)
+      afternoon trips {'term': 3, 'path': 7}; window slots [('15:04', 'term', 'Jihlava, Motorpal hala'), ('15:34', 'path', 'Jihlava, Na Dolech'), ('16:04', 'path', 'Jihlava, Na Dolech'), ('16:34', 'path', 'Jihlava, Na Dolech')]
+[ok] B: Motorpal hala -> Hlavní nádraží (knot Jihlava, Na Dolech)
+      afternoon trips {'path': 8, 'term': 3}; window slots [('15:16', 'path', 'Jihlava, Na Dolech'), ('15:46', 'term', 'Jihlava, Motorpal hala'), ('16:16', 'path', 'Jihlava, Na Dolech'), ('16:46', 'path', 'Jihlava, Na Dolech')]
+[BRANCH] D: Poliklinika -> Hlavní nádraží (core_to Jihlava, Březinova)
+      afternoon trips {'term': 2, 'branch': 1}; window slots [('13:27', 'term', 'Jihlava, Hlavní nádraží'), ('14:27', 'term', 'Jihlava, Hlavní nádraží')]
+      ends off the path: {'branch: Jihlava, Březinova konečná': 1}
+[BRANCH] D: Hlavní nádraží -> Poliklinika (knot Jihlava, Demlova)
+      afternoon trips {'term': 3, 'branch': 1}; window slots [('13:00', 'term', 'Jihlava, Hlavní nádraží'), ('14:00', 'term', 'Jihlava, Hlavní nádraží')]
+      ends off the path: {'branch: Jihlava, Březinova konečná': 1}
+[BRANCH] D Březinova konečná: Poliklinika -> Březinova konečná (core_to Jihlava, Březinova)
+      afternoon trips {'branch': 1, 'term': 3}; window slots [('15:57', 'term', 'Jihlava, Březinova konečná'), ('16:57', 'term', 'Jihlava, Březinova konečná')]
+      ends off the path: {'branch: Jihlava, Hlavní nádraží': 1}
+[BRANCH] D Březinova konečná: Březinova konečná -> Poliklinika (knot Jihlava, Demlova)
+      afternoon trips {'branch': 2, 'term': 2}; window slots [('15:37', 'term', 'Jihlava, Březinova konečná'), ('16:37', 'term', 'Jihlava, Březinova konečná')]
+      ends off the path: {'branch: Jihlava, Hlavní nádraží': 2}
+[BRANCH] E: V Ráji -> Motorpal hala (knot Jihlava, Masarykovo náměstí horní)
+      afternoon trips {'term': 4, 'branch': 1}; window slots [('15:15', 'term', 'Jihlava, V Ráji'), ('16:15', 'term', 'Jihlava, V Ráji')]
+      ends off the path: {'branch: Jihlava, Brtnická ulice': 1}
+[ok] E: Motorpal hala -> V Ráji (core_to Jihlava, Dům kultury)
+      afternoon trips {'term': 4}; window slots [('15:45', 'term', 'Jihlava, V Ráji'), ('16:45', 'term', 'Jihlava, V Ráji')]
+[beyond] E Masarykovo náměstí: Motorpal hala -> Masarykovo náměstí horní (core_to Jihlava, Dům kultury)
+      afternoon trips {'beyond': 3, 'term': 1, 'path': 1}; window slots [('15:15', 'beyond', 'Jihlava, V Ráji'), ('16:15', 'path', 'Jihlava, Dům kultury')]
+      ends off the path: {'beyond: Jihlava, V Ráji': 3}
+[ok] G Kaufland: Horní Kosov -> Kaufland (core_to Jihlava, Fibichova)
+      afternoon trips {'path': 3, 'term': 4}; window slots [('14:12', 'path', 'Jihlava, Fibichova'), ('14:32', 'empty', ''), ('14:52', 'term', 'Jihlava, Kaufland'), ('15:12', 'term', 'Jihlava, Kaufland'), ('15:32', 'term', 'Jihlava, Kaufland'), ('15:52', 'term', 'Jihlava, Kaufland'), ('16:12', 'empty', '')]
+[ok] G Kaufland: Kaufland -> Horní Kosov (core_to Jihlava, Chlumova)
+      afternoon trips {'term': 6, 'path': 1}; window slots [('14:12', 'empty', ''), ('14:32', 'term', 'Jihlava, Horní Kosov'), ('14:52', 'term', 'Jihlava, Horní Kosov'), ('15:12', 'term', 'Jihlava, Horní Kosov'), ('15:32', 'term', 'Jihlava, Horní Kosov'), ('15:52', 'path', 'Jihlava, Chlumova'), ('16:12', 'term', 'Jihlava, Horní Kosov')]
+[ok] H: Poliklinika -> BOSCH Pávov (core_to Jihlava, Zadní Bedřichov)
+      afternoon trips {'term': 11, 'path': 4}; window slots [('15:00', 'term', 'Jihlava, BOSCH Pávov'), ('15:20', 'term', 'Jihlava, BOSCH Pávov'), ('15:40', 'term', 'Jihlava, BOSCH Pávov'), ('16:00', 'term', 'Jihlava, BOSCH Pávov'), ('16:20', 'path', 'Jihlava, Zadní Bedřichov'), ('16:40', 'path', 'Jihlava, Zadní Bedřichov')]
+[ok] H: BOSCH Pávov -> Poliklinika (knot Jihlava, Zadní Bedřichov)
+      afternoon trips {'term': 12, 'path': 3}; window slots [('15:18', 'path', 'Jihlava, Zadní Bedřichov'), ('15:38', 'term', 'Jihlava, BOSCH Pávov'), ('15:58', 'term', 'Jihlava, BOSCH Pávov'), ('16:18', 'term', 'Jihlava, BOSCH Pávov'), ('16:38', 'term', 'Jihlava, BOSCH Pávov'), ('16:58', 'path', 'Jihlava, Zadní Bedřichov')]
+[ok] 2 Smrčenská: Smrčenská -> Obec (core_to Jihlava, Masarykovo náměstí horní)
+      afternoon trips {'term': 3, 'path': 2}; window slots [('15:50', 'path', 'Jihlava, Masarykovo náměstí horní'), ('16:50', 'term', 'Velký Beranov, Obec')]
+[ok] 2 Smrčenská: Obec -> Smrčenská (knot Jihlava, Masarykovo náměstí)
+      afternoon trips {'path': 1, 'term': 4}; window slots [('15:20', 'term', 'Velký Beranov, Obec'), ('16:20', 'term', 'Velký Beranov, Obec')]
+[beyond] 2 Zborná: Zborná -> Malý Beranov (core_to Jihlava, Kaufland)
+      afternoon trips {'term': 1, 'path': 2, 'beyond': 3}; window slots [('15:30', 'beyond', 'Velký Beranov, Obec'), ('16:30', 'path', 'Jihlava, Masarykovo náměstí horní')]
+      ends off the path: {'beyond: Velký Beranov, Obec': 3}
+[beyond] 2 Zborná: Malý Beranov -> Zborná (knot Jihlava, Masarykovo náměstí)
+      afternoon trips {'term': 3, 'beyond': 1, 'path': 2}; window slots [('15:59', 'beyond', 'Velký Beranov, Obec'), ('16:59', 'path', 'Jihlava, Masarykovo náměstí')]
+      ends off the path: {'beyond: Velký Beranov, Obec': 1}
+[ok] 12: Obec -> Antonínův Důl (knot Jihlava, Masarykovo náměstí)
+      afternoon trips {'term': 4, 'path': 2}; window slots [('13:00', 'term', 'Velký Beranov, Obec'), ('14:00', 'empty', '')]
+[ok] 12: Antonínův Důl -> Obec (core_to Jihlava, Masarykovo náměstí horní)
+      afternoon trips {'term': 4}; window slots [('13:07', 'empty', ''), ('14:07', 'empty', '')]
+[BRANCH] 4 Heroltice: Masarykovo náměstí horní -> Heroltice (core_to Jihlava, Hruškové Dvory)
+      afternoon trips {'branch': 3, 'path': 1, 'term': 2}; window slots [('15:16', 'path', 'Jihlava, Henčov'), ('16:16', 'term', 'Jihlava, Heroltice')]
+      ends off the path: {'branch: Jihlava, Moravské kovárny': 3}
+[beyond] 4 Heroltice: Heroltice -> Masarykovo náměstí horní (core_to Jihlava, Gorkého)
+      afternoon trips {'term': 5, 'beyond': 1}; window slots [('15:46', 'empty', ''), ('16:46', 'empty', '')]
+      ends off the path: {'beyond: Jihlava, V Ráji': 1}
+[BRANCH] 4 V Ráji: V Ráji -> Henčov (core_to Jihlava, Hruškové Dvory)
+      afternoon trips {'path': 2, 'branch': 1, 'beyond': 1, 'term': 2}; window slots [('15:45', 'term', 'Jihlava, Henčov'), ('16:45', 'term', 'Jihlava, Henčov')]
+      ends off the path: {'branch: Jihlava, Heroltice': 1, 'beyond: Jihlava, Heroltice': 1}
+[ok] 4 V Ráji: Henčov -> V Ráji (core_to Jihlava, Gorkého)
+      afternoon trips {'path': 5, 'term': 2}; window slots [('15:12', 'empty', ''), ('16:12', 'term', 'Jihlava, V Ráji')]
+[ok] 8: Hybrálec -> Masarykovo náměstí horní (core_to Jihlava, Dům kultury)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('15:40', 'empty', ''), ('16:40', 'term', 'Jihlava, Masarykovo náměstí horní')]
+[BRANCH] 10: Masarykovo náměstí dolní -> Kosov (knot Jihlava, Kosovská Colas)
+      afternoon trips {'branch': 2, 'term': 3}; window slots [('15:23', 'term', 'Jihlava, Masarykovo náměstí dolní'), ('16:23', 'term', 'Jihlava, Masarykovo náměstí dolní')]
+      ends off the path: {'branch: Jihlava, Masarykovo náměstí': 2}

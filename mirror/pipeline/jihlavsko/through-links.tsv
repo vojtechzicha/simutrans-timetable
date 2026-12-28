@@ -1,0 +1,16 @@
+# Run-ons of the Jihlavsko page whose second trip leaves 12:00-20:00 (registers/VYS/through.tsv). typed = one Simutrans line on this page; other page = that page types it; dropped = both trips stay departures of their own lines.
+trip1	trip2	place	arr	dep	status	Simutrans line / reason
+764470/25	764471/13	Kamenice, náměstí	14:25	14:27	typed	470 + 471 (every 120, 2 buses): Jihlava 13:43, 15:43 ... - Kamenice, náměstí - Třebíč by Bransouze
+764470/33	764471/17	Kamenice, náměstí	16:25	16:27	typed	470 + 471: the same row, run on from Chlum to Třebíč
+764471/12	764470/30	Kamenice, náměstí	14:28	14:40	typed	470 + 471: the way back, Třebíč 13:50, 15:50 ... - Kamenice, náměstí 14:40, 16:40 ... - Jihlava
+764472/3	764471/11	Kamenice, škola	13:27	13:30	typed	472 + 471 (every 120, 2 buses): Jihlava 12:55, 14:55 ... - Kamenice, škola - Třebíč by Horní Smrčné
+764472/7	764471/15	Kamenice, škola	15:27	15:30	typed	472 + 471: the same row
+357259/9	357263/3	Mysletín	12:03	12:05	typed	259 + 263 (every 480, 1 bus): Humpolec, Kuchařov 11:29, 14:29 - Mysletín 12:05, 15:10 - Větrný Jeníkov; the 11:32 starts at Kuchařov here
+357259/13	357263/5	Mysletín	15:03	15:10	typed	259 + 263: the second departure of the same row
+603193/16	763195/20	Štoky, náměstí	16:08	16:08	other page	193 + 195 on Havlíčkobrodsko; this page leaves the 16:08 from Štoky to Jihlava to it
+763195/13	603193/15	Štoky, náměstí	15:52	15:52	other page	193 + 195 on Havlíčkobrodsko; this page leaves the 15:34 from Jihlava to it
+607255/11	357260/15	Humpolec, autobusové nádraží	13:30	13:35	dropped	one link; 260 runs every hour at :35, so the join needs a line every 480 beside it and two buses leave Humpolec together at 13:35. 255 ends at Humpolec on Havlíčkobrodsko
+764330/33	764933/9	Telč, autobusové nádraží	16:50	16:55	dropped	one link; 330 runs every hour at :02, so the join needs a line every 480 beside it and two buses leave Jihlava together at 16:02
+764331/35	764332/6	Batelov, náměstí	13:16	13:17	dropped	one link; the join needs two more rows and a round Batelov - Rohozná - Batelov of its own beside 331
+# All other trips of 764471 (Třebíč - Kamenice) are departures of 470 + 471 and 472 + 471 too: Třebíčsko needs no line 471 of its own.
+# 357259/12 (Mysletín 14:02 - Humpolec, Kuchařov 14:27) is the way back of 259 + 263. Left for Pelhřimovsko: 357259/11 (Kuchařov 13:29), /15 (15:32), /17 (17:29), /10 (Pelhřimov 12:30), /14 (14:38), /16 (17:37).

@@ -1,0 +1,67 @@
+======== jihlavsko 32 legs read at a midpoint
+[ok] 195: autobusové nádraží -> Petrovice (core_to Štoky, náměstí)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('13:34', 'path', 'Štoky, náměstí'), ('14:34', 'term', 'Štoky, Petrovice'), ('17:02', 'term', 'Štoky, Petrovice'), ('18:34', 'path', 'Štoky, náměstí')]
+[ok] 195: Petrovice -> autobusové nádraží (knot Štoky, náměstí)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('14:01', 'path', 'Štoky, náměstí'), ('15:01', 'term', 'Štoky, Petrovice'), ('18:01', 'path', 'Štoky, náměstí'), ('19:01', 'empty', '')]
+[ok] 183: autobusová stanice -> autobusová stanice (core_to Dobronín, škola)
+      afternoon trips {'path': 1}; window slots [('12:16', 'path', 'Dobronín, škola'), ('15:16', 'path', 'Dobronín, škola')]
+[SLOT-BRANCH] 184: škola -> autobusové nádraží (core_to Měšín)
+      afternoon trips {'branch': 1, 'term': 2}; window slots [('13:02', 'branch', 'Jihlava, Heroltice'), ('14:04', 'term', 'Jihlava, autobusové nádraží'), ('15:37', 'term', 'Jihlava, autobusové nádraží')]
+      ends off the path: {'branch: Jihlava, Heroltice': 1}
+[ok] 201: náměstí -> autobusová stanice (core_to Zhoř [JI])
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:53', 'term', 'Polná, autobusová stanice'), ('14:53', 'term', 'Polná, autobusová stanice'), ('16:53', 'empty', ''), ('18:53', 'empty', '')]
+[ok] 201: autobusová stanice -> náměstí (core_to Zhoř [JI])
+      afternoon trips {'term': 2, 'path': 1}; window slots [('13:49', 'term', 'Měřín, náměstí'), ('15:49', 'term', 'Měřín, náměstí'), ('17:49', 'path', 'Zhoř [JI]'), ('19:49', 'empty', '')]
+[ok] 202: autobusové nádraží -> Arnolec (core_to Nadějov)
+      afternoon trips {'path': 1, 'term': 3}; window slots [('12:40', 'term', 'Arnolec'), ('13:40', 'path', 'Nadějov'), ('14:40', 'term', 'Arnolec'), ('15:40', 'term', 'Arnolec'), ('16:40', 'term', 'Arnolec'), ('17:40', 'empty', ''), ('18:40', 'term', 'Arnolec'), ('19:40', 'empty', '')]
+[ok] 330 Volevčice: autobusové nádraží -> autobusové nádraží (core_to Třešť, náměstí)
+      afternoon trips {}; window slots [('18:32', 'path', 'Třešť, náměstí')]
+[ok] 331 Lovětín: autobusové nádraží -> Lovětín (core_to Batelov, náměstí)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('13:05', 'term', 'Batelov, Lovětín'), ('15:05', 'path', 'Batelov, náměstí'), ('17:05', 'empty', ''), ('19:05', 'empty', '')]
+[ok] 331 Lovětín: Lovětín -> autobusové nádraží (knot Batelov, náměstí)
+      afternoon trips {'term': 2}; window slots [('12:06', 'empty', ''), ('14:06', 'term', 'Batelov, Lovětín'), ('16:06', 'empty', ''), ('18:06', 'empty', '')]
+[ok] 337: náměstí -> Radonín (core_to Brtnice, náměstí)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('12:05', 'path', 'Brtnice, náměstí'), ('14:05', 'path', 'Okříšky, železniční stanice'), ('16:05', 'path', 'Okříšky, železniční stanice'), ('18:05', 'empty', '')]
+[ok] 337: Radonín -> náměstí (knot Okříšky, železniční stanice)
+      afternoon trips {'path': 3}; window slots [('13:05', 'path', 'Okříšky, železniční stanice'), ('15:05', 'path', 'Okříšky, železniční stanice'), ('17:05', 'path', 'Okříšky, železniční stanice'), ('19:05', 'empty', '')]
+[ok] 350 Ořechov: autobusové nádraží -> železniční stanice (core_to Předín)
+      afternoon trips {'path': 1}; window slots [('15:05', 'path', 'Předín')]
+[ok] 409: autobusové nádraží -> Loučky (core_to Cerekvička-Rosice, Rosice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:25', 'term', 'Vílanec, Loučky'), ('16:00', 'path', 'Cerekvička-Rosice, Rosice'), ('18:00', 'path', 'Cerekvička-Rosice, Rosice')]
+[ok] 410: autobusové nádraží -> Želetava (core_to Předín)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('13:15', 'empty', ''), ('14:35', 'empty', ''), ('15:55', 'path', 'Předín'), ('17:15', 'empty', ''), ('18:35', 'empty', ''), ('19:55', 'empty', '')]
+[ok] 410: Želetava -> autobusové nádraží (knot Předín)
+      afternoon trips {'term': 3}; window slots [('12:05', 'path', 'Předín'), ('13:25', 'empty', ''), ('14:45', 'empty', ''), ('16:05', 'term', 'Želetava'), ('17:25', 'empty', ''), ('18:45', 'empty', '')]
+[ok] 412: autobusové nádraží -> Přímělkov, II (core_to Brtnice, Střížov, II)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('13:25', 'term', 'Brtnice, Přímělkov, II'), ('16:25', 'path', 'Brtnice, Střížov, II'), ('19:25', 'empty', '')]
+[ok] 412: Přímělkov, II -> autobusové nádraží (knot Brtnice, Střížov, II)
+      afternoon trips {'term': 1}; window slots [('14:04', 'term', 'Brtnice, Přímělkov, II'), ('17:04', 'empty', '')]
+[ok] 412: autobusové nádraží -> Přímělkov, II (core_to Brtnice, Střížov, II)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('14:55', 'empty', ''), ('17:55', 'path', 'Brtnice, Střížov, II')]
+[ok] 412: Přímělkov, II -> autobusové nádraží (knot Brtnice, Střížov, II)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:30', 'empty', ''), ('15:30', 'empty', ''), ('18:30', 'empty', '')]
+[ok] 413: Uhřínovice, obec -> Dolní Smrčné (core_to Brtnice, škola)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('12:01', 'empty', ''), ('13:31', 'term', 'Brtnice, Dolní Smrčné'), ('15:01', 'empty', ''), ('16:31', 'path', 'Brtnice, Panská Lhota'), ('18:01', 'empty', ''), ('19:31', 'empty', '')]
+[ok] 413: Dolní Smrčné -> Uhřínovice, obec (knot Brtnice, Panská Lhota)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('12:39', 'empty', ''), ('14:09', 'term', 'Brtnice, Dolní Smrčné'), ('15:39', 'empty', ''), ('17:09', 'path', 'Brtnice, Panská Lhota'), ('18:39', 'empty', '')]
+[ok] 420: autobusové nádraží -> BOSCH Pávov (core_to Jihlava, autobusové nádraží)
+      afternoon trips {'path': 4, 'term': 1}; window slots [('12:35', 'empty', ''), ('13:35', 'empty', ''), ('14:35', 'path', 'Jihlava, autobusové nádraží'), ('15:35', 'path', 'Jihlava, autobusové nádraží'), ('16:35', 'empty', ''), ('17:35', 'path', 'Jihlava, autobusové nádraží'), ('18:35', 'path', 'Jihlava, autobusové nádraží'), ('19:35', 'empty', '')]
+[SLOT-BRANCH] 420: BOSCH Pávov -> autobusové nádraží (knot Jihlava, autobusové nádraží)
+      afternoon trips {'path': 5, 'branch': 1, 'term': 1}; window slots [('12:13', 'path', 'Jihlava, autobusové nádraží'), ('13:13', 'path', 'Jihlava, autobusové nádraží'), ('14:13', 'branch', 'Jihlava, Motorpal hala'), ('15:13', 'path', 'Jihlava, autobusové nádraží'), ('16:13', 'path', 'Jihlava, autobusové nádraží'), ('17:13', 'path', 'Jihlava, autobusové nádraží'), ('18:13', 'term', 'Jihlava, BOSCH Pávov'), ('19:13', 'empty', '')]
+      ends off the path: {'branch: Jihlava, Motorpal hala': 1}
+[ok] 400 Suchá: autobusové nádraží -> BOSCH Pávov (core_to Jihlava, autobusové nádraží)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('12:25', 'empty', ''), ('14:25', 'path', 'Jihlava, autobusové nádraží'), ('16:25', 'term', 'Jihlava, BOSCH Pávov'), ('18:25', 'path', 'Jihlava, autobusové nádraží')]
+[ok] 400 Suchá: BOSCH Pávov -> autobusové nádraží (knot Jihlava, autobusové nádraží)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:15', 'path', 'Jihlava, autobusové nádraží'), ('14:15', 'term', 'Jihlava, BOSCH Pávov'), ('16:15', 'path', 'Jihlava, autobusové nádraží'), ('18:15', 'term', 'Jihlava, BOSCH Pávov')]
+[ok] 470: autobusové nádraží -> náměstí (core_to Kamenice, Kamenička)
+      afternoon trips {'term': 4}; window slots [('13:13', 'term', 'Měřín, náměstí'), ('15:13', 'term', 'Měřín, náměstí'), ('17:13', 'empty', ''), ('19:13', 'empty', '')]
+[ok] 470: náměstí -> autobusové nádraží (core_to Luka nad Jihlavou, náměstí)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:54', 'term', 'Jihlava, autobusové nádraží'), ('14:54', 'term', 'Jihlava, autobusové nádraží'), ('16:54', 'path', 'Luka nad Jihlavou, náměstí'), ('18:54', 'term', 'Jihlava, autobusové nádraží')]
+[ok] 470: autobusové nádraží -> náměstí (core_to Kamenice, Kamenička)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:13', 'term', 'Měřín, náměstí'), ('14:13', 'term', 'Měřín, náměstí'), ('16:13', 'path', 'Kamenice, Kamenička'), ('18:13', 'empty', '')]
+[ok] 470: náměstí -> autobusové nádraží (core_to Luka nad Jihlavou, náměstí)
+      afternoon trips {'term': 3}; window slots [('13:54', 'term', 'Jihlava, autobusové nádraží'), ('15:54', 'term', 'Jihlava, autobusové nádraží'), ('17:54', 'term', 'Jihlava, autobusové nádraží'), ('19:54', 'empty', '')]
+[ok] 100 Měřín: ÚAN Zvonařka -> náměstí (core_to Velké Meziříčí, Novosady)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('12:55', 'term', 'Měřín, náměstí'), ('14:55', 'path', 'Velké Meziříčí, Novosady'), ('16:55', 'empty', ''), ('18:55', 'empty', '')]
+[ok] 100 Měřín: náměstí -> ÚAN Zvonařka (knot Velké Meziříčí, Novosady)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('12:43', 'path', 'Velké Meziříčí, Novosady'), ('14:43', 'term', 'Měřín, náměstí'), ('16:43', 'empty', ''), ('18:43', 'empty', '')]

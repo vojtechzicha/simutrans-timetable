@@ -1,0 +1,142 @@
+{
+ "slug": "jihlava",
+ "page_title": "Jihlava (city)",
+ "output": "Jihlava (city).html",
+ "title": "Jihlava (city)",
+ "eyebrow": "Kraj Vysočina · buses: timetable of Tuesday 12 Jan 2027",
+ "lede": "The trolleybuses and town buses of Jihlava.",
+ "stats": [],
+ "how": [
+  "<b>Typing the lines.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Vehicles:</b> real vehicles of the town's fleet by their numbers, chosen by the types photographed on each line; the live map of the kraj does not show the town."
+ ],
+ "groups": [
+  {
+   "id": "trolley",
+   "label": "Trolleybuses",
+   "title": "Trolleybuses",
+   "mode": "trolley",
+   "trolley_words": true,
+   "cards": [
+    [
+     "@jihlava",
+     "l-765101",
+     {}
+    ],
+    [
+     "@jihlava",
+     "l-765102",
+     {}
+    ],
+    [
+     "@jihlava",
+     "l-765104",
+     {}
+    ],
+    [
+     "@jihlava",
+     "l-765107",
+     {}
+    ],
+    [
+     "@jihlava",
+     "l-765105",
+     {}
+    ],
+    [
+     "@jihlava",
+     "l-765108",
+     {}
+    ],
+    [
+     "@jihlava",
+     "l-765109",
+     {}
+    ],
+    [
+     "@jihlava",
+     "l-765110",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Town buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@jihlava",
+     "l-765002",
+     {}
+    ],
+    [
+     "@jihlava",
+     "l-765004",
+     {}
+    ],
+    [
+     "@jihlava",
+     "l-765007",
+     {}
+    ],
+    [
+     "@jihlava",
+     "l-765008",
+     {}
+    ],
+    [
+     "@jihlava",
+     "l-765009",
+     {}
+    ],
+    [
+     "@jihlava",
+     "l-765010",
+     {}
+    ],
+    [
+     "@jihlava",
+     "l-765012",
+     {}
+    ],
+    [
+     "@jihlava",
+     "l-765041",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\">None of the lines of this page is in your save of 22 Dec.</p>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">10 entries. Most are lines simplified to a plain interval: few rows, at least as many buses 12:00–20:00 as the real line has (the exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost.</p><details class=\"sub\"><summary>The 10 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>B, F and H:</b> Typed as they run while 17. listopadu street is closed, until May 2027 as the town says, or July by the national list of closures. The stop 17. listopadu has no bus until then, so it is on no card. The other way: When the street opens: add 17. listopadu between Vysoká škola polytechnická and Na Hliništi, on B and F both ways and on H towards Poliklinika. In spring 2026, with the stop, B and F had the same running times as here.</p><p class=\"sub\"><b>B:</b> Every second one goes on to Motorpal hala, two an hour; really five from 13:00 to 19:00, and four back. The other way: All every 15 minutes to Na Dolech, two rows instead of four, also 5 trolleybuses. Motorpal hala then has only E and 8.</p><p class=\"sub\"><b>D:</b> One an hour to each end. From 12:27 to 15:00 the real ones go to Hlavní nádraží every 30 minutes, later none does. The other way: Hlavní nádraží every 30 minutes and Březinova konečná every hour, 3 trolleybuses instead of 2. Poliklinika then has three an hour, really two.</p><p class=\"sub\"><b>G:</b> Between the main ones one turns at Kaufland every 20 minutes, all day; really from 13:12 to 16:12. The three that run on to Motorpal hala for the shift change have no line of their own. The other way: One an hour from Horní Kosov at :52 on to Motorpal hala, back from there at :27, and the others at Kaufland: 3 trolleybuses instead of 2 and more rows, for three real trips each way.</p><p class=\"sub\"><b>2 and 12:</b> Zborná, Smrčenská and Antonínův Důl once an hour each, 4 buses. Velký Beranov then has one at :00 and one at :20; really 13:00, 13:44, 14:20, 15:20, 15:48, 16:20, 16:54, 17:40 and 18:20. Zborná has no direct bus to Velký Beranov, really two each way from 13:00 to 19:00. 12 runs eight times each way from 12:00 to 20:00, really five and six times. The other way: 12 every 120 minutes, 1 bus instead of 2, and 2 Zborná on to Velký Beranov, 2 buses instead of 1. No bus saved, and 12 is then thinner than really from 13:00 to 15:00.</p><p class=\"sub\"><b>4:</b> Two lines every hour, 2 buses. The real 14:00 and 14:51 to Heroltice and the 15:16 back have no departure within 15 minutes to that end, and no 4 goes by Polenská ulice. The other way: 4 Heroltice out by Polenská ulice and the Swoboda factories, 25 minutes, also 1 bus. Na Stráni and V Zahrádkách then have one an hour on the way out instead of two.</p><p class=\"sub\"><b>E and 4:</b> At V Ráji E leaves at :15 and 4 at :45, two an hour as really. E from V Ráji to Motorpal hala then runs six times from 13:00 to 19:00, really seven times out and eight back. The other way: All E from V Ráji every 30 minutes, two rows instead of four, also 2 trolleybuses, and 4 only from Masarykovo náměstí horní, also 1 bus. V Ráji then has no direct bus to Hruškové Dvory, really four from 13:00 to 19:00.</p><p class=\"sub\"><b>7:</b> Every 72 minutes, from 12:55 to 16:30 within 2 minutes of the real buses at Masarykovo náměstí. The 18:00 and the 18:25 back are 19 and 24 minutes off. The other way: Every 80 minutes from Masarykovo náměstí dolní 14:00, also 1 bus: 18:00 right, the others 5 to 15 minutes off.</p><p class=\"sub\"><b>8:</b> Every hour, from 13:10 to 16:40 within 5 minutes of the real buses. The 18:35 and the 18:50 back are 20 and 10 minutes off. The other way: The five real times each way every 480 minutes, also 1 bus.</p><p class=\"sub\"><b>10:</b> Every hour, from 15:25 to 17:35 within 5 minutes of the real buses. The 12:35, the 13:38, the 14:46, the 18:50 and the 19:42 are 12 to 27 minutes off. The other way: The eight real times each way every 480 minutes, two rows of eight values, also 1 bus.</p></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Jihlava, Škola Jungmannova</b> (765052): A school stop with one bus each way on school days (š2).</li><li><b>Bus 31:</b> Shift bus Dopravní podnik – Nemocnice – BOSCH Pávov, in the afternoon 13:07, back 14:10 and 14:18. Every stop is on A, B, G or H.</li><li><b>Bus 32:</b> Shift bus Dopravní podnik – Březinova – BOSCH Pávov, in the afternoon 13:08, back 14:15, and 14:28 from Královský vršek to Masarykovo náměstí dolní. Every stop is on A, C, E, G or H (Překladiště Pávov, one night trip, on G and 12).</li><li><b>Bus 42:</b> Shift bus Dopravní podnik – Březinova – Swoboda factories, in the afternoon 13:14, back 14:10, and 13:47 from Znojemská ulice to Na Helenínské. Every stop is on A, C, E, 4 or 41.</li><li><b>Bus š1:</b> School bus Škola Rošického – Škola Jarní, 7:50 and on some days 8:40, back 15:00. Both stops are on 8.</li><li><b>Bus š2:</b> School bus Masarykovo náměstí – Škola Jungmannova, 7:30, back 13:40.</li><li><b>Trolleybus T and line 112:</b> Both ended on 31 December 2026. All their stops are on the other lines.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "jihlava"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "jihlava"
+  }
+ ],
+ "register": "jihlava-city"
+}

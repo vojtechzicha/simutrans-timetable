@@ -5391,7 +5391,7 @@
   {
    "file": "MHD Pelhrimov.html",
    "name": "Pelhřimov: MHD and VDV lines",
-   "status": "active",
+   "status": "retired",
    "modes": [
     "bus"
    ],
@@ -5508,7 +5508,8 @@
      "version": 9,
      "note": "Plain wording: the sheet's own intro and section notes cut to what is needed to build it (owner: \"all of that bothers me\"). Cards, tables and every typed value unchanged."
     }
-   ]
+   ],
+   "supersededBy": "pelhrimovsko"
   },
   {
    "file": "Trains PID.html",
@@ -8601,6 +8602,187 @@
      "at": "2026-12-28T09:33:00.000Z",
      "version": 2,
      "note": "stop 1 of a stop list has its line number where the number changes on the round"
+    }
+   ]
+  },
+  {
+   "file": "Jihlava (city).html",
+   "name": "Jihlava (city)",
+   "slug": "jihlava-city",
+   "status": "active",
+   "modes": [
+    "trolleybus",
+    "bus"
+   ],
+   "region": "Kraj Vysočina",
+   "kind": "kraj",
+   "planId": "jihlava",
+   "summary": "The trolleybuses and town buses of Jihlava: 21 Simutrans lines on plain intervals at their real frequency, 39 vehicles, chosen from the fleet by type.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 -X utf8 jihlava/scripts/run.py --audits; python3 -I registers/VYS/roster.py 2026-12-22 (all seven pages); SIMU_REPO=<clean clone> python3 -X utf8 registers/VYS/pages.py jihlava (from pipeline/; --draft builds into $VYS_DRAFTS)",
+   "vehicleDay": "fleet of the operator, types by line (registers/VYS/2026-12-22/fleets.md)",
+   "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 12 Jan 2027",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22–23 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks and two last readers. Buses are handed out over the whole kraj in one run (registers/VYS/roster.py), so none is on two pages. It keeps its own built marks (register in kraj/sheets/jihlava.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T09:35:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
+  },
+  {
+   "file": "Jihlavsko.html",
+   "name": "Jihlavsko",
+   "slug": "jihlavsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Kraj Vysočina",
+   "kind": "kraj",
+   "planId": "jihlavsko",
+   "summary": "The regional buses and trains of Jihlavsko, Třešťsko and Telčsko: 50 Simutrans lines on plain intervals at their real frequency, 77 vehicles, 75 of them seen on their line.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 -X utf8 jihlavsko/scripts/run.py --audits; python3 -I registers/VYS/roster.py 2026-12-22 (all seven pages); SIMU_REPO=<clean clone> python3 -X utf8 registers/VYS/pages.py jihlavsko (from pipeline/; --draft builds into $VYS_DRAFTS)",
+   "vehicleDay": "VDV live map of 22 and 23 Dec 2026 (registers/VYS/live)",
+   "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 12 Jan 2027 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22–23 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks and two last readers. Buses are handed out over the whole kraj in one run (registers/VYS/roster.py), so none is on two pages. Trains: local-rail/jr27_vysocina.py and the five parts beside it. It keeps its own built marks (register in kraj/sheets/jihlavsko.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T09:35:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
+  },
+  {
+   "file": "Havlíčkobrodsko.html",
+   "name": "Havlíčkobrodsko",
+   "slug": "havlickobrodsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Kraj Vysočina",
+   "kind": "kraj",
+   "planId": "havlickobrodsko",
+   "summary": "The town buses of Havlíčkův Brod and Chotěboř, the regional buses and the trains of Havlíčkobrodsko: 71 Simutrans lines on plain intervals at their real frequency, 80 vehicles, 58 of them seen on their line.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 -X utf8 havlickobrodsko/scripts/run.py --audits; python3 -I registers/VYS/roster.py 2026-12-22 (all seven pages); SIMU_REPO=<clean clone> python3 -X utf8 registers/VYS/pages.py havlickobrodsko (from pipeline/; --draft builds into $VYS_DRAFTS)",
+   "vehicleDay": "VDV live map of 22 and 23 Dec 2026 (registers/VYS/live)",
+   "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 12 Jan 2027 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22–23 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks and two last readers. Buses are handed out over the whole kraj in one run (registers/VYS/roster.py), so none is on two pages. Trains: local-rail/jr27_vysocina.py and the five parts beside it. It keeps its own built marks (register in kraj/sheets/havlickobrodsko.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T09:35:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
+  },
+  {
+   "file": "Pelhřimovsko.html",
+   "name": "Pelhřimovsko",
+   "slug": "pelhrimovsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Kraj Vysočina",
+   "kind": "kraj",
+   "planId": "pelhrimovsko",
+   "summary": "The town buses of Pelhřimov, the regional buses, coaches and trains of Pelhřimovsko, Humpolecko and Pacovsko, and the stand plan of Pelhřimov bus station: 55 Simutrans lines on plain intervals at their real frequency, 70 vehicles, 59 of them seen on their line.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 -X utf8 pelhrimovsko/scripts/run.py --audits; python3 -I registers/VYS/roster.py 2026-12-22 (all seven pages); SIMU_REPO=<clean clone> python3 -X utf8 registers/VYS/pages.py pelhrimovsko (from pipeline/; --draft builds into $VYS_DRAFTS)",
+   "vehicleDay": "VDV live map of 22 and 23 Dec 2026 (registers/VYS/live)",
+   "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 12 Jan 2027 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22–23 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks and two last readers. Buses are handed out over the whole kraj in one run (registers/VYS/roster.py), so none is on two pages. Trains: local-rail/jr27_vysocina.py and the five parts beside it. It keeps its own built marks (register in kraj/sheets/pelhrimovsko.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T09:35:00.000Z",
+     "version": 1,
+     "note": "first publish; takes over the built town lines 1–4 and 350410 from MHD Pelhřimov, with a new stand plan of the bus station"
+    }
+   ]
+  },
+  {
+   "file": "Třebíčsko.html",
+   "name": "Třebíčsko",
+   "slug": "trebicsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Kraj Vysočina",
+   "kind": "kraj",
+   "planId": "trebicsko",
+   "summary": "The town buses of Třebíč, the regional buses, coaches and trains of Třebíčsko: 63 Simutrans lines on plain intervals at their real frequency, 89 vehicles, 66 of them seen on their line.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 -X utf8 trebicsko/scripts/run.py --audits; python3 -I registers/VYS/roster.py 2026-12-22 (all seven pages); SIMU_REPO=<clean clone> python3 -X utf8 registers/VYS/pages.py trebicsko (from pipeline/; --draft builds into $VYS_DRAFTS)",
+   "vehicleDay": "VDV live map of 22 and 23 Dec 2026 (registers/VYS/live)",
+   "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 12 Jan 2027 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22–23 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks and two last readers. Buses are handed out over the whole kraj in one run (registers/VYS/roster.py), so none is on two pages. Trains: local-rail/jr27_vysocina.py and the five parts beside it. It keeps its own built marks (register in kraj/sheets/trebicsko.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T09:35:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
+  },
+  {
+   "file": "Žďársko.html",
+   "name": "Žďársko",
+   "slug": "zdarsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Kraj Vysočina",
+   "kind": "kraj",
+   "planId": "zdarsko",
+   "summary": "The town buses of Žďár nad Sázavou and Nové Město na Moravě, the regional buses, a coach and the trains of Žďársko: 52 Simutrans lines on plain intervals at their real frequency, 67 vehicles, 61 of them seen on their line.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 -X utf8 zdarsko/scripts/run.py --audits; python3 -I registers/VYS/roster.py 2026-12-22 (all seven pages); SIMU_REPO=<clean clone> python3 -X utf8 registers/VYS/pages.py zdarsko (from pipeline/; --draft builds into $VYS_DRAFTS)",
+   "vehicleDay": "VDV live map of 22 and 23 Dec 2026 (registers/VYS/live)",
+   "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 12 Jan 2027 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22–23 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks and two last readers. Buses are handed out over the whole kraj in one run (registers/VYS/roster.py), so none is on two pages. Trains: local-rail/jr27_vysocina.py and the five parts beside it. It keeps its own built marks (register in kraj/sheets/zdarsko.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T09:35:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
+  },
+  {
+   "file": "Velkomeziříčsko - Bystřicko.html",
+   "name": "Velkomeziříčsko · Bystřicko",
+   "slug": "velkomeziricsko-bystricko",
+   "status": "active",
+   "modes": [
+    "bus"
+   ],
+   "region": "Kraj Vysočina",
+   "kind": "kraj",
+   "planId": "velkomeziricsko",
+   "summary": "The town buses of Velké Meziříčí and Bystřice nad Pernštejnem and the regional buses around them: 40 Simutrans lines on plain intervals at their real frequency, 43 vehicles, 37 of them seen on their line.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 -X utf8 velkomeziricsko/scripts/run.py --audits; python3 -I registers/VYS/roster.py 2026-12-22 (all seven pages); SIMU_REPO=<clean clone> python3 -X utf8 registers/VYS/pages.py velkomeziricsko (from pipeline/; --draft builds into $VYS_DRAFTS)",
+   "vehicleDay": "VDV live map of 22 and 23 Dec 2026 (registers/VYS/live)",
+   "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 12 Jan 2027",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22–23 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks and two last readers. Buses are handed out over the whole kraj in one run (registers/VYS/roster.py), so none is on two pages. It keeps its own built marks (register in kraj/sheets/velkomeziricsko.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T09:35:00.000Z",
+     "version": 1,
+     "note": "first publish"
     }
    ]
   }

@@ -1,0 +1,58 @@
+======== zdarsko 28 legs read at a midpoint
+[ok] 136 Petrovice: Strojírenská ŽĎAS -> Zubří (core_to Nové Město na Moravě, Dopravní termin)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:18', 'term', 'Zubří')]
+[ok] 136 Petrovice: Zubří -> Strojírenská ŽĎAS (core_to Žďár nad Sázavou, Jihlavská ZDAR)
+      afternoon trips {'path': 1}; window slots [('15:06', 'path', 'Žďár nad Sázavou, autobusové nádraží')]
+[ok] 136 nemocnice: autobusové nádraží -> Zubří (core_to Nové Město na Moravě, Dopravní termin)
+      afternoon trips {'term': 3}; window slots [('13:22', 'empty', '')]
+[ok] 136 nemocnice: Zubří -> autobusové nádraží (core_to Žďár nad Sázavou, Jihlavská ZDAR)
+      afternoon trips {'term': 1}; window slots [('14:02', 'empty', '')]
+[ok] 110 Brno: autobusové nádraží -> ÚAN Zvonařka (core_to Bobrová, Dolní Bobrová)
+      afternoon trips {'path': 3}; window slots [('17:38', 'path', 'Moravec')]
+[ok] 119: autobusové nádraží -> Mirošov [ZR] (core_to Bobrová, Dolní Bobrová)
+      afternoon trips {'term': 2}; window slots [('14:42', 'term', 'Mirošov [ZR]')]
+[ok] 119 Moravec: autobusové nádraží -> Moravec (core_to Bobrová, Dolní Bobrová)
+      afternoon trips {'path': 1}; window slots [('14:02', 'path', 'Bobrová, Dolní Bobrová')]
+[ok] 118: centrum -> Bohdalec (core_to Ostrov nad Oslavou)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('13:40', 'path', 'Ostrov nad Oslavou'), ('15:05', 'term', 'Bohdalec'), ('18:23', 'path', 'Ostrov nad Oslavou')]
+[ok] 145: autobusové nádraží -> nemocnice (core_to Bobrová, Dolní Bobrová)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('16:05', 'term', 'Nové Město na Moravě, nemocnice')]
+[ok] 135: autobusová stanice -> centrum (core_to Jimramov, obecní úřad)
+      afternoon trips {'term': 3, 'path': 2}; window slots [('13:43', 'term', 'Nové Město na Moravě, centrum'), ('14:43', 'term', 'Nové Město na Moravě, centrum')]
+[ok] 142: hotel Záložna -> GAMA (core_to Jimramov, obecní úřad)
+      afternoon trips {'path': 2}; window slots [('12:23', 'term', 'Jimramov, GAMA'), ('14:23', 'path', 'Jimramov, obecní úřad'), ('15:38', 'path', 'Jimramov, obecní úřad')]
+[ok] 142: GAMA -> hotel Záložna (knot Jimramov, obecní úřad)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('13:12', 'term', 'Jimramov, GAMA'), ('15:12', 'path', 'Jimramov, obecní úřad'), ('17:12', 'path', 'Jimramov, obecní úřad')]
+[ok] 144: u Peňázů -> Dopravní terminál (core_to Nové Město na Moravě, centrum)
+      afternoon trips {'path': 1, 'term': 3}; window slots [('14:02', 'term', 'Nové Město na Moravě, Dopravní terminál')]
+[ok] 143 Krásné: autobusové nádraží -> Krásné (core_to Sněžné, hotel Záložna)
+      afternoon trips {'term': 2}; window slots [('16:43', 'term', 'Krásné')]
+[ok] 157: autobusové nádraží -> Bechyňovo náměstí (core_to Sázava)
+      afternoon trips {'path': 2, 'term': 4}; window slots [('14:29', 'empty', ''), ('15:49', 'empty', '')]
+[BRANCH] 158: autobusové nádraží -> Bechyňovo náměstí (core_to Vepřová)
+      afternoon trips {'term': 2, 'branch': 1}; window slots [('16:30', 'empty', '')]
+      ends off the path: {'branch: Velká Losenice, Pořežín': 1}
+[ok] 159: obecní úřad -> autobusové nádraží (core_to Světnov, u mostu)
+      afternoon trips {'path': 1}; window slots [('14:05', 'path', 'Světnov, u mostu')]
+[ok] 154: autobusové nádraží -> autobusové nádraží (core_to Rosička)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('14:50', 'term', 'Žďár nad Sázavou, autobusové nádraží'), ('16:20', 'path', 'Rosička'), ('18:20', 'term', 'Žďár nad Sázavou, autobusové nádraží')]
+[ok] 155: autobusové nádraží -> náměstí (core_to Pavlov, I)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('16:41', 'term', 'Měřín, náměstí')]
+[ok] 180: autobusové nádraží -> autobusové nádraží (core_to Polná, autobusová stanice)
+      afternoon trips {'term': 4}; window slots [('16:05', 'empty', ''), ('17:25', 'empty', '')]
+[ok] 185: autobusové nádraží -> Hřiště (core_to Přibyslav, Bechyňovo náměstí)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:42', 'path', 'Přibyslav, Bechyňovo náměstí')]
+[ok] 185: Hřiště -> autobusové nádraží (knot Přibyslav, Bechyňovo náměstí)
+      afternoon trips {'path': 2}; window slots [('16:20', 'path', 'Přibyslav, Bechyňovo náměstí')]
+[ok] MHD Žďár 3: autobusové nádraží -> autobusové nádraží (core_to Žďár nad Sázavou, Nádražní)
+      afternoon trips {'term': 1}; window slots [('13:09', 'term', 'Žďár nad Sázavou, autobusové nádraží')]
+[ok] MHD Žďár 3: autobusové nádraží -> autobusové nádraží (core_to Žďár nad Sázavou, Sychrova)
+      afternoon trips {'term': 1}; window slots [('14:10', 'term', 'Žďár nad Sázavou, autobusové nádraží')]
+[ok] MHD Žďár 3: autobusové nádraží -> autobusové nádraží (core_to Žďár nad Sázavou, Sychrova)
+      afternoon trips {'term': 1}; window slots [('15:10', 'term', 'Žďár nad Sázavou, autobusové nádraží')]
+[ok] MHD Žďár 3: autobusové nádraží -> autobusové nádraží (core_to Žďár nad Sázavou, Sychrova)
+      afternoon trips {}; window slots [('18:10', 'term', 'Žďár nad Sázavou, autobusové nádraží')]
+[ok] MHD Žďár 6: autobusové nádraží -> Tokoz (core_to Žďár nad Sázavou, Zelená hora, hřbito)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('13:00', 'term', 'Žďár nad Sázavou, Tokoz'), ('16:10', 'path', 'Žďár nad Sázavou, Zelená hora, hřbitov')]
+[ok] MHD Nové Město 2: Dopravní terminál -> Dopravní terminál (core_to Nové Město na Moravě, nemocnice)
+      afternoon trips {'term': 7}; window slots [('14:30', 'term', 'Nové Město na Moravě, Dopravní terminál'), ('15:30', 'term', 'Nové Město na Moravě, Dopravní terminál')]

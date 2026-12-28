@@ -34,7 +34,7 @@ Full method documents (verbatim, synced from the working folder):
 |---|---|---|
 | City tram peak fleet | Praha, Brno (closure + from 29 Sep), Plzeň, Olomouc, Ostrava, Most–Litvínov | `pipeline/<city>` |
 | City trolleybus / bus | Praha (trolleybus + bus lines check), Brno, Plzeň, Ostrava, Olomouc bus, Most bus, Pardubice (both modes) | `pipeline/<city>-<mode>` |
-| Small towns | Havířov / Karviná / Orlová (Transdev MHD); Pelhřimov: MHD + every VDV line serving the town (ICOM, ČSAD AUTOBUSY ČB; 23 Nov 2026) | `pipeline/havirov-karvina-orlova`; `pipeline/pelhrimov` (ODIS regional scripts via `--base`) |
+| Small towns | Havířov / Karviná / Orlová (Transdev MHD); Pelhřimov (MHD + VDV lines, 23 Nov 2026) is on the page Pelhřimovsko since 28 Dec 2026 | `pipeline/havirov-karvina-orlova`; `pipeline/pelhrimov` (ODIS regional scripts via `--base`) |
 | ODIS regional | Havířovsko-Karvinsko-Orlovsko, Těšínsko-Třinecko-Frýdecko, Opavsko (+ Opava trolleybuses), Novojičínsko, Bruntálsko | `pipeline/odis-regional-*` (shared scripts in `-hko`) |
 | PID regional | Benešovsko, Berounsko, Kladensko, Kolínsko, Kutnohorsko, Mělnicko, Mladoboleslavsko, Nymbursko, Praha-východ, Praha-západ, Příbramsko, Rakovnicko (+ "PID: all lines" index) | `pipeline/pid-regional` (ODIS scheduler via `--base`) |
 | Rail (JR2027) | Trains: PID (S and R lines with a PID number + neighbouring regional lines), Trains: ODIS (new), Trains: long distance | `pipeline/local-rail/build_trains.py pid` / `odis` / `long` (parts `jr27_*.py`) |

@@ -1,0 +1,286 @@
+{
+ "slug": "zdarsko",
+ "page_title": "Žďársko",
+ "output": "Žďársko.html",
+ "title": "Žďársko",
+ "eyebrow": "Kraj Vysočina · buses: timetable of Tuesday 12 Jan 2027, vehicles seen on 22 and 23 Dec 2026 · trains: 11–15 Jan 2027",
+ "lede": "The town buses of Žďár nad Sázavou and Nové Město na Moravě, the regional buses, a coach and the trains of Žďársko.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. S:20 is 20 past an even hour, L:20 past an odd one, :20 past every hour. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> a green frame is a real bus recorded on the line. A dashed one is chosen: no bus was recorded there, so it is one of the operator's, the longest on the busiest lines.",
+  "<b>Bus numbers.</b> The live map of the kraj names a bus by its number, its plate or only its type. \"map 173212\" is a bus of the last kind: the map's own number, the plate is not known. \"off the map 5\" is a bus the operator has that did not run on 23 December, a school holiday."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@zdarsko",
+     "l-845001",
+     {
+      "label": "MHD Žďár 1 + 6"
+     }
+    ],
+    [
+     "@zdarsko",
+     "l-845002",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-845003",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-845004",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-845005",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-845006",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-845007",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-845008",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-845009",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-845101",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-845102",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-845103",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@zdarsko",
+     "l-110",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-117",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-118",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-119",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-130",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-135",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-136",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-138",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-139",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-140",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-142",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-143",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-144",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-145",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-150",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-151",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-154",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-155",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-156",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-157",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-158",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-159",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-180",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-185",
+     {}
+    ],
+    [
+     "@zdarsko",
+     "l-200",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "coach",
+   "label": "Coaches",
+   "title": "Coaches",
+   "mode": "coach",
+   "cards": [
+    [
+     "@zdarsko",
+     "l-843168",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "@zdarsko_rail",
+     "l257",
+     {}
+    ],
+    [
+     "@zdarsko_rail",
+     "l257s",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> none of the bus lines of this page is in your save of 22 Dec.</p><p class=\"sub\"><b>Trains with something to type</b> (entry numbers are those of your save of 22 Dec, before any change):</p><ul class=\"sub\" style=\"padding-left:20px\"><li id=\"chg-t-l257\"><b>257 (built part):</b> In your save: Os250/2 Žďár n/S - Křižanov (0 trains). To type: entry 1, Žďár nad Sázavou (towards Křižanov): set every 60, offset 38, stop type Regular → Terminal, minimum load 100 → 0; entry 5, Křižanov (towards Žďár nad Sázavou): set every 60, offset 0, stop type Regular → Terminal, minimum load 100 → 0; trains 0 → 1: one new 841.2.</li></ul><p class=\"sub\"><b>Train lines to delete or leave:</b></p><ul class=\"sub\" style=\"padding-left:20px\"><li>Os257/1 Křižanov - Velké Meziříčí zast. has no train, and 257 is one line from Žďár nad Sázavou (Os250/2): delete it.</li></ul>"
+  },
+  {
+   "id": "works",
+   "nav": "Works in 2027",
+   "html": "<h2 id=\"works\">Railway works in 2027</h2><p class=\"sub\">257: nothing. S31 (Brno-venkov): buses Tišnov – Bystřice nad Pernštejnem 1 March – 31 August, and Nedvědice – Rožná until 1 November; Bystřice nad Pernštejnem – Nové Město na Moravě – Žďár nad Sázavou stays open.</p>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">16 entries. Most are lines simplified to a plain interval: few rows, at least as many buses 12:00–20:00 as the real line has (the exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost.</p><details class=\"sub\"><summary>The 16 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>MHD Nové Město:</b> The town timetable of January 2027 was not out yet on 22 December. Typed is the one valid until 31 December 2026. Line 5 has had its timetable for road works since 1 September, with one round (17:18); before the works it had two, 12:50 and 17:05. The other way: look at the January timetable when it is out.</p><p class=\"sub\"><b>130:</b> As many buses as really to Bystřice, 11 each way. Left out are the short trips Žďár – Nové Město 13:52 and 14:30, 12 minutes or less from a bus here, and the 13:58 back and the 16:35 Bystřice – Nové Město, 30 minutes from one. The 19:45 from Žďár is 20 minutes from a bus here. The 19:45 really goes by Veselíčko and Slavkovice, the road of 136. The other way: a line of its own for the 16:35, 1 bus more.</p><p class=\"sub\"><b>136:</b> Typed every hour, 8 buses each way for 6 real ones; no real bus leaves Žďár at 18:26 or 19:22 or Zubří at 12:02, 17:06 or 19:06. The real buses from Žďár reach Petrovice, LOU at 13:37, 14:47, 15:47 and 16:47, here at 12:47, 14:47, 16:47 and 18:47. The run from the centre to LOU and back (13:38 and 13:47) is left out: 136 calls at LOU at 13:23 from the centre and at 14:47 towards it. The other way: a line of its own for that run, 1 bus more.</p><p class=\"sub\"><b>117:</b> Typed every hour, 8 buses each way for 6 real ones; no real bus leaves Žďár at 17:37 or 19:37 or Velké Meziříčí at 17:32 or 19:32. The other way: every 80 minutes, 6 each way with the same 2 buses, but up to 40 minutes from the real ones.</p><p class=\"sub\"><b>119:</b> Left out: the real 12:20 and 16:35 from Dolní Bobrová to Moravec, 6 minutes each. 110 takes that road at 13:09 and 17:09, 119 at about 14:38. The other way: a line of its own for them, 1 bus more.</p><p class=\"sub\"><b>138:</b> The real 13:35 from Nové Město is typed at 13:05, the 18:19 from Strážek at 18:13 by Bukov. Dolní and Horní Rozsíčka then have buses to Nové Město at 12:22 and 16:22, really at 16:22 and 18:22. No real bus leaves Strážek at 12:19. The other way: the real minutes, every 480 with four times each way, the same 1 bus; Bukov and Strážek, Mitrov then have no bus to Nové Město.</p><p class=\"sub\"><b>143:</b> Lhotka is typed every 120. The real 14:58 from Žďár and the 15:17 back are 45 minutes from a bus here, the 18:43 from Žďár, which goes by Lhotka, 60. The other way: the real minutes, every 480 with four times each way, the same 1 bus.</p><p class=\"sub\"><b>144:</b> Typed every 90. The real 12:30, 14:30 and 18:30 from Nové Město and the 13:02 and 15:02 from Fryšava are 30 minutes from a bus here; no real bus leaves Fryšava at 18:32 or Nové Město at 19:30. The other way: every 60 at the real minutes (:30 and :02), the same 1 bus, 8 each way for five and four real ones.</p><p class=\"sub\"><b>145:</b> Typed every 120. The real 15:05 from Velké Meziříčí is 60 minutes from a bus here. Left out is the 14:41 from Dolní Bobrová to Nové Město; the 14:05 from Velké Meziříčí passes there at 14:51. Podolí has no bus to Nové Město (really one, 14:47). No real bus leaves Velké Meziříčí at 14:05 or the hospital at 18:42. The other way: the real minutes, every 480 with four times each way, the same 2 buses.</p><p class=\"sub\"><b>156:</b> Typed every 160. The real 12:40 and 14:50 from Žďár and the 13:01 and 15:11 from Kotlasy are 15 minutes from a bus here. No real bus leaves Kotlasy at 18:06. The other way: the real minutes, every 480 with three times each way, the same 1 bus.</p><p class=\"sub\"><b>155:</b> Typed every 120. The real 11:41 and 15:41 from Žďár are 60 minutes from a bus here, the 12:31 from Měřín 40 and the 18:54 from Žďár 13. The 15:41 goes home to Pavlov: four buses go out in the afternoon and three come back. No real bus leaves Žďár at 12:41 or Měřín at 13:51 or 19:51. The other way: the real minutes, every 480 with three times each way and the same 1 bus, without the 15:41; with it 2 buses.</p><p class=\"sub\"><b>157:</b> Typed every 80, 6 buses each way for seven real ones out and six back. The real 13:40, 16:40 and 17:40 from Žďár are 29 to 31 minutes from a bus here, the 13:30, 15:30 and 17:25 from Přibyslav 19 to 26. With 154, 180 and 182 Žďár – Sázava has 18 buses here for 17 real ones. The other way: every 60, Žďár :40 and Přibyslav :30, 2 buses instead of 1.</p><p class=\"sub\"><b>158:</b> Typed every 80. The real 12:43 and 16:43 from Žďár and the 12:21, 14:36 and 16:21 from Přibyslav are 12 or 13 minutes from a bus here, the 18:43 and the 18:21 27. No real bus leaves Žďár near 15:10 or 17:50 or Přibyslav near 13:28 or 17:28; the 13:28 stands for the 13:46 from Velká Losenice. The other way: the real minutes, every 480 with four times each way, the same 2 buses, without the 13:46 from Velká Losenice.</p><p class=\"sub\"><b>180:</b> Typed every 80. The real 13:42, 15:42 and 17:42 from Žďár are 17 to 23 minutes from a bus here, the 13:11 and 17:11 from Jihlava 25, the 15:11 and 19:11 15. The other way: the real minutes, every 480 with six times each way, 3 buses instead of 2.</p><p class=\"sub\"><b>185:</b> Typed every 120. The real 12:27 from Žďár and the 14:40 from Přibyslav are 15 minutes from a bus here. The short trips from Hřiště to Přibyslav, 13:50 and 15:40, are 30 and 40 minutes from one. The other way: the real minutes, every 480 with three times each way on both lines, the same 3 buses.</p><p class=\"sub\"><b>MHD Nové Město 2:</b> Typed every hour. The real 14:00 and 17:00 are 30 minutes from a bus here, the 17:50 20 and the 12:40 10; the evening trip from the centre to MEDIN (18:55) and back (18:58) is about 17. No real round leaves near 16:30 or 19:30. The other way: the real minutes, every 480 with eight times (the 17:50 at 17:53), the same 1 bus.</p><p class=\"sub\">These typed departures of the every-480 lines (12:00–20:00) have no real bus over the whole road of their row within 3 minutes; a shorter real bus, or one on another road, may leave then:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>110 Křižanov</b> from Křižanov, náměstí: no real bus within 3 minutes of 17:31.</li><li><b>139</b> from Bobrová, Dolní Bobrová: no real bus within 3 minutes of 17:30.</li><li><b>118</b> from Bohdalec: no real bus within 3 minutes of 14:21, 15:46, 19:04.</li><li><b>143 Sněžné</b> from Spělkov: no real bus within 3 minutes of 15:15.</li><li><b>158 Pořežín</b> from Velká Losenice, Pořežín: no real bus within 3 minutes of 15:59.</li><li><b>MHD Žďár 6</b> from Žďár nad Sázavou, Tokoz: no real bus within 3 minutes of 16:44.</li><li><b>Coach 843168</b> from Žďár nad Sázavou, autobusové nádraží: no real bus within 3 minutes of 13:50.</li></ul></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Radostín nad Oslavou, škola</b> (117): Two real buses of 117 each way go by the school; here 104 of the Velkomeziříčsko · Bystřicko page serves it every two hours. The other stops in Radostín are on 117.</li><li><b>Jimramov, Trhonice, odbočka</b> (135): A turn-off on the short road of the real 15:05 and 18:03 of 135. Trhonice itself is on 133 of the Velkomeziříčsko · Bystřicko page.</li><li><b>MHD Nové Město 4:</b> One morning trip, 6:23 from the hospital by Petrovice to the centre; its stops are on 136 and 130.</li><li><b>MHD Nové Město 5:</b> One round, 17:18 from the Dopravní terminál by Sporten to Pohledec and back; 135 takes the same road every hour, out at 17:08 and back from Pohledec at 17:45.</li><li><b>Žďár nad Sázavou – Jámy – Radešínská Svratka – Mirošov – Moravec by TRADO-BUS (841119):</b> It runs on Saturdays only, on the road of 119.</li><li><b>Lines of other pages in these towns:</b> 141 Svratka – Polička on Svitavsko; 751 Hlinsko – Herálec and 755 Hlinsko – Svratka – Krouna on Chrudimsko.</li><li><b>257:</b> the last train from Žďár nad Sázavou (22:49) and the first and last ones from Velké Meziříčí zastávka (4:41, 22:41); Budišov u Třebíče 4:45 – Velké Meziříčí.</li><li><b>256 Žďár nad Sázavou – Nové Město na Moravě:</b> on the card of S31 (Brno-venkov). It is the same train: in from Tišnov at L:21, to Nové Město na Moravě at L:38 and back at S:02, out to Tišnov at S:38. With the S31 trains to and from Tišnov there is a train every hour both ways. From 1 March to 31 August 2027 buses run Tišnov – Bystřice nad Pernštejnem (Nedvědice – Rožná until 1 November); Žďár nad Sázavou – Nové Město na Moravě – Bystřice nad Pernštejnem stays open.</li><li><b>On other pages:</b> 250 and R9 (Havlíčkobrodsko); S3 Křižanov – Brno (Brno-venkov).</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "zdarsko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "zdarsko"
+  }
+ ],
+ "register": "zdarsko"
+}

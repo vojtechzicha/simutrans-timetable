@@ -149,18 +149,22 @@ First published 12 Dec 2026; redone 22 Dec 2026 on the rules of that day (plain 
 - Coaches 000174, 680075 and 721852 have cards; 000324 has no record at all and is left out; 000296 (last seen July 2025) too.
 
 ### Vysočina: 7 sheets
+Published 28 Dec 2026, whole kraj in one go: designer, independent review and confirmation per page and for the trains, the kraj-wide checks (`audit/share_check.py`, `registers/PLK/settle_check.py`, `far_check.py`, `registers/VYS/places_check.py`) and two fresh readers over the finished pages.
+356 of the 465 vehicles were seen on their own line on the live map of 22 and 23 Dec (three coaches: vehicle records); none is on two lines, other kraje included (`registers/VYS/roster.py`). The town fleets are chosen by number (`registers/VYS/town_build.py`). The old sheet MHD Pelhřimov left the site, its five built marks moved over.
 
-| Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
-|---|---:|---:|---:|---:|---|---|
-| Jihlava (city) | 21 | 0 | 0 | 0 | – | new |
-| Jihlavsko | 45 | 3 | 5 | 0 | – | new |
-| Havlíčkobrodsko | 57 | 0 | 6 | 5 | 4 | new |
-| Pelhřimovsko | 48 | 5 | 2 | 22 | 5 | partly |
-| Třebíčsko | 49 | 2 | 4 | 0 | – | new |
-| Žďársko | 44 | 2 | 3 | 0 | – | new |
-| Velkomeziříčsko · Bystřicko | 30 | 0 | 0 | 0 | – | new |
+| Sheet | Cards | Simutrans lines | Vehicles | Built | State |
+|---|---:|---:|---|---|---|
+| Jihlava (city) | 16 | 21 | 28 trolleybuses, 11 buses | – | published |
+| Jihlavsko | 43 | 50 | 77 buses | 225 reads its card from Trains: PID | published |
+| Havlíčkobrodsko | 65 | 71 | 80 buses | R9 cards read theirs from Trains: long distance, 212 from Trains: PID | published |
+| Pelhřimovsko | 42 | 55 | 70 buses | 1 – 4, 350410 | published |
+| Třebíčsko | 47 | 63 | 89 buses | – | published |
+| Žďársko | 40 | 52 | 67 buses | – | published |
+| Velkomeziříčsko · Bystřicko | 28 | 40 | 43 buses | – | published |
 
 - **Coach 172101** (101 Praha – Třebíč) goes to Třebíčsko: the plan had it with Brno: buses, but it has no stop in Brno before 1 July 2027 (from then one coach a day each way Praha – Brno).
+- 401, 406, 865 – 867 stay on Benešovsko, 471 is on Jihlavsko (joined with 470 and 472), the shuttle 256 Žďár – Nové Město is part of S31 on Brno-venkov. 225 is a card of Trains: PID shown on Jihlavsko.
+- Lines round Dačice, Slavonice, Jemnice, Pacov and Černovice that belong to the Jihočeský kraj have no card yet: some villages have no bus until that kraj is done (named under Left out).
 
 ### Jihomoravský: 7 sheets
 Published 19 Dec 2026; the four old Brno sheets left the site (catalog `retired`, `supersededBy`), the 11 built tram marks moved over. Reviewed 22 Dec 2026: simplified cards, every line at

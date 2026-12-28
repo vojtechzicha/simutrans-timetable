@@ -1,0 +1,324 @@
+{
+ "slug": "trebicsko",
+ "page_title": "Třebíčsko",
+ "output": "Třebíčsko.html",
+ "title": "Třebíčsko",
+ "eyebrow": "Kraj Vysočina · buses: timetable of Tuesday 12 Jan 2027, vehicles seen on 22 and 23 Dec 2026 · trains: 11–15 Jan 2027",
+ "lede": "The town buses of Třebíč, the regional buses, coaches and trains of Třebíčsko, Moravskobudějovicko and Náměšťsko.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. S:20 is 20 past an even hour, L:20 past an odd one, :20 past every hour. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> a green frame is a real bus recorded on the line. A dashed one is chosen: no bus was recorded there, so it is one of the operator's, the longest on the busiest lines.",
+  "<b>Bus numbers.</b> The live map of the kraj names a bus by its number, its plate or only its type. \"map 173212\" is a bus of the last kind: the map's own number, the plate is not known. \"off the map 5\" is a bus the operator has that did not run on 23 December, a school holiday."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@trebicsko",
+     "l-795001",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-795004",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-795005",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-795010",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-795011",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-795012",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-795013",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-795014",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@trebicsko",
+     "l-105",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-370",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-372",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-373",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-379",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-380",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-381",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-382",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-383"
+    ],
+    [
+     "@trebicsko",
+     "l-384",
+     {
+      "label": "384 + 383"
+     }
+    ],
+    [
+     "@trebicsko",
+     "l-385",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-405",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-407",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-421",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-422",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-423",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-450",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-451",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-452",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-453",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-454",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-455",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-456",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-457",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-471"
+    ],
+    [
+     "@trebicsko",
+     "l-480",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-481",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-482",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-483",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-832",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-935",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-937",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-938",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "coach",
+   "label": "Coaches",
+   "title": "Coaches",
+   "mode": "coach",
+   "cards": [
+    [
+     "@trebicsko",
+     "l-790200",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-172101",
+     {}
+    ],
+    [
+     "@trebicsko",
+     "l-790802",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "@trebicsko_rail",
+     "l240",
+     {}
+    ],
+    [
+     "@trebicsko_rail",
+     "l240z",
+     {}
+    ],
+    [
+     "@trebicsko_rail",
+     "lr54",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> none of the bus lines of this page is in your save of 22 Dec, only an empty old line X 172101 Praha – Třebíč, which can go.</p>"
+  },
+  {
+   "id": "trains-check",
+   "nav": "Trains to check",
+   "html": "<h2 id=\"trains-check\">Trains to check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>R54:</b> in reality it runs to Třebíč only in the afternoon (14:44, 16:44) and to Brno only in the morning (5:08, 6:04). Here it runs both ways every 2 h with 2 trains, so Třebíč – Náměšť nad Oslavou has 12 trains each way from 12:00 to 20:00, in reality 7. Every 4 h needs one train and leaves the 16:44 out.</li><li><b>240 Jihlava – Třebíč every hour:</b> 8 trains each way from 12:00 to 20:00, in reality 6 from Jihlava (two of them only to Okříšky) and 5 back. Only every 2 h would be 4, with one train less.</li></ul>"
+  },
+  {
+   "id": "works",
+   "nav": "Works in 2027",
+   "html": "<h2 id=\"works\">Railway works in 2027</h2><p class=\"sub\">240 and R54: no long closure. The cards show the regular timetable.</p>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">34 entries. Most are lines simplified to a plain interval: few rows, at least as many buses 12:00–20:00 as the real line has (the exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost.</p><details class=\"sub\"><summary>The 34 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>MHD Třebíč 1:</b> Typed every 40. Real trips more than 15 minutes from a departure here: Třebíč (Poliklinika Vltavínská) 12:04, 14:42, 16:05 and Třebíč (Za Rybníkem) 13:18, 15:18. Departures here with no real bus within 15 minutes: Třebíč (Poliklinika Vltavínská) 12:22, 16:22, 18:22, 19:42 and Třebíč (Za Rybníkem) 12:18, 16:18, 18:18. The other way: every 30, as the real buses run from 13:42 to 15:48, the same 2 buses, but 16 trips each way for the 11 real ones.</p><p class=\"sub\"><b>MHD Třebíč 4:</b> Typed every 20. Departures here with no real bus within 15 minutes: Třebíč (Hotel Atom) 19:38 and Třebíč (Poliklinika Vltavínská) 18:31, 19:11, 19:51. The other way: every 15, as the real buses run until about 16:15, 5 buses instead of 4.</p><p class=\"sub\"><b>MHD Třebíč 5:</b> Typed every 40. Departures here with no real bus within 15 minutes: Třebíč (Na Holečku) 18:51 and Třebíč (Za Rybníkem) 19:28. The other way: every 30 on each road, 6 buses instead of 4.</p><p class=\"sub\"><b>MHD Třebíč 10:</b> Typed every 45 (MHD Třebíč 10) and every 90 (MHD Třebíč 10 Na Holečku). Real trips more than 15 minutes from a departure here: Třebíč (U Hřbitova) 15:42, 16:29. Departures here with no real bus within 15 minutes: Třebíč (Poliklinika Vltavínská) 12:45, 19:53. The other way: once an hour on each road, 4 buses instead of 3.</p><p class=\"sub\"><b>MHD Třebíč 11:</b> Typed every 60. Real trips more than 15 minutes from a departure here: Třebíč (Karlovo náměstí) 13:17, 14:17, 16:17. Departures here with no real bus within 15 minutes: Třebíč (Karlovo náměstí) 13:47, 14:47, 17:47, 18:47, 19:47. The other way: every 80, six rounds as in reality, the same bus; then Týn has six buses for eight real ones.</p><p class=\"sub\"><b>MHD Třebíč 12:</b> Typed every 120. Real trips more than 15 minutes from a departure here: Třebíč (Karlovo náměstí) 13:00, 14:00, 15:10 and Třebíč (Ptáčov) 14:46, 17:45. Departures here with no real bus within 15 minutes: Třebíč (Karlovo náměstí) 13:30, 15:30, 19:30 and Třebíč (Ptáčov) 17:14, 19:14. The other way: the real minutes, every 480 with four times each way, 1 bus as here.</p><p class=\"sub\"><b>MHD Třebíč 14:</b> Typed every 60 (MHD Třebíč 14) and every 120 (MHD Třebíč 14 Poušov). Real trips more than 15 minutes from a departure here: Třebíč (Poliklinika Vltavínská) 13:24, 15:24 and Třebíč (Za Rybníkem) 13:00, 15:03. Departures here with no real bus within 15 minutes: Třebíč (Poliklinika Vltavínská) 12:01, 14:36, 16:01, 18:36 and Třebíč (Za Rybníkem) 17:56, 19:33, 19:56. The other way: from Za Rybníkem every 30 beside the line by Poušov, as the real buses run until about 16:00, 3 buses instead of 2.</p><p class=\"sub\"><b>370:</b> Typed every 60. Departures here with no real bus within 15 minutes: 9 of the 32 departures. The other way: Lhotice and Mladoňovice only by every second bus, as in reality: two lines every 120 instead of one every 60, 1 bus more.</p><p class=\"sub\"><b>372:</b> Typed every 120. Real trips more than 15 minutes from a departure here: Hostim 14:00, Hrotovice 15:48 and Moravské Budějovice 14:43. Departures here with no real bus within 15 minutes: Hrotovice 14:38, 16:38, 18:38 and Moravské Budějovice 19:43. The other way: the real minutes, every 480: 372 to Hrotovice (14:43 and 17:43, back 12:38 and 15:48) and 372 Hostim (13:43 and 15:43, back 14:00), 2 buses instead of 1.</p><p class=\"sub\"><b>373:</b> Typed every 120. Real trips more than 15 minutes from a departure here: Jemnice 14:45. Departures here with no real bus within 15 minutes: Dešov 12:12, 16:12, 18:12, Jemnice 14:15 and Moravské Budějovice 12:47, 17:47, 19:47. The other way: the real minutes, every 480 on two lines (Jemnice three times each way, Dešov twice), 3 buses instead of 2.</p><p class=\"sub\"><b>380:</b> Typed every 120. Real trips more than 15 minutes from a departure here: Dukovany 12:28, 14:28 and Moravské Budějovice 13:42. Departures here with no real bus within 15 minutes: Dukovany 13:28, 19:28 and Moravské Budějovice 12:42. The other way: the real minutes, every 480, with up to 4 times each way: at least 2 buses instead of 1.</p><p class=\"sub\"><b>385:</b> Typed every 120. Real trips more than 15 minutes from a departure here: Moravské Budějovice 12:15. Departures here with no real bus within 15 minutes: Moravské Budějovice 12:45, 17:40, 19:40 and Třebíč 16:40, 18:40, 19:45. The other way: the real minutes, every 480, with up to 6 times each way: at least 3 buses instead of 2.</p><p class=\"sub\"><b>405:</b> Typed every 120. Departures here with no real bus within 15 minutes: Cidlina 12:28, 16:28, 18:28, Jemnice 18:55 and Třebíč 17:45, 19:45. The other way: the real minutes, every 480, with up to 6 times each way: about the same 3 buses.</p><p class=\"sub\"><b>480:</b> Typed every 60. Real trips more than 15 minutes from a departure here: Třebíč 14:15. Departures here with no real bus within 15 minutes: Dukovany 13:17, 18:17, 19:17 and Třebíč 19:40. The other way: the real minutes, every 480, with up to 8 times each way: at least 4 buses instead of 3.</p><p class=\"sub\"><b>832:</b> Typed every 240. Real trips more than 15 minutes from a departure here: Moravské Budějovice 13:27, 14:47 and Pavlice 13:58. Departures here with no real bus within 15 minutes: Moravské Budějovice 13:47, 19:47 and Pavlice 12:46, 19:08. The other way: the real minutes, every 480 on two lines: 13:27 and 14:47, back 13:58 and 15:18 by Blanné; 15:47 and 17:47, back 16:46 by Blížkovice; 2 buses instead of 1.</p><p class=\"sub\"><b>937:</b> Typed every 120. Departures here with no real bus within 15 minutes: Budeč [JH] 19:35, Budkov 17:10, 19:10 and Moravské Budějovice 17:47, 19:47. The other way: the real minutes, every 480, with up to 6 times each way: about the same 2 buses.</p><p class=\"sub\"><b>938:</b> Typed every 120 (938) and every 480 (938 Budeč). Real trips more than 15 minutes from a departure here: Jemnice 13:19, 16:19 and Moravské Budějovice 17:47. Departures here with no real bus within 15 minutes: Jemnice 13:49, 15:49, 17:49, 19:49 and Moravské Budějovice 16:47, 18:47. The other way: the real minutes, every 480, with up to 4 times each way: at least 3 buses instead of 2.</p><p class=\"sub\"><b>105:</b> Typed every 120. Real trips more than 15 minutes from a departure here: Velká Bíteš (Holubí Zhoř) 13:05 and Velká Bíteš (škola) 12:50. Departures here with no real bus within 15 minutes: Budišov 12:03, 18:03 and Třebíč 17:35, 19:35. The other way: every bus of the main line from and to Jitona, as two real trips run: two lines, 3 buses instead of 2.</p><p class=\"sub\"><b>381:</b> Typed every 120. Real trips more than 15 minutes from a departure here: Jaroměřice nad Rokytnou 14:44 and Třebíč 13:40, 14:15. Departures here with no real bus within 15 minutes: Příštpo 17:30, 19:30 and Třebíč 18:33. The other way: the real minutes, every 480, with up to 5 times each way: at least 3 buses instead of 1.</p><p class=\"sub\"><b>384:</b> Typed every 60. Real trips more than 15 minutes from a departure here: Kojetice 14:20. Departures here with no real bus within 15 minutes: Jaroměřice nad Rokytnou 17:17, 19:17 and Třebíč 19:43. The other way: every 80 without the round of 383, 2 buses, and 383 on a line of its own, 1 bus: 3 buses as here, but up to 37 minutes from the real trips.</p><p class=\"sub\"><b>407:</b> Typed every 120 (407) and every 480 (407 Jitona). Real trips more than 15 minutes from a departure here: Opatov 12:28 and Třebíč 13:35. The other way: the real minutes, every 480, with up to 7 times each way: at least 3 buses instead of 2.</p><p class=\"sub\"><b>423:</b> Typed every 120 (423) and every 480 (423 Hroznatín). Real trips more than 15 minutes from a departure here: Horní Heřmanice 12:35 and Třebíč 13:40. Departures here with no real bus within 15 minutes: Rudíkov 19:00. The other way: every 90, the same 3 buses with 423 Hroznatín; then the 13:40 is on its minute, but six trips run each way for four real ones out and two back.</p><p class=\"sub\"><b>450:</b> Typed every 60. Departures here with no real bus within 15 minutes: Koněšín 18:00 and Velká Bíteš 17:09, 19:09. The other way: every 80, six trips each way, the same 2 buses, but up to 40 minutes from the real trips.</p><p class=\"sub\"><b>452:</b> Typed every 60. Real trips more than 15 minutes from a departure here: Náměšť nad Oslavou 13:55. Departures here with no real bus within 15 minutes: Náměšť nad Oslavou 13:34, 17:34, 19:34 and Třebíč 17:35, 19:35. The other way: every 90, five trips each way as in reality, the same 2 buses; then the 14:35 and the 16:35 from Třebíč are 30 minutes from a trip.</p><p class=\"sub\"><b>454:</b> Typed every 60. Departures here with no real bus within 15 minutes: Hartvíkovice 12:15, 16:15, 18:15, 19:15 and Náměšť nad Oslavou 16:40, 18:40, 19:40. The other way: every 90, five or six trips each way, the same bus, but up to 32 minutes from the real trips.</p><p class=\"sub\"><b>455:</b> Typed every 90 (455) and every 480 (455 Nová Ves, 455 EDU). Real trips more than 15 minutes from a departure here: Mohelno 14:27 and Třebíč 13:35, 16:35. Departures here with no real bus within 15 minutes: Mohelno 12:03, 18:03, 19:33 and Třebíč 14:05, 17:05. The other way: once an hour on the real minutes of most trips (:35 from Třebíč), the same 4 buses; then three buses leave Třebíč for Hartvíkovice between 14:25 and 14:38, and ten run in the afternoon for seven real ones.</p><p class=\"sub\"><b>456:</b> Typed every 90. Departures here with no real bus within 15 minutes: Třebíč 16:07, 19:07 and Vladislav 12:00, 16:30, 18:00, 19:30. The other way: the real minutes only, every 480 with three times each way, the same bus.</p><p class=\"sub\"><b>457:</b> Typed every 90 (457) and every 480 (457 Rapotice). Real trips more than 15 minutes from a departure here: Náměšť nad Oslavou 13:37, 16:30. Departures here with no real bus within 15 minutes: Dukovany 12:13, 13:43, 18:13, 19:43 and Náměšť nad Oslavou 16:00, 19:00. The other way: the real minutes, every 480, at least 3 buses instead of 2.</p><p class=\"sub\"><b>481:</b> Typed every 120. Departures here with no real bus within 15 minutes: Hrotovice 19:37, Slavičky 12:10 and Třebíč 17:35, 19:35. The other way: the real minutes, every 480, with up to 6 times each way: at least 3 buses instead of 2.</p><p class=\"sub\"><b>482:</b> Typed every 90 (482) and every 480 (482 Biskupice). Real trips more than 15 minutes from a departure here: Radkovice u Hrotovic 17:05, Tavíkovice 16:32, 19:32 and Třebíč 14:15, 16:15. Departures here with no real bus within 15 minutes: Tavíkovice 17:01, 18:31 and Třebíč 13:45, 16:45, 19:45. The other way: the real minutes, every 480, with up to 7 times each way: at least 4 buses instead of 3.</p><p class=\"sub\"><b>935:</b> Typed every 120. Departures here with no real bus within 15 minutes: Dačice 19:45, Meziříčko 13:05, 17:05, 19:05 and Třebíč 12:00, 18:00. The other way: the real minutes, every 480, with up to 6 times each way: about the same 3 buses.</p><p class=\"sub\"><b>451:</b> Typed every 90 (451) and every 480 (451 Čikov). Real trips more than 15 minutes from a departure here: Náměšť nad Oslavou 14:37. Departures here with no real bus within 15 minutes: 9 of the 15 departures. The other way: the real minutes, every 480, with up to 5 times each way: at least 3 buses instead of 2.</p><p class=\"sub\"><b>Coaches:</b> 790200, 790200 Jihlava and 172101 are typed on their real minutes. Each makes one round a day with one coach in reality; here the next round starts before the coach is back, so each line has 2. The other way: 1 coach on each line, if they leave Třebíč at 5:04 (790200) and 6:18 (172101) and Jihlava at 4:48, 24 to 42 minutes before the real ones.</p><p class=\"sub\"><b>Road works:</b> From March 2027 the road Třebíč – Vladislav is closed; 450, 452, 453, 455 and 456 will run differently. The cards show January. The road Třebíč – Třebenice is to be widened from spring 2027; that can touch 480, 481 and 483. The other way: a new look in March, when the timetables for the closure are out.</p><p class=\"sub\">These typed departures of the every-480 lines (12:00–20:00) have no real bus over the whole road of their row within 3 minutes; a shorter real bus, or one on another road, may leave then:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>382 Čáslavice</b> from Čáslavice: no real bus within 3 minutes of 14:12.</li><li><b>382 Čáslavice</b> from Jaroměřice nad Rokytnou, autobusové nádraží: no real bus within 3 minutes of 13:45, 14:47.</li><li><b>938 Budeč</b> from Jemnice, autobusové nádraží: no real bus within 3 minutes of 14:49.</li><li><b>423 Hroznatín</b> from Třebíč, autobusové nádraží: no real bus within 3 minutes of 12:32.</li><li><b>482 Biskupice</b> from Biskupice-Pulkov, Biskupice: no real bus within 3 minutes of 15:48.</li><li><b>483</b> from Hrotovice, autobusové nádraží: no real bus within 3 minutes of 15:48.</li><li><b>451 Čikov</b> from Čikov: no real bus within 3 minutes of 16:12, 19:33.</li><li><b>457 Rapotice</b> from Náměšť nad Oslavou, autobusové nádraží: no real bus within 3 minutes of 15:30.</li><li><b>790200</b> from Třebíč, Hotel Atom: no real bus within 3 minutes of 13:28.</li><li><b>790200 Jihlava</b> from Jihlava, autobusové nádraží: no real bus within 3 minutes of 13:25.</li><li><b>172101</b> from Třebíč, u autobusového nádraží: no real bus within 3 minutes of 15:00.</li><li><b>790802</b> from Praha, ÚAN Florenc: no real bus within 3 minutes of 19:45.</li></ul></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Velká Bíteš, Hybešova</b> (450): On one trip of 450 (from Velká Bíteš, náměstí at 13:22).</li><li><b>Velká Bíteš, Košíkov, rozcestí</b> (450): On one trip of 450 (from Velká Bíteš, náměstí at 13:22); Košíkov also has 111, on the Velkomeziříčsko page.</li><li><b>Náměšť nad Oslavou, sídliště</b> (452): On one trip of 452 (from Zahrádka at 14:21); the bus station and škola na sídlišti are on 452.</li><li><b>Bačice, Udeřice, rozcestí 1.0</b> (482): On one trip of 482 in the afternoon (from Tavíkovice at 14:07); the stop in Udeřice is on 372 and 482.</li><li><b>MHD Třebíč 21:</b> Six school trips in the morning (6:53 to 7:34) between Za Rybníkem and ZŠ Na Kopcích, nothing later. All its stops but ZŠ Bartuškova are on the other town lines.</li><li><b>MHD Třebíč 31:</b> One round a day, 10:16 from Karlovo náměstí by Račerovice and Budíkovice. Račerovice has 471, Budíkovice 423.</li><li><b>MHD Třebíč 91:</b> Two trips at night (0:04 from the railway station, 3:38 to it). All its stops are on the other town lines.</li><li><b>Lines of other pages in these towns:</b> 420, 350, 337, 400, 410, 932, 933, 470 + 471 and 472 + 471 on Jihlavsko; 460, 102 and 107 on Velkomeziříčsko · Bystřicko; 441, 442, 812, 813, 814, 815 and the coach 102 on Znojemsko; 401, 420, 423, 430 and the coach 330 on Brno-venkov; the coach 332001 on Olomoucko and the coach 000435 on Zlínsko.</li><li><b>340912, 340915 – 340919 and 346912, round Jemnice and Želetava:</b> Lines of the Jihočeský kraj from Dačice and Slavonice, which has no page yet. Pálovice, Menhartice, Lovčovice, Bačkovice, Radotice and Panenská (part of Jemnice) have a bus only on them.</li><li><b>Coaches České Budějovice – Brno through Třebíč (320920, 320926, 320928, 322006):</b> They belong to the Jihočeský kraj, which has no page yet.</li><li><b>Coach Kaplice – České Budějovice – Telč – Třebíč – Brno (332004):</b> One trip each way every workday, from Třebíč at 9:35 to Brno and at 13:35 from Brno. It has no page yet either.</li><li><b>Coaches that run only on Fridays and at weekends:</b> 790902 Třebíč – Praha on Sundays, 840703 Velké Meziříčí – Třebíč – Praha on Fridays and Sundays, 830800 Znojmo – Moravské Budějovice – Praha on Fridays, Saturdays and Sundays, 760701 Telč – Jemnice – Moravské Budějovice – Brno on Fridays and Sundays.</li><li><b>Znojmo – Třebíč – Velké Meziříčí – Praha – Most (721392):</b> A weekend coach with a timetable of May 2017; no coach is recorded on it.</li><li><b>790803 Praha – Pec pod Sněžkou – Malá Úpa:</b> It starts at Třebíč only from 24 to 31 December 2027.</li><li><b>240:</b> the early and late short trains Náměšť nad Oslavou – Zastávka u Brna and – Třebíč, Okříšky – Třebíč, Okříšky 6:33 – Jihlava, Zastávka u Brna 4:44 – Okříšky; the part Okříšky 18:02 – Třebíč of the train that goes on to Náměšť nad Oslavou at 18:36 (240 Zastávka has that departure).</li><li><b>S81 (Znojemsko):</b> Moravské Budějovice 8:22 – Okříšky and Okříšky 19:12 – Moravské Budějovice.</li><li><b>On other pages:</b> R11 (Jihlavsko), 257 Studenec (Žďársko), S81 Okříšky – Znojmo (Znojemsko), S4 Brno – Zastávka u Brna (Brno-venkov). The Sp Jihlava – Znojmo, once a day, is under Trains to check on Jihlavsko.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "trebicsko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "trebicsko"
+  }
+ ],
+ "register": "trebicsko"
+}

@@ -1,0 +1,294 @@
+{
+ "slug": "jihlavsko",
+ "page_title": "Jihlavsko",
+ "output": "Jihlavsko.html",
+ "title": "Jihlavsko",
+ "eyebrow": "Kraj Vysočina · buses: timetable of Tuesday 12 Jan 2027, vehicles seen on 22 and 23 Dec 2026 · trains: 11–15 Jan 2027",
+ "lede": "The regional buses and trains of Jihlavsko, Třešťsko and Telčsko.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. S:20 is 20 past an even hour, L:20 past an odd one, :20 past every hour. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> a green frame is a real bus recorded on the line. A dashed one is chosen: no bus was recorded there, so it is one of the operator's, the longest on the busiest lines.",
+  "<b>Bus numbers.</b> The live map of the kraj names a bus by its number, its plate or only its type. \"map 173212\" is a bus of the last kind: the map's own number, the plate is not known. \"off the map 5\" is a bus the operator has that did not run on 23 December, a school holiday."
+ ],
+ "groups": [
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@jihlavsko",
+     "l-100",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-181",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-182",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-183",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-184",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-186",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-195",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-201",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-202",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-260",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-261",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-262",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-263",
+     {
+      "label": "259 + 263"
+     }
+    ],
+    [
+     "@jihlavsko",
+     "l-311",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-330",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-331",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-332",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-333",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-336",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-337",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-338",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-342",
+     {
+      "label": "342 + 343"
+     }
+    ],
+    [
+     "@jihlavsko",
+     "l-343"
+    ],
+    [
+     "@jihlavsko",
+     "l-350",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-400",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-402",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-403",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-409",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-410",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-412",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-413",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-420",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-470",
+     {
+      "label": "470 + 471"
+     }
+    ],
+    [
+     "@jihlavsko",
+     "l-472",
+     {
+      "label": "472 + 471"
+     }
+    ],
+    [
+     "@jihlavsko",
+     "l-911",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-931",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-932",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-933",
+     {}
+    ],
+    [
+     "@jihlavsko",
+     "l-934",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "trains-pid",
+     "l225"
+    ],
+    [
+     "@jihlavsko_rail",
+     "l227sp",
+     {}
+    ],
+    [
+     "@jihlavsko_rail",
+     "l227",
+     {}
+    ],
+    [
+     "@jihlavsko_rail",
+     "lr11",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> none of the bus lines of this page is in your save of 22 Dec.</p><p class=\"sub\"><b>Trains with something to type</b> (entry numbers are those of your save of 22 Dec, before any change):</p><ul class=\"sub\" style=\"padding-left:20px\"><li id=\"chg-t-l227sp\"><b>227 Sp (built part):</b> Not in your save: the track and the three stations are there. Your empty line Sp227/2 Havlíčkův Brod - Dačice město can carry it. To type, in order: Havlíčkův Brod (track 6, Terminal, every 120, offset 3, Leave up to 30) – Jihlava (track 4) – Jihlava město (track 1, Terminal, every 120, offset 91, Leave up to 30) – Jihlava (track 4); and again. Trains: one new 847.</li></ul><ul class=\"sub\" style=\"padding-left:20px\"><li><b>225 Jihlava:</b> runs in your save as on its card.</li></ul><p class=\"sub\"><b>Train lines to delete or leave:</b></p><ul class=\"sub\" style=\"padding-left:20px\"><li>Sp227/1 Havlíčkův Brod - Slavonice is empty; only three early and late trains run through, and they are not modelled: delete it.</li></ul>"
+  },
+  {
+   "id": "trains-check",
+   "nav": "Trains to check",
+   "html": "<h2 id=\"trains-check\">Trains to check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>227 Sp and Sp Znojmo, a train that parts at Jihlava:</b> once a day the Sp is two units from Havlíčkův Brod to Jihlava; one goes on to Dačice město, the other to Znojmo, and they join again on the way back. Not on a card. It would be a line of its own every 8 h with one more train (Havlíčkův Brod 17:03, Jihlava 17:34, Znojmo 19:06; Znojmo 20:52, Jihlava 22:24, Havlíčkův Brod 22:57), and 227 Sp would wait for it at Havlíčkův Brod and Jihlava also in the hours when it does not come. The Dačice part has to stand in front, because the train to Znojmo can leave only when R11 from Brno has come in (17:33). It needs the track Jihlava – Znojmo and a test in the game first.</li><li><b>R11 on to Plzeň:</b> in reality the same train runs on as R31 (České Budějovice S:04 – Plzeň L:55, back Plzeň S:04 – České Budějovice L:54). As one line Brno – Plzeň it needs 7 trains instead of 5.</li></ul>"
+  },
+  {
+   "id": "works",
+   "nav": "Works in 2027",
+   "html": "<h2 id=\"works\">Railway works in 2027</h2><p class=\"sub\">R11 and 224: buses Kostelec u Jihlavy – Horní Cerekev 21 April – 16 November; R11 also Počátky-Žirovnice – Horní Cerekev 30 June – 8 August and Veselí nad Lužnicí – Počátky-Žirovnice 30 June – 16 November. 227: nothing in 2027. The cards show the regular timetable.</p>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">17 entries. Most are lines simplified to a plain interval: few rows, at least as many buses 12:00–20:00 as the real line has (the exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost.</p><details class=\"sub\"><summary>The 17 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>100:</b> Typed every 60 (100, 100 rychlík) and every 120 (100 Měřín). Real trips more than 14 minutes from a departure: Brno 13:55, 15:55, 17:55, Měřín 15:43 and Velké Meziříčí 12:57, 14:00. Departures with no real bus within 14 minutes: Brno 18:55, 19:03. The other way: the extra buses to and from Měřín every hour, 100 Měřín with 4 buses instead of 2: then 16 buses run each way between Velká Bíteš and Brno, 14 and 11 in reality.</p><p class=\"sub\"><b>181:</b> Typed every 60. Real trips more than 14 minutes from a departure: Jihlava 14:11. Departures with no real bus within 14 minutes: Jihlava 19:41 and Přibyslav 17:16, 19:16. The other way: a line 181 Polná with the 14:11 and the 14:31 from Jihlava, 2 buses more.</p><p class=\"sub\"><b>186:</b> Typed every 120. Real trips more than 14 minutes from a departure: Polná (autobusová stanice) 13:22. Departures with no real bus within 14 minutes: Kyjov 17:00, 19:00 and Polná 18:22. The other way: a line 186 Janovice with the 13:22 and the 13:37 back, 1 bus more.</p><p class=\"sub\"><b>202:</b> Typed every 60. Real trips more than 14 minutes from a departure: Nadějov 14:20. Departures with no real bus within 14 minutes: Arnolec 14:32, 16:32, 18:32, 19:32 and Jihlava 17:40, 19:40. The other way: a line 202 Nadějov with the 13:40 and the 14:20 back by the short road, 1 bus more.</p><p class=\"sub\"><b>261:</b> Typed every 80. The card has the timetable of the bridge closure at Hlávkov, valid until 30 April 2027. Real trips more than 14 minutes from a departure: Dudín 14:10, 15:10, 16:10 and Jihlava 14:10, 15:10, 16:10, 17:40. Departures with no real bus within 14 minutes: Dudín 14:30, 15:50, 18:30, 19:50 and Jihlava 14:30, 15:50, 17:10, 18:30. The other way: every hour on the real minutes with the same 2 buses, 8 buses each way for 6 and 5. After 30 April 2027 the regular timetable has a bus at Šimanov, rozcestí Trojan and needs 5 minutes less between Hlávkov and Šimanov.</p><p class=\"sub\"><b>331:</b> Typed every 120. Real trips more than 14 minutes from a departure: Jihlava 14:40 and Rohozná 13:05. Departures with no real bus within 14 minutes: Batelov 18:06, 19:05 and Jihlava 17:05, 19:05. The other way: a line 331 Spělov with the 14:40 from Jihlava to Lovětín and the 15:55 back, 1 bus more.</p><p class=\"sub\"><b>333:</b> Typed every 180. Real trips more than 14 minutes from a departure: Telč 13:45, 15:51 and Třešť 13:35, 14:35, 16:35. Departures with no real bus within 14 minutes: Telč 13:20, 16:20, 19:20 and Třešť 12:35, 14:05, 17:05. The other way: two lines every two hours on the real minutes, one for each road, 2 buses instead of 1 and 8 buses each way for 5 and 4.</p><p class=\"sub\"><b>336:</b> Typed every 90. Real trips more than 14 minutes from a departure: Dlouhá Brtnice 17:00. Departures with no real bus within 14 minutes: Dlouhá Brtnice 16:32, 18:02, 19:32 and Třešť 19:05. The other way: the real minutes, every 480 with four departures a row, the same 1 bus.</p><p class=\"sub\"><b>337:</b> Typed every 120 (337) and every 480 (410 + 337). Real trips more than 14 minutes from a departure: Třešť 15:05. Departures with no real bus within 14 minutes: Radonín 19:05 and Třešť 18:05. The other way: the 15:05 from Třešť to Radonín on a line of its own, every 480, 1 bus more.</p><p class=\"sub\"><b>338:</b> Typed every 90. Real trips more than 14 minutes from a departure: Růžená 14:45, 15:45 and Třešť 14:35, 15:35, 18:35. Departures with no real bus within 14 minutes: Růžená 12:15, 15:15, 18:15, 19:45 and Třešť 12:05, 15:05, 18:05, 19:35. The other way: every hour on the real minutes with the same bus, 8 buses each way for 5 and 4.</p><p class=\"sub\"><b>402:</b> Typed every 80. Real trips more than 14 minutes from a departure: Jihlava 14:30, 15:30, 16:30, Stonařov 13:01 and Telč 14:40, 15:40, 18:33. Departures with no real bus within 14 minutes: Jihlava 12:10, 14:50, 16:10, 17:30 and Telč 15:00, 17:40, 19:00. The other way: every hour on the real minutes from Jihlava with the same 2 buses, 8 buses each way for 4 and 3 between Jihlava and Stonařov.</p><p class=\"sub\"><b>410:</b> Typed every 80 (410) and every 480 (410 + 337). Real trips more than 14 minutes from a departure: Jihlava 13:55, 14:55, 16:55, 18:55 and Želetava 13:00, 15:05, 17:55. Departures with no real bus within 14 minutes: 9 of the 14 departures, among them Jihlava 13:15, 14:35, 17:15, 18:35, 19:55 and Želetava 13:25, 14:45, 17:25. The other way: every hour on the real minutes, 3 buses instead of 2, 8 buses each way for 5.</p><p class=\"sub\"><b>412:</b> Typed every 180. Real trips more than 14 minutes from a departure: Brtnice 15:08, 16:08 and Jihlava 14:25, 15:25. Departures with no real bus within 14 minutes: Brtnice 12:30, 15:30, 17:04 and Jihlava 14:55, 19:25. The other way: two lines every two hours, 2 buses instead of 1, 8 buses each way for 5 and 4.</p><p class=\"sub\"><b>413:</b> Typed every 90. Real trips more than 14 minutes from a departure: Brtnice (Dolní Smrčné) 13:08, Brtnice (Komárovice) 12:24, Brtnice (Uhřínovice, obec) 14:31 and Brtnice (náměstí) 18:53. Departures with no real bus within 14 minutes: Brtnice (Dolní Smrčné) 12:39, 18:39 and Brtnice (Uhřínovice, obec) 12:01, 18:01, 19:31. The other way: the real minutes, every 480 with up to five departures a row, 2 buses instead of 1.</p><p class=\"sub\"><b>470:</b> Typed every 120 (470, 470 + 471) and every 240 (470 JIPOCAR). Real trips more than 14 minutes from a departure: Jihlava 16:43 and Kamenice (škola) 12:20. Departures with no real bus within 14 minutes: Jihlava 17:13, 18:13, 19:13, 19:43, Kamenice 18:40 and Měřín 19:54. The other way: a line 470 Měřín with the 16:43 and the 17:43 from Jihlava and the 17:54 and the 18:54 back, 2 buses more.</p><p class=\"sub\"><b>472:</b> Typed every 120. Real trips more than 14 minutes from a departure: Jihlava 13:35 and Měřín 14:10. Departures with no real bus within 14 minutes: Jihlava 16:55, 18:55 and Kamenice 17:30, 19:30. The other way: the real trips only, every 480, with a line 471 of its own beside them, 1 bus more in all.</p><p class=\"sub\"><b>420:</b> Typed every 60. Real trips more than 14 minutes from a departure: Jihlava 14:08 and Jihlava (autobusové nádraží) 13:25. Departures with no real bus within 14 minutes: Třebíč 19:35. The other way: a line 420 Znojemská with the 14:08 and the 14:38 from Jihlava, 2 buses more.</p><p class=\"sub\">These typed departures of the every-480 lines (12:00–20:00) have no real bus over the whole road of their row within 3 minutes; a shorter real bus, or one on another road, may leave then:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>259 + 263</b> from Humpolec, Kuchařov: no real bus within 3 minutes of 19:29.</li><li><b>259 + 263</b> from Mysletín: no real bus within 3 minutes of 16:02.</li><li><b>195</b> from Štoky, Petrovice: no real bus within 3 minutes of 19:01.</li><li><b>183</b> from Polná, autobusová stanice: no real bus within 3 minutes of 16:46.</li><li><b>184</b> from Jihlava, autobusové nádraží: no real bus within 3 minutes of 13:33, 14:35, 16:10.</li><li><b>403</b> from Jihlava, autobusové nádraží: no real bus within 3 minutes of 18:50.</li><li><b>403</b> from Nová Říše, náměstí: no real bus within 3 minutes of 16:52, 18:22.</li><li><b>409</b> from Vílanec, Loučky: no real bus within 3 minutes of 16:32.</li><li><b>931</b> from Studená, ulice 1. máje, autobusová stanice: no real bus within 3 minutes of 19:07.</li><li><b>932</b> from Krasonice: no real bus within 3 minutes of 17:25.</li><li><b>933</b> from Jemnice, autobusové nádraží: no real bus within 3 minutes of 12:28.</li></ul></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Polná, rozcestí Filipovské Chaloupky</b> (181): Only the 14:11 and the 14:31 of 181 stop there; 180 (Žďársko page) does all day.</li><li><b>Jihlava, Heroltice, Švábka</b> (184): On 184's trips at 13:02 and 13:20; line 4 of the Jihlava town network stops there.</li><li><b>Jihlava, Heroltice</b> (184): On 184's trips at 13:02 and 13:20; line 4 of the Jihlava town network ends there.</li><li><b>Nadějov, u křížku</b> (202): On the 13:32 of 202 from Arnolec, which goes round by Zhoř; Nadějov has its other stop on every bus.</li><li><b>Jihlava, Motorpal hala</b> (331, 420): A factory stop where single trips of 331 and 420 start or end; trolleybuses and line 8 of the Jihlava town network stop there.</li><li><b>Třešť, učiliště</b> (336): On the 13:00 of 336 and in the morning on 330; the other stops of Třešť have a bus all day.</li><li><b>Třebíč, Sýpky; Třebíč, Na Holečku; Třebíč, Marie Majerové; Třebíč, Hotel Atom; Třebíč, Znojemská</b> (420): On 420's trips to and from Třebíč, Znojemská (12:05, 14:08 and 14:38); Třebíč town lines stop there.</li><li><b>259 Humpolec – Pelhřimov:</b> On the Pelhřimovsko page. Only its trips that run on as 263 at Mysletín are here, as 259 + 263.</li><li><b>908 Jindřichův Hradec – Panské Dubenky – Studená (340908) and 909 Jindřichův Hradec – Studená – Telč (340909, 344909):</b> Lines of the Jihočeský kraj, which has no page yet. Most buses from Telč to Krahulčí and Studená are 909.</li><li><b>Coaches through Telč to České Budějovice and Brno (320920, 320926, 320928, 322006, 332004):</b> They belong to the Jihočeský kraj, which has no page yet.</li><li><b>Coaches on other pages:</b> 172100 and 721309 Brno – Jihlava – Praha on Brno: buses, 102 Znojmo – Praha on Znojemsko, 330 Třebíč – Praha on Brno-venkov, 790200, 790802 and 172101 on Třebíčsko, 332001 Olomouc – České Budějovice on Olomoucko, 000435 Zlín – Český Krumlov on Zlínsko, 000414 Praha – Kyjev on Karvinsko · Orlovsko · Havířovsko.</li><li><b>Coaches that run only on Fridays and at weekends:</b> 760701 Telč – Brno and 380900 Strakonice – Jihlava – Brno on Fridays and Sundays, 840703 Velké Meziříčí – Jihlava – Praha on Fridays and Sundays, 830800 Znojmo – Jihlava – Praha from Friday to Sunday, 790801 Jemnice – Telč – Praha on Saturdays and Sundays, 790902 Třebíč – Jihlava – Praha on Sundays.</li><li><b>227 and 227 Sp:</b> Slavonice 4:32 – Havlíčkův Brod; Telč 4:28 and 6:34 – Jihlava město, Jihlava město 5:29 – Dačice město, Sedlejov 5:14 – Dačice město, Dačice město 6:01 and 22:14 – Telč, Dobronín 22:26 – Telč; the short trains Dačice – Slavonice (Slavonice 5:10, 7:10 and 13:10; Dačice 6:20, 14:20 and 22:21).</li><li><b>Sp Jihlava 17:34 – Znojmo and Znojmo 4:52 – Jihlava:</b> once a day each way, coupled with 227 Sp between Havlíčkův Brod and Jihlava (see Trains to check).</li><li><b>R11:</b> Brno hl. n. 19:44 – Jihlava and Jihlava 5:39 – České Budějovice.</li><li><b>Early and late trains</b> Horní Cerekev 4:35 – Dobronín, Dobronín 6:22 – Pelhřimov, Jihlava 20:40 – Horní Cerekev and Kostelec u Jihlavy 22:59 – Horní Cerekev.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "jihlavsko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "jihlavsko"
+  }
+ ],
+ "register": "jihlavsko"
+}

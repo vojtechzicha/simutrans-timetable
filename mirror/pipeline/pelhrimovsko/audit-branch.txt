@@ -1,0 +1,49 @@
+======== pelhrimovsko 23 legs read at a midpoint
+[ok] 259: autobusové nádraží -> autobusové nádraží (core_to Mysletín)
+      afternoon trips {'term': 2, 'path': 2}; window slots []
+[ok] 270 Lesná: autobusové nádraží -> železniční stanice (core_to Humpolec, autobusové nádraží)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('15:50', 'empty', '')]
+[ok] 270 Lesná: železniční stanice -> autobusové nádraží (core_to Humpolec, autobusové nádraží)
+      afternoon trips {'term': 3}; window slots []
+[ok] 304: strojírny -> náměstí (knot Pacov, autobusové nádraží)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:08', 'path', 'Pacov, autobusové nádraží')]
+[ok] 304: náměstí -> strojírny (core_to Pacov, autobusové nádraží)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('17:25', 'empty', '')]
+[ok] 281 + 287: autobusové nádraží -> Mnich (core_to Kamenice nad Lipou, autobusové nádraž)
+      afternoon trips {'path': 2}; window slots [('15:01', 'empty', '')]
+[ok] 281 + 287: Mnich -> autobusové nádraží (core_to Kamenice nad Lipou, autobusové nádraž)
+      afternoon trips {'path': 3}; window slots [('16:01', 'empty', '')]
+[ok] 287: Mnich -> železniční stanice (core_to Kamenice nad Lipou, autobusové nádraž)
+      afternoon trips {'path': 3}; window slots [('15:05', 'path', 'Kamenice nad Lipou, autobusové nádraží')]
+[ok] 286: železniční stanice -> náměstí (knot Kamenice nad Lipou, autobusové nádraží)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:17', 'term', 'Kamenice nad Lipou, železniční stanice'), ('16:17', 'path', 'Kamenice nad Lipou, autobusové nádraží'), ('19:42', 'empty', '')]
+[ok] 286: náměstí -> železniční stanice (core_to Kamenice nad Lipou, autobusové nádraž)
+      afternoon trips {'path': 1}; window slots [('12:20', 'empty', ''), ('15:12', 'path', 'Kamenice nad Lipou, autobusové nádraží'), ('17:00', 'empty', '')]
+[ok] 292: železniční stanice -> železniční stanice (core_to Kamenice nad Lipou, autobusové nádraž)
+      afternoon trips {'path': 2}; window slots [('16:38', 'path', 'Kamenice nad Lipou, autobusové nádraží')]
+[ok] 310: náměstí -> železniční stanice (core_to Kamenice nad Lipou, autobusové nádraž)
+      afternoon trips {'path': 4}; window slots [('16:25', 'empty', ''), ('17:25', 'path', 'Kamenice nad Lipou, autobusové nádraží')]
+[ok] 310: železniční stanice -> náměstí (knot Kamenice nad Lipou, autobusové nádraží)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('15:37', 'empty', ''), ('16:37', 'empty', '')]
+[BRANCH] 925 + 929: autobusové nádraží -> Pravdova (core_to Počátky, autobusové nádraží)
+      afternoon trips {'branch': 3, 'path': 3}; window slots [('16:35', 'path', 'Počátky, autobusové nádraží')]
+      ends off the path: {'branch: Popelín': 2, 'branch: Stojčín, železniční stanice': 1}
+[ok] 925 + 929: Pravdova -> autobusové nádraží (core_to Počátky, autobusové nádraží)
+      afternoon trips {'path': 2}; window slots [('16:13', 'path', 'Počátky, autobusové nádraží')]
+[ok] 925: autobusové nádraží -> Popelín (core_to Stojčín, železniční stanice)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:35', 'term', 'Popelín')]
+[ok] 926: autobusové nádraží -> Masokombinát (core_to Studená, ulice 1. máje, autobusová st)
+      afternoon trips {'path': 2}; window slots [('16:23', 'path', 'Studená, ulice 1. máje, autobusová stanice')]
+[ok] 926: Masokombinát -> autobusové nádraží (knot Studená, ulice 1. máje, autobusová stani)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('17:03', 'path', 'Studená, ulice 1. máje, autobusová stanice')]
+[ok] 927: autobusové nádraží -> Masokombinát (core_to Studená, ulice 1. máje, autobusová st)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('17:23', 'path', 'Studená, ulice 1. máje, autobusová stanice')]
+[ok] 927: Masokombinát -> autobusové nádraží (knot Studená, ulice 1. máje, autobusová stani)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:08', 'path', 'Studená, ulice 1. máje, autobusová stanice')]
+[beyond] 928 Kamenný Malíkov: TEBO a.s. -> TEBO a.s. (core_to Kamenný Malíkov)
+      afternoon trips {'beyond': 2}; window slots [('12:53', 'path', 'Kamenný Malíkov')]
+      ends off the path: {'beyond: Žirovnice, náměstí': 2}
+[ok] 321 Jankov: Nový Rychnov -> Nový Rychnov (core_to Jankov, obec)
+      afternoon trips {'path': 2}; window slots [('14:24', 'path', 'Vyskytná'), ('16:55', 'path', 'Jankov, obec')]
+[ok] 324: autobusové nádraží -> železniční stanice (core_to Horní Cerekev, náměstí)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:43', 'path', 'Horní Cerekev, náměstí'), ('14:43', 'term', 'Horní Cerekev, železniční stanice'), ('17:43', 'path', 'Horní Cerekev, náměstí')]

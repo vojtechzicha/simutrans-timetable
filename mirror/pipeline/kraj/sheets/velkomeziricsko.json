@@ -1,0 +1,204 @@
+{
+ "slug": "velkomeziricsko",
+ "page_title": "Velkomeziříčsko · Bystřicko",
+ "output": "Velkomeziříčsko - Bystřicko.html",
+ "title": "Velkomeziříčsko · Bystřicko",
+ "eyebrow": "Kraj Vysočina · buses: timetable of Tuesday 12 Jan 2027, vehicles seen on 22 and 23 Dec 2026",
+ "lede": "The town buses of Velké Meziříčí and Bystřice nad Pernštejnem and the regional buses of the country around them.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Buses:</b> a green frame is a real bus recorded on the line. A dashed one is chosen: no bus was recorded there, so it is one of the operator's, the longest on the busiest lines.",
+  "<b>Bus numbers.</b> The live map of the kraj names a bus by its number, its plate or only its type. \"map 173212\" is a bus of the last kind: the map's own number, the plate is not known. \"off the map 5\" is a bus the operator has that did not run on 23 December, a school holiday."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@velkomeziricsko",
+     "l-841101",
+     {}
+    ],
+    [
+     "@velkomeziricsko",
+     "l-846120",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@velkomeziricsko",
+     "l-102",
+     {}
+    ],
+    [
+     "@velkomeziricsko",
+     "l-103",
+     {}
+    ],
+    [
+     "@velkomeziricsko",
+     "l-104",
+     {}
+    ],
+    [
+     "@velkomeziricsko",
+     "l-106",
+     {}
+    ],
+    [
+     "@velkomeziricsko",
+     "l-107",
+     {}
+    ],
+    [
+     "@velkomeziricsko",
+     "l-108",
+     {}
+    ],
+    [
+     "@velkomeziricsko",
+     "l-109",
+     {}
+    ],
+    [
+     "@velkomeziricsko",
+     "l-111",
+     {
+      "label": "111 + 112"
+     }
+    ],
+    [
+     "@velkomeziricsko",
+     "l-112",
+     {}
+    ],
+    [
+     "@velkomeziricsko",
+     "l-113",
+     {}
+    ],
+    [
+     "@velkomeziricsko",
+     "l-115",
+     {}
+    ],
+    [
+     "@velkomeziricsko",
+     "l-116",
+     {}
+    ],
+    [
+     "@velkomeziricsko",
+     "l-121"
+    ],
+    [
+     "@velkomeziricsko",
+     "l-122",
+     {}
+    ],
+    [
+     "@velkomeziricsko",
+     "l-123",
+     {}
+    ],
+    [
+     "@velkomeziricsko",
+     "l-124",
+     {}
+    ],
+    [
+     "@velkomeziricsko",
+     "l-125",
+     {
+      "label": "125 + 121"
+     }
+    ],
+    [
+     "@velkomeziricsko",
+     "l-126",
+     {}
+    ],
+    [
+     "@velkomeziricsko",
+     "l-127",
+     {}
+    ],
+    [
+     "@velkomeziricsko",
+     "l-128",
+     {}
+    ],
+    [
+     "@velkomeziricsko",
+     "l-129",
+     {}
+    ],
+    [
+     "@velkomeziricsko",
+     "l-131",
+     {}
+    ],
+    [
+     "@velkomeziricsko",
+     "l-132"
+    ],
+    [
+     "@velkomeziricsko",
+     "l-133",
+     {}
+    ],
+    [
+     "@velkomeziricsko",
+     "l-334",
+     {}
+    ],
+    [
+     "@velkomeziricsko",
+     "l-460",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> none of the bus lines of this page is in your save of 22 Dec.</p>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">22 entries. Most are lines simplified to a plain interval: few rows, at least as many buses 12:00–20:00 as the real line has (the exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost.</p><details class=\"sub\"><summary>The 22 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>MHD Velké Meziříčí:</b> Typed every 60. The real 14:11 from Průmyslová is 30 minutes from a bus here, the 12:07 and the 13:02 from the bus station 18 and 13. No real bus leaves Průmyslová between 15:41 and 22:20. The other way: the 14:11 on a line of its own, 1 bus more.</p><p class=\"sub\"><b>MHD Bystřice nad Pernštejnem:</b> Typed every 60. The real 13:57 from Domanínek is 15 minutes from a bus here, the 13:37 from Výrobní 10. The short trips from DPS (13:28 and 14:20) and to DPS (13:19 and 14:10) are left out. No real bus leaves Domanínek after 17:12. The other way: the real minutes, every 480 with six times each way, the same buses.</p><p class=\"sub\"><b>102:</b> The real 15:35 from Velké Meziříčí is typed at 15:53, because one bus runs the line and comes in at 15:50. No real bus leaves Hodov at 18:14. The other way: the 15:35 at its own minute, 2 buses instead of 1.</p><p class=\"sub\"><b>104:</b> The real 14:32 to Radostín is typed at 14:12 and the 17:32 to the hospital at 17:47. Left out: the 12:15 from the hospital. No real bus leaves Radostín at 19:03. The other way: to Radostín the real minutes, every 480 with four times each way, 1 bus more.</p><p class=\"sub\"><b>106:</b> Typed every hour. No real bus leaves Velké Meziříčí at 17:35 and 19:35, and in the afternoon only the 15:35 and the 16:02 back really serve Ruda, Lhotka. The real 13:32 from Velké Meziříčí and the 16:02 from Lhotka go by Dolní Heřmanice, Oslava, where they are an hour from a bus here. The other way: Lhotka on a line of its own with these two trips, 1 bus more.</p><p class=\"sub\"><b>107:</b> No real bus leaves Velké Meziříčí at 12:05 or Měřín at 19:17. The 15:05 goes round by Nová Zhoř, 6 minutes longer than the real one. The other way: the real minutes on one line, every 480 with four times each way, 3 buses instead of 2.</p><p class=\"sub\"><b>108:</b> Typed every hour. No real round leaves at 12:15, 17:15 and 19:15. The other way: the real minutes, every 480 with three times on each row, the same 1 bus; then only the 17:15 has no real bus.</p><p class=\"sub\"><b>113:</b> Typed every 90. The real 14:00 from Velké Meziříčí to Baliny is about 40 minutes from a bus here, the 16:41 from Baliny 45, the 16:47 from Osová Bítýška 30. No real bus leaves Velké Meziříčí for Osová Bítýška at 19:07. The other way: the real minutes on two lines, 4 buses instead of 2.</p><p class=\"sub\"><b>460:</b> From Třebíč to Velké Meziříčí eight buses are typed for nine real ones between 12:00 and 20:00: the fast 13:20 and 14:20 have no line of their own, the 13:38 and the 14:38 follow 18 minutes later. The real 14:37 from Velké Meziříčí goes by Trnava, here the 13:37 and the 15:37 do. No real bus leaves Velké Meziříčí at 19:37 or Třebíč at 19:38. The other way: a fast line every 60 with both minutes, 2 buses more.</p><p class=\"sub\"><b>115:</b> The real 14:13 from Bystřice is typed at 14:20, so that the bus of the 12:48 can run it. The 14:50 from Dobrá Voda has no real bus from Křižanov on, the 12:41 and the 19:48 none between Dobrá Voda and Křižanov. The other way: 115 and 103 as one line with the two buses that go on under the other number, six rows every 480, the same number of buses.</p><p class=\"sub\"><b>111:</b> The real 13:54 from Křižanov, škola to Velká Bíteš leaves the school at 14:03. No real bus leaves Křižanov, railway station at 17:57. The other way: turn at the school at the real minutes, the same 1 bus; then no bus goes on as 116 to the railway station at 17:48.</p><p class=\"sub\"><b>112:</b> The real 17:10 goes by Kadolec. No real bus leaves Křižanov at 19:10; it only brings the bus of the 14:42 back. The other way: the 14:42 on one line with the 16:12 and the 18:12, the same number of buses and two rows fewer; then it does not go by Osová Bítýška.</p><p class=\"sub\"><b>116:</b> The short trips between Křižanov, náměstí and the railway station have no line of their own; the real 16:06 from the station is 18 minutes from a bus here, the others up to 15. Left out: the 11:50 from Žďár as far as Ostrov. No real bus leaves Cyrilov at 18:42 or Křižanov, railway station for Ostrov at 19:29. The other way: a line of its own for the short trips, 1 bus more.</p><p class=\"sub\"><b>124:</b> The round Prosetín – Nedvědice – Bystřice is typed every 120. The real rounds are those of 13:02 and 15:02; no real bus leaves Bystřice at 17:02 and 19:02 or Olešnice at 19:13. The real 17:27 from Prosetín goes by Čtyři Dvory straight to Bystřice, here by Brťoví and Pivonice (17:23). The other way: the round every 480 with two times on each row, the same 1 bus.</p><p class=\"sub\"><b>122:</b> The real 13:38 and 15:33 from Dalečín are typed at 13:07 and 15:07. No real bus leaves Nedvědice at 17:05 and 19:05, Vír for Nedvědice at 16:17 and 18:17, Vír for Dalečín at 16:39 and 18:39 or Dalečín at 17:07 and 19:07. The other way: the real minutes from Dalečín, 1 bus more.</p><p class=\"sub\"><b>121:</b> The real 13:50 from Bystřice is typed at 14:06. The 15:50 from Rožná to Nedvědice is at 16:19 here. The other way: a line of its own for the 13:50, 1 bus more.</p><p class=\"sub\"><b>125:</b> Typed every 120. The real 13:37 from Bor is typed at 13:22. No real bus leaves Bor at 17:22 and 19:22, and as 121 only the 13:50 from Bystřice and the 15:36 and 15:50 to and from Rožná are real. The other way: turn at Rožná as the real bus does, the same 1 bus; then no bus leaves Bystřice for Nedvědice by Rožná but the 16:14 of 841314 (Brno-venkov).</p><p class=\"sub\"><b>126:</b> Typed every hour. The real 18:05 by Bukov and Mitrov is an hour from a bus there (17:05 and 19:05), the 18:39 from Strážek 38 minutes from a bus. No real bus leaves Bystřice at 17:05 and 19:05, Radkov at 19:06 or Moravec for Bystřice at 15:54, 17:54 and 19:54. The other way: by Bukov the real 13:05, 15:05 and 18:05, every 480, the same buses; then two buses leave Bystřice at 18:05 for one real one.</p><p class=\"sub\"><b>127:</b> Typed every 90. No real round leaves at 17:35 and 19:05. The other way: the three real rounds, every 480, the same 1 bus.</p><p class=\"sub\"><b>129:</b> Typed every hour. The real 14:32 from the bus station is 28 minutes from a bus here, the 19:29 from Jimramov 12; the 18:00 goes by Karasín, an hour from a bus there. No real bus leaves Bystřice at 17:04 and 19:04 or Jimramov at 12:17 and 18:17. The other way: the real minutes, every 480 with six times each way, the same 2 buses.</p><p class=\"sub\"><b>131:</b> To Olešnice typed every 120. The real 18:03 from Bystřice is 30 minutes from a bus here, from Olešnice the 14:45 and the 16:15 are 15 and the 19:15 45. The real 12:30 from Rovečné is typed at 12:50 and the 14:16 from Výrobní at 14:23. No real bus leaves the bus station at 18:33 and 19:33, Olešnice at 12:30 or Rovečné at 17:35 and 19:35, and no real bus goes to Bolešín at 17:12 and 19:12. The other way: to Olešnice the real minutes, every 480 with three times each way, the same buses; then the 12:30 from Rovečné has no bus within 50 minutes.</p><p class=\"sub\"><b>133:</b> Typed every 120. The real 13:18 from Jimramov, obecní úřad is typed at 12:45, the 15:26 from Sulkovec, Polom to Rovečné at 15:05. Left out: the 15:13 from Bystré to Polom. No real bus leaves Rovečné at 18:02 or Jimramov at 18:45. The other way: the real minutes, every 480 with three times each way, the same 1 bus; then Sulkovec has six buses for eight real ones.</p><p class=\"sub\">These typed departures of the every-480 lines (12:00–20:00) have no real bus over the whole road of their row within 3 minutes; a shorter real bus, or one on another road, may leave then:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>102</b> from Velké Meziříčí, autobusové nádraží: no real bus within 3 minutes of 15:53.</li><li><b>102</b> from Hodov: no real bus within 3 minutes of 18:14.</li><li><b>115</b> from Bystřice nad Pernštejnem, autobusové nádraží: no real bus within 3 minutes of 14:20.</li><li><b>115 Dobrá Voda</b> from Dobrá Voda: no real bus within 3 minutes of 14:50.</li><li><b>112 Osová Bítýška</b> from Křižanov, železniční stanice: no real bus within 3 minutes of 19:10.</li><li><b>116</b> from Bory, Cyrilov: no real bus within 3 minutes of 12:59, 18:42.</li><li><b>116 Ostrov</b> from Křižanov, železniční stanice: no real bus within 3 minutes of 19:29.</li></ul></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>114:</b> Velké Meziříčí – Vídeň – Bory, two school trips in the morning (6:52 out, 7:22 back). All its villages have 116 on this page or 117 (Žďársko); only the turn-off stop Bory, Dolní Bory, rozcestí 0.5 has no other bus.</li><li><b>Lines of other pages in these towns:</b> 841314 Bystřice nad Pernštejnem – Tišnov – Kuřim, 163, 335, 336, 350, 401, 411 and 420 on Brno-venkov; 257 and 301 on Blanensko · Boskovicko; 450 and 105 on Třebíčsko; 110, 117, 119 and 130 on Žďársko; 100 on Jihlavsko.</li><li><b>Velké Meziříčí – Třebíč – Praha (840703):</b> A coach that does not run on Tuesdays; it runs mainly on Fridays and Sundays.</li><li><b>Znojmo – Třebíč – Velké Meziříčí – Praha – Most (721392):</b> Its timetable is of May 2017, and no coach is recorded on it.</li><li><b>Brno – Velká Bíteš – Křižanov – Žďár – Praha – Karlovy Vary – Jáchymov (721391):</b> Its timetable is of March 2017, and no coach is recorded on it (page Brno: buses).</li><li><b>Trains:</b> 257 (Žďár nad Sázavou – Křižanov – Velké Meziříčí) and 257 Studenec are on Žďársko, S3 Křižanov – Brno and S31 Tišnov – Bystřice nad Pernštejnem – Žďár nad Sázavou on Brno-venkov.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "velkomeziricsko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "velkomeziricsko"
+  }
+ ],
+ "register": "velkomeziricsko-bystricko"
+}

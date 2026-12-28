@@ -1,0 +1,27 @@
+{
+ "vehicles": "vehicles seen on 22 and 23 Dec 2026",
+ "simplified": {
+  "intro": "{n} entries. Most are lines simplified to a plain interval: few rows, at least as many buses 12:00–20:00 as the real line has (the exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost."
+ },
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> none of the bus lines of this page is in your save of 22 Dec.</p><p class=\"sub\"><b>Trains with something to type</b> (entry numbers are those of your save of 22 Dec, before any change):</p><ul class=\"sub\" style=\"padding-left:20px\"><li id=\"chg-t-l227sp\"><b>227 Sp (built part):</b> Not in your save: the track and the three stations are there. Your empty line Sp227/2 Havlíčkův Brod - Dačice město can carry it. To type, in order: Havlíčkův Brod (track 6, Terminal, every 120, offset 3, Leave up to 30) – Jihlava (track 4) – Jihlava město (track 1, Terminal, every 120, offset 91, Leave up to 30) – Jihlava (track 4); and again. Trains: one new 847.</li></ul><ul class=\"sub\" style=\"padding-left:20px\"><li><b>225 Jihlava:</b> runs in your save as on its card.</li></ul><p class=\"sub\"><b>Train lines to delete or leave:</b></p><ul class=\"sub\" style=\"padding-left:20px\"><li>Sp227/1 Havlíčkův Brod - Slavonice is empty; only three early and late trains run through, and they are not modelled: delete it.</li></ul>"
+  },
+  {
+   "id": "trains-check",
+   "nav": "Trains to check",
+   "html": "<h2 id=\"trains-check\">Trains to check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>227 Sp and Sp Znojmo, a train that parts at Jihlava:</b> once a day the Sp is two units from Havlíčkův Brod to Jihlava; one goes on to Dačice město, the other to Znojmo, and they join again on the way back. Not on a card. It would be a line of its own every 8 h with one more train (Havlíčkův Brod 17:03, Jihlava 17:34, Znojmo 19:06; Znojmo 20:52, Jihlava 22:24, Havlíčkův Brod 22:57), and 227 Sp would wait for it at Havlíčkův Brod and Jihlava also in the hours when it does not come. The Dačice part has to stand in front, because the train to Znojmo can leave only when R11 from Brno has come in (17:33). It needs the track Jihlava – Znojmo and a test in the game first.</li><li><b>R11 on to Plzeň:</b> in reality the same train runs on as R31 (České Budějovice S:04 – Plzeň L:55, back Plzeň S:04 – České Budějovice L:54). As one line Brno – Plzeň it needs 7 trains instead of 5.</li></ul>"
+  },
+  {
+   "id": "works",
+   "nav": "Works in 2027",
+   "html": "<h2 id=\"works\">Railway works in 2027</h2><p class=\"sub\">R11 and 224: buses Kostelec u Jihlavy – Horní Cerekev 21 April – 16 November; R11 also Počátky-Žirovnice – Horní Cerekev 30 June – 8 August and Veselí nad Lužnicí – Počátky-Žirovnice 30 June – 16 November. 227: nothing in 2027. The cards show the regular timetable.</p>"
+  }
+ ],
+ "how": [
+  "<b>Bus numbers.</b> The live map of the kraj names a bus by its number, its plate or only its type. \"map 173212\" is a bus of the last kind: the map's own number, the plate is not known. \"off the map 5\" is a bus the operator has that did not run on 23 December, a school holiday."
+ ]
+}

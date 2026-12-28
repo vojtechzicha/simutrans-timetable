@@ -1,0 +1,84 @@
+======== velkomeziricsko 39 legs read at a midpoint
+[ok] MHD Velké Meziříčí: Průmyslová II -> Průmyslová II (core_to Velké Meziříčí, autobusové nádraží)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('13:41', 'empty', ''), ('14:41', 'term', 'Velké Meziříčí, Průmyslová II')]
+[BRANCH] MHD Bystřice nad Pernštejnem: Domanínek -> Výrobní (core_to Bystřice nad Pernštejnem, gymnázium)
+      afternoon trips {'path': 1, 'term': 4, 'branch': 1}; window slots [('13:12', 'empty', ''), ('14:12', 'empty', '')]
+      ends off the path: {'branch: Bystřice nad Pernštejnem, sídliště I': 1}
+[ok] MHD Bystřice nad Pernštejnem: Výrobní -> Domanínek (knot Bystřice nad Pernštejnem, železniční sta)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('13:27', 'empty', ''), ('14:27', 'path', 'Bystřice nad Pernštejnem, železniční stanice')]
+[ok] 102: Hodov -> autobusové nádraží (core_to Rohy)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:58', 'term', 'Velké Meziříčí, autobusové nádraží'), ('15:13', 'term', 'Velké Meziříčí, autobusové nádraží'), ('16:48', 'path', 'Rohy'), ('18:14', 'empty', '')]
+[SLOT-BRANCH] 103: PBS -> Novosady (core_to Velké Meziříčí, U Kozů)
+      afternoon trips {'branch': 1}; window slots [('14:12', 'branch', 'Velké Meziříčí, autobusové nádraží')]
+      ends off the path: {'branch: Velké Meziříčí, autobusové nádraží': 1}
+[ok] 104 Olší: autobusové nádraží -> Olší nad Oslavou (core_to Velké Meziříčí, Mostiště, nemocnice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('13:47', 'term', 'Velké Meziříčí, Olší nad Oslavou')]
+[ok] 104 Olší: Olší nad Oslavou -> autobusové nádraží (knot Velké Meziříčí, Mostiště, nemocnice)
+      afternoon trips {'term': 1}; window slots [('14:10', 'term', 'Velké Meziříčí, Olší nad Oslavou')]
+[ok] 106: Zámecké schody -> Lhotka (core_to Tasov [ZR])
+      afternoon trips {'path': 1, 'term': 1}; window slots [('15:35', 'term', 'Ruda, Lhotka')]
+[ok] 107 Nová Zhoř: náměstí -> autobusové nádraží (core_to Velké Meziříčí, Novosady)
+      afternoon trips {'path': 1}; window slots [('14:05', 'path', 'Velké Meziříčí, Novosady')]
+[ok] 107 Nová Zhoř: autobusové nádraží -> náměstí (core_to Otín [ZR])
+      afternoon trips {'term': 3}; window slots [('15:05', 'term', 'Měřín, náměstí')]
+[ok] 113: Baliny -> II (core_to Osová Bítýška, u kostela)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('15:56', 'path', 'Osová Bítýška, u kostela'), ('17:26', 'path', 'Osová Bítýška, u kostela')]
+[ok] 113: II -> Baliny (core_to Velké Meziříčí, Novosady)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('15:31', 'empty', ''), ('17:01', 'empty', '')]
+[ok] 115 Dobrá Voda: autobusové nádraží -> Dobrá Voda (core_to Křižanov, náměstí)
+      afternoon trips {'term': 1}; window slots [('14:13', 'term', 'Dobrá Voda'), ('19:48', 'path', 'Křižanov, náměstí')]
+[ok] 115 Dobrá Voda: Dobrá Voda -> autobusové nádraží (core_to Velké Meziříčí, Novosady)
+      afternoon trips {}; window slots [('12:41', 'path', 'Velké Meziříčí, Novosady'), ('14:50', 'empty', '')]
+[ok] 111 + 112: železniční stanice -> náměstí (knot Křižanov, škola)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('13:57', 'empty', '')]
+[ok] 112: náměstí -> železniční stanice (core_to Milešín)
+      afternoon trips {'path': 1}; window slots [('16:12', 'path', 'Milešín'), ('18:12', 'path', 'Milešín')]
+[ok] 112: železniční stanice -> náměstí (core_to Vidonín)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('15:06', 'term', 'Velká Bíteš, náměstí'), ('17:10', 'path', 'Vidonín')]
+[ok] 112 Osová Bítýška: náměstí -> železniční stanice (core_to Křižanov, náměstí)
+      afternoon trips {'path': 1}; window slots [('14:42', 'path', 'Křižanov, náměstí')]
+[ok] 116: náměstí -> Cyrilov (core_to Rousměrov)
+      afternoon trips {'term': 1}; window slots [('12:30', 'path', 'Bory, Horní Bory'), ('13:32', 'term', 'Bory, Cyrilov'), ('18:12', 'path', 'Rousměrov')]
+[ok] 116: Cyrilov -> náměstí (knot Bory, Horní Bory)
+      afternoon trips {'term': 1}; window slots [('12:59', 'empty', ''), ('14:01', 'term', 'Bory, Cyrilov'), ('18:42', 'empty', '')]
+[ok] 116 Ostrov: železniční stanice -> Ostrov nad Oslavou (knot Křižanov, náměstí)
+      afternoon trips {'path': 2}; window slots [('16:24', 'path', 'Křižanov, náměstí'), ('19:29', 'empty', '')]
+[ok] 116 Ostrov: Ostrov nad Oslavou -> železniční stanice (core_to Křižanov, náměstí)
+      afternoon trips {'path': 1}; window slots [('12:02', 'path', 'Křižanov, náměstí'), ('16:57', 'path', 'Křižanov, náměstí')]
+[ok] 124: autobusové nádraží -> náměstí (core_to Prosetín)
+      afternoon trips {'path': 2}; window slots [('16:02', 'path', 'Prosetín')]
+[ok] 124: náměstí -> autobusové nádraží (core_to Prosetín)
+      afternoon trips {'path': 3}; window slots [('17:13', 'empty', '')]
+[ok] 122 Dalečín: železniční stanice -> náves (core_to Vír, rozcestí k Dalečínu)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:05', 'path', 'Vír, rozcestí k Dalečínu')]
+[ok] 122 Dalečín: náves -> železniční stanice (core_to Vír, rozcestí k Dalečínu)
+      afternoon trips {'path': 2}; window slots [('17:07', 'empty', '')]
+[BRANCH] 125 + 121: Bor -> u zdravotního střediska (core_to Nedvědice, rozcestí Sejřek)
+      afternoon trips {'branch': 1, 'term': 1}; window slots [('17:22', 'empty', '')]
+      ends off the path: {'branch: Nedvědice, železniční stanice': 1}
+[ok] 126 Moravec: autobusové nádraží -> Moravec (core_to Strážek)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('17:05', 'empty', '')]
+[ok] 126 Moravec: Moravec -> autobusové nádraží (knot Strážek)
+      afternoon trips {'path': 1}; window slots [('15:54', 'empty', '')]
+[ok] 127: autobusové nádraží -> autobusové nádraží (core_to Rozsochy, Kundratice)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('16:05', 'path', 'Rozsochy, Kundratice')]
+[SLOT-BRANCH] 128: železniční stanice -> Jimramovské Pavlovice (knot Bystřice nad Pernštejnem, autobusové nád)
+      afternoon trips {'term': 1, 'branch': 1, 'path': 1}; window slots [('15:55', 'branch', 'Bystřice nad Pernštejnem, gymnázium')]
+      ends off the path: {'branch: Bystřice nad Pernštejnem, gymnázium': 1}
+[BRANCH] 128: Vojtěchov -> železniční stanice (core_to Bystřice nad Pernštejnem, autobusové )
+      afternoon trips {'term': 1, 'branch': 1}; window slots [('17:23', 'empty', '')]
+      ends off the path: {'branch: Bystřice nad Pernštejnem, gymnázium': 1}
+[ok] 129: autobusové nádraží -> GAMA (core_to Jimramov, obecní úřad)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('17:04', 'empty', '')]
+[ok] 129: GAMA -> autobusové nádraží (knot Jimramov, obecní úřad)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:14', 'path', 'Jimramov, obecní úřad')]
+[ok] 131 + 132: Výrobní -> Rovečné (knot Bystřice nad Pernštejnem, autobusové nád)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:23', 'path', 'Bystřice nad Pernštejnem, autobusové nádraží')]
+[ok] 131 + 132: Rovečné -> Výrobní (core_to Bystřice nad Pernštejnem, autobusové )
+      afternoon trips {'path': 2}; window slots [('15:35', 'empty', '')]
+[ok] 131 Olešnice: náměstí -> autobusové nádraží (core_to Rovečné)
+      afternoon trips {'term': 2}; window slots [('16:30', 'empty', '')]
+[ok] 133: obecní úřad -> Rovečné (core_to Nyklovice, u kapličky)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('16:45', 'term', 'Rovečné')]
+[ok] 334: autobusové nádraží -> železniční stanice (core_to Nedvědice, u zdravotního střediska)
+      afternoon trips {'term': 4}; window slots [('16:05', 'term', 'Tišnov, železniční stanice'), ('17:05', 'empty', '')]

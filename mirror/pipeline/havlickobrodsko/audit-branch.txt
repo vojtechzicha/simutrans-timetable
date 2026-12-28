@@ -1,0 +1,107 @@
+======== havlickobrodsko 49 legs read at a midpoint
+[ok] 190: Dopravní terminál -> autobusové nádraží (core_to Úsobí, náměstí)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('16:13', 'term', 'Jihlava, autobusové nádraží'), ('17:13', 'path', 'Úsobí, rozcestí Skorkov')]
+[ok] 190: autobusové nádraží -> Dopravní terminál (core_to Úsobí, náměstí)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('15:43', 'term', 'Havlíčkův Brod, Dopravní terminál'), ('16:43', 'term', 'Havlíčkův Brod, Dopravní terminál')]
+[ok] 191: ZŠ -> Boňkov (core_to Úsobí, náměstí)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:32', 'path', 'Úsobí, náměstí')]
+[ok] 192: náměstí -> Dopravní terminál (core_to Herálec, křižovatka)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('16:01', 'empty', '')]
+[ok] 193: Dopravní terminál -> náměstí (core_to Štoky, náměstí)
+      afternoon trips {'term': 2}; window slots [('16:10', 'term', 'Šlapanov, náměstí')]
+[ok] 193 Lípa: náměstí -> Lípa [HB] (core_to Lípa, ZŠ)
+      afternoon trips {'path': 2}; window slots [('13:58', 'path', 'Lípa, ZŠ'), ('15:58', 'path', 'Lípa, ZŠ')]
+[BRANCH] 193 + 195: autobusové nádraží -> Smilov (core_to Štoky, náměstí)
+      afternoon trips {'path': 2, 'branch': 2}; window slots [('15:34', 'path', 'Štoky, náměstí')]
+      ends off the path: {'branch: Štoky, Petrovice': 2}
+[BRANCH] 193 + 195: Smilov -> autobusové nádraží (core_to Štoky, náměstí)
+      afternoon trips {'branch': 3, 'path': 1}; window slots [('16:00', 'path', 'Štoky, náměstí')]
+      ends off the path: {'branch: Havlíčkův Brod, Dopravní terminál': 3}
+[ok] 211: Stavební škola -> železniční stanice (core_to Přibyslav, Bechyňovo náměstí)
+      afternoon trips {'term': 5}; window slots [('16:12', 'empty', '')]
+[ok] 213: Havlíčkova Borová -> náměstí TGM (core_to Jitkov)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('14:52', 'term', 'Chotěboř, náměstí TGM')]
+[ok] 214 + 215: Dopravní terminál -> Havlíčkova Borová (core_to Česká Bělá)
+      afternoon trips {'term': 2}; window slots [('16:12', 'term', 'Havlíčkova Borová')]
+[ok] 223: náměstí TGM -> železniční stanice (core_to Přibyslav, Bechyňovo náměstí)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('14:35', 'path', 'Přibyslav, Bechyňovo náměstí')]
+[ok] 223: železniční stanice -> náměstí TGM (core_to Česká Bělá)
+      afternoon trips {'term': 3}; window slots [('13:52', 'term', 'Chotěboř, náměstí TGM'), ('15:22', 'empty', '')]
+[ok] 227 Pukšice: Pukšice -> železniční stanice (core_to Chotěboř, náměstí TGM)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:09', 'term', 'Chotěboř, železniční stanice'), ('16:28', 'path', 'Chotěboř, náměstí TGM')]
+[ok] 226: ZŠ -> ZŠ (core_to Vilémov, náměstí)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:06', 'term', 'Vilémov, ZŠ'), ('16:26', 'path', 'Vilémov, náměstí')]
+[ok] 229 + 224: autobusová stanice -> autobusová stanice (core_to Chrtníč)
+      afternoon trips {'term': 2}; window slots [('16:51', 'term', 'Habry, autobusová stanice')]
+[beyond] 229 + 224: autobusová stanice -> autobusová stanice (core_to Tis, I)
+      afternoon trips {'beyond': 2, 'term': 1}; window slots [('15:44', 'term', 'Habry, autobusová stanice')]
+      ends off the path: {'beyond: Chotěboř, železniční stanice': 2}
+[ok] 173 + 171: náměstí TGM -> náměstí TGM (core_to Golčův Jeníkov, Kobylí Hlava)
+      afternoon trips {'term': 2}; window slots [('17:00', 'empty', '')]
+[ok] 173 + 171: náměstí TGM -> autobusová stanice (core_to Vilémov, Spytice, odbočka)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('17:27', 'empty', '')]
+[SLOT-BRANCH] 160 Ždírec: autobusové nádraží -> železniční stanice (core_to Vojnův Městec, pošta)
+      afternoon trips {'branch': 1, 'term': 3, 'beyond': 2}; window slots [('13:45', 'branch', 'Chotěboř, železniční stanice')]
+      ends off the path: {'branch: Chotěboř, železniční stanice': 1, 'beyond: Chotěboř, náměstí TGM': 2}
+[ok] 165: železniční stanice -> autobusová stanice (core_to Jeřišno, Chuchel, Strakov)
+      afternoon trips {'term': 2}; window slots [('15:40', 'term', 'Třemošnice, autobusová stanice')]
+[ok] 165 + 174: železniční stanice -> autobusová stanice (core_to Jeřišno, Chuchel, Strakov)
+      afternoon trips {'term': 1}; window slots [('16:40', 'term', 'Třemošnice, autobusová stanice')]
+[ok] 165 + 174: železniční stanice -> autobusová stanice (core_to Jeřišno, Chuchel, Strakov)
+      afternoon trips {'term': 1}; window slots []
+[ok] 166: železniční stanice -> náměstí (core_to Klokočov)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('14:43', 'term', 'Seč, náměstí')]
+[ok] 757: nádraží -> Hluboká (core_to Ždírec nad Doubravou, Benátky)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('14:32', 'empty', '')]
+[ok] 230 + 231: Husovo náměstí -> Husovo náměstí (core_to Kožlí, Sechov)
+      afternoon trips {'path': 1}; window slots []
+[ok] 230 + 231: Husovo náměstí -> Husovo náměstí (core_to Kožlí, Sechov)
+      afternoon trips {'term': 1}; window slots [('16:20', 'term', 'Ledeč nad Sázavou, Husovo náměstí')]
+[ok] 233: železniční stanice -> Husovo náměstí (core_to Pavlov [HB])
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:50', 'term', 'Ledeč nad Sázavou, Husovo náměstí')]
+[ok] 247: Pohleď -> Komenského (core_to Světlá nad Sázavou, železniční stanic)
+      afternoon trips {'path': 2}; window slots [('13:54', 'path', 'Světlá nad Sázavou, železniční stanice'), ('15:40', 'path', 'Světlá nad Sázavou, železniční stanice')]
+[ok] 240: Dopravní terminál -> sídliště Plácky (core_to Světlá nad Sázavou, Komenského)
+      afternoon trips {'term': 3}; window slots [('13:12', 'term', 'Ledeč nad Sázavou, sídliště Plácky')]
+[BRANCH] 240: sídliště Plácky -> železniční stanice (core_to Světlá nad Sázavou, Komenského)
+      afternoon trips {'term': 2, 'branch': 1}; window slots [('13:05', 'term', 'Světlá nad Sázavou, železniční stanice')]
+      ends off the path: {'branch: Havlíčkův Brod, Dopravní terminál': 1}
+[ok] 240 Světlá: Dopravní terminál -> železniční stanice (core_to Světlá nad Sázavou, Komenského)
+      afternoon trips {'term': 2}; window slots [('14:12', 'term', 'Světlá nad Sázavou, železniční stanice')]
+[ok] 240 Ledeč: sídliště Plácky -> železniční stanice (core_to Světlá nad Sázavou, Komenského)
+      afternoon trips {'term': 2}; window slots [('14:05', 'term', 'Světlá nad Sázavou, železniční stanice')]
+[ok] 241: Dopravní terminál -> Husovo náměstí (core_to Dolní Město, pošta)
+      afternoon trips {'term': 1}; window slots [('16:15', 'term', 'Ledeč nad Sázavou, Husovo náměstí')]
+[ok] 241: Husovo náměstí -> Dopravní terminál (core_to Lipnice nad Sázavou, Lipnické náměstí)
+      afternoon trips {'term': 1}; window slots []
+[ok] 241 Volichov: Dopravní terminál -> Husovo náměstí (core_to Dolní Město, pošta)
+      afternoon trips {'term': 1}; window slots []
+[ok] 241 Volichov: Husovo náměstí -> Dopravní terminál (core_to Lipnice nad Sázavou, Lipnické náměstí)
+      afternoon trips {'term': 1}; window slots [('16:32', 'term', 'Havlíčkův Brod, Dopravní terminál')]
+[beyond] 242: Dopravní terminál -> Komenského (core_to Lučice, II)
+      afternoon trips {'beyond': 2, 'term': 2, 'path': 1}; window slots [('16:10', 'path', 'Světlá nad Sázavou, pila'), ('17:10', 'beyond', 'Světlá nad Sázavou, Bohemia')]
+      ends off the path: {'beyond: Světlá nad Sázavou, Bohemia': 2}
+[ok] 242: Komenského -> Dopravní terminál (core_to Lučice, I)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('16:09', 'term', 'Havlíčkův Brod, Dopravní terminál'), ('17:09', 'empty', '')]
+[ok] 243: autobusová stanice -> Benetice (core_to Světlá nad Sázavou, Komenského)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('17:11', 'path', 'Světlá nad Sázavou, Komenského')]
+[ok] 246: železniční stanice -> železniční stanice (core_to Lipnice nad Sázavou, Lipnické náměstí)
+      afternoon trips {'term': 3}; window slots [('15:38', 'empty', ''), ('16:58', 'empty', '')]
+[ok] 248: Husovo náměstí -> železniční stanice (core_to Dolní Město, pošta)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:44', 'empty', '')]
+[ok] MHD Havlíčkův Brod 3: Dopravní terminál -> Vršovice (core_to Havlíčkův Brod, PENNY market)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('16:17', 'empty', '')]
+[ok] MHD Havlíčkův Brod 4: Dopravní terminál -> Dopravní terminál (core_to Havlíčkův Brod, Čechova)
+      afternoon trips {'path': 2}; window slots [('16:18', 'path', 'Havlíčkův Brod, Čechova')]
+[ok] MHD Havlíčkův Brod 5: Dopravní terminál -> Mírovka (core_to Havlíčkův Brod, Futaba)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('14:32', 'term', 'Havlíčkův Brod, Mírovka'), ('18:03', 'path', 'Havlíčkův Brod, Futaba')]
+[beyond] MHD Havlíčkův Brod 5 Průmyslová: Dopravní terminál -> Futaba (core_to Havlíčkův Brod, Barum)
+      afternoon trips {'path': 1, 'beyond': 1, 'term': 2}; window slots [('13:57', 'path', 'Havlíčkův Brod, Barum'), ('15:10', 'term', 'Havlíčkův Brod, Futaba'), ('17:07', 'term', 'Havlíčkův Brod, Futaba')]
+      ends off the path: {'beyond: Havlíčkův Brod, Mírovka': 1}
+[ok] MHD Havlíčkův Brod 12 + 1: Dopravní terminál -> Perknov (core_to Havlíčkův Brod, PENNY market)
+      afternoon trips {'path': 1, 'term': 5}; window slots [('14:32', 'term', 'Havlíčkův Brod, Perknov'), ('15:32', 'term', 'Havlíčkův Brod, Perknov')]
+[ok] MHD Havlíčkův Brod 22: Dopravní terminál -> Dopravní terminál (core_to Havlíčkův Brod, Žižkov II)
+      afternoon trips {'term': 3}; window slots [('15:44', 'term', 'Havlíčkův Brod, Dopravní terminál'), ('16:44', 'term', 'Havlíčkův Brod, Dopravní terminál'), ('17:44', 'term', 'Havlíčkův Brod, Dopravní terminál')]
+[beyond] MHD Chotěboř 169: železniční stanice -> železniční stanice (core_to Chotěboř, rehabilitační ústav)
+      afternoon trips {'beyond': 1, 'term': 5, 'path': 1}; window slots [('13:35', 'term', 'Chotěboř, železniční stanice'), ('14:35', 'path', 'Chotěboř, náměstí TGM')]
+      ends off the path: {'beyond: Chotěboř, ACHP': 1}

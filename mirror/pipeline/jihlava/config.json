@@ -1,0 +1,1996 @@
+{
+ "title": "Jihlava",
+ "output_html": "Jihlava.html",
+ "snapshot": "2027-01-12",
+ "vehicle_day": "2027-01-12",
+ "vehicle_day_label_en": "Tuesday 12 Jan 2027",
+ "network_state_label": "12 Jan 2027",
+ "fitwin": [
+  300,
+  1380
+ ],
+ "cycle_lay": 3,
+ "all_termini_are_loops": true,
+ "stop_name_expansions": [
+  [
+   "nám.dolní",
+   "náměstí dolní"
+  ],
+  [
+   "nám.horní",
+   "náměstí horní"
+  ],
+  [
+   "Masarykovo nám.",
+   "Masarykovo náměstí"
+  ],
+  [
+   "Ul.5.května",
+   "Ulice 5. května"
+  ],
+  [
+   "Pod Ján.kopečkem",
+   "Pod Jánským kopečkem"
+  ],
+  [
+   "S.K.Neumanna",
+   "S. K. Neumanna"
+  ],
+  [
+   "M.Beranov",
+   "Malý Beranov"
+  ],
+  [
+   "V.Beranov",
+   "Velký Beranov"
+  ],
+  [
+   " ul.",
+   " ulice"
+  ],
+  [
+   "zast.",
+   "zastávka"
+  ],
+  [
+   "rozc.",
+   "rozcestí"
+  ],
+  [
+   "aut.nádr.",
+   "autobusové nádraží"
+  ],
+  [
+   "žel.st.",
+   "železniční stanice"
+  ],
+  [
+   "nám.",
+   "náměstí"
+  ]
+ ],
+ "stop_name_fixed": {
+  "Jihlava,Vysoká [JI],rozc.": "Jihlava, Vysoká, rozcestí",
+  "Střítež,Jipocar": "Střítež, JIPOCAR"
+ },
+ "jdf": {
+  "shared_names": "codes",
+  "ended": {},
+  "zip": "../cr-plan/data/raw/jdf/2026-12-22/JDF_bus.zip",
+  "extra_zips": [
+   "../cr-plan/data/raw/jdf/2026-12-22/JDF_mestske.zip"
+  ],
+  "export_label": "CIS JŘ bus and city-transport exports of 22 Dec 2026",
+  "operator_ic": "NONE",
+  "why": "Scope: scope.json (21 licences of Dopravní podnik města Jihlavy). The bus lines 765002-765052 are in the bus export, the trolleybus lines 765101-765110 (traction T) only in the city-transport export. Each line keeps its whole licence as its key; line_labels give DPMJ's designations.",
+  "line_numbers": {
+   "765002": "765002",
+   "765004": "765004",
+   "765007": "765007",
+   "765008": "765008",
+   "765009": "765009",
+   "765010": "765010",
+   "765012": "765012",
+   "765031": "765031",
+   "765032": "765032",
+   "765041": "765041",
+   "765042": "765042",
+   "765051": "765051",
+   "765052": "765052",
+   "765101": "765101",
+   "765102": "765102",
+   "765104": "765104",
+   "765105": "765105",
+   "765107": "765107",
+   "765108": "765108",
+   "765109": "765109",
+   "765110": "765110"
+  },
+  "prefer_inner": {
+   "765101": "217.zip",
+   "765105": "364.zip"
+  },
+  "prefer_inner_why": "Files valid on 12 Jan 2027, compared trip by trip. 765101: 217 and 536 have the same 218 trips that day (they differ in one early weekend trip). 765105: 364 and 458 are the same, 169 has three trips one minute later in the middle (U Soudu 5:56 and 8:21, Městské nádraží 13:51); the reading of two files of three is taken. 765110: 430 (from 17 Dec 2026) is the newest and wins by the shared rule; the three older ones differ from it by one minute at Kaufland in three trips at most. 765002, 765008, 765012, 765109: the file from 1 Jan 2027 wins; 765008 and 765012 run the same trips as in the file of 14 Dec, 765002 differs in 3 trips, 765109 in 12. 765052: 3300 and 4494 are the same. No trip of the choice changes a typed value.",
+  "extra_lics": {
+   "765002": "dpmj",
+   "765004": "dpmj",
+   "765007": "dpmj",
+   "765008": "dpmj",
+   "765009": "dpmj",
+   "765010": "dpmj",
+   "765012": "dpmj",
+   "765031": "dpmj",
+   "765032": "dpmj",
+   "765041": "dpmj",
+   "765042": "dpmj",
+   "765051": "dpmj",
+   "765052": "dpmj",
+   "765101": "dpmj",
+   "765102": "dpmj",
+   "765104": "dpmj",
+   "765105": "dpmj",
+   "765107": "dpmj",
+   "765108": "dpmj",
+   "765109": "dpmj",
+   "765110": "dpmj"
+  }
+ },
+ "line_labels": {
+  "765101": "Trolleybus A",
+  "765102": "Trolleybus B",
+  "765104": "Trolleybus C",
+  "765107": "Trolleybus D",
+  "765105": "Trolleybus E",
+  "765108": "Trolleybus F",
+  "765109": "Trolleybus G",
+  "765110": "Trolleybus H",
+  "765002": "Bus 2",
+  "765004": "Bus 4",
+  "765007": "Bus 7",
+  "765008": "Bus 8",
+  "765009": "Bus 9",
+  "765010": "Bus 10",
+  "765012": "Bus 12",
+  "765031": "Bus 31",
+  "765032": "Bus 32",
+  "765041": "Bus 41",
+  "765042": "Bus 42",
+  "765051": "Bus š1",
+  "765052": "Bus š2"
+ },
+ "modes": {
+  "765101": "trolleybus",
+  "765102": "trolleybus",
+  "765104": "trolleybus",
+  "765107": "trolleybus",
+  "765105": "trolleybus",
+  "765108": "trolleybus",
+  "765109": "trolleybus",
+  "765110": "trolleybus",
+  "765002": "bus",
+  "765004": "bus",
+  "765007": "bus",
+  "765008": "bus",
+  "765009": "bus",
+  "765010": "bus",
+  "765012": "bus",
+  "765031": "bus",
+  "765032": "bus",
+  "765041": "bus",
+  "765042": "bus",
+  "765051": "bus",
+  "765052": "bus"
+ },
+ "modes_why": "Traction in the JDF Linky row: T for 765101-765110 (trolleybuses), A for the bus lines.",
+ "areas": [
+  {
+   "id": "dpmj",
+   "name": "Jihlava city lines (DPMJ)",
+   "prefix": "NONE",
+   "kind": "mhd",
+   "ic": "25512897",
+   "town": "Jihlava",
+   "operator": "Dopravní podnik města Jihlavy, a.s.",
+   "operator_short": "DPMJ",
+   "branch": "DPMJ",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 765002, 765004, 765007, 765008, 765009, 765010, 765012, 765031, 765032, 765041, 765042, 765051, 765052, 765101, 765102, 765104, 765105, 765107, 765108, 765109, 765110"
+  }
+ ],
+ "towns": [
+  "Velký Beranov",
+  "V.Beranov",
+  "Malý Beranov",
+  "M.Beranov",
+  "Střítež",
+  "Hybrálec"
+ ],
+ "towns_why": "The DPMJ timetables write their stops without the town; every stop gets \"Jihlava\" in front except those in the municipalities of Velký Beranov, Malý Beranov, Střítež and Hybrálec (the regional timetables write them as their own municipalities), which are not part of the city.",
+ "live": {
+  "dir": "data/raw/live",
+  "fleet": "data/derived/fleet.json",
+  "label": "",
+  "note": "No vehicles yet: they are assigned after the design."
+ },
+ "other_sheets": {},
+ "hubs": [],
+ "terminus_alias": {},
+ "terminus_alias_why": "",
+ "lines": {
+  "765101": {
+   "core": [
+    "Jihlava, Dopravní podnik",
+    "Jihlava, Masarykovo náměstí horní",
+    "Jihlava, Hlavní nádraží"
+   ],
+   "note": "Trolleybus A Dopravní podnik – Masarykovo náměstí – Hlavní nádraží every 15 minutes, the same minutes from 6:42 to 18:42, later every 20. Not here: runs to and from the depot, which are the short trips Dopravní podnik – Brtnická ulice, those from Dům kultury, Chlumova and Gorkého to Dopravní podnik, and the 15:35, 17:05, 18:20, 18:45 and 18:50 from Hlavní nádraží. The stop Náměstí Svobody is on no card: only five morning trips of A, G and 10 call there, from 7:27 to 7:47.",
+   "sim": [
+    {
+     "name": "A",
+     "every": 15,
+     "legs": [
+      {
+       "fr": "Jihlava, Dopravní podnik",
+       "to": "Jihlava, Hlavní nádraží",
+       "at": [
+        12
+       ],
+       "stops": [
+        "Jihlava, Dopravní podnik",
+        "Jihlava, Tylova",
+        "Jihlava, Brtnická ulice",
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Chlumova",
+        "Jihlava, Gorkého",
+        "Jihlava, Pod Jánským kopečkem",
+        "Jihlava, Jiřího z Poděbrad",
+        "Jihlava, Na Vyhlídce",
+        "Jihlava, Hlavní nádraží"
+       ],
+       "rt": 13
+      },
+      {
+       "fr": "Jihlava, Hlavní nádraží",
+       "to": "Jihlava, Dopravní podnik",
+       "at": [
+        10
+       ],
+       "stops": [
+        "Jihlava, Hlavní nádraží",
+        "Jihlava, Na Vyhlídce",
+        "Jihlava, Jiřího z Poděbrad",
+        "Jihlava, Pod Jánským kopečkem",
+        "Jihlava, Gorkého",
+        "Jihlava, Chlumova",
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, Brtnická ulice",
+        "Jihlava, Tylova",
+        "Jihlava, Dopravní podnik"
+       ],
+       "rt": 13
+      }
+     ],
+     "why": "Dopravní podnik :12, Hlavní nádraží :10, 13 minutes each way, 3 trolleybuses. Each waits 15 minutes at Hlavní nádraží.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ]
+  },
+  "765102": {
+   "core": [
+    "Jihlava, Hlavní nádraží",
+    "Jihlava, Březinova",
+    "Jihlava, Masarykovo náměstí horní",
+    "Jihlava, Na Dolech",
+    "Jihlava, Motorpal hala"
+   ],
+   "note": "Trolleybus B Hlavní nádraží – Březinova – Masarykovo náměstí – Nemocnice – Na Dolech every 15 minutes, the same minutes from 6:04 to 18:34. In the afternoon some go two stops on to Motorpal hala: from Hlavní nádraží 13:04, 13:34, 15:04, 17:19 and 18:34, back 13:46, 14:16, 15:46 and 18:01. Here every second one does; the trolleybuses wait at that end anyway, so it takes no more of them. One more runs from Na Dolech at 15:15.",
+   "sim": [
+    {
+     "name": "B",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Jihlava, Hlavní nádraží",
+       "to": "Jihlava, Motorpal hala",
+       "at": [
+        4
+       ],
+       "core_to": "Jihlava, Na Dolech",
+       "stops": [
+        "Jihlava, Hlavní nádraží",
+        "Jihlava, Na Vyhlídce",
+        "Jihlava, Jiřího z Poděbrad",
+        "Jihlava, Pod Jánským kopečkem",
+        "Jihlava, Okružní",
+        "Jihlava, Na Helenínské",
+        "Jihlava, Březinova",
+        "Jihlava, Demlova",
+        "Jihlava, Brněnský kopec",
+        "Jihlava, Zoologická zahrada",
+        "Jihlava, CITYPARK",
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Dům kultury",
+        "Jihlava, Vysoká škola polytechnická",
+        "Jihlava, Na Hliništi",
+        "Jihlava, Dům zdraví",
+        "Jihlava, Nemocnice Jihlava",
+        "Jihlava, Zátopkova",
+        "Jihlava, Zimní",
+        "Jihlava, S. K. Neumanna",
+        "Jihlava, Na Dolech",
+        "Jihlava, Strojírenská",
+        "Jihlava, Motorpal hala"
+       ],
+       "rt": 31
+      },
+      {
+       "fr": "Jihlava, Motorpal hala",
+       "to": "Jihlava, Hlavní nádraží",
+       "knot": "Jihlava, Na Dolech",
+       "knot_at": [
+        19,
+        49
+       ],
+       "knot_rt": 3,
+       "stops": [
+        "Jihlava, Motorpal hala",
+        "Jihlava, Na Dolech",
+        "Jihlava, S. K. Neumanna",
+        "Jihlava, Zimní",
+        "Jihlava, Zátopkova",
+        "Jihlava, Nemocnice Jihlava",
+        "Jihlava, Dům zdraví",
+        "Jihlava, Na Hliništi",
+        "Jihlava, Vysoká škola polytechnická",
+        "Jihlava, Dům kultury",
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, CITYPARK",
+        "Jihlava, Zoologická zahrada",
+        "Jihlava, Brněnský kopec",
+        "Jihlava, Demlova",
+        "Jihlava, Březinova",
+        "Jihlava, U Břízek",
+        "Jihlava, Na Helenínské",
+        "Jihlava, Pod Jánským kopečkem",
+        "Jihlava, Jiřího z Poděbrad",
+        "Jihlava, Na Vyhlídce",
+        "Jihlava, Hlavní nádraží"
+       ],
+       "rt": 31
+      },
+      {
+       "fr": "Jihlava, Hlavní nádraží",
+       "to": "Jihlava, Na Dolech",
+       "at": [
+        19
+       ],
+       "stops": [
+        "Jihlava, Hlavní nádraží",
+        "Jihlava, Na Vyhlídce",
+        "Jihlava, Jiřího z Poděbrad",
+        "Jihlava, Pod Jánským kopečkem",
+        "Jihlava, Okružní",
+        "Jihlava, Na Helenínské",
+        "Jihlava, Březinova",
+        "Jihlava, Demlova",
+        "Jihlava, Brněnský kopec",
+        "Jihlava, Zoologická zahrada",
+        "Jihlava, CITYPARK",
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Dům kultury",
+        "Jihlava, Vysoká škola polytechnická",
+        "Jihlava, Na Hliništi",
+        "Jihlava, Dům zdraví",
+        "Jihlava, Nemocnice Jihlava",
+        "Jihlava, Zátopkova",
+        "Jihlava, Zimní",
+        "Jihlava, S. K. Neumanna",
+        "Jihlava, Na Dolech"
+       ],
+       "rt": 29
+      },
+      {
+       "fr": "Jihlava, Na Dolech",
+       "to": "Jihlava, Hlavní nádraží",
+       "at": [
+        4
+       ],
+       "stops": [
+        "Jihlava, Na Dolech",
+        "Jihlava, S. K. Neumanna",
+        "Jihlava, Zimní",
+        "Jihlava, Zátopkova",
+        "Jihlava, Nemocnice Jihlava",
+        "Jihlava, Dům zdraví",
+        "Jihlava, Na Hliništi",
+        "Jihlava, Vysoká škola polytechnická",
+        "Jihlava, Dům kultury",
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, CITYPARK",
+        "Jihlava, Zoologická zahrada",
+        "Jihlava, Brněnský kopec",
+        "Jihlava, Demlova",
+        "Jihlava, Březinova",
+        "Jihlava, U Břízek",
+        "Jihlava, Na Helenínské",
+        "Jihlava, Pod Jánským kopečkem",
+        "Jihlava, Jiřího z Poděbrad",
+        "Jihlava, Na Vyhlídce",
+        "Jihlava, Hlavní nádraží"
+       ],
+       "rt": 28
+      }
+     ],
+     "why": "One line with Hlavní nádraží twice in its schedule: from there at :04 to Motorpal hala, back from Motorpal hala at :16, then at :19 to Na Dolech, back from Na Dolech at :04. 31 minutes each way to Motorpal hala, 29 out and 28 back to Na Dolech, 5 trolleybuses.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ]
+  },
+  "765104": {
+   "core": [
+    "Jihlava, Horní Kosov",
+    "Jihlava, Masarykovo náměstí horní",
+    "Jihlava, Březinova",
+    "Jihlava, Městské nádraží"
+   ],
+   "note": "Trolleybus C Horní Kosov – Masarykovo náměstí – Březinova – Městské nádraží every 15 minutes, the same minutes from 8:00 to 17:45. One more goes from Horní Kosov to Masarykovo náměstí horní at 13:40.",
+   "sim": [
+    {
+     "name": "C",
+     "every": 15,
+     "legs": [
+      {
+       "fr": "Jihlava, Horní Kosov",
+       "to": "Jihlava, Městské nádraží",
+       "at": [
+        0
+       ],
+       "stops": [
+        "Jihlava, Horní Kosov",
+        "Jihlava, S. K. Neumanna",
+        "Jihlava, Jiráskova ulice",
+        "Jihlava, U městských domů",
+        "Jihlava, U autobusového nádraží",
+        "Jihlava, Vysoká škola polytechnická",
+        "Jihlava, Dům kultury",
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, CITYPARK",
+        "Jihlava, Zoologická zahrada",
+        "Jihlava, Brněnský kopec",
+        "Jihlava, Demlova",
+        "Jihlava, Březinova",
+        "Jihlava, U Břízek",
+        "Jihlava, Na Helenínské",
+        "Jihlava, Gorkého",
+        "Jihlava, Kaufland",
+        "Jihlava, Městské nádraží"
+       ],
+       "rt": 27
+      },
+      {
+       "fr": "Jihlava, Městské nádraží",
+       "to": "Jihlava, Horní Kosov",
+       "at": [
+        9
+       ],
+       "stops": [
+        "Jihlava, Městské nádraží",
+        "Jihlava, Kaufland",
+        "Jihlava, Gorkého",
+        "Jihlava, Okružní",
+        "Jihlava, Na Helenínské",
+        "Jihlava, Březinova",
+        "Jihlava, Demlova",
+        "Jihlava, Brněnský kopec",
+        "Jihlava, Zoologická zahrada",
+        "Jihlava, CITYPARK",
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Dům kultury",
+        "Jihlava, Vysoká škola polytechnická",
+        "Jihlava, U autobusového nádraží",
+        "Jihlava, U městských domů",
+        "Jihlava, Jiráskova ulice",
+        "Jihlava, S. K. Neumanna",
+        "Jihlava, Horní Kosov"
+       ],
+       "rt": 26
+      }
+     ],
+     "why": "Horní Kosov :00, Městské nádraží :09, 27 minutes out and 26 back, 5 trolleybuses.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ]
+  },
+  "765107": {
+   "core": [
+    "Jihlava, Poliklinika",
+    "Jihlava, Masarykovo náměstí horní",
+    "Jihlava, Demlova",
+    "Jihlava, Hlavní nádraží",
+    "Jihlava, Březinova konečná"
+   ],
+   "note": "Trolleybus D from Poliklinika by Dvořákova and Masarykovo náměstí to Březinova. From 12:27 to 15:00 it goes on to Hlavní nádraží every 30 minutes. From 8:00 to noon and after 15:00 it goes to Březinova konečná instead, in the afternoon about every hour (from Poliklinika 14:57, 15:57, 16:57, 17:42 and 18:27, back 15:37, 16:37, 17:22 and 18:07). Here one an hour goes to each end, so together they leave Poliklinika every 30 minutes. Březinova konečná has no other line by day.",
+   "sim": [
+    {
+     "name": "D",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Jihlava, Poliklinika",
+       "to": "Jihlava, Hlavní nádraží",
+       "at": [
+        27
+       ],
+       "lay": 0,
+       "core_to": "Jihlava, Březinova",
+       "stops": [
+        "Jihlava, Poliklinika",
+        "Jihlava, U Hřbitova",
+        "Jihlava, Žižkova",
+        "Jihlava, Ke Skalce",
+        "Jihlava, Seifertova",
+        "Jihlava, Dvořákova",
+        "Jihlava, Vysoká škola polytechnická",
+        "Jihlava, Dům kultury",
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, CITYPARK",
+        "Jihlava, Zoologická zahrada",
+        "Jihlava, Brněnský kopec",
+        "Jihlava, Demlova",
+        "Jihlava, Březinova",
+        "Jihlava, U Břízek",
+        "Jihlava, Na Helenínské",
+        "Jihlava, Pod Jánským kopečkem",
+        "Jihlava, Jiřího z Poděbrad",
+        "Jihlava, Na Vyhlídce",
+        "Jihlava, Hlavní nádraží"
+       ],
+       "rt": 24
+      },
+      {
+       "fr": "Jihlava, Hlavní nádraží",
+       "to": "Jihlava, Poliklinika",
+       "knot": "Jihlava, Demlova",
+       "knot_at": [
+        8
+       ],
+       "knot_rt": 8,
+       "stops": [
+        "Jihlava, Hlavní nádraží",
+        "Jihlava, Na Vyhlídce",
+        "Jihlava, Jiřího z Poděbrad",
+        "Jihlava, Pod Jánským kopečkem",
+        "Jihlava, Okružní",
+        "Jihlava, Na Helenínské",
+        "Jihlava, Březinova",
+        "Jihlava, Demlova",
+        "Jihlava, Brněnský kopec",
+        "Jihlava, Zoologická zahrada",
+        "Jihlava, CITYPARK",
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Dům kultury",
+        "Jihlava, Vysoká škola polytechnická",
+        "Jihlava, Dvořákova",
+        "Jihlava, Seifertova",
+        "Jihlava, Ke Skalce",
+        "Jihlava, Žižkova",
+        "Jihlava, U Hřbitova",
+        "Jihlava, Poliklinika"
+       ],
+       "rt": 27
+      }
+     ],
+     "why": "Poliklinika :27, Hlavní nádraží :00, 24 minutes out and 27 back, 1 trolleybus. At Poliklinika it leaves in the minute it comes in, as the real one does.",
+     "window": [
+      "13:00",
+      "15:00"
+     ]
+    },
+    {
+     "name": "D Březinova konečná",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Jihlava, Poliklinika",
+       "to": "Jihlava, Březinova konečná",
+       "at": [
+        57
+       ],
+       "lay": 0,
+       "core_to": "Jihlava, Březinova",
+       "stops": [
+        "Jihlava, Poliklinika",
+        "Jihlava, U Hřbitova",
+        "Jihlava, Žižkova",
+        "Jihlava, Ke Skalce",
+        "Jihlava, Seifertova",
+        "Jihlava, Dvořákova",
+        "Jihlava, Vysoká škola polytechnická",
+        "Jihlava, Dům kultury",
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, CITYPARK",
+        "Jihlava, Zoologická zahrada",
+        "Jihlava, Brněnský kopec",
+        "Jihlava, Demlova",
+        "Jihlava, Březinova",
+        "Jihlava, Březinova konečná"
+       ],
+       "rt": 19
+      },
+      {
+       "fr": "Jihlava, Březinova konečná",
+       "to": "Jihlava, Poliklinika",
+       "knot": "Jihlava, Demlova",
+       "knot_at": [
+        38
+       ],
+       "knot_rt": 1,
+       "stops": [
+        "Jihlava, Březinova konečná",
+        "Jihlava, Demlova",
+        "Jihlava, Brněnský kopec",
+        "Jihlava, Zoologická zahrada",
+        "Jihlava, CITYPARK",
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Dům kultury",
+        "Jihlava, Vysoká škola polytechnická",
+        "Jihlava, Dvořákova",
+        "Jihlava, Seifertova",
+        "Jihlava, Ke Skalce",
+        "Jihlava, Žižkova",
+        "Jihlava, U Hřbitova",
+        "Jihlava, Poliklinika"
+       ],
+       "rt": 20
+      }
+     ],
+     "why": "Poliklinika :57, Březinova konečná :37, 19 minutes out and 20 back, 1 trolleybus. At Poliklinika it leaves in the minute it comes in, as the real one does.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ]
+  },
+  "765105": {
+   "core": [
+    "Jihlava, V Ráji",
+    "Jihlava, Masarykovo náměstí horní",
+    "Jihlava, Městské nádraží",
+    "Jihlava, Kaufland",
+    "Jihlava, Motorpal hala"
+   ],
+   "note": "Trolleybus E V Ráji – Masarykovo náměstí – Městské nádraží – Motorpal hala every 30 minutes, the same minutes from 8:45 to 12:45 and from 14:45 to 18:15. Sometimes bus 4 leaves V Ráji in its place (13:43, 14:15, 15:45, 17:45 and 18:45); then E starts in the centre (15:54 from Masarykovo náměstí horní, 17:50 from Brtnická ulice), and the 16:15 and the 18:15 from Motorpal hala end at Dům kultury. Here it is so every hour: V Ráji has E at :15 and 4 at :45, and every second E runs only between the centre and Motorpal hala. Not here: short trips for the shift change at Motorpal. Trolleybuses of G run as E from Chlumova 13:27, 14:07 and 14:27 and back from Motorpal hala 13:47, 14:27 and 14:47; others are 13:32 from Brtnická ulice, 13:49 from U Soudu, 14:12 from Motorpal hala to Masarykovo náměstí horní and 14:15 to Královský vršek.",
+   "sim": [
+    {
+     "name": "E",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Jihlava, V Ráji",
+       "to": "Jihlava, Motorpal hala",
+       "knot": "Jihlava, Masarykovo náměstí horní",
+       "knot_at": [
+        23
+       ],
+       "knot_rt": 8,
+       "stops": [
+        "Jihlava, V Ráji",
+        "Jihlava, Nad Jihlávkou",
+        "Jihlava, Znojemská ulice",
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Dům kultury",
+        "Jihlava, U Soudu",
+        "Jihlava, Městské nádraží",
+        "Jihlava, Kaufland",
+        "Jihlava, Romana Havelky",
+        "Jihlava, Hybrálecká",
+        "Jihlava, Staré Hory",
+        "Jihlava, Motorpal hala"
+       ],
+       "rt": 20
+      },
+      {
+       "fr": "Jihlava, Motorpal hala",
+       "to": "Jihlava, V Ráji",
+       "at": [
+        45
+       ],
+       "core_to": "Jihlava, Dům kultury",
+       "stops": [
+        "Jihlava, Motorpal hala",
+        "Jihlava, Staré Hory",
+        "Jihlava, Hybrálecká",
+        "Jihlava, Romana Havelky",
+        "Jihlava, Kaufland",
+        "Jihlava, Městské nádraží",
+        "Jihlava, U Soudu",
+        "Jihlava, Dům kultury",
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, Znojemská ulice",
+        "Jihlava, Nad Jihlávkou",
+        "Jihlava, V Ráji"
+       ],
+       "rt": 18
+      }
+     ],
+     "why": "V Ráji :15, Motorpal hala :45, 20 minutes out and 18 back, 1 trolleybus.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    },
+    {
+     "name": "E Masarykovo náměstí",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Jihlava, Masarykovo náměstí horní",
+       "to": "Jihlava, Motorpal hala",
+       "at": [
+        54
+       ],
+       "stops": [
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Dům kultury",
+        "Jihlava, U Soudu",
+        "Jihlava, Městské nádraží",
+        "Jihlava, Kaufland",
+        "Jihlava, Romana Havelky",
+        "Jihlava, Hybrálecká",
+        "Jihlava, Staré Hory",
+        "Jihlava, Motorpal hala"
+       ],
+       "rt": 11
+      },
+      {
+       "fr": "Jihlava, Motorpal hala",
+       "to": "Jihlava, Masarykovo náměstí horní",
+       "at": [
+        15
+       ],
+       "core_to": "Jihlava, Dům kultury",
+       "stops": [
+        "Jihlava, Motorpal hala",
+        "Jihlava, Staré Hory",
+        "Jihlava, Hybrálecká",
+        "Jihlava, Romana Havelky",
+        "Jihlava, Kaufland",
+        "Jihlava, Městské nádraží",
+        "Jihlava, U Soudu",
+        "Jihlava, Dům kultury",
+        "Jihlava, Masarykovo náměstí horní"
+       ],
+       "rt": 11
+      }
+     ],
+     "why": "Masarykovo náměstí horní :54, Motorpal hala :15, 11 minutes each way, 1 trolleybus. With E one leaves the centre and Motorpal hala about every 30 minutes.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "765108": {
+   "core": [
+    "Jihlava, Dopravní podnik",
+    "Jihlava, Masarykovo náměstí horní",
+    "Jihlava, Purmerendská"
+   ],
+   "note": "Trolleybus F Dopravní podnik – Masarykovo náměstí – Nemocnice – Purmerendská every 30 minutes, the same minutes from 12:05 to 17:27, later about every hour. Two more run in the afternoon: 13:25 from Dopravní podnik and 17:07 from Purmerendská.",
+   "sim": [
+    {
+     "name": "F",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Jihlava, Dopravní podnik",
+       "to": "Jihlava, Purmerendská",
+       "at": [
+        5
+       ],
+       "stops": [
+        "Jihlava, Dopravní podnik",
+        "Jihlava, Tylova",
+        "Jihlava, Brtnická ulice",
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Dům kultury",
+        "Jihlava, Vysoká škola polytechnická",
+        "Jihlava, Na Hliništi",
+        "Jihlava, Dům zdraví",
+        "Jihlava, Nemocnice Jihlava",
+        "Jihlava, Zátopkova",
+        "Jihlava, Zimní",
+        "Jihlava, Žitavská",
+        "Jihlava, Purmerendská"
+       ],
+       "rt": 22
+      },
+      {
+       "fr": "Jihlava, Purmerendská",
+       "to": "Jihlava, Dopravní podnik",
+       "at": [
+        28
+       ],
+       "stops": [
+        "Jihlava, Purmerendská",
+        "Jihlava, Žitavská",
+        "Jihlava, Zimní",
+        "Jihlava, Zátopkova",
+        "Jihlava, Nemocnice Jihlava",
+        "Jihlava, Dům zdraví",
+        "Jihlava, Na Hliništi",
+        "Jihlava, Vysoká škola polytechnická",
+        "Jihlava, Dům kultury",
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, Brtnická ulice",
+        "Jihlava, Tylova",
+        "Jihlava, Dopravní podnik"
+       ],
+       "rt": 20
+      }
+     ],
+     "why": "Dopravní podnik :05, Purmerendská :28, 22 minutes out and 20 back, 2 trolleybuses. The real ones leave Purmerendská at :27, in the minute they come in; here they have one minute.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ]
+  },
+  "765109": {
+   "core": [
+    "Jihlava, Horní Kosov",
+    "Jihlava, Fibichova",
+    "Jihlava, Masarykovo náměstí horní",
+    "Jihlava, Kaufland",
+    "Jihlava, Zadní Bedřichov",
+    "Jihlava, Antonínův Důl"
+   ],
+   "note": "Trolleybus G Horní Kosov – Masarykovo náměstí – Kaufland – Pávov – Antonínův Důl every 20 minutes until 17:00, a few minutes later in the evening. From 13:12 to 16:29 more run between them on the part from Horní Kosov to Kaufland, so one leaves Horní Kosov about every 10 minutes; here all day. Three of them really run on as E to Motorpal hala for the shift change there: from Horní Kosov 13:12, 13:52 and 14:12, back from Motorpal hala 13:47, 14:27 and 14:47. Here they turn at Kaufland too. By BOSCH Pávov go the 13:22, 15:02, 16:42 and 18:43 from Horní Kosov and the 15:00, 15:20 and 17:01 from Antonínův Důl; a second 13:22, the 13:32, the 13:42 and the 17:23 from Horní Kosov end there, and the 13:16, 14:11 and 18:10 to Horní Kosov start there. Here all G go straight on; H and 12 call at BOSCH Pávov, and 12 goes from there to Masarykovo náměstí. The 13:02 from Horní Kosov and the 14:05 from Antonínův Důl go by Střítež, JIPOCAR, which 12 serves. Not here: more trolleybuses for the shift change at BOSCH Pávov (12:54, 13:07 and 13:36 from Brtnická ulice, 14:08 and 14:18 back), and 12:57 and 13:17 from Masarykovo náměstí dolní to Horní Kosov.",
+   "sim": [
+    {
+     "name": "G",
+     "every": 20,
+     "legs": [
+      {
+       "fr": "Jihlava, Horní Kosov",
+       "to": "Jihlava, Antonínův Důl",
+       "at": [
+        2
+       ],
+       "stops": [
+        "Jihlava, Horní Kosov",
+        "Jihlava, Lipová",
+        "Jihlava, Rantířovská",
+        "Jihlava, Za Prachárnou",
+        "Jihlava, P + R Žižkova",
+        "Jihlava, U Hřbitova",
+        "Jihlava, Žižkova",
+        "Jihlava, Fibichova",
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Chlumova",
+        "Jihlava, Kaufland",
+        "Jihlava, Královský vršek",
+        "Jihlava, Na Růžku",
+        "Jihlava, Ulice 5. května",
+        "Jihlava, Kronospan",
+        "Jihlava, U Rybníka",
+        "Jihlava, Škola Bedřichov",
+        "Jihlava, Zadní Bedřichov",
+        "Jihlava, Překladiště Pávov",
+        "Jihlava, Starý Pávov",
+        "Jihlava, Nový Pávov",
+        "Jihlava, Červený Kříž, zastávka",
+        "Jihlava, Červený Kříž",
+        "Jihlava, Antonínův Důl"
+       ],
+       "rt": 37
+      },
+      {
+       "fr": "Jihlava, Antonínův Důl",
+       "to": "Jihlava, Horní Kosov",
+       "at": [
+        3
+       ],
+       "stops": [
+        "Jihlava, Antonínův Důl",
+        "Jihlava, Červený Kříž",
+        "Jihlava, Červený Kříž, zastávka",
+        "Jihlava, Nový Pávov",
+        "Jihlava, Starý Pávov",
+        "Jihlava, Překladiště Pávov",
+        "Jihlava, Zadní Bedřichov",
+        "Jihlava, Škola Bedřichov",
+        "Jihlava, U Rybníka",
+        "Jihlava, Kronospan",
+        "Jihlava, Ulice 5. května",
+        "Jihlava, Na Růžku",
+        "Jihlava, Královský vršek",
+        "Jihlava, Kaufland",
+        "Jihlava, Chlumova",
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, Fibichova",
+        "Jihlava, Žižkova",
+        "Jihlava, P + R Žižkova",
+        "Jihlava, Za Prachárnou",
+        "Jihlava, Rantířovská",
+        "Jihlava, Lipová",
+        "Jihlava, Horní Kosov"
+       ],
+       "rt": 36
+      }
+     ],
+     "why": "Horní Kosov :02, Antonínův Důl :03, 37 minutes out and 36 back, 4 trolleybuses.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    },
+    {
+     "name": "G Kaufland",
+     "every": 20,
+     "legs": [
+      {
+       "fr": "Jihlava, Horní Kosov",
+       "to": "Jihlava, Kaufland",
+       "at": [
+        12
+       ],
+       "core_to": "Jihlava, Fibichova",
+       "notvia": [
+        "Jihlava, Antonínův Důl",
+        "Jihlava, BOSCH Pávov"
+       ],
+       "stops": [
+        "Jihlava, Horní Kosov",
+        "Jihlava, Lipová",
+        "Jihlava, Rantířovská",
+        "Jihlava, Za Prachárnou",
+        "Jihlava, P + R Žižkova",
+        "Jihlava, U Hřbitova",
+        "Jihlava, Žižkova",
+        "Jihlava, Fibichova",
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Chlumova",
+        "Jihlava, Kaufland"
+       ],
+       "rt": 17
+      },
+      {
+       "fr": "Jihlava, Kaufland",
+       "to": "Jihlava, Horní Kosov",
+       "at": [
+        12
+       ],
+       "core_to": "Jihlava, Chlumova",
+       "notvia": [
+        "Jihlava, Antonínův Důl",
+        "Jihlava, BOSCH Pávov"
+       ],
+       "stops": [
+        "Jihlava, Kaufland",
+        "Jihlava, Chlumova",
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, Fibichova",
+        "Jihlava, Žižkova",
+        "Jihlava, P + R Žižkova",
+        "Jihlava, Za Prachárnou",
+        "Jihlava, Rantířovská",
+        "Jihlava, Lipová",
+        "Jihlava, Horní Kosov"
+       ],
+       "rt": 17
+      }
+     ],
+     "why": "Horní Kosov :12, Kaufland :12, 17 minutes each way, 2 trolleybuses.",
+     "window": [
+      "14:00",
+      "16:20"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "765110": {
+   "core": [
+    "Jihlava, Poliklinika",
+    "Jihlava, Městské nádraží",
+    "Jihlava, Kaufland",
+    "Jihlava, Zadní Bedřichov",
+    "Jihlava, BOSCH Pávov"
+   ],
+   "note": "Trolleybus H Poliklinika – Městské nádraží – Kaufland – Bedřichov – BOSCH Pávov every 20 minutes. The two directions go by different streets near Poliklinika: out by U Hřbitova and Dvořákova, back by Na Hliništi. Some turn at Zadní Bedřichov, one stop earlier (from Poliklinika 14:47, 16:20, 16:40 and 17:59, back 13:01, 15:21, 17:02 and 17:22); here all go to BOSCH Pávov. Around the shift change the 14:20 and the 14:40 leave Poliklinika 7 minutes later, and the 13:40 ends at U Soudu.",
+   "sim": [
+    {
+     "name": "H",
+     "every": 20,
+     "legs": [
+      {
+       "fr": "Jihlava, Poliklinika",
+       "to": "Jihlava, BOSCH Pávov",
+       "at": [
+        0
+       ],
+       "core_to": "Jihlava, Zadní Bedřichov",
+       "lay": 0,
+       "stops": [
+        "Jihlava, Poliklinika",
+        "Jihlava, U Hřbitova",
+        "Jihlava, Žižkova",
+        "Jihlava, Ke Skalce",
+        "Jihlava, Seifertova",
+        "Jihlava, Dvořákova",
+        "Jihlava, Vysoká škola polytechnická",
+        "Jihlava, U Soudu",
+        "Jihlava, Městské nádraží",
+        "Jihlava, Kaufland",
+        "Jihlava, Královský vršek",
+        "Jihlava, Na Růžku",
+        "Jihlava, Ulice 5. května",
+        "Jihlava, Kronospan",
+        "Jihlava, U Rybníka",
+        "Jihlava, Škola Bedřichov",
+        "Jihlava, Zadní Bedřichov",
+        "Jihlava, BOSCH Pávov"
+       ],
+       "rt": 24
+      },
+      {
+       "fr": "Jihlava, BOSCH Pávov",
+       "to": "Jihlava, Poliklinika",
+       "knot": "Jihlava, Zadní Bedřichov",
+       "knot_at": [
+        1,
+        21,
+        41
+       ],
+       "knot_rt": 3,
+       "stops": [
+        "Jihlava, BOSCH Pávov",
+        "Jihlava, Zadní Bedřichov",
+        "Jihlava, Škola Bedřichov",
+        "Jihlava, U Rybníka",
+        "Jihlava, Kronospan",
+        "Jihlava, Ulice 5. května",
+        "Jihlava, Na Růžku",
+        "Jihlava, Královský vršek",
+        "Jihlava, Kaufland",
+        "Jihlava, Městské nádraží",
+        "Jihlava, U Soudu",
+        "Jihlava, Vysoká škola polytechnická",
+        "Jihlava, Na Hliništi",
+        "Jihlava, Poliklinika"
+       ],
+       "rt": 22
+      }
+     ],
+     "why": "Poliklinika :00, BOSCH Pávov :18, 24 minutes out and 22 back, 3 trolleybuses. At Poliklinika they leave in the minute they come in, as the real ones do.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "765002": {
+   "core": [
+    "Jihlava, Zborná",
+    "Jihlava, Smrčenská",
+    "Jihlava, Kaufland",
+    "Jihlava, Masarykovo náměstí",
+    "Jihlava, Masarykovo náměstí horní",
+    "Jihlava, Helenín",
+    "Malý Beranov",
+    "Velký Beranov, Obec"
+   ],
+   "note": "Bus 2 comes from Zborná every hour and from Smrčenská every hour, through the centre to Helenín, Malý Beranov and Velký Beranov. The Smrčenská buses are typed as they run from 13:50 to 17:17; the 14:50 and the 15:50 really end in the centre. The Zborná buses end in the east at a different place each time (from Zborná 13:30 Malý Beranov, 14:33 Helenín, 15:30 and 17:30 Velký Beranov, 16:30, 18:13 and 18:58 only the centre); here all end at Malý Beranov, and Velký Beranov has a bus on 2 Smrčenská and one on 12 every hour. On school days a second bus runs together with the 14:31 to Malý Beranov, the 14:56 from there, the 15:30 from Zborná, the 16:20 and the 17:40 from Velký Beranov and the 16:50 from Smrčenská. From 17:30 on the Zborná buses really run every 45 to 55 minutes. Not here: from Masarykovo náměstí dolní 13:21 to Velký Beranov, 14:31 and 16:31 to Malý Beranov, 17:07 from Kaufland to Helenín, 15:12 from Helenín to Masarykovo náměstí dolní.",
+   "sim": [
+    {
+     "name": "2 Smrčenská",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Jihlava, Smrčenská",
+       "to": "Velký Beranov, Obec",
+       "at": [
+        50
+       ],
+       "lay": 0,
+       "core_to": "Jihlava, Masarykovo náměstí horní",
+       "notvia": [
+        "Jihlava, Zborná"
+       ],
+       "stops": [
+        "Jihlava, Smrčenská",
+        "Jihlava, Slavíčkova",
+        "Jihlava, Na Růžku",
+        "Jihlava, Královský vršek",
+        "Jihlava, Kaufland",
+        "Jihlava, Chlumova",
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, CITYPARK",
+        "Jihlava, Brněnský kopec",
+        "Jihlava, Na Člunku",
+        "Jihlava, Helenín",
+        "Jihlava, Helenín zastávka",
+        "Malý Beranov, Nové stavení",
+        "Malý Beranov",
+        "Malý Beranov, Nové stavení",
+        "Malý Beranov, zastávka",
+        "Velký Beranov, Nové Domky",
+        "Velký Beranov, Obec"
+       ],
+       "rt": 27
+      },
+      {
+       "fr": "Velký Beranov, Obec",
+       "to": "Jihlava, Smrčenská",
+       "knot": "Jihlava, Masarykovo náměstí",
+       "knot_at": [
+        40
+       ],
+       "knot_rt": 20,
+       "notvia": [
+        "Jihlava, Zborná"
+       ],
+       "stops": [
+        "Velký Beranov, Obec",
+        "Velký Beranov, zastávka",
+        "Velký Beranov",
+        "Velký Beranov, Nové Domky",
+        "Malý Beranov, zastávka",
+        "Malý Beranov, Nové stavení",
+        "Malý Beranov",
+        "Malý Beranov, Nové stavení",
+        "Jihlava, Helenín zastávka",
+        "Jihlava, Helenín",
+        "Jihlava, Na Člunku",
+        "Jihlava, Brněnský kopec",
+        "Jihlava, CITYPARK",
+        "Jihlava, Masarykovo náměstí",
+        "Jihlava, Chlumova",
+        "Jihlava, Kaufland",
+        "Jihlava, Královský vršek",
+        "Jihlava, Na Růžku",
+        "Jihlava, Ulice 5. května",
+        "Jihlava, Smrčenská"
+       ],
+       "rt": 30
+      }
+     ],
+     "why": "Smrčenská :50, Velký Beranov :20, 27 minutes out and 30 back, 1 bus. At Smrčenská it leaves in the minute it comes in, as the real one does.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    },
+    {
+     "name": "2 Zborná",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Jihlava, Zborná",
+       "to": "Malý Beranov",
+       "at": [
+        30
+       ],
+       "core_to": "Jihlava, Kaufland",
+       "stops": [
+        "Jihlava, Zborná",
+        "Jihlava, Zborná, rozcestí",
+        "Jihlava, Krematorium",
+        "Jihlava, Lesnov",
+        "Jihlava, Smrčenská",
+        "Jihlava, Slavíčkova",
+        "Jihlava, Na Růžku",
+        "Jihlava, Královský vršek",
+        "Jihlava, Kaufland",
+        "Jihlava, Chlumova",
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, CITYPARK",
+        "Jihlava, Brněnský kopec",
+        "Jihlava, Na Člunku",
+        "Jihlava, Helenín",
+        "Jihlava, Helenín zastávka",
+        "Malý Beranov, Nové stavení",
+        "Malý Beranov"
+       ],
+       "rt": 27
+      },
+      {
+       "fr": "Malý Beranov",
+       "to": "Jihlava, Zborná",
+       "knot": "Jihlava, Masarykovo náměstí",
+       "knot_at": [
+        11
+       ],
+       "knot_rt": 12,
+       "stops": [
+        "Malý Beranov",
+        "Malý Beranov, Nové stavení",
+        "Jihlava, Helenín zastávka",
+        "Jihlava, Helenín",
+        "Jihlava, Na Člunku",
+        "Jihlava, Brněnský kopec",
+        "Jihlava, CITYPARK",
+        "Jihlava, Masarykovo náměstí",
+        "Jihlava, Chlumova",
+        "Jihlava, Kaufland",
+        "Jihlava, Královský vršek",
+        "Jihlava, Na Růžku",
+        "Jihlava, Slavíčkova",
+        "Jihlava, Smrčenská",
+        "Jihlava, Lesnov",
+        "Jihlava, Krematorium",
+        "Jihlava, Zborná, rozcestí",
+        "Jihlava, Zborná"
+       ],
+       "rt": 29
+      }
+     ],
+     "why": "Zborná :30, Malý Beranov :59, 27 minutes out and 29 back, 1 bus with 2 minutes at each end.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ]
+  },
+  "765012": {
+   "core": [
+    "Velký Beranov, Obec",
+    "Jihlava, Masarykovo náměstí",
+    "Jihlava, Masarykovo náměstí horní",
+    "Jihlava, Kaufland",
+    "Střítež, JIPOCAR",
+    "Jihlava, Antonínův Důl"
+   ],
+   "note": "Bus 12 Velký Beranov – Malý Beranov – Masarykovo náměstí – Bedřichov – Pávov – Střítež, JIPOCAR – Antonínův Důl. It runs around the shift changes: from Velký Beranov 13:00, 13:44 and 16:54, from Masarykovo náměstí 15:10, from Malý Beranov 17:08; from Antonínův Důl 14:15, 14:49, 15:35, 18:05, 18:07 and 18:37. Two buses run together at 13:44 and at 14:49. Here one runs every hour, as from 13:00 to 15:00, and calls at BOSCH Pávov both ways, as the 13:00, 16:54 and 17:08 out and the 15:35 back. The 13:44, the 15:10 and the 16:54 leave out some of the stops.",
+   "sim": [
+    {
+     "name": "12",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Velký Beranov, Obec",
+       "to": "Jihlava, Antonínův Důl",
+       "knot": "Jihlava, Masarykovo náměstí",
+       "knot_at": [
+        20
+       ],
+       "knot_rt": 20,
+       "stops": [
+        "Velký Beranov, Obec",
+        "Velký Beranov, zastávka",
+        "Velký Beranov",
+        "Velký Beranov, Nové Domky",
+        "Malý Beranov, zastávka",
+        "Malý Beranov, Nové stavení",
+        "Malý Beranov",
+        "Malý Beranov, Nové stavení",
+        "Jihlava, Helenín zastávka",
+        "Jihlava, Helenín",
+        "Jihlava, Na Člunku",
+        "Jihlava, Brněnský kopec",
+        "Jihlava, CITYPARK",
+        "Jihlava, Masarykovo náměstí",
+        "Jihlava, Chlumova",
+        "Jihlava, Kaufland",
+        "Jihlava, Královský vršek",
+        "Jihlava, Na Růžku",
+        "Jihlava, Ulice 5. května",
+        "Jihlava, Kronospan",
+        "Jihlava, U Rybníka",
+        "Jihlava, Škola Bedřichov",
+        "Jihlava, Zadní Bedřichov",
+        "Jihlava, BOSCH Pávov",
+        "Jihlava, Překladiště Pávov",
+        "Jihlava, Starý Pávov",
+        "Jihlava, Nový Pávov",
+        "Jihlava, Červený Kříž, zastávka",
+        "Jihlava, U Červeného Kříže",
+        "Střítež, JIPOCAR",
+        "Jihlava, U Červeného Kříže",
+        "Jihlava, Červený Kříž",
+        "Jihlava, Antonínův Důl"
+       ],
+       "rt": 48
+      },
+      {
+       "fr": "Jihlava, Antonínův Důl",
+       "to": "Velký Beranov, Obec",
+       "at": [
+        7
+       ],
+       "core_to": "Jihlava, Masarykovo náměstí horní",
+       "stops": [
+        "Jihlava, Antonínův Důl",
+        "Jihlava, Červený Kříž",
+        "Jihlava, U Červeného Kříže",
+        "Střítež, JIPOCAR",
+        "Jihlava, U Červeného Kříže",
+        "Jihlava, Červený Kříž, zastávka",
+        "Jihlava, Nový Pávov",
+        "Jihlava, Starý Pávov",
+        "Jihlava, Překladiště Pávov",
+        "Jihlava, BOSCH Pávov",
+        "Jihlava, Zadní Bedřichov",
+        "Jihlava, Škola Bedřichov",
+        "Jihlava, U Rybníka",
+        "Jihlava, Kronospan",
+        "Jihlava, Ulice 5. května",
+        "Jihlava, Na Růžku",
+        "Jihlava, Královský vršek",
+        "Jihlava, Kaufland",
+        "Jihlava, Chlumova",
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, CITYPARK",
+        "Jihlava, Brněnský kopec",
+        "Jihlava, Na Člunku",
+        "Jihlava, Helenín",
+        "Jihlava, Helenín zastávka",
+        "Malý Beranov, Nové stavení",
+        "Malý Beranov",
+        "Malý Beranov, Nové stavení",
+        "Malý Beranov, zastávka",
+        "Velký Beranov, Nové Domky",
+        "Velký Beranov, Obec"
+       ],
+       "rt": 45
+      }
+     ],
+     "why": "Velký Beranov :00, Antonínův Důl :07, 48 minutes out and 45 back, 2 buses.",
+     "window": [
+      "13:00",
+      "15:00"
+     ]
+    }
+   ]
+  },
+  "765004": {
+   "core": [
+    "Jihlava, V Ráji",
+    "Jihlava, Masarykovo náměstí horní",
+    "Jihlava, Hlavní nádraží",
+    "Jihlava, Hruškové Dvory",
+    "Jihlava, Henčov",
+    "Jihlava, Heroltice"
+   ],
+   "note": "Bus 4 from the centre by Hruškové Dvory to the factories, Henčov and Heroltice, about every 30 minutes each way. The real buses change their road and their end nearly every time: by Hlavní nádraží or by Polenská ulice, by Moravské kovárny or by the Swoboda factories, some from V Ráji. Here two buses keep one road each. Out both go by Hlavní nádraží, one on by the Swoboda factories to Heroltice, one by Moravské kovárny to Henčov; back both by the Swoboda factories and Hlavní nádraží, as all real ones do from 15:00 to 17:00. So Na Stráni and V Zahrádkách, where in the afternoon only 4 and 41 stop, have two an hour each way; really line 4 has twelve out and eleven back from 13:00 to 19:00. Polenská ulice has no 4 here, really six each way in that time; the regional buses 180 and 181 stop there both ways, and 41 towards the centre. Moravské kovárny has 180, 181 and 41 towards the centre. Heroltice has buses from the centre at 13:02, 14:00, 14:51, 16:16, 17:21 and 19:23, back at 13:31, 14:46, 15:16, 16:40, 17:47 and 19:47. Not here: the short trips between 13:16 and 14:23 for the shift change.",
+   "sim": [
+    {
+     "name": "4 Heroltice",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Jihlava, Masarykovo náměstí horní",
+       "to": "Jihlava, Heroltice",
+       "at": [
+        16
+       ],
+       "core_to": "Jihlava, Hruškové Dvory",
+       "stops": [
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Chlumova",
+        "Jihlava, Gorkého",
+        "Jihlava, Pod Jánským kopečkem",
+        "Jihlava, Jiřího z Poděbrad",
+        "Jihlava, Na Vyhlídce",
+        "Jihlava, Hlavní nádraží",
+        "Jihlava, Na Stráni",
+        "Jihlava, V Zahrádkách",
+        "Jihlava, Hruškové Dvory",
+        "Jihlava, Swoboda-Stamping",
+        "Jihlava, Enviropol",
+        "Jihlava, Swoboda CZ",
+        "Jihlava, Ammeraal Beltech",
+        "Jihlava, Obalovna",
+        "Jihlava, Doornite",
+        "Jihlava, Henčov",
+        "Jihlava, Henčov, letiště",
+        "Jihlava, Heroltice, Švábka",
+        "Jihlava, Heroltice"
+       ],
+       "rt": 28
+      },
+      {
+       "fr": "Jihlava, Heroltice",
+       "to": "Jihlava, Masarykovo náměstí horní",
+       "knot": "Jihlava, Hruškové Dvory",
+       "knot_at": [
+        58
+       ],
+       "knot_rt": 12,
+       "core_to": "Jihlava, Gorkého",
+       "stops": [
+        "Jihlava, Heroltice",
+        "Jihlava, Heroltice, Švábka",
+        "Jihlava, Henčov, letiště",
+        "Jihlava, Doornite",
+        "Jihlava, Obalovna",
+        "Jihlava, Ammeraal Beltech",
+        "Jihlava, Swoboda CZ",
+        "Jihlava, Enviropol",
+        "Jihlava, Swoboda-Stamping",
+        "Jihlava, Hruškové Dvory",
+        "Jihlava, V Zahrádkách",
+        "Jihlava, Na Stráni",
+        "Jihlava, Hlavní nádraží",
+        "Jihlava, Na Vyhlídce",
+        "Jihlava, Jiřího z Poděbrad",
+        "Jihlava, Pod Jánským kopečkem",
+        "Jihlava, Gorkého",
+        "Jihlava, Chlumova",
+        "Jihlava, Masarykovo náměstí horní"
+       ],
+       "rt": 23
+      }
+     ],
+     "why": "Masarykovo náměstí horní :16 by Hlavní nádraží, the Swoboda factories and Henčov, Heroltice :46 by the Swoboda factories and Hlavní nádraží. 28 minutes out and 23 back, 1 bus.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    },
+    {
+     "name": "4 V Ráji",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Jihlava, V Ráji",
+       "to": "Jihlava, Henčov",
+       "knot": "Jihlava, Masarykovo náměstí horní",
+       "knot_at": [
+        53
+       ],
+       "knot_rt": 8,
+       "core_to": "Jihlava, Hruškové Dvory",
+       "stops": [
+        "Jihlava, V Ráji",
+        "Jihlava, Nad Jihlávkou",
+        "Jihlava, Znojemská ulice",
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Chlumova",
+        "Jihlava, Gorkého",
+        "Jihlava, Pod Jánským kopečkem",
+        "Jihlava, Jiřího z Poděbrad",
+        "Jihlava, Na Vyhlídce",
+        "Jihlava, Hlavní nádraží",
+        "Jihlava, Na Stráni",
+        "Jihlava, V Zahrádkách",
+        "Jihlava, Hruškové Dvory",
+        "Jihlava, Moravské kovárny",
+        "Jihlava, Henčov"
+       ],
+       "rt": 24
+      },
+      {
+       "fr": "Jihlava, Henčov",
+       "to": "Jihlava, V Ráji",
+       "knot": "Jihlava, Hruškové Dvory",
+       "knot_at": [
+        22
+       ],
+       "knot_rt": 10,
+       "core_to": "Jihlava, Gorkého",
+       "stops": [
+        "Jihlava, Henčov",
+        "Jihlava, Doornite",
+        "Jihlava, Obalovna",
+        "Jihlava, Ammeraal Beltech",
+        "Jihlava, Swoboda CZ",
+        "Jihlava, Enviropol",
+        "Jihlava, Swoboda-Stamping",
+        "Jihlava, Hruškové Dvory",
+        "Jihlava, V Zahrádkách",
+        "Jihlava, Na Stráni",
+        "Jihlava, Hlavní nádraží",
+        "Jihlava, Na Vyhlídce",
+        "Jihlava, Jiřího z Poděbrad",
+        "Jihlava, Pod Jánským kopečkem",
+        "Jihlava, Gorkého",
+        "Jihlava, Chlumova",
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, Znojemská ulice",
+        "Jihlava, Nad Jihlávkou",
+        "Jihlava, V Ráji"
+       ],
+       "rt": 28
+      }
+     ],
+     "why": "V Ráji :45 by Hlavní nádraží and Moravské kovárny to Henčov, back at :12 by the Swoboda factories and Hlavní nádraží. 24 minutes out and 28 back, 1 bus.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "765007": {
+   "core": [
+    "Jihlava, Masarykovo náměstí dolní",
+    "Jihlava, Pístov, náves",
+    "Jihlava, Vysoká",
+    "Jihlava, Popice"
+   ],
+   "note": "Bus 7 Masarykovo náměstí dolní – Pístov – Vysoká – Popice, from the centre at 12:55, 14:05, 15:15, 16:30 and 18:00, back at 13:15, 14:25, 15:35, 16:55 and 18:25. Pístov, Vysoká and Popice have no other bus.",
+   "sim": [
+    {
+     "name": "7",
+     "every": 72,
+     "legs": [
+      {
+       "fr": "Jihlava, Masarykovo náměstí dolní",
+       "to": "Jihlava, Popice",
+       "at": [
+        "15:17"
+       ],
+       "stops": [
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, Seifertova",
+        "Jihlava, Ke Skalce",
+        "Jihlava, Telečská ulice",
+        "Jihlava, Pístov, náves",
+        "Jihlava, Pístov, Horní domky",
+        "Jihlava, Nad Pístovem",
+        "Jihlava, Vysoká, rozcestí",
+        "Jihlava, Vysoká",
+        "Jihlava, Popice"
+       ],
+       "rt": 18
+      },
+      {
+       "fr": "Jihlava, Popice",
+       "to": "Jihlava, Masarykovo náměstí dolní",
+       "at": [
+        "15:37"
+       ],
+       "stops": [
+        "Jihlava, Popice",
+        "Jihlava, Vysoká",
+        "Jihlava, Vysoká, rozcestí",
+        "Jihlava, Nad Pístovem",
+        "Jihlava, Pístov, Horní domky",
+        "Jihlava, Pístov, náves",
+        "Jihlava, Telečská ulice",
+        "Jihlava, Fibichova",
+        "Jihlava, Masarykovo náměstí dolní"
+       ],
+       "rt": 18
+      }
+     ],
+     "why": "Masarykovo náměstí dolní 15:17, Popice 15:37, 18 minutes each way, 1 bus.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ]
+  },
+  "765008": {
+   "core": [
+    "Jihlava, Masarykovo náměstí",
+    "Jihlava, Horní Kosov",
+    "Jihlava, Motorpal hala",
+    "Hybrálec"
+   ],
+   "note": "Bus 8 Masarykovo náměstí – Horní Kosov – Motorpal hala – Hybrálec, from the centre at 13:10, 14:20, 15:10, 16:15 and 18:35, back at 13:35, 14:45, 15:35, 16:40 and 18:50. It goes out by Škola Rošického and Škola Jarní and comes back straight; the 13:35, the 15:35 and the 18:50 leave out Motorpal hala, and the 18:35 goes straight too. The regional buses 190 and 260 pass Hybrálec at U lyžaře and at Šipnov.",
+   "sim": [
+    {
+     "name": "8",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Jihlava, Masarykovo náměstí",
+       "to": "Hybrálec",
+       "at": [
+        15
+       ],
+       "stops": [
+        "Jihlava, Masarykovo náměstí",
+        "Jihlava, Dům kultury",
+        "Jihlava, Vysoká škola polytechnická",
+        "Jihlava, U autobusového nádraží",
+        "Jihlava, U městských domů",
+        "Jihlava, Škola Rošického",
+        "Jihlava, S. K. Neumanna",
+        "Jihlava, Horní Kosov",
+        "Jihlava, Škola Jarní",
+        "Jihlava, S. K. Neumanna",
+        "Jihlava, Na Dolech",
+        "Jihlava, Strojírenská",
+        "Jihlava, Motorpal hala",
+        "Jihlava, Staré Hory",
+        "Jihlava, Okrajová",
+        "Hybrálec"
+       ],
+       "rt": 23
+      },
+      {
+       "fr": "Hybrálec",
+       "to": "Jihlava, Masarykovo náměstí horní",
+       "at": [
+        40
+       ],
+       "core_to": "Jihlava, Dům kultury",
+       "stops": [
+        "Hybrálec",
+        "Jihlava, Okrajová",
+        "Jihlava, Hybrálecká",
+        "Jihlava, Staré Hory",
+        "Jihlava, Motorpal hala",
+        "Jihlava, Na Dolech",
+        "Jihlava, Jiráskova ulice",
+        "Jihlava, U městských domů",
+        "Jihlava, U autobusového nádraží",
+        "Jihlava, Vysoká škola polytechnická",
+        "Jihlava, Dům kultury",
+        "Jihlava, Masarykovo náměstí horní"
+       ],
+       "rt": 19
+      },
+      {
+       "fr": "Jihlava, Masarykovo náměstí horní",
+       "to": "Jihlava, Masarykovo náměstí",
+       "stops": [
+        "Jihlava, Masarykovo náměstí horní",
+        "Jihlava, Masarykovo náměstí"
+       ],
+       "rt": 2,
+       "untimed": true,
+       "note": "empty, no stops on the way"
+      }
+     ],
+     "why": "Masarykovo náměstí :15, Hybrálec :40, 23 minutes out and 19 back, 1 bus.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ]
+  },
+  "765009": {
+   "core": [
+    "Jihlava, Masarykovo náměstí dolní",
+    "Jihlava, NC AVENTIN"
+   ],
+   "note": "Bus 9, a free bus to the shopping centre NC AVENTIN, which has no other line. Typed at its real times, 13:50, 15:40 and 18:10, back 14:03, 15:50 and 18:25; two buses run together at 13:50, and one more comes back at 20:17. On the way out it only picks up, on the way back it only sets down.",
+   "sim": [
+    {
+     "name": "9",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Jihlava, Masarykovo náměstí dolní",
+       "to": "Jihlava, NC AVENTIN",
+       "at": [
+        "13:50",
+        "15:40",
+        "18:10"
+       ],
+       "stops": [
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, Fibichova",
+        "Jihlava, Žižkova",
+        "Jihlava, NC AVENTIN"
+       ],
+       "rt": 9
+      },
+      {
+       "fr": "Jihlava, NC AVENTIN",
+       "to": "Jihlava, Masarykovo náměstí dolní",
+       "at": [
+        "14:03",
+        "15:50",
+        "18:25"
+       ],
+       "stops": [
+        "Jihlava, NC AVENTIN",
+        "Jihlava, P + R Žižkova",
+        "Jihlava, U Hřbitova",
+        "Jihlava, Žižkova",
+        "Jihlava, Fibichova",
+        "Jihlava, Masarykovo náměstí dolní"
+       ],
+       "rt": 10
+      }
+     ],
+     "why": "Masarykovo náměstí dolní – Žižkova – NC AVENTIN, 9 minutes out and 10 back, 1 bus.",
+     "window": [
+      "13:50",
+      "15:50"
+     ]
+    }
+   ]
+  },
+  "765010": {
+   "core": [
+    "Jihlava, Masarykovo náměstí dolní",
+    "Jihlava, Kosovská Colas",
+    "Jihlava, Kosov"
+   ],
+   "note": "Bus 10 Masarykovo náměstí dolní – Kosov about every hour, from the centre at 12:35, 13:38, 14:46, 15:25, 16:20, 17:25, 18:50 and 19:42. The 13:38 and the 14:46 start at Masarykovo náměstí and go round by Březinova. Kosov has no other bus.",
+   "sim": [
+    {
+     "name": "10",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Jihlava, Masarykovo náměstí dolní",
+       "to": "Jihlava, Kosov",
+       "knot": "Jihlava, Kosovská Colas",
+       "knot_at": [
+        26
+       ],
+       "knot_rt": 3,
+       "stops": [
+        "Jihlava, Masarykovo náměstí dolní",
+        "Jihlava, CITYPARK",
+        "Jihlava, Zoologická zahrada",
+        "Jihlava, Kosovská Colas",
+        "Jihlava, Kosovská KSÚS",
+        "Jihlava, Kosovská E.ON",
+        "Jihlava, Kosov"
+       ],
+       "rt": 10
+      },
+      {
+       "fr": "Jihlava, Kosov",
+       "to": "Jihlava, Masarykovo náměstí dolní",
+       "at": [
+        35
+       ],
+       "stops": [
+        "Jihlava, Kosov",
+        "Jihlava, Kosovská E.ON",
+        "Jihlava, Kosovská KSÚS",
+        "Jihlava, Kosovská Colas",
+        "Jihlava, Zoologická zahrada",
+        "Jihlava, CITYPARK",
+        "Jihlava, Masarykovo náměstí dolní"
+       ],
+       "rt": 11
+      }
+     ],
+     "why": "Masarykovo náměstí dolní :23, Kosov :35, 10 minutes out and 11 back, 1 bus.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ]
+  },
+  "765041": {
+   "core": [
+    "Jihlava, Dopravní podnik",
+    "Jihlava, Fritzova",
+    "Jihlava, Hlavní nádraží",
+    "Jihlava, Swoboda-Stamping",
+    "Jihlava, Moravské kovárny"
+   ],
+   "note": "Bus 41, a shift bus to the Swoboda factories three times a day: from Dopravní podnik 5:02 and 13:02 and from Fibichova 21:07, back from Moravské kovárny 6:10, 14:10 and 22:10. Fritzova has no other town bus. The way out goes by Hlavní nádraží, Na Stráni and V Zahrádkách, the way back by Polenská ulice, where no other town bus is typed. At the factories everyone gets off and the bus goes empty to Moravské kovárny, where the way back starts.",
+   "sim": [
+    {
+     "name": "41",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Jihlava, Dopravní podnik",
+       "to": "Jihlava, Swoboda-Stamping",
+       "at": [
+        "13:02"
+       ],
+       "stops": [
+        "Jihlava, Dopravní podnik",
+        "Jihlava, Tylova",
+        "Jihlava, Brtnická ulice",
+        "Jihlava, Fibichova",
+        "Jihlava, Žižkova",
+        "Jihlava, U Hřbitova",
+        "Jihlava, Dům zdraví",
+        "Jihlava, Nemocnice Jihlava",
+        "Jihlava, Zátopkova",
+        "Jihlava, Zimní",
+        "Jihlava, S. K. Neumanna",
+        "Jihlava, Jiráskova ulice",
+        "Jihlava, U městských domů",
+        "Jihlava, Fritzova",
+        "Jihlava, Gorkého",
+        "Jihlava, Pod Jánským kopečkem",
+        "Jihlava, Jiřího z Poděbrad",
+        "Jihlava, Na Vyhlídce",
+        "Jihlava, Hlavní nádraží",
+        "Jihlava, Na Stráni",
+        "Jihlava, V Zahrádkách",
+        "Jihlava, Hruškové Dvory",
+        "Jihlava, Moravské kovárny",
+        "Jihlava, Doornite",
+        "Jihlava, Obalovna",
+        "Jihlava, Ammeraal Beltech",
+        "Jihlava, Swoboda CZ",
+        "Jihlava, Enviropol",
+        "Jihlava, Swoboda-Stamping"
+       ],
+       "rt": 34
+      },
+      {
+       "fr": "Jihlava, Swoboda-Stamping",
+       "to": "Jihlava, Moravské kovárny",
+       "stops": [
+        "Jihlava, Swoboda-Stamping",
+        "Jihlava, Moravské kovárny"
+       ],
+       "rt": 4,
+       "untimed": true,
+       "note": "empty, no stops on the way"
+      },
+      {
+       "fr": "Jihlava, Moravské kovárny",
+       "to": "Jihlava, Dopravní podnik",
+       "at": [
+        "14:10"
+       ],
+       "stops": [
+        "Jihlava, Moravské kovárny",
+        "Jihlava, Doornite",
+        "Jihlava, Obalovna",
+        "Jihlava, Ammeraal Beltech",
+        "Jihlava, Swoboda CZ",
+        "Jihlava, Enviropol",
+        "Jihlava, Swoboda-Stamping",
+        "Jihlava, Hruškové Dvory",
+        "Jihlava, Polenská ulice",
+        "Jihlava, Gorkého",
+        "Jihlava, Fritzova",
+        "Jihlava, U městských domů",
+        "Jihlava, Jiráskova ulice",
+        "Jihlava, S. K. Neumanna",
+        "Jihlava, Zimní",
+        "Jihlava, Zátopkova",
+        "Jihlava, Nemocnice Jihlava",
+        "Jihlava, Dům zdraví",
+        "Jihlava, U Hřbitova",
+        "Jihlava, Žižkova",
+        "Jihlava, Fibichova",
+        "Jihlava, Brtnická ulice",
+        "Jihlava, Tylova",
+        "Jihlava, Dopravní podnik"
+       ],
+       "rt": 35
+      }
+     ],
+     "why": "Dopravní podnik 13:02 to Swoboda-Stamping, Moravské kovárny 14:10 back, 34 minutes out and 35 back, 1 bus.",
+     "window": [
+      "13:00",
+      "15:00"
+     ]
+    }
+   ]
+  }
+ },
+ "unmodelled": {
+  "765031": "Shift bus Dopravní podnik – Nemocnice – BOSCH Pávov, in the afternoon 13:07, back 14:10 and 14:18. Every stop is on A, B, G or H.",
+  "765032": "Shift bus Dopravní podnik – Březinova – BOSCH Pávov, in the afternoon 13:08, back 14:15, and 14:28 from Královský vršek to Masarykovo náměstí dolní. Every stop is on A, C, E, G or H (Překladiště Pávov, one night trip, on G and 12).",
+  "765042": "Shift bus Dopravní podnik – Březinova – Swoboda factories, in the afternoon 13:14, back 14:10, and 13:47 from Znojemská ulice to Na Helenínské. Every stop is on A, C, E, 4 or 41.",
+  "765051": "School bus Škola Rošického – Škola Jarní, 7:50 and on some days 8:40, back 15:00. Both stops are on 8.",
+  "765052": "School bus Masarykovo náměstí – Škola Jungmannova, 7:30, back 13:40."
+ },
+ "coverage_exceptions": {
+  "Jihlava, Škola Jungmannova": "A school stop with one bus each way on school days (š2)."
+ },
+ "owner_checks": [
+  [
+   "B, F and H",
+   "Typed as they run while 17. listopadu street is closed, until May 2027 as the town says, or July by the national list of closures. The stop 17. listopadu has no bus until then, so it is on no card.",
+   "When the street opens: add 17. listopadu between Vysoká škola polytechnická and Na Hliništi, on B and F both ways and on H towards Poliklinika. In spring 2026, with the stop, B and F had the same running times as here."
+  ],
+  [
+   "B",
+   "Every second one goes on to Motorpal hala, two an hour; really five from 13:00 to 19:00, and four back.",
+   "All every 15 minutes to Na Dolech, two rows instead of four, also 5 trolleybuses. Motorpal hala then has only E and 8."
+  ],
+  [
+   "D",
+   "One an hour to each end. From 12:27 to 15:00 the real ones go to Hlavní nádraží every 30 minutes, later none does.",
+   "Hlavní nádraží every 30 minutes and Březinova konečná every hour, 3 trolleybuses instead of 2. Poliklinika then has three an hour, really two."
+  ],
+  [
+   "G",
+   "Between the main ones one turns at Kaufland every 20 minutes, all day; really from 13:12 to 16:12. The three that run on to Motorpal hala for the shift change have no line of their own.",
+   "One an hour from Horní Kosov at :52 on to Motorpal hala, back from there at :27, and the others at Kaufland: 3 trolleybuses instead of 2 and more rows, for three real trips each way."
+  ],
+  [
+   "2 and 12",
+   "Zborná, Smrčenská and Antonínův Důl once an hour each, 4 buses. Velký Beranov then has one at :00 and one at :20; really 13:00, 13:44, 14:20, 15:20, 15:48, 16:20, 16:54, 17:40 and 18:20. Zborná has no direct bus to Velký Beranov, really two each way from 13:00 to 19:00. 12 runs eight times each way from 12:00 to 20:00, really five and six times.",
+   "12 every 120 minutes, 1 bus instead of 2, and 2 Zborná on to Velký Beranov, 2 buses instead of 1. No bus saved, and 12 is then thinner than really from 13:00 to 15:00."
+  ],
+  [
+   "4",
+   "Two lines every hour, 2 buses. The real 14:00 and 14:51 to Heroltice and the 15:16 back have no departure within 15 minutes to that end, and no 4 goes by Polenská ulice.",
+   "4 Heroltice out by Polenská ulice and the Swoboda factories, 25 minutes, also 1 bus. Na Stráni and V Zahrádkách then have one an hour on the way out instead of two."
+  ],
+  [
+   "E and 4",
+   "At V Ráji E leaves at :15 and 4 at :45, two an hour as really. E from V Ráji to Motorpal hala then runs six times from 13:00 to 19:00, really seven times out and eight back.",
+   "All E from V Ráji every 30 minutes, two rows instead of four, also 2 trolleybuses, and 4 only from Masarykovo náměstí horní, also 1 bus. V Ráji then has no direct bus to Hruškové Dvory, really four from 13:00 to 19:00."
+  ],
+  [
+   "7",
+   "Every 72 minutes, from 12:55 to 16:30 within 2 minutes of the real buses at Masarykovo náměstí. The 18:00 and the 18:25 back are 19 and 24 minutes off.",
+   "Every 80 minutes from Masarykovo náměstí dolní 14:00, also 1 bus: 18:00 right, the others 5 to 15 minutes off."
+  ],
+  [
+   "8",
+   "Every hour, from 13:10 to 16:40 within 5 minutes of the real buses. The 18:35 and the 18:50 back are 20 and 10 minutes off.",
+   "The five real times each way every 480 minutes, also 1 bus."
+  ],
+  [
+   "10",
+   "Every hour, from 15:25 to 17:35 within 5 minutes of the real buses. The 12:35, the 13:38, the 14:46, the 18:50 and the 19:42 are 12 to 27 minutes off.",
+   "The eight real times each way every 480 minutes, two rows of eight values, also 1 bus."
+  ]
+ ],
+ "network_state": [
+  [
+   "in",
+   "Timetables valid on Tuesday 12 Jan 2027",
+   "17. listopadu street is closed; B, F and H are typed as they run meanwhile."
+  ],
+  [
+   "out",
+   "Trolleybus T and line 112",
+   "Both ended on 31 December 2026. All their stops are on the other lines."
+  ]
+ ],
+ "line_modes": {
+  "765101": "trolleybus",
+  "765102": "trolleybus",
+  "765104": "trolleybus",
+  "765105": "trolleybus",
+  "765107": "trolleybus",
+  "765108": "trolleybus",
+  "765109": "trolleybus",
+  "765110": "trolleybus"
+ },
+ "line_modes_why": "Traction T in the CIS JŘ city-transport export (Linky.txt): these lines run trolleybuses; every other line runs buses."
+}
