@@ -107,7 +107,7 @@ def stops(s, L):
         seq = g['stops'][:-1] if joins and not nx['untimed'] else g['stops']; chg = {k: l for k, l in g.get('change', [])}; prev = next(h for h in [legs[(i - q) % len(legs)] for q in range(1, len(legs) + 1)] if not h['untimed'])
         for j, z in enumerate(seq):
             n += 1; tag = ''
-            if j == 0 and multi and prev['lines'][-1] != g['lines'][0]: tag = f' <small>(numbered {E(g["lines"][0])} from here)</small>'
+            if j == 0 and multi and (i == 0 or prev['lines'][-1] != g['lines'][0]): tag = f' <small>(numbered {E(g["lines"][0])} from here)</small>'
             if j in chg: tag = f' <small>(numbered {E(chg[j])} from here, passengers stay on)</small>'
             if j == len(seq) - 1 and nx['untimed']: tag += f' <small>(everyone gets off; empty to {E(nx["to"])})</small>'
             elif j == len(seq) - 1 and not joins: tag += ' <small>(everyone gets off)</small>'
