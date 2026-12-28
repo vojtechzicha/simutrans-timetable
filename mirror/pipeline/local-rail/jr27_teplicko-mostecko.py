@@ -7,7 +7,7 @@ KV, KP, KL, LT, JO, UP, RJ, LK = 'Kadaň předměstí', 'Kadaň-Prunéřov', 'Kl
 TB, JZ, CM = 'Třebušice', 'Jirkov zastávka', 'Chomutov město'
 A_130, A_134, A_131, A_097 = 'Děčín – Ústí nad Labem – Teplice – Most – Chomutov – Kadaň', 'Litvínov – Teplice – Ústí nad Labem – Děčín', 'Ústí nad Labem – Úpořiny – Bílina – Most', 'Radejčín – Teplice'
 X, IMP = 'crossing with the train the other way', 'important station'
-WORKS = 'Works: one track Chomutov – Kadaň-Prunéřov until 28 May 2027 and Kyjice – Chomutov from 18 March to the end of the year. The minutes here already allow for it.'
+WORKS = 'Works: one track Chomutov – Kadaň-Prunéřov until 28 May 2027 and from 15 November to 5 December, Kyjice – Chomutov from 18 March to the end of the year. The minutes here already allow for it.'
 
 
 def _built(rec, num, a, b):
@@ -153,7 +153,7 @@ NOT_MODELLED = [
 SHARED = {
     A_130: ['Ústí nad Labem – Teplice: from Ústí U1 at :58, U3 at :32 and U51 at L:48; into Ústí U1 at :57, U3 at :23 and U51 at S:08.',
             'Most – Chomutov also has R25 (Lounsko · Chomutovsko) every 2 h: from Most at L:10, from Chomutov at S:24.',
-            'R15 Praha – Cheb runs here every 2 h too in reality. Its card (Trains: long distance) ends at Ústí nad Labem hl. n., as in your game; the rest comes with the Karlovarský kraj.'],
+            'R15 Praha – Cheb runs here every 2 h too in reality. Its card (Trains: long distance) ends at Ústí nad Labem hl. n., as in your game; the whole line is on Karlovarsko.'],
     A_134: ['Litvínov – Teplice has U3 every hour at :41 (every second one to Děčín) and U3 Teplice at :25.'],
     A_131: ['Bílina – Most also has U1 every hour and U51 every 2 h.', 'Úpořiny also has U6 every 2 h.'],
     A_097: ['Úpořiny also has U5 every hour.'],

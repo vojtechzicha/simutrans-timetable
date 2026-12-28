@@ -123,7 +123,7 @@ NOT_MODELLED = [
     '<b>U14 on a part of the line:</b> Jirkov 10:01, 14:01 and 22:01 – Žatec, Žatec 5:00 and 13:23 – Jirkov, Žatec 15:34 – Lužná u Rakovníka, Chomutov 7:48 – Jirkov. Here every train runs the whole way.',
     '<b>U12 Louny 6:36 – Chomutov:</b> once a day.',
     '<b>R25 on Fridays:</b> Plzeň 20:06 – Most; and the 19:10 from Most runs to Plzeň, on the other days only to Blatno u Jesenice.',
-    '<b>U2 to Karlovy Vary and Cheb:</b> comes with the Karlovarský kraj. Chomutov 3:39 – Klášterec nad Ohří and back 0:01 once a day.',
+    '<b>U2 Cheb – Karlovy Vary – Klášterec nad Ohří:</b> on the Karlovarsko page. Its early and late trains Chomutov 3:39 – Klášterec nad Ohří and back 0:01 are left out.',
     '<b>S57 Rakovník – Blatno u Jesenice</b> is on Berounsko · Rakovnicko, <b>P4 Plzeň – Blatno u Jesenice</b> on Plzeň-sever · Rokycansko.',
 ]
 SHARED = {

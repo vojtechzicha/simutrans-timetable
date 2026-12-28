@@ -21,7 +21,7 @@ c['network_state'] = [
  ['out', '570915 CHEMSTAV Litvínov – Most – Louny – Praha and 580924 FlixBus Teplice – Havířov', 'They ended on 12 December 2026.'],
  ['out', '526 Litvínov – Osek, Dlouhá Louka and 112 Teplice – Jeníkov, Oldřichov, Barbora', 'They run on Saturdays, Sundays and holidays only. 111 of Teplice runs on a few days a year with old trolleybuses.'],
  ['out', 'Coaches to Ukraine 000049, 000335 and 000424', 'From Teplice, 000335 also from Most. They carry nobody inside Czechia.'],
- ['out', 'Coach 141100 (FlixBus) Praha – Karlovy Vary', 'It stops at Most on some trips only.'],
+ ['out', 'Coach 141100 (FlixBus) Praha – Karlovy Vary', 'On the Karlovarsko page. It stops at Most on some trips only.'],
  ['out', 'Coaches 721390 and 721392 Brno and Znojmo – Praha – Most', 'Their last timetables are from 2018 and 2017; they seem not to run any more.'],
  ['out', '660 Lovosice – Most', 'On the Litoměřicko page.'], ['out', '565, 721, 733 and the RegioJet coach 152101 at Most, 732 at Litvínov', 'On the Lounsko · Chomutovsko page.'],
  ['out', 'Town buses and trams of Most and Litvínov', 'On their own page.']]
