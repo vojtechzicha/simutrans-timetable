@@ -40,7 +40,7 @@ LINES = [
             'Masarykovo nádraží is closed to S4 from 13 December 2026 to 31 August 2027, so every S4 starts and ends at Praha-Bubny.',
             'With S4 Ústí (:44 from Bubny, :42 from Kralupy) this is the real half-hourly S4 Praha – Kralupy.',
             'Turns: 27 min at Kralupy, 32 min at Praha-Bubny (real minutes).',
-            'Vehicles: ČD 471 CityElefant.',
+            'Vehicles: ČD 471 CityElefant, some trains ČD 640.2 RegioPanter.',
         ],
     },
     {

@@ -98,7 +98,7 @@ LINES = [
             'So Smíchov – Noutonice and Smíchov – Středokluky each run every 4 h, in the odd hours; S65 Hostivice takes the even hours.',
             'At Hostivice the train to Středokluky waits 16 min for the train from Noutonice to clear the single track (real).',
             'Both Praha-Smíchov entries are stop type terminal. Turns: 5 min at Noutonice, 9 min at Středokluky, 4 min at Smíchov (real).',
-            'Vehicles: 810.',
+            'Vehicles: ČD 841.3 RegioSpider.',
         ],
     },
     {
@@ -111,7 +111,7 @@ LINES = [
             'The real S65 trains that end at Hostivice: from Praha-Smíchov at S:24 (14:24, 16:24), back from Hostivice at L:52 (15:52, 17:52).',
             'The train waits 1 h 3 min at Hostivice (in :49, out :52 an hour later), as the real unit does; 4 min at Smíchov.',
             'With S54 in the odd hours, a train leaves Smíchov for Hostivice every hour at :24.',
-            'Vehicles: 810.',
+            'Vehicles: ČD 841.3 RegioSpider.',
         ],
     },
     # --- Rakovník lines --------------------------------------------------------------------------------------------

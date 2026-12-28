@@ -62,7 +62,7 @@ LINES = [
             'Single track: the trains cross at Bakov nad Jizerou, where the train to Mladá Boleslav waits 6 min.',
             'Stops: towards Turnov as the 13:44 (Mladá Boleslav-Debř on the way, as in your save); the 15:48 and 17:47 do not stop at Debř. Towards Mladá Boleslav as the 13:27 and 17:27; the 15:27 does not stop at Mladá Boleslav-Debř.',
             'Turns: 57 min at Turnov (the 13:44 is due there at 14:30), 1 h 35 min at Mladá Boleslav hl. n.',
-            'Vehicles: ČD 814 + 914 Regionova, two sets, as in the save.',
+            'Vehicles: ČD 814 RegioNova and ČD 847 RegioFox.',
         ],
     },
     {

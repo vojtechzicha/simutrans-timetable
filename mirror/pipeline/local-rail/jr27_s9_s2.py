@@ -53,7 +53,7 @@ LINES = [
             'Milovice – Lysá nad Labem – Praha hl. n. – Benešov u Prahy, every 30 min: from Milovice :03 / :33, Praha hl. n. :21 / :51, from Benešov :05 / :35, Praha hl. n. :07 / :37.',
             'Runs through Praha hl. n. (2 min both ways, timed). Timing points at stations with passing loops, where no faster train follows closely.',
             'Turns: 12 min at Benešov u Prahy, 17 min at Milovice (real minutes).',
-            'Vehicles: ČD 471 CityElefant.',
+            'Vehicles: ČD 471 CityElefant or a ČD 362 with six push-pull coaches.',
         ],
     },
     {
@@ -64,7 +64,7 @@ LINES = [
         'notes': [
             'Praha hl. n. – Strančice every 30 min: from Praha hl. n. :01 / :31, from Strančice :21 / :51. With S9 Milovice, Praha – Strančice has a train every 15 min.',
             'Turns: 6 min at Praha hl. n. (in :25, out :31, real minutes), 14 min at Strančice.',
-            'Vehicles: ČD 471 CityElefant.',
+            'Vehicles: ČD 471 CityElefant or a ČD 362 with six push-pull coaches.',
         ],
     },
     {

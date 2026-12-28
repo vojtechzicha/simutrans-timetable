@@ -36,7 +36,7 @@ LINES = [
         'notes': [
             'Every hour from Nymburk hl. n. at :34 and from Poříčany at :02.',
             'Turns: 7 min at Poříčany, 11 min at Nymburk hl. n.',
-            'Vehicles: ČD 814 + 914 Regionova (yellow-green), one set, as in the save.',
+            'Vehicles: ČD 841.3 RegioSpider.',
         ],
     },
     {

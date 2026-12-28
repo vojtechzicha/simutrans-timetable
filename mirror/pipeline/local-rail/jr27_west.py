@@ -45,7 +45,7 @@ LINES = [
         'wait_points': {},
         'notes': [
             'The peak S7 trains Praha-Smíchov – Řevnice: from Smíchov :04 and :34, from Řevnice :13 and :43. With S7, Praha-Smíchov – Řevnice has a train every 15 min.',
-            'Its own line: these trains are a ČD 162 with double-deck push-pull coaches, S7 runs CityElefants.',
+            'Vehicles: ČD 471 CityElefant, two units.',
         ],
     },
     {

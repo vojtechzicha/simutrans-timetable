@@ -94,7 +94,7 @@ LINES = [
         'notes': [
             'The Sp Česká Třebová – Svitavy – Letovice (stops everywhere south of Svitavy): from Česká Třebová at S:49 and from Letovice at S:33. The real Sp runs only in the peaks; the game runs it all day.',
             'Turns: 1 h 4 min at Letovice, 1 h 38 min at Česká Třebová.',
-            'Vehicles: ČD 362 with two Bdmtee coaches, as in the save.',
+            'Vehicles: ČD 362 with two coaches, Bdmtee 265 and 266.',
         ],
     },
 ]
