@@ -29,7 +29,7 @@ c.update(
   ['obch.stř.', 'obchodní středisko'], ['Dom.důch.', 'Domov důchodců'], ['host.', 'hostinec'], ['nám.', 'náměstí '], ['ul.', 'ulice '], ['ObÚ', 'obecní úřad'],
   ['T.G.Masaryka', 'T. G. Masaryka'], ['K.H.Máchy', 'K. H. Máchy'], ['B.Němcové', 'B. Němcové'], ['n.Mor.', 'nad Moravou'], ['p.Prad.', 'pod Pradědem'],
   ['p.Sněž.', 'pod Sněžníkem'], ['nem.', 'nemocnice'], ['rest.', 'restaurace '], ['hor.', 'horní '], ['dol.', 'dolní ']],
- stop_name_fixed={},
+ stop_name_fixed={'Žulová,nad žel.st.': 'Žulová, nad železniční stanicí'},
  jdf=dict(zip='../cr-plan/data/raw/jdf/2026-12-11/JDF_bus.zip', export_label='CIS JŘ bus export of 9 Dec 2026', operator_ic='NONE',
   why='Scope: scope.json. Line number = the last three digits of the licence; a line licensed in two areas is one line: 203 (930203 + 931203), '
       '122 (931122 + 950122). The town lines and the coaches keep their whole licence (935232 would clash with 931232).',
