@@ -13,6 +13,7 @@ def _inst(o):       # regional.installed looks into the -bus.pak files only; PMD
         if o.encode() + b'-' in d or o.encode() + b'\0' in d: return True          # ...-26Tr-Bat is a whole name
     return _bus(o)
 regional.installed = _inst
+if _inst('VZ-PMDP-26Tr-pmdpzelenobila-26Tr-Bat'): regional.BUILT.add('VZ-PMDP-26Tr-pmdpzelenobila-26Tr-Bat')          # one vehicle of a paint, not a .dat file of its own
 WORD = {'tram': ('tram', 'trams'), 'trolley': ('trolleybus', 'trolleybuses')}
 def card(cid, opt, spec, group):
     r = M._REG.setdefault('plzen-city', regional.Region('plzen-city')); r.kraj = 'PLK'; r.clear = True          # the plan calls the page 'plzen'
