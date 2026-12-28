@@ -682,7 +682,7 @@ for x in LINES.values():
     for s_ in x['sim']: s_['why'] = _re.sub(r'\s*\b\d+ bus(es)?\.(?=\s|$)', '', s_['why']).strip()
 c['lines'] = LINES
 c['unmodelled'] = {
- '124': 'Prosetín – Olešnice, five trips in the afternoon: on the Velkomeziříčsko · Bystřicko sheet (not on the site yet).',
+ '124': 'Prosetín – Olešnice, three trips each way in the afternoon: on Velkomeziříčsko · Bystřicko.',
  '232 Bousín': 'The village has two buses on this line in the afternoon (12:16 and 12:25); no typed line calls there.',}
 c['coverage_exceptions'] = {
  'Brno, Horníkova': 'A Brno city stop on the 13:56 of 201 to Ochoz; Brno town buses serve it (Brno: buses).'}

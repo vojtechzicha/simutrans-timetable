@@ -504,7 +504,7 @@ c['coverage_exceptions'] = {
  'Borkovany': 'One afternoon trip of 612 (Boleradice 14:17). Line 109 (Břeclavsko · Hodonínsko sheet) stops here every 30 to 60 minutes all day.',
  'Borkovany, Tomášov': 'The same 612 trip (14:17); Borkovany is on 109 (Břeclavsko · Hodonínsko sheet).',
  'Malešovice, obecní úřad': 'Two 512 trips (13:30 on from Kupařovice, back 14:40). Line 164 (Znojemsko sheet) stops here about every 30 minutes all afternoon.',
- 'Lesní Jakubov': 'One afternoon trip of 430 (Ivančice 13:41). Line 457 (Třebíčsko sheet, not on the site yet) stops here at 14:07.',
+ 'Lesní Jakubov': 'One afternoon trip of 430 (Ivančice 13:41). 457 Rapotice, on Třebíčsko, stops here at 14:07.',
  'Brno, Zetor - smyčka': 'One 702 trip (14:18) starts here; the Brno buses stop at Zetor - silnice.',
  'Kuřim, škola Jungmannova': 'The first stop of one 312 trip (13:48); a Kuřim town stop 5 minutes before the railway station.',
  'Modřice, Agropodnik': 'One 511 trip (15:11) to Modřice, smyčka.',

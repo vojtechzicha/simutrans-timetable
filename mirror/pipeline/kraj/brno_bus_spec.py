@@ -115,7 +115,7 @@ lo = [
     '<b>77 Úzká → Areál Slatina</b>: three trips 15:00–18:00; the 77A buses go back to Areál Slatina empty, as most of them do.',
     '<b>391</b> Brno – Pardubice – Praha – Karlovy Vary – Jáchymov (Karel Mudroch): its timetable is from March 2017, the last timetables of the operator\'s two other licences are from 2017 and 2018, and no coach is recorded.',
     '<b>BOBOSPED 801</b> Bojkovice – Uherské Hradiště – Brno: Monday, Friday and Sunday only, with another timetable each day; all its towns have 802 Uherský Brod.',
-    '<b>308 Olomouc – Přerov – Zlín</b>: no stop in Brno (Olomoucký and Zlínský kraj). <b>101</b> Praha – Jihlava – Třebíč (licence 172101): no stop in Brno before 1 July 2027 (then one coach a day each way to Praha); it belongs to Třebíčsko (not on the site yet).',
+    '<b>308 Olomouc – Přerov – Zlín</b>: no stop in Brno (Olomoucký and Zlínský kraj). <b>101</b> Praha – Jihlava – Třebíč (licence 172101): no stop in Brno before 1 July 2027 (then one coach a day each way to Praha); it is on <a href="/sheet/trebicsko" target="_top">Třebíčsko</a>.',
     '<b>Coaches on other pages:</b> 380 + 811 Brno – Kroměříž – Zlín – Vsetín is on <a href="/sheet/zlinsko" target="_top">Zlínsko</a>. Coaches whose last stop in Czechia is elsewhere are on that region\'s page, or left out there.',
     '<b>Foreign coaches that seem not to run:</b> their last stop in Czechia is Brno, but no coach has been recorded on them for a year or more. '
     + '; '.join((g[0].upper() + g[1:] if i == 0 else g) + ': ' + abroad(g) for i, g in enumerate(('to Ukraine', 'to Moldova', 'others'))) + f'. {andl(x["lic"] + " " + x["route"] for x in GONE["FlixBus"])} run with FlixBus; no coach of theirs could be found.',

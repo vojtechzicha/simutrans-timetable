@@ -129,7 +129,7 @@ LINES = [
             'The pattern holds from about 15:00: the Sp at 14:48 is a unit that has stood at Brno since 11:10 (Os 4813).',
             'To check: the turn at Zastávka u Brna from the :15 to the :52 (vagonweb 2027 has no page for these Os trains yet; 2026 shows ČD 640 on both).',
             'No real train in the slots Zastávka 18:45 (Sp) and 18:52 (the last :52 is 17:52; 18:43 is listed).',
-            'Zastávka u Brna: two S4 trains stand there at once (:11 – :14, :42 – :45), and the Třebíčsko trains start there: three tracks.',
+            'Zastávka u Brna needs four tracks: at L:06 an S4 train, a train of 240 Zastávka and both R54 stand there (the last three are on Třebíčsko).',
             'Vehicles: ČD 640 RegioPanter, three cars (640 + 642 + 641; vagonweb 2027).', LEAVE[60],
         ],
     },
@@ -340,7 +340,7 @@ STATE = {
     'l3h': {'state': 'full', 'save_lines': [2453], 'manual': S3C_MOVES},
     'l3z': {'state': 'full', 'save_lines': [704]},
     'l4': {'state': 'part', 'build': True,   # Os240/1 (693): Brno hl. n. – Brno-Horní Heršpice – Troubsko and back, no timetable; Os240/2 (694) empty
-           'extra': 'In the save: Os240/1 [S4] Brno – Troubsko and Os240/2 [S4] are empty placeholders (no timetable, no trains): delete them. No Built part: the train would stand at Troubsko, a halt on the main line. Sp240 [R54] Brno – Třebíč is an empty placeholder for the Třebíčsko trains (paused): leave it.'},
+           'extra': 'In the save: Os240/1 [S4] Brno – Troubsko and Os240/2 [S4] are empty placeholders (no timetable, no trains): delete them. No Built part: the train would stand at Troubsko, a halt on the main line. Sp240 [R54] Brno – Třebíč is empty too: use it for R54, on Třebíčsko.'},
     'l4s': {'state': 'part', 'build': True},
     'l41': {'state': 'part', 'build': True,   # Os244/2 (700): Brno hl. n. – Brno-Horní Heršpice – Střelice dolní and back, no timetable
             'extra': 'In the save: Os244/1, Os244/2 and Os244/3 [S41] are empty placeholders (no timetable, no trains): delete them, and Sp244/2 [S41] Brno – Moravský Krumlov too (the Sp to Moravský Krumlov are listed). No Built part: the train would stand at Střelice dolní on the main line.'},
@@ -353,7 +353,7 @@ STATE = {
 SAVE_EMPTY = {
     'Os251/2 [S3] Tišnov - Hustopeče u B. (2391)': 'goes: its trains (Tišnov L:29 – Hustopeče, every 2 h) now run from Křižanov every hour (S3 Křižanov). Delete it.',
     'Os240/1, Os240/2 [S4] (693, 694)': 'placeholders to Troubsko: no Built part, because the train would stand at Troubsko, a halt on the main line; build the track to Zastávka u Brna first',
-    'Sp240 [R54] (695)': 'placeholder for the Sp Brno – Třebíč (Třebíčsko, paused): leave it',
+    'Sp240 [R54] (695)': 'empty: use it for R54 (Třebíčsko)',
     'Os244/1, Os244/2, Os244/3, Sp244/2 [S41] (699, 700, 701, 698)': 'placeholders to Střelice dolní and Moravský Krumlov: delete; no Built part, as for S4',
     'Sp244/1 [S41] (697)': 'placeholder Brno – Hrušovany n.J.-Šanov: use it for S41 Hrušovany',
     'Os256/1, Os256/2 [S31] (1512, 1513)': 'Os256/1 can carry S31 (it has no entries); delete Os256/2, and Os256/3 Nové Město n/M - Žďár n/S too',
@@ -429,11 +429,11 @@ ELSEWHERE = {
     'R8 Brno – Vyškov – Přerov – Bohumín (Trains long distance: ld-r8; Přerovsko)':
         '1100 1101 1102 1103 1104 1105 1106 1107 1108 1109 1110 1111 1112 1113 1114 1115 1116 1117 1118 1119 1120 1121 1122 1123 1125 1126 1127 '
         '1128 1129 1132 1133',
-    'R11 Brno – Jihlava – České Budějovice (Jihlavsko, not designed yet)': '650 651 652 653 654 655 656 657 658 659 660 661 662 663 664 665',
+    'R11 Brno – Jihlava – České Budějovice (Jihlavsko)': '650 651 652 653 654 655 656 657 658 659 660 661 662 663 664 665',
     'R12 Brno – Olomouc – Šumperk (Zábřežsko · Mohelnicko, not designed yet)': '901 902 903 904 905 906 907 908 909 910 911 912 913 914 915 916',
     'R13 Brno – Olomouc (Olomoucko: lr13) and R13 Staré Město (Břeclavsko · Hodonínsko)':
         '802 803 804 805 806 807 808 809 810 811 812 813 814 815 820 822 823 824 825 826 827 828 829 831',
-    'Os and R Zastávka u Brna / Brno – Náměšť nad Oslavou – Třebíč – Jihlava (Třebíčsko, not designed yet)':
+    'Os and R Zastávka u Brna / Brno – Náměšť nad Oslavou – Třebíč – Jihlava (Třebíčsko)':
         '1925 1926 1927 1928 22801 22802 22804 22805 22807 22808 22810 22811 22813 22816 22817 22818 22819 22820 22822 22823 22825 22826 22827 '
         '22828 22829 22830 22832 22833 22834 22835 22837 22838 22839 22840 22841 22842 22843',
     'S51 and Sp Hodonín – Brno (Břeclavsko · Hodonínsko, Not modelled)': '14601 14624 834 835',
@@ -515,16 +515,16 @@ NOT_MODELLED = [
     '<b>S41:</b> the Sp Brno – Moravský Krumlov (13:29, 14:29, 16:29) and back (14:48, 15:46): all their stops are on S41; the Miroslav and Rakšice trains and the early and late trains; Moravský Krumlov 17:46 – Moravské Bránice (one train).',
     '<b>S31:</b> Nové Město na Moravě 5:11 – Tišnov, Tišnov 19:33 – Bystřice nad Pernštejnem, the early and late trains, and the trains to and from Havlíčkův Brod.',
     '<b>Long distance in Brno:</b> single early, late and night trains (Ex3 extras, EC Bad Schandau, RegioJet Brno – Praha), on the long-distance sheet\'s own Not modelled list.',
-    '<b>R11 Brno – Jihlava – České Budějovice:</b> to come on the Jihlavsko sheet (Kraj Vysočina, paused).',
+    '<b>R11 Brno – Jihlava – České Budějovice:</b> on Jihlavsko.',
     '<b>R13 Brno – Břeclav – Hodonín – Staré Město – Olomouc:</b> on Olomoucko; R13 Staré Město is on Břeclavsko · Hodonínsko.',
-    '<b>Os and R Brno / Zastávka u Brna – Náměšť nad Oslavou – Třebíč – Jihlava:</b> to come on the Třebíčsko sheet (Kraj Vysočina, paused). At Zastávka u Brna the trains to Náměšť nad Oslavou and Třebíč start.',
+    '<b>R54 Brno – Třebíč and 240 Zastávka, Zastávka u Brna – Náměšť nad Oslavou – Třebíč – Jihlava:</b> on Třebíčsko.',
     '<b>R12 Brno – Vyškov – Olomouc – Šumperk:</b> in the save already (3 trains); on Zábřežsko · Mohelnicko.',
 ]
 SHARED = {
     A_3: ['Tišnov – Brno hl. n. has four trains an hour: S3 Hustopeče + Židlochovice at :14 and :59, S3 Křižanov at :29, S3 Židlochovice at :44 (from Tišnov). '
           'Brno – Šakvice – Hustopeče u Brna is hourly with S3 Křižanov and S3 Hustopeče + Židlochovice in turn every 30 min. At Tišnov at most four trains stand at once.'],
     A_4: ['Brno hl. n. – Zastávka u Brna has three trains an hour: S4 Sp at :15 and :48, S4 at :33 (back: S4 at :14, S4 Sp at :45 and :52). '
-          'At Zastávka the trains to Náměšť nad Oslavou and Třebíč (Třebíčsko) start.'],
+          'At :44 R11 (Jihlavsko) and R54 (Třebíčsko) leave Brno hl. n. in turn; 240 Zastávka (Třebíčsko) starts at Zastávka u Brna.'],
     A_41: ['From Brno hl. n. every hour at :55 S41 with S41 Ivančice coupled, parting at Moravské Bránice; S41 Hrušovany every 2 h at L:29.'],
     A_31: ['From Tišnov every hour at :33: to Žďár in odd hours, to Nedvědice in even hours. Tišnov is on S3 and R9.'],
 }

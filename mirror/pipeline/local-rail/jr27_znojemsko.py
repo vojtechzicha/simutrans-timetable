@@ -176,7 +176,7 @@ LISTED = both(
 )
 NOT_MODELLED = [
     '<b>S81:</b> the short trains Znojmo – Moravské Budějovice (14:38, 16:38; back 16:38 and two in the morning: the Okříšky units in their Znojmo stand, two out and one back, no pattern) and Moravské Budějovice – Okříšky (one a day each way, in okres Třebíč).',
-    '<b>Sp Jihlava – Znojmo:</b> Znojmo 4:52 – Jihlava and Jihlava 17:34 – Znojmo, once a day each way.',
+    '<b>Sp Jihlava – Znojmo:</b> Znojmo 4:52 – Jihlava and Jihlava 17:34 – Znojmo, once a day each way. It is the second unit of 227 Sp to and from Havlíčkův Brod and parts or joins at Jihlava (Jihlavsko, Trains to check).',
     '<b>Other trains in okres Znojmo:</b> S8 Břeclav – Znojmo (Břeclavsko · Hodonínsko) and S41 Brno – Moravský Krumlov – Hrušovany nad Jevišovkou (Brno-venkov).',
 ]
 SHARED = {
