@@ -1178,3 +1178,4 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - Three "missing" trains were typing mistakes in the save (Os 2781 for 2871). Before a train is called gone, look for its stations and minute under another number.
 - Two lists on one card can contradict each other: eleven trains around Ostrava were to get cars for a service their line no longer runs. Before a shared list goes out, read it next to the card's own change list.
 - A block shared by all pages needs its own cache: a cache tested with "is it empty" broke when a second kind of data went in.
+- **A test result does not lift a rule of the owner.** "Leave up to 25" settled R17 in every try, so it went on the card and into the rules, five lines below the owner's "no short Leave up to" (17 Dec). Coordinate saw it the same afternoon. Read the whole section before adding to it (28 Dec 2026).

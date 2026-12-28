@@ -162,7 +162,8 @@ leaves one slot early. The line then has a train too many for its slots, and som
   - **Rule B allows one minute more than the train's own delay** (`simline.cc`, `is_own_slot`: `at - slot > carried + 1`; read 28 Dec 2026). A train that comes in exactly one minute after a departure may still
     take it, turns at once and stands a whole interval too long at the other end, on every round. No departure is missed, so a check for missed departures does not show it (Ex7 České Budějovice: 2 h 41 min at
     Praha instead of 41). Where a card's train comes in 0 or 1 minute after a departure at a Terminal stop with a long stand, the card needs a start sentence: which train is put where, and when. "Also at" lines have
-    no rule B; there "Leave up to" must be shorter than the time since the departure before (R17 České Budějovice: 25, not 30).
+    no rule B. When such a line is changed while its trains run, it can settle a departure late; the card then says that the trains are placed again as at the start. Not a short "Leave up to": the owner does not want it
+    (first point above), and on 270 Lanškroun it did not even hold (46 of 200 random starts still settled wrong; IDS JMK, Pardubice, 28 Dec 2026).
     Test of stands from any start: `registers/JHC/try_changes.py --starts`.
 - Both need correct train counts: a line with more or fewer trains than its card still misbehaves (S65, S75, R41 on 17 Dec). That is
   the save, not the rule (owner: their misbehaving is proof the rule works; he corrects them in the game, so they are unmarked as
