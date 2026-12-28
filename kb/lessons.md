@@ -1080,4 +1080,5 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **A sandbox of the PID pipeline** needs real copies of `ostrava`, `ostrava-bus`, `ostrava-trolleybus` and `brno-trolleybus` too (the scheduler loads their libraries), next to `odis-regional-hko`, `audit`, `kraj`, `praha-bus`, `local-rail` and `cr-plan`.
   `cp -Rc` clones them at once and takes no space.
 - **A type found later is no change for a built line** when the game has a bus of the same kind: 1469 on 340 is a Crossway LE CITY in the save and a Crossway LE LINE in reality. Look in the save export before writing a change-list entry.
-- **seznam-autobusu.cz shows a browser check to sessions.** They don't go through it. The owner may save single pages by hand; everything is published without them, buses without a plate as chosen.
+- **seznam-autobusu.cz shows a browser check to our sessions**, and on 28 Dec three of them stopped there. Nothing waits for that site now: vehicles come from the live maps and the lists on disk, a bus without a plate is shown as chosen,
+  and pages that would help are on one list for the owner, who may save them by hand (`registers/_coordinate/resume/REGISTER_PAGES.md` in the pipeline folder).
