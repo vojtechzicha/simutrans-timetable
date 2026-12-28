@@ -72,7 +72,6 @@ LINES = [
             'With U14, Žatec – Chomutov has two trains every 2 h.',
             'Turns: 22 min at Most, 14 min at Plzeň.',
             f"Vehicles: GW Train Regio 845, one unit of two cars (2027 formation; {u.OBJ['845']}).", u.LEAVE],
-        'works': 'Works: Správa železnic plans buses Plasy – Žihle from 31 August to 29 October 2027.',
         'game': {'new': 'the track Žatec – Blatno u Jesenice – Plzeň isn’t built. Most – Žatec is: type the built part.'},
     },
     {
@@ -136,8 +135,8 @@ SHARED = {
 FULL_OF = {'u12': 'p126'}  # the full line of a card of another sheet: drawn on that card (option full), no card of its own
 INV = {'4012', '4052', '25', '4016', '4002'}
 # closures of cards of Trains: PID: a section of the page, outside the cards, so that no built card changes for them
-WORKS = ('<b>Works in 2027.</b> Buses run instead of the trains; the cards show the regular timetable. U12: Louny předměstí – Domoušice 2 – 27 July and Břvany – Bečov u Mostu 7 – 31 July. '
-         'U14: Chomutov město – Jirkov 18 – 22 January and 24 May – 2 July, Lužná u Rakovníka – Měcholupy 4 September – 21 October. Správa železnic plans these; check the dates a month before.')
+WORKS = ('<b>Works in 2027.</b> Buses run instead of the trains; the cards show the regular timetable. U12: Louny předměstí – Domoušice 2 – 27 July and Břvany – Bečov u Mostu 28 July – 21 August. '
+         'U13: around Obrnice 1 – 30 June. U14: Chomutov město – Jirkov 5 – 9 June and 30 September – 18 November. Správa železnic plans these; check the dates a month before.')
 # the card U12 of Trains: PID (p126), shown here as the built part of U12
 # U14 (p124): R25 meets it at Droužkovice, and both would take track 1 there
 MOVED_CHANGES = {'p124': {'line': 'U14', 'text': 'Type this together with R25 (built part); until R25 runs, nothing changes. In your save: Os124/1 [U14] Lužná u/R - Jirkov (2 trains). To type: after entry 19 (Chomutov, towards Lužná '

@@ -6,8 +6,7 @@ DC, RU, VD, MK, SA = 'Děčín hl. n.', 'Rumburk', 'Varnsdorf', 'Mikulášovice 
 JE, MV, SB = 'Jedlová', 'Markvartice', 'Sebnitz (Sachs)'
 A_081, A_083 = 'Děčín – Česká Kamenice – Rybniště – Rumburk / Varnsdorf', 'Děčín – Bad Schandau – Sebnitz – Mikulášovice – Rumburk'
 X = 'crossing with the train the other way'
-WORKS_R = 'Works: Správa železnic plans buses Rybniště – Rumburk from 8 to 16 April and Děčín východ – Benešov nad Ploučnicí from 9 to 15 October 2027.'
-WORKS_V = 'Works: Správa železnic plans buses Děčín východ – Benešov nad Ploučnicí from 9 to 15 October 2027.'
+WORKS_R = 'Works: Správa železnic plans buses Krásná Lípa – Rumburk from 11 to 20 October 2027.'
 VEH = f"Vehicles: ČD 642 Desiro, one unit of two cars (2027 formation; {u.OBJ['ČD 642']})."
 
 
@@ -42,7 +41,6 @@ LINES = [
             'The trains cross at Markvartice and at Jedlová, where they wait 4 min.',
             'Turns: 7 min at Varnsdorf (real), 1 h 16 min at Děčín.',
             VEH, u.LEAVE],
-        'works': WORKS_V,
         'game': {'new': 'none of its stations is built.'},
     },
     {
@@ -90,7 +88,7 @@ NOT_MODELLED = [
 ]
 SHARED = {
     A_081: ['Děčín hl. n. – Benešov nad Ploučnicí also has L2 and R14: out of Děčín at :42 to :45 and in at :10 most hours. U8 is out at :35 and in at :19.',
-            'Rybniště – Rumburk also has L4 every 2 h and R22 every 4 h.'],
+            'Rybniště – Rumburk also has L4 and R22, each every 2 h.'],
     A_083: ['Děčín hl. n. also has U1 every hour and U3 every 2 h (Teplicko · Mostecko), R20 and Ex5 (Trains: long distance).'],
 }
 INV = {'4008', '4028'}

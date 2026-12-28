@@ -931,7 +931,7 @@ LINES = [
             'Single track: the trains cross at Louny, Libochovice, Lovosice, Liběšice and Blíževedly, and U52 at Čížkovice and Radonice nad Ohří (two tracks there, a waypoint on one of them; nobody stops).',
             'Turns: 26 min at Postoloprty, 1 h 18 min at Česká Lípa, 50 min at Úštěk.',
             f"Vehicles: ČD 841.2, one car (2027 formation; {OBJ['841.2']}).", LEAVE],
-        'works': 'Works: Správa železnic plans buses Litoměřice horní nádraží – Blíževedly from 6 August to 3 November 2027.',
+        'works': 'Works: Správa železnic plans buses Louny – Louny město from 18 to 27 July 2027.',
         'game': {'new': 'the track Louny – Lovosice – Litoměřice – Česká Lípa isn’t built. Postoloprty – Louny is: type the built part.'},
     },
     {

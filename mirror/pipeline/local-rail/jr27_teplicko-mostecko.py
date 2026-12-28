@@ -7,7 +7,7 @@ KV, KP, KL, LT, JO, UP, RJ, LK = 'Kadaň předměstí', 'Kadaň-Prunéřov', 'Kl
 TB, JZ, CM = 'Třebušice', 'Jirkov zastávka', 'Chomutov město'
 A_130, A_134, A_131, A_097 = 'Děčín – Ústí nad Labem – Teplice – Most – Chomutov – Kadaň', 'Litvínov – Teplice – Ústí nad Labem – Děčín', 'Ústí nad Labem – Úpořiny – Bílina – Most', 'Radejčín – Teplice'
 X, IMP = 'crossing with the train the other way', 'important station'
-WORKS = 'Works: one track Chomutov – Kadaň-Prunéřov until 28 May 2027 and Kyjice – Chomutov all year. The minutes here already allow for it.'
+WORKS = 'Works: one track Chomutov – Kadaň-Prunéřov until 28 May 2027 and Kyjice – Chomutov from 18 March to the end of the year. The minutes here already allow for it.'
 
 
 def _built(rec, num, a, b):
