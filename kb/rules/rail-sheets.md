@@ -21,6 +21,8 @@ local lines: `mirror/pipeline/local-rail/README.md` (one section per sheet).
   cares about are modelled even if short-lived — ask before dropping.
 - Lines on a shared section alternate hours; uneven combined headways are fine ("don't fix, I like it uneven").
 - **Frequency** comes from the afternoon peak in the peak direction (R49 is hourly Praha–Benešov). Don't average the day.
+  Short trains count: "all their stops are on the longer line" is no reason to leave them out (S6 Brno – Nemotice, an hourly train missing until 28 Dec 2026; the owner's rule of 19 Dec: real frequency, real ends). Check every page with `python3 -I registers/_coordinate/thin_trains.py <slugs>`
+  (real departures per station 12:00–20:00 against all train cards; one train can have two numbers in a week, as Os 4151 / 4171).
   One headway per line judged from both ends together (Kysučan is 4-hourly).
 - **Offsets odd hours first:** offset = (real − 60) mod interval. Leave up to 30.
 - **Timed stops:** termini, every stay ≥ 5 min, every wait/crossing/overtake point, per direction; each timed departure after the
