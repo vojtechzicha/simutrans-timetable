@@ -1,0 +1,325 @@
+{
+ "slug": "liberecko",
+ "page_title": "Liberecko · Frýdlantsko",
+ "output": "Liberecko - Frýdlantsko.html",
+ "title": "Liberecko · Frýdlantsko",
+ "eyebrow": "Liberecký kraj · buses: timetable of Tuesday 12 Jan 2027, vehicles seen on 28 Dec 2026 · trains: 11–15 Jan 2027",
+ "lede": "The regional buses, coaches and trains of Liberecko and Frýdlantsko.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. S:20 is 20 past an even hour, L:20 past an odd one, :20 past every hour. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> a green frame is a real bus seen on the line on 28 December 2026 (a school holiday); the coaches to Ukraine were recorded on their lines earlier. A dashed one is chosen: a bus of the operator that suits the line and was not seen there."
+ ],
+ "groups": [
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@liberecko",
+     "l-070",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-071",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-072",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-073",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-074",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-075",
+     {
+      "label": "075 + 074"
+     }
+    ],
+    [
+     "@liberecko",
+     "l-076",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-077",
+     {
+      "label": "077 + 070"
+     }
+    ],
+    [
+     "@liberecko",
+     "l-080",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-081",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-086",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-088",
+     {
+      "label": "088 + 081"
+     }
+    ],
+    [
+     "@liberecko",
+     "l-145",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-270",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-271",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-272",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-273",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-276",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-340",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-362",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-366",
+     {
+      "label": "362 + 366"
+     }
+    ],
+    [
+     "@liberecko",
+     "l-602",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-640",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-641",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-645",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-650",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-651",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-652",
+     {
+      "label": "652 + 651"
+     }
+    ],
+    [
+     "@liberecko",
+     "l-659",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-660",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-661",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-662",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-669",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-670",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-671",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-689",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-692",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "coach",
+   "label": "Coaches",
+   "title": "Coaches",
+   "mode": "coach",
+   "cards": [
+    [
+     "@liberecko",
+     "l-000027",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-100",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-190",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-000350",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-000383",
+     {}
+    ],
+    [
+     "@liberecko",
+     "l-420",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "@liberecko_rail",
+     "l7",
+     {}
+    ],
+    [
+     "@liberecko_rail",
+     "l6",
+     {}
+    ],
+    [
+     "@liberecko_rail",
+     "l62",
+     {}
+    ],
+    [
+     "@liberecko_rail",
+     "l61",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> none of the bus lines of this page is in your save of 28 Dec.</p><p class=\"sub\"><b>Trains that are not in your save of 28 Dec</b>, and what of their track is there:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>L7:</b> Only a piece of the station Liberec (ten tracks) stands there, without track to it.</li><li><b>L6:</b> None of its track is built.</li><li><b>L62:</b> None of its track is built.</li><li><b>L61:</b> None of its track is built.</li></ul>"
+  },
+  {
+   "id": "trains-check",
+   "nav": "Trains to check",
+   "html": "<h2 id=\"trains-check\">Trains to check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>L6 and L62, a car that parts at Raspenava:</b> with the through car as in reality L62 needs 2 trains. As a line of its own, only Raspenava :00 – Bílý Potok pod Smrkem and back at :40, it needs one train and no coupling, and everybody changes at Raspenava. Every 60, offset 0 and 40, both Terminal.</li><li><b>L61, 2 or 3 trains:</b> it turns in 3 min at Liberec (in :57, out :00). That is a choice; which train a real unit takes next is not known. If trains run late there, a third one stands 1 h 03 min instead.</li><li><b>L7, 4 trains:</b> it comes in at :28 and leaves at :29, too short to turn, so each train runs to Hrádek nad Nisou in between (35 min at Liberec both times). Also a choice. As two lines it takes as many: 3 trains to Seifhennersdorf with 1 h 01 min at Liberec, and one to Hrádek nad Nisou.</li></ul>"
+  },
+  {
+   "id": "stations",
+   "nav": "Stations and stops",
+   "html": "<h2 id=\"stations\">Stations and stops</h2><p class=\"sub\"><b>Ordinary stops.</b> Every name starts with VZ-StationsLBK- and ends with -L for the far side of the road (north or west), -P for the near side, or -BS: the shelter on the far side and a sign on the other. The places are those seen on pictures of 2022–26. Elsewhere take the sign alone (about every second stop) or the timber or plastered hut, the commonest shelters.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Sign only, regional stops:</b> Stop-IDOL-Sign-Verge (post in the grass), Stop-IDOL-Sign-Paving (on a pavement)</li><li><b>Glass shelter, row of small arches:</b> Stop-IDOL-Arched: Osečná, kostel</li><li><b>Glass shelter, one arch:</b> Stop-IDOL-Curved: Jablonné v Podještědí, Heřmanice, restaurace</li><li><b>Glass shelter, flat roof:</b> Stop-IDOL-Glass: Hejnice, kovárna; Jablonné v Podještědí, Lvová</li><li><b>Glass shelter, roof rising to the road:</b> Stop-IDOL-Tilted: Hrádek nad Nisou, u mostu</li><li><b>Closed plastered or brick hut:</b> Stop-IDOL-Masonry: Bulovka, Arnoltice; Bulovka, statek; Hrádek nad Nisou, Horní Sedlo; Kobyly, Nechálov; Pertoltice, Dolní Pertoltice, hostinec</li><li><b>Corrugated sheet:</b> Stop-IDOL-Sheet: Nové Město pod Smrkem, Ludvíkov, křižovatka</li><li><b>Timber hut:</b> Stop-IDOL-Timber: Bulovka, střed; Bílá, Petrašovice; Bílá, Vlčetín, dolní ves; Bílý Potok, Poledník; Jeřmanice, hlavní silnice</li></ul>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">16 entries. Most are lines simplified to a plain interval: few rows, at least as many buses 12:00–20:00 as the real line has (the exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost; its bus counts are those of the line named, not of the whole card.</p><details class=\"sub\"><summary>The 16 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>145:</b> A ski bus for one season, to 14 March 2027. Its second line runs only when there is enough snow. The other way: leave both lines out, 2 buses fewer; town lines 18 (Liberec) and 126 (Jablonec nad Nisou) serve Bedřichov and Hrabětice.</p><p class=\"sub\"><b>650:</b> The bus to Smědava (Hejnice 16:38, Smědava 17:10) runs on workdays to 14 March 2027, only when there is enough snow, and from 24 April to 28 September 2027. The real 14:25 from Frýdlant to Bílý Potok and the 15:06 back have no through departure within 45 minutes; one changes at Hejnice. The other way: both at their own minute as a line of their own, 1 bus more.</p><p class=\"sub\"><b>074:</b> Typed every 120. The real 12:50, 14:45, 15:20, 17:05 and 18:55 from Liberec are 25 to 60 minutes from a departure of 074; 070 leaves within 15 minutes of each of them. The 13:50 from Chrastava to Bílý Kostel is an hour from a departure. The other way: the real minutes, every 480 on separate lines for Liberec – Chrastava and Chrastava – Hrádek, 6 buses instead of 1.</p><p class=\"sub\"><b>073:</b> Typed every 80, by turns on two roads. The real 13:15, 14:05 and 15:10 from Hrádek are 20, 30 and 15 minutes from a departure on their road, the 13:52 and the 15:52 from Chrastava 20; no real bus leaves Chrastava at 12:52 and 18:12. The other way: the real minutes, every 480, 3 buses instead of 1.</p><p class=\"sub\"><b>077 and 070:</b> Typed every 60. The real 17:52 to Horní Vítkov and the 18:10 back are 30 minutes from a departure. No real bus goes to Andělská Hora at 12:07 and from 16:07 on. The other way: the real minutes, every 480, with Andělská Hora only at 13:07, 14:07 and 15:07, 2 buses instead of 1.</p><p class=\"sub\"><b>080:</b> Typed every 90 by Světlá. The real 14:45 and 17:45 from Liberec are 30 minutes from a departure, the 14:42, 16:15 and 19:45 from Český Dub 15 to 18. The other way: the real minutes on both roads with the short buses to Hodky, 5 buses instead of 3.</p><p class=\"sub\"><b>081:</b> Typed every 90 on each road. By Bílá the real 13:50 from Liberec is 35 minutes from a departure and the 17:20 25, from Český Dub the 16:40 20 and the 17:35 35; by Vlčetín the 14:30 and the 18:30 from Liberec are 15, from Český Dub the 12:45 40, the 14:45 20, the 15:32 27 and the 19:10 25, the 19:50 from Hodkovice 40. The other way: the real minutes, every 480 on four lines, 5 buses instead of 2.</p><p class=\"sub\"><b>086:</b> Typed every 120. The real 12:00 from Liberec is 28 minutes from a departure, the 16:00 and the 17:25 from Žibřidice 17 and 18. The other way: the real minutes, every 480 with four and three times, 3 buses instead of 1.</p><p class=\"sub\"><b>271:</b> Typed every 60. The real 18:30 from Český Dub is 15 minutes from a departure; no real bus leaves Český Dub at 13:45, 17:45 and 19:45 or Náhlov at 12:08 and from 17:08 on. The other way: the real minutes, every 480, 3 buses instead of 1.</p><p class=\"sub\"><b>273:</b> The real 17:40 from Jablonné to Heřmanice and the 17:50 back are 25 to 35 minutes from a departure. The other way: the short line at the real minutes, every 480 with three times each way, the same number of buses.</p><p class=\"sub\"><b>340:</b> Typed every 60. The real 18:45 from Liberec and the 13:45 from Turnov are 15 minutes from a departure. The other way: the real minutes, every 480 with six times each way, 3 buses instead of 2.</p><p class=\"sub\"><b>362:</b> Typed every 120. The real 17:35 from Turnov to Český Dub is an hour from a departure. The other way: the real minutes, every 480 with 12:35, 14:35, 16:35 and 17:35 from Turnov and 12:40, 14:40, 16:40 and 18:41 from Český Dub, the same 2 buses.</p><p class=\"sub\"><b>651 and 652:</b> The real 16:44 of 652 from Frýdlant is half an hour after 651 and an hour before the next 652; the 15:23 from Nové Město is 23 minutes from a departure. The other way: the real minutes, every 480, 4 buses instead of 2.</p><p class=\"sub\"><b>662:</b> Typed every 90. The real 14:20 from Víska to Andělka is 36 minutes from a departure, the 14:48 and the 16:10 from Andělka 30 and 38. The other way: every 60 only between Víska and Andělka and one bus from Frýdlant at 13:08, 2 buses instead of 1.</p><p class=\"sub\"><b>670:</b> Typed every 60. The real 13:45 from Jindřichovice is 23 minutes from a departure. The other way: the real minutes, every 480 with five times each way, the same 2 buses.</p><p class=\"sub\"><b>100 and 420:</b> Five coaches from Praha to Liberec are left out, 30 minutes from the next one of their operator: 100 at 17:45 and 18:45, 420 at 15:30, 17:30 and 19:30. The other way: 420 every 30 all day, 16 each way, 7 buses instead of 6.</p><p class=\"sub\">These typed departures of the every-480 lines (12:00–20:00) have no real bus over the whole road of their row within 3 minutes; a shorter real bus, or one on another road, may leave then:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>080 Rozstání</b> from Liberec, autobusové nádraží: no real bus within 3 minutes of 14:45.</li><li><b>276</b> from Křižany, Žibřidice, škola: no real bus within 3 minutes of 20:00.</li><li><b>190</b> from Liberec, autobusové nádraží: no real bus within 3 minutes of 16:50.</li><li><b>190</b> from Praha, Černý Most: no real bus within 3 minutes of 19:30.</li><li><b>Coach 383</b> from Ostrava, Svinov, nádraží: no real bus within 3 minutes of 18:00.</li><li><b>Coach 27</b> from Brno, ÚAN Zvonařka: no real bus within 3 minutes of 14:50.</li><li><b>Coach 350</b> from Liberec, autobusové nádraží: no real bus within 3 minutes of 18:00.</li><li><b>Coach 350</b> from Brno, ÚAN Zvonařka: no real bus within 3 minutes of 19:40.</li><li><b>640 Dětřichov</b> from Frýdlant, autobusové nádraží: no real bus within 3 minutes of 16:25.</li><li><b>670 Srbská</b> from Frýdlant, železniční stanice: no real bus within 3 minutes of 14:30.</li><li><b>670 Srbská</b> from Horní Řasnice, Srbská, státní hranice: no real bus within 3 minutes of 14:57.</li></ul></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>630:</b> One fast bus a day each way, 6:40 from Nové Město pod Smrkem to Liberec and 19:30 from Liberec to Frýdlant; it runs on as 345 to and from Praha. 641, 651 and 671 serve all its stops.</li><li><b>159:</b> Liberec – Rychnov u Jablonce nad Nisou: ended on 13 December 2026.</li><li><b>Frýdlant – Bulovka – Habartice (540660):</b> 660 inside Czechia: no bus in January; all buses run on to Zawidów.</li><li><b>Liberec – Frýdlant – Nové Město pod Smrkem – Świeradów-Zdrój (001630):</b> It runs at weekends and on holidays only.</li><li><b>Hrádek nad Nisou – Zittau – Bogatynia – Frýdlant – Świeradów-Zdrój (001691):</b> It runs at weekends and on holidays only.</li><li><b>Křižany – Žibřidice – Stráž pod Ralskem (501276):</b> It runs at weekends and on holidays only.</li><li><b>RE2 Liberec – Zittau – Dresden:</b> Liberec 10:29 and 18:29, Zittau 10:59, 18:59 and 20:59. L7 runs in its minutes every hour.</li><li><b>L7, early and late:</b> Varnsdorf-pivovar Kocour 4:14 – Liberec and 18:29 – Großschönau, Varnsdorf 5:00 and back 23:30 from Seifhennersdorf, Zittau 19:07 – Seifhennersdorf, Seifhennersdorf 20:14 – Liberec, Liberec 21:40 – Zittau, and Liberec 23:35 – Hrádek nad Nisou (Monday to Thursday).</li><li><b>L6 and L61, early and late:</b> Frýdlant v Čechách 4:06 and 5:06 – Černousy, 4:07 – Liberec, 4:29 – Nové Město pod Smrkem; Liberec 21:39 and 23:35 – Frýdlant v Čechách; Černousy 23:21 – Frýdlant v Čechách. Trains that turn at Frýdlant v Čechách: Liberec 8:00 and 18:34, Frýdlant 8:48 and 18:48 back, Nové Město pod Smrkem 18:02 and 19:22.</li><li><b>Weekends only:</b> T9 Liberec – Varnsdorf – Mikulášovice.</li><li><b>On other pages:</b> L1 Liberec – Jablonec nad Nisou – Harrachov on Jablonecko; L2 and R14 Liberec – Česká Lípa on Českolipsko; L3 Liberec – Turnov on Semilsko; R14 Liberec – Pardubice on Trutnovsko; S35 at Příšovice on Mladoboleslavsko.</li><li><b>Coach 000428:</b> Liberec – Praha – České Budějovice – Český Krumlov – Salzburg runs from Thursday to Monday only; from 29 March 2027 it runs every day and on to Venezia.</li><li><b>Coach 000430:</b> Liberec – Vinnycja stops in Czechia only at Liberec, so there is nothing to type.</li><li><b>Coaches that no longer seem to run:</b> 000001 Praha – Liberec – Kraków – Mykolajiv was last seen in June 2024, 000160 Praha – Liberec – Kramatorsk in April 2022. Nobody has recorded a coach for years, or ever, on 000133 Liberec – Praha – Bratislava – Budapest – Vinnycja, 000192 Sarajevo – Praha – Berlin – Bremen, 000268 Liberec – Praha – Dnipro, 000282 Liberec – Praha – Brno – Tjačiv, 000293 Liberec – Kraków – Odesa, 000346 Praha – Berlin – København and 000444 Liberec – Praha – Bratislava – Rachiv.</li><li><b>Summer and holiday lines:</b> 079 Horní Hanychov – Ještědka (540079) runs from April to October, 392 Liberec – Turnov – Hrubá Skála – Sobotka (540392) from 24 April to 28 September, 791 Liberec – Bedřichov – Tanvald – Kořenov, Jizerka (540791) at weekends in July and August. 190 of ČSAD Liberec (540190) has one coach on Sundays and holidays, Praha 18:15 – Liberec, and one bus Liberec 12:40 – Jablonec nad Nisou.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "liberecko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "liberecko"
+  }
+ ],
+ "register": "liberecko-frydlantsko"
+}

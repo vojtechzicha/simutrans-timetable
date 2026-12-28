@@ -1,0 +1,70 @@
+======== liberecko 32 legs read at a midpoint
+[ok] 073: autobusové nádraží -> železniční stanice (core_to Hrádek nad Nisou, Václavice, obratišt)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('13:35', 'empty', ''), ('16:15', 'empty', ''), ('18:55', 'empty', '')]
+[SLOT-BRANCH] 074: autobusové nádraží -> autobusové nádraží (core_to Chrastava, autobusové nádraží)
+      afternoon trips {'branch': 2, 'term': 1, 'path': 2}; window slots [('12:20', 'empty', ''), ('14:20', 'branch', 'Chrastava, železniční stanice'), ('16:20', 'empty', ''), ('18:20', 'empty', '')]
+      ends off the path: {'branch: Chrastava, železniční stanice': 2}
+[BRANCH] 074: autobusové nádraží -> autobusové nádraží (core_to Chrastava, autobusové nádraží)
+      afternoon trips {'branch': 2}; window slots [('13:17', 'empty', ''), ('15:17', 'empty', ''), ('17:17', 'empty', ''), ('19:17', 'empty', '')]
+      ends off the path: {'branch: Chrastava, železniční stanice': 2}
+[beyond] 075 + 074: autobusové nádraží -> autobusové nádraží (core_to Hrádek nad Nisou, Dolní Suchá, obrati)
+      afternoon trips {'path': 1, 'beyond': 2}; window slots [('13:05', 'path', 'Hrádek nad Nisou, Dolní Suchá, obratiště')]
+      ends off the path: {'beyond: Chrastava, železniční stanice': 2}
+[ok] 075 + 074: autobusové nádraží -> autobusové nádraží (core_to Hrádek nad Nisou, Loučná)
+      afternoon trips {'term': 1}; window slots [('15:32', 'term', 'Hrádek nad Nisou, autobusové nádraží')]
+[SLOT-BRANCH] 076: autobusové nádraží -> železniční stanice (core_to Hrádek nad Nisou, Horní Sedlo)
+      afternoon trips {'path': 1, 'term': 2, 'branch': 1}; window slots [('15:32', 'branch', 'Rynoltice, kulturní dům'), ('16:32', 'term', 'Jablonné v Podještědí, železniční stanice')]
+      ends off the path: {'branch: Rynoltice, kulturní dům': 1}
+[ok] 080: náměstí -> autobusové nádraží (core_to Světlá pod Ještědem, Hodky)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('12:00', 'empty', ''), ('13:30', 'empty', ''), ('15:00', 'empty', ''), ('16:30', 'empty', ''), ('18:00', 'empty', ''), ('19:30', 'empty', '')]
+[ok] 080 Rozstání: náměstí -> autobusové nádraží (core_to Světlá pod Ještědem, Dolení Paseky)
+      afternoon trips {'path': 2}; window slots [('12:35', 'path', 'Světlá pod Ještědem, Hodky'), ('13:35', 'path', 'Světlá pod Ještědem, Hodky'), ('14:42', 'path', 'Světlá pod Ještědem, Dolení Paseky')]
+[ok] 270: autobusové nádraží -> autobusová stanice (core_to Osečná, kostel)
+      afternoon trips {'term': 5, 'path': 1}; window slots [('14:20', 'term', 'Stráž pod Ralskem, autobusová stanice'), ('15:20', 'term', 'Stráž pod Ralskem, autobusová stanice')]
+[ok] 086: autobusové nádraží -> kostel (core_to Křižany, Žibřidice, škola)
+      afternoon trips {'path': 2}; window slots [('12:28', 'empty', ''), ('14:28', 'path', 'Křižany, Žibřidice, škola'), ('16:28', 'path', 'Křižany, Žibřidice, škola'), ('18:28', 'path', 'Křižany, Žibřidice, škola')]
+[ok] 086: kostel -> autobusové nádraží (knot Křižany, Žibřidice, škola)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('13:38', 'empty', ''), ('15:38', 'empty', ''), ('17:38', 'empty', ''), ('19:38', 'empty', '')]
+[ok] 271: náměstí -> Náhlov (core_to Osečná, kostel)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('15:45', 'term', 'Ralsko, Náhlov'), ('16:45', 'path', 'Osečná, kostel')]
+[ok] 271: Náhlov -> náměstí (core_to Osečná, kostel)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('16:08', 'term', 'Český Dub, náměstí'), ('17:08', 'empty', '')]
+[ok] 272: autobusová stanice -> Petrovice (core_to Jablonné v Podještědí, železniční sta)
+      afternoon trips {'term': 2}; window slots [('12:25', 'path', 'Jablonné v Podještědí, škola'), ('14:25', 'term', 'Jablonné v Podještědí, Petrovice'), ('16:25', 'term', 'Jablonné v Podještědí, Petrovice'), ('18:25', 'term', 'Jablonné v Podještědí, Petrovice')]
+[ok] 272: Petrovice -> autobusová stanice (knot Jablonné v Podještědí, škola)
+      afternoon trips {'path': 2}; window slots [('13:00', 'path', 'Jablonné v Podještědí, škola'), ('15:00', 'path', 'Jablonné v Podještědí, škola'), ('17:00', 'path', 'Jablonné v Podještědí, škola'), ('19:00', 'empty', '')]
+[ok] 273 Heřmanice: Heřmanice, restaurace -> škola (core_to Jablonné v Podještědí, železniční sta)
+      afternoon trips {'path': 3}; window slots [('13:25', 'path', 'Jablonné v Podještědí, železniční stanice'), ('15:25', 'path', 'Jablonné v Podještědí, železniční stanice'), ('17:25', 'empty', ''), ('19:25', 'empty', '')]
+[ok] 081 Bílá: náměstí -> autobusové nádraží (core_to Hodkovice nad Mohelkou, křižovatka)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('12:30', 'path', 'Hodkovice nad Mohelkou, autobusové nádraží'), ('14:00', 'empty', ''), ('15:30', 'path', 'Hodkovice nad Mohelkou, autobusové nádraží'), ('17:00', 'empty', ''), ('18:30', 'empty', '')]
+[ok] 081 Vlčetín: náměstí -> autobusové nádraží (core_to Hodkovice nad Mohelkou, křižovatka)
+      afternoon trips {'term': 3}; window slots [('12:05', 'empty', ''), ('13:35', 'empty', ''), ('15:05', 'empty', ''), ('16:35', 'term', 'Liberec, autobusové nádraží'), ('18:05', 'empty', ''), ('19:35', 'empty', '')]
+[beyond] 088 + 081: náměstí -> náměstí (core_to Bílá, Hradčany, ves)
+      afternoon trips {'beyond': 1, 'term': 1}; window slots [('14:50', 'term', 'Český Dub, náměstí')]
+      ends off the path: {'beyond: Hodkovice nad Mohelkou, autobusové nádraží': 1}
+[ok] 088 + 081: náměstí -> náměstí (core_to Bílá, Hradčany, ves)
+      afternoon trips {'term': 1}; window slots [('16:00', 'term', 'Český Dub, náměstí')]
+[ok] 340: Na Lukách -> autobusové nádraží (core_to Hodkovice nad Mohelkou, autobusové ná)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('15:30', 'empty', ''), ('16:30', 'term', 'Liberec, autobusové nádraží')]
+[ok] 420: autobusové nádraží -> Černý Most (knot Liberec, Fügnerova)
+      afternoon trips {'term': 5, 'path': 2}; window slots [('12:10', 'empty', ''), ('12:40', 'term', 'Liberec, autobusové nádraží'), ('13:40', 'term', 'Liberec, autobusové nádraží'), ('14:10', 'path', 'Liberec, Fügnerova'), ('14:40', 'term', 'Liberec, autobusové nádraží'), ('15:40', 'term', 'Liberec, autobusové nádraží'), ('16:10', 'path', 'Liberec, Fügnerova'), ('16:40', 'term', 'Liberec, autobusové nádraží'), ('17:40', 'term', 'Liberec, autobusové nádraží'), ('18:10', 'path', 'Liberec, Fügnerova'), ('18:40', 'term', 'Liberec, autobusové nádraží'), ('19:40', 'term', 'Liberec, autobusové nádraží')]
+[ok] 145: autobusové nádraží -> Hrabětice, kaplička (knot Liberec, Fügnerova)
+      afternoon trips {'path': 1}; window slots [('12:45', 'term', 'Liberec, autobusové nádraží'), ('16:05', 'path', 'Liberec, Fügnerova')]
+[ok] 650 Smědava: autobusová stanice -> Smědava (knot Bílý Potok, u Krakonoše)
+      afternoon trips {'path': 1}; window slots [('16:38', 'path', 'Bílý Potok, u Krakonoše')]
+[ok] 650 Smědava: Smědava -> autobusová stanice (core_to Bílý Potok, u Krakonoše)
+      afternoon trips {'path': 1}; window slots [('17:10', 'path', 'Bílý Potok, u Krakonoše')]
+[ok] 651: náměstí -> autobusové nádraží (core_to Hejnice, autobusová stanice)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('13:00', 'term', 'Frýdlant, autobusové nádraží'), ('15:00', 'empty', ''), ('17:00', 'term', 'Frýdlant, autobusové nádraží'), ('19:00', 'term', 'Frýdlant, autobusové nádraží')]
+[ok] 652 + 651: náměstí -> autobusové nádraží (core_to Hejnice, autobusová stanice)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('12:23', 'empty', ''), ('14:23', 'term', 'Frýdlant, autobusové nádraží'), ('16:23', 'path', 'Hejnice, autobusová stanice'), ('18:23', 'empty', '')]
+[ok] 660: železniční stanice -> škola (core_to Habartice, státní hranice)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('13:11', 'term', 'Habartice, škola'), ('14:11', 'term', 'Habartice, škola')]
+[ok] 660: škola -> železniční stanice (knot Habartice, státní hranice)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('14:04', 'empty', ''), ('15:04', 'term', 'Habartice, škola')]
+[ok] 662: nemocnice -> Andělka (knot Višňová, Víska)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('13:08', 'term', 'Frýdlant, nemocnice'), ('14:38', 'empty', ''), ('16:08', 'empty', ''), ('17:38', 'empty', ''), ('19:08', 'empty', '')]
+[ok] 662: Andělka -> nemocnice (core_to Višňová, železniční stanice)
+      afternoon trips {'path': 3}; window slots [('12:18', 'empty', ''), ('13:48', 'path', 'Višňová, Víska'), ('15:18', 'empty', ''), ('16:48', 'empty', ''), ('18:18', 'empty', ''), ('19:48', 'empty', '')]
+[ok] 602: autobusové nádraží -> autobusové nádraží (core_to Frýdlant, Údolí, dolní)
+      afternoon trips {}; window slots [('12:25', 'term', 'Frýdlant, autobusové nádraží')]

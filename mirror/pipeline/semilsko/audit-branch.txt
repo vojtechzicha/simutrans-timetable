@@ -1,0 +1,90 @@
+======== semilsko 42 legs read at a midpoint
+[ok] 302: Pyrám -> Pyrám (core_to Turnov, nemocnice)
+      afternoon trips {'term': 4}; window slots [('15:45', 'term', 'Ohrazenice, Pyrám'), ('16:45', 'term', 'Ohrazenice, Pyrám')]
+[ok] 310: Pyrám -> Pyrám (core_to Mírová pod Kozákovem, Bělá, Myšina)
+      afternoon trips {'term': 3}; window slots [('16:23', 'empty', ''), ('17:23', 'empty', '')]
+[ok] 311: nemocnice -> Bukovina (core_to Turnov, Vesecko hlavní silnice)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('13:31', 'empty', ''), ('14:38', 'term', 'Turnov, Bukovina'), ('15:45', 'empty', ''), ('19:35', 'empty', '')]
+[beyond] 350: autobusové nádraží -> autobusová stanice (core_to Kbelnice)
+      afternoon trips {'beyond': 1}; window slots [('12:00', 'term', 'Jičín, autobusová stanice'), ('13:53', 'beyond', 'Jičín, železniční stanice'), ('19:02', 'term', 'Jičín, autobusová stanice')]
+      ends off the path: {'beyond: Jičín, železniční stanice': 1}
+[ok] 350: autobusová stanice -> autobusové nádraží (core_to Turnov, Terminál u železniční stanice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:25', 'empty', ''), ('14:40', 'term', 'Liberec, autobusové nádraží'), ('16:37', 'path', 'Turnov, Terminál u železniční stanice')]
+[ok] 350 Rovensko: náměstí -> Na Lukách (core_to Turnov, Terminál u železniční stanice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:20', 'term', 'Turnov, Na Lukách'), ('18:04', 'term', 'Turnov, Na Lukách')]
+[ok] 550: autobusové nádraží -> autobusové nádraží (core_to Turnov, Terminál u železniční stanice)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('15:46', 'term', 'Liberec, autobusové nádraží'), ('16:46', 'term', 'Liberec, autobusové nádraží')]
+[ok] 546: Valdštejnsko -> Terminál (core_to Stružinec, Tuhaň, Zelený háj)
+      afternoon trips {'term': 1}; window slots [('14:50', 'term', 'Semily, Terminál'), ('19:33', 'empty', '')]
+[ok] 358 + 553: autobusové nádraží -> náměstí (core_to Lomnice nad Popelkou, Rváčov, Dráčov)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:15', 'term', 'Rovensko pod Troskami, náměstí'), ('14:46', 'term', 'Rovensko pod Troskami, náměstí'), ('16:15', 'path', 'Lomnice nad Popelkou, Rváčov, Dráčov')]
+[ok] 555: autobusové nádraží -> autobusové nádraží (core_to Syřenov, Žďár u Kumburku)
+      afternoon trips {'term': 3}; window slots [('13:12', 'term', 'Lomnice nad Popelkou, autobusové nádraží'), ('15:05', 'term', 'Lomnice nad Popelkou, autobusové nádraží'), ('16:40', 'term', 'Lomnice nad Popelkou, autobusové nádraží')]
+[BRANCH] 542: u školy -> Terminál (core_to Troskovice, Jivina)
+      afternoon trips {'branch': 1}; window slots [('12:50', 'path', 'Troskovice, Jivina')]
+      ends off the path: {'branch: Troskovice, Křenovy': 1}
+[ok] 542: Terminál -> náměstí (core_to Hrubá Skála, Borek, železniční zastáv)
+      afternoon trips {'path': 1}; window slots [('14:43', 'path', 'Hrubá Skála, Borek, železniční zastávka')]
+[ok] 542: Tuhaň, Zelený háj -> u školy (core_to Troskovice, Křenovy)
+      afternoon trips {'path': 1}; window slots [('16:56', 'path', 'Troskovice, Křenovy')]
+[ok] 355: Vyskeř -> Na Lukách (core_to Turnov, Terminál u železniční stanice)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('16:05', 'empty', ''), ('17:05', 'empty', '')]
+[ok] 365: Na Lukách -> náměstí (core_to Žďár [MB], Žehrov)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:25', 'term', 'Sobotka, náměstí'), ('17:35', 'path', 'Žďár [MB], Žehrov'), ('19:35', 'empty', '')]
+[BRANCH] 541 + 543: Luční -> Svojek (core_to Libštát, náměstí)
+      afternoon trips {'path': 1, 'branch': 1}; window slots [('14:50', 'path', 'Libštát, náměstí')]
+      ends off the path: {'branch: Košťálov, Kundratice, střed': 1}
+[BRANCH] 541 + 543: Kundratice, střed -> Terminál (knot Libštát, náměstí)
+      afternoon trips {'branch': 1}; window slots [('12:06', 'path', 'Libštát, náměstí')]
+      ends off the path: {'branch: Svojek': 1}
+[ok] 505: Řeky -> Spálov (knot Semily, Terminál)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('13:27', 'term', 'Semily, Řeky'), ('15:07', 'path', 'Semily, Terminál'), ('16:27', 'path', 'Semily, Terminál')]
+[ok] 505 Benešov: Řeky -> škola (knot Semily, Terminál)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('14:37', 'term', 'Semily, Řeky'), ('15:52', 'term', 'Semily, Řeky'), ('17:23', 'path', 'Semily, Terminál'), ('19:53', 'empty', '')]
+[ok] 505 Benešov: škola -> Řeky (core_to Semily, Terminál)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('12:16', 'empty', ''), ('15:00', 'path', 'Semily, Terminál'), ('16:18', 'term', 'Semily, Řeky'), ('17:44', 'empty', '')]
+[ok] 861: sokolovna -> Terminál (core_to Záhoří [SM])
+      afternoon trips {'term': 4, 'path': 1}; window slots [('16:00', 'term', 'Semily, Terminál'), ('17:00', 'empty', '')]
+[ok] 862: Terminál u železniční stanic -> sokolovna (core_to Mírová pod Kozákovem, Loktuše, na Špi)
+      afternoon trips {'term': 3}; window slots [('13:05', 'term', 'Železný Brod, sokolovna'), ('14:40', 'term', 'Železný Brod, sokolovna'), ('16:10', 'term', 'Železný Brod, sokolovna'), ('17:31', 'empty', '')]
+[ok] 862: sokolovna -> Terminál u železniční stanic (core_to Mírová pod Kozákovem, Loktuše, na Špi)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('13:00', 'term', 'Turnov, Terminál u železniční stanice'), ('14:52', 'term', 'Turnov, Terminál u železniční stanice'), ('16:52', 'path', 'Mírová pod Kozákovem, Loktuše, na Špici'), ('19:03', 'path', 'Mírová pod Kozákovem, Loktuše, na Špici')]
+[ok] 951: náměstí -> Terminál (core_to Vysoké nad Jizerou, náměstí)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('15:35', 'path', 'Vysoké nad Jizerou, náměstí'), ('16:35', 'empty', '')]
+[ok] 951: Terminál -> náměstí (core_to Vysoké nad Jizerou, náměstí)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('15:35', 'term', 'Jablonec nad Jizerou, náměstí'), ('16:35', 'path', 'Vysoké nad Jizerou, náměstí')]
+[ok] 952: Horní Domky -> Terminál (core_to Vysoké nad Jizerou, náměstí)
+      afternoon trips {'term': 4}; window slots [('14:38', 'term', 'Semily, Terminál'), ('15:38', 'term', 'Semily, Terminál')]
+[ok] 952: Terminál -> Horní Domky (core_to Vysoké nad Jizerou, náměstí)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('15:18', 'term', 'Rokytnice nad Jizerou, Horní Domky'), ('16:18', 'path', 'Vysoké nad Jizerou, náměstí')]
+[ok] 953: Terminál u železniční stanic -> autobusové nádraží (core_to Vysoké nad Jizerou, náměstí)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('13:06', 'term', 'Jilemnice, autobusové nádraží'), ('15:06', 'path', 'Vysoké nad Jizerou, náměstí'), ('17:06', 'term', 'Jilemnice, autobusové nádraží'), ('19:06', 'empty', '')]
+[ok] 953: Terminál u železniční stanic -> autobusové nádraží (core_to Vysoké nad Jizerou, náměstí)
+      afternoon trips {'term': 1}; window slots [('12:06', 'empty', ''), ('14:06', 'term', 'Jilemnice, autobusové nádraží'), ('16:06', 'empty', ''), ('18:06', 'empty', '')]
+[ok] 960: autobusové nádraží -> autobusové nádraží (core_to Semily, Terminál)
+      afternoon trips {'term': 3}; window slots [('13:05', 'term', 'Jilemnice, autobusové nádraží'), ('15:05', 'empty', ''), ('17:05', 'empty', ''), ('19:05', 'empty', '')]
+[ok] 960: autobusové nádraží -> autobusové nádraží (core_to Semily, Terminál)
+      afternoon trips {'term': 3, 'path': 2}; window slots [('12:47', 'term', 'Liberec, autobusové nádraží'), ('14:47', 'term', 'Liberec, autobusové nádraží'), ('16:47', 'term', 'Liberec, autobusové nádraží'), ('18:47', 'path', 'Semily, Terminál')]
+[ok] 960 Vrchlabí: autobusové nádraží -> autobusová stanice (core_to Semily, Terminál)
+      afternoon trips {'term': 1}; window slots [('12:00', 'empty', ''), ('14:00', 'term', 'Vrchlabí, autobusová stanice'), ('16:00', 'empty', ''), ('18:00', 'empty', '')]
+[ok] 960 Vrchlabí: autobusová stanice -> autobusové nádraží (core_to Semily, Terminál)
+      afternoon trips {'path': 1}; window slots [('13:30', 'empty', ''), ('15:30', 'path', 'Semily, Terminál'), ('17:30', 'empty', ''), ('19:30', 'empty', '')]
+[ok] 945 + 942: Horní Rokytnice -> železniční stanice (core_to Jablonec nad Jizerou, Horní Dušnice)
+      afternoon trips {'path': 1}; window slots [('15:01', 'path', 'Jablonec nad Jizerou, Horní Dušnice')]
+[ok] 946: autobusové nádraží -> autobusové nádraží (core_to Poniklá, u školy)
+      afternoon trips {'term': 5}; window slots [('12:38', 'term', 'Jilemnice, autobusové nádraží'), ('14:38', 'term', 'Jilemnice, autobusové nádraží'), ('16:38', 'term', 'Jilemnice, autobusové nádraží')]
+[ok] 946: autobusové nádraží -> autobusové nádraží (core_to Jestřabí v Krkonoších, Křížlice, u Sk)
+      afternoon trips {'term': 5}; window slots [('13:43', 'term', 'Jilemnice, autobusové nádraží'), ('15:43', 'term', 'Jilemnice, autobusové nádraží'), ('17:28', 'empty', '')]
+[ok] 949 + 948: autobusové nádraží -> autobusové nádraží (core_to Benecko, obecní úřad)
+      afternoon trips {'term': 3}; window slots [('13:45', 'term', 'Jilemnice, autobusové nádraží'), ('15:45', 'term', 'Jilemnice, autobusové nádraží'), ('17:45', 'term', 'Jilemnice, autobusové nádraží'), ('19:45', 'empty', '')]
+[ok] 965 + 963: Škoda Auto -> ZŠ (core_to Jilemnice, autobusové nádraží)
+      afternoon trips {'path': 1}; window slots [('14:12', 'path', 'Jilemnice, autobusové nádraží')]
+[BRANCH] 964 Studenec: autobusové nádraží -> obecní úřad (knot Horka u Staré Paky, autobusová stanice)
+      afternoon trips {'branch': 1, 'term': 1}; window slots [('19:57', 'empty', '')]
+      ends off the path: {'branch: Studenec, škola': 1}
+[ok] 964 Studenec: obecní úřad -> autobusové nádraží (core_to Studenec, škola)
+      afternoon trips {'path': 1}; window slots [('13:40', 'path', 'Studenec, škola')]
+[ok] 968: autobusové nádraží -> autobusové nádraží (core_to Svojek)
+      afternoon trips {'path': 2}; window slots [('12:47', 'path', 'Svojek'), ('14:47', 'path', 'Svojek'), ('16:47', 'path', 'Svojek'), ('18:47', 'empty', '')]
+[ok] 968: autobusové nádraží -> autobusové nádraží (core_to Kruh, hostinec na Rychtě)
+      afternoon trips {'path': 2}; window slots [('13:48', 'empty', ''), ('15:48', 'path', 'Kruh, hostinec na Rychtě'), ('17:48', 'path', 'Kruh, hostinec na Rychtě'), ('19:48', 'empty', '')]

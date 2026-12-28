@@ -1,0 +1,24 @@
+{
+ "vehicles": "vehicles seen on 28 Dec 2026",
+ "simplified": {
+  "intro": "{n} entries. Most are lines simplified to a plain interval: few rows, at least as many buses 12:00–20:00 as the real line has (the exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost; its bus counts are those of the line named, not of the whole card."
+ },
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> none of the bus lines of this page is in your save of 28 Dec.</p><p class=\"sub\"><b>Trains with something to type</b> (entry numbers are those of your save of 28 Dec, before any change):</p><ul class=\"sub\" style=\"padding-left:20px\"><li id=\"chg-t-r21\"><b>R21 (built part):</b> In your save: R21/1 [R21] Praha hl.n. - Tanvald (4 trains). To type: entry 3, Praha hl. n. (towards Turnov): offset 22 → 21; trains 4 → 3: send one to the depot, the one that stands at Mladá Boleslav hl. n. until :41. The full line to Tanvald needs four again.</li></ul><p class=\"sub\"><b>Trains that are not in your save of 28 Dec</b>, and what of their track is there:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>L1:</b> Only a piece of the station Liberec (ten tracks) stands there, without track to it.</li><li><b>L1 Dolní Polubný:</b> Nothing of it but the piece of the station Liberec.</li><li><b>L12:</b> None of its track is built.</li><li><b>L31 + L18:</b> None of its track is built.</li></ul>"
+  },
+  {
+   "id": "trains-check",
+   "nav": "Trains to check",
+   "html": "<h2 id=\"trains-check\">Trains to check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>R21, 3 or 4 trains to Turnov:</b> three fill the round. By the running times of your game a train is back at Praha-Malešice about 5 min before it has to leave again (L:10). If trains leave there late, put the fourth one back.</li><li><b>L31 + L18, a plainer form:</b> one train of its own instead of the three cars that ride with L1, nothing coupled, everybody changes at Tanvald: Železný Brod every 120 at offset 119, Tanvald towards Plavy 30, Plavy 73, Tanvald towards Železný Brod 89, all Terminal. The minutes are the same. No line of the coupled form runs in your game yet, so the plainer form is the quicker start: 4 values and one train instead of 18 and three.</li><li><b>L1 in Poland:</b> the line runs to its real end. If you would rather turn at Polana Jakuszycka, the first station beyond the border: from there every 60 at offset 45 (it comes in at :06), also 4 trains. The card runs every train into Poland. On workdays from mid-March to late May and from October only every second train runs into Poland (6:35, 8:35 and so on to 16:35 from Liberec); the 7:35 to 15:35 end at Harrachov and the 18:35 at Desná-Riedlova vila.</li></ul>"
+  },
+  {
+   "id": "stations",
+   "nav": "Stations and stops",
+   "html": "<h2 id=\"stations\">Stations and stops</h2><p class=\"sub\"><b>Ordinary stops.</b> Every name starts with VZ-StationsLBK- and ends with -L for the far side of the road (north or west), -P for the near side, or -BS: the shelter on the far side and a sign on the other. The places are those seen on pictures of 2022–26. Elsewhere take the sign alone (about every second stop) or the timber or plastered hut, the commonest shelters.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Sign only, regional stops:</b> Stop-IDOL-Sign-Verge (post in the grass), Stop-IDOL-Sign-Paving (on a pavement)</li><li><b>Town stops of Jablonec nad Nisou:</b> Stop-Jablonec</li><li><b>Glass shelter, row of small arches:</b> Stop-IDOL-Arched: Desná, odbočka</li><li><b>Glass shelter, one arch:</b> Stop-IDOL-Curved: Desná, Černá Říčka, u Švýcar</li><li><b>Glass shelter, roof rising to the road:</b> Stop-IDOL-Tilted: Smržovka, železniční zastávka Luční</li><li><b>Corrugated sheet:</b> Stop-IDOL-Sheet: Frýdštejn, Sestroňovice, odbočka</li><li><b>Timber hut:</b> Stop-IDOL-Timber: Janov nad Nisou, pošta; Kořenov, Údolní bouda; Loužnice; Pěnčín, Dolní Černá Studnice; Rádlo, restaurace na Rychtě; Skuhrov, Huntířov, hostinec</li></ul>"
+  }
+ ]
+}

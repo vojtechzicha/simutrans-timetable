@@ -1,0 +1,67 @@
+======== ceskolipsko 31 legs read at a midpoint
+[BRANCH] 240: autobusové nádraží -> Obecní les (core_to Nový Bor, autobusové nádraží)
+      afternoon trips {'branch': 1}; window slots [('12:10', 'term', 'Česká Lípa, Obecní les'), ('16:10', 'empty', '')]
+      ends off the path: {'branch: Česká Lípa, autobusové nádraží': 1}
+[ok] 240: Obecní les -> autobusové nádraží (core_to Nový Bor, autobusové nádraží)
+      afternoon trips {'term': 1}; window slots [('14:07', 'term', 'Liberec, autobusové nádraží'), ('18:07', 'empty', '')]
+[ok] 441: autobusové nádraží -> kostel (core_to Cvikov, autobusová stanice)
+      afternoon trips {'term': 5}; window slots [('16:20', 'term', 'Krompach, kostel'), ('17:20', 'term', 'Krompach, kostel')]
+[ok] 453: sídliště -> autobusové nádraží (core_to Sloup v Čechách)
+      afternoon trips {'term': 4}; window slots [('16:02', 'term', 'Česká Lípa, autobusové nádraží'), ('17:02', 'term', 'Česká Lípa, autobusové nádraží')]
+[ok] 453: autobusové nádraží -> sídliště (core_to Cvikov, autobusová stanice)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('16:13', 'term', 'Cvikov, sídliště'), ('17:13', 'path', 'Cvikov, autobusová stanice')]
+[ok] 456: autobusové nádraží -> Crystalex (core_to Nový Bor, autobusové nádraží)
+      afternoon trips {'term': 3, 'path': 2}; window slots [('15:50', 'term', 'Nový Bor, Crystalex')]
+[ok] 461: Pražská -> náměstí Míru (core_to Nový Bor, autobusové nádraží)
+      afternoon trips {'path': 1, 'term': 4}; window slots [('14:24', 'empty', ''), ('15:24', 'term', 'Nový Bor, náměstí Míru')]
+[ok] 461 Kamenický Šenov: sídliště -> základní škola U Lesa (core_to Nový Bor, autobusové nádraží)
+      afternoon trips {'term': 1, 'path': 7}; window slots [('13:29', 'term', 'Nový Bor, základní škola U Lesa'), ('14:29', 'path', 'Nový Bor, náměstí Míru'), ('15:29', 'path', 'Nový Bor, náměstí Míru')]
+[BRANCH] 462: autobusové nádraží -> Pražská (core_to Kamenický Šenov, náměstí)
+      afternoon trips {'term': 3, 'branch': 2}; window slots [('14:35', 'empty', '')]
+      ends off the path: {'branch: Kamenický Šenov, sídliště': 2}
+[ok] 462 Prysk: autobusové nádraží -> Pražská (core_to Kamenický Šenov, sídliště)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('15:35', 'path', 'Kamenický Šenov, sídliště')]
+[ok] 462 Prysk: Pražská -> autobusové nádraží (core_to Volfartice, obecní úřad)
+      afternoon trips {'term': 3}; window slots [('14:33', 'empty', '')]
+[SLOT-BRANCH] 460: autobusové nádraží -> autobusové nádraží (core_to Česká Kamenice, železniční stanice)
+      afternoon trips {'branch': 1}; window slots [('14:15', 'empty', ''), ('16:15', 'branch', 'Česká Kamenice, železniční stanice')]
+      ends off the path: {'branch: Česká Kamenice, železniční stanice': 1}
+[ok] 482: otočka -> kpt. Jaroše (core_to Nový Bor, autobusové nádraží)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('17:12', 'path', 'Nový Bor, autobusové nádraží')]
+[ok] 482: železniční stanice -> kpt. Jaroše (core_to Nový Bor, autobusové nádraží)
+      afternoon trips {'term': 2}; window slots [('16:20', 'empty', '')]
+[ok] 481: otočka -> otočka (core_to Nový Bor, autobusové nádraží)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('16:20', 'term', 'Okrouhlá, otočka'), ('17:20', 'empty', '')]
+[ok] 474: autobusové nádraží -> autobusové stanoviště (core_to Zákupy, náměstí)
+      afternoon trips {'path': 2}; window slots [('16:25', 'path', 'Zákupy, náměstí')]
+[ok] 260: autobusové nádraží -> Adient (core_to Stráž pod Ralskem, autobusová stanice)
+      afternoon trips {'term': 1, 'path': 4}; window slots [('13:30', 'term', 'Stráž pod Ralskem, Adient'), ('14:30', 'path', 'Stráž pod Ralskem, autobusová stanice')]
+[BRANCH] 439: autobusové stanoviště -> škola (core_to Zákupy, Nové Zákupy sídliště)
+      afternoon trips {'path': 1, 'branch': 1}; window slots [('13:00', 'path', 'Zákupy, Nové Zákupy sídliště')]
+      ends off the path: {'branch: Zákupy, náměstí': 1}
+[ok] 439: škola -> autobusové stanoviště (core_to Brniště, náves)
+      afternoon trips {'path': 1}; window slots [('13:55', 'empty', '')]
+[ok] 261: autobusové stanoviště -> škola (core_to Jablonné v Podještědí, Zdislavy z Lem)
+      afternoon trips {'term': 2}; window slots [('14:05', 'term', 'Jablonné v Podještědí, škola'), ('14:45', 'term', 'Jablonné v Podještědí, škola'), ('15:45', 'empty', ''), ('19:15', 'empty', '')]
+[ok] 267: autobusové stanoviště -> Náměstí (core_to Ralsko, Kuřivody)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('15:10', 'term', 'Bělá pod Bezdězem, Náměstí')]
+[ok] 250: Purkyňova - nemocnice -> papírny (core_to Bělá pod Bezdězem, Náměstí)
+      afternoon trips {'path': 2}; window slots [('14:05', 'path', 'Bělá pod Bezdězem, Náměstí')]
+[ok] 282: autobusové nádraží -> Žitavská (core_to Doksy [CL], autobusové stanoviště)
+      afternoon trips {'term': 1}; window slots [('12:45', 'path', 'Doksy [CL], autobusové stanoviště'), ('15:20', 'term', 'Mimoň, Žitavská')]
+[ok] 284: autobusové nádraží -> Domašice (core_to Tuhaň [CL])
+      afternoon trips {'term': 3, 'path': 1}; window slots [('15:15', 'term', 'Tuhaň, Domašice'), ('16:15', 'path', 'Tuhaň [CL]')]
+[ok] 290: autobusové nádraží -> Kravaře (core_to Žandov, náměstí)
+      afternoon trips {'term': 3, 'path': 3}; window slots [('14:05', 'term', 'Kravaře'), ('15:05', 'term', 'Kravaře')]
+[ok] 292: Skalka -> autobusové nádraží (core_to Kravaře)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('13:35', 'path', 'Kravaře'), ('14:35', 'term', 'Česká Lípa, autobusové nádraží')]
+[ok] 292: autobusové nádraží -> Skalka (core_to Kravaře)
+      afternoon trips {'path': 1, 'term': 3}; window slots [('13:35', 'path', 'Kravaře'), ('14:35', 'empty', '')]
+[ok] MHD Česká Lípa 203: Sídliště Lada -> Dubice (core_to Česká Lípa, Hlavní nádraží)
+      afternoon trips {'term': 11, 'path': 4}; window slots [('13:00', 'term', 'Česká Lípa, Dubice'), ('13:24', 'term', 'Česká Lípa, Dubice'), ('13:48', 'term', 'Česká Lípa, Dubice'), ('14:00', 'path', 'Česká Lípa, Hlavní nádraží'), ('14:24', 'term', 'Česká Lípa, Dubice'), ('14:48', 'term', 'Česká Lípa, Dubice')]
+[ok] MHD Česká Lípa 209: Hlavní nádraží -> Heřmaničky (core_to Česká Lípa, Žizníkov)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('16:03', 'term', 'Česká Lípa, Heřmaničky'), ('17:03', 'empty', '')]
+[ok] MHD Česká Lípa 225 + 207: Na Výsluní -> Okřešice (core_to Česká Lípa, Hlavní nádraží)
+      afternoon trips {'path': 5}; window slots [('15:45', 'path', 'Česká Lípa, Hlavní nádraží'), ('16:45', 'path', 'Česká Lípa, Hlavní nádraží')]
+[ok] MHD Česká Lípa 225 + 207: Okřešice -> Na Výsluní (core_to Česká Lípa, Hlavní nádraží)
+      afternoon trips {'path': 3}; window slots [('15:30', 'empty', ''), ('16:30', 'path', 'Česká Lípa, Hlavní nádraží')]

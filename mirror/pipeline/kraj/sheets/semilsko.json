@@ -1,0 +1,305 @@
+{
+ "slug": "semilsko",
+ "page_title": "Semilsko",
+ "output": "Semilsko.html",
+ "title": "Semilsko",
+ "eyebrow": "Liberecký kraj · buses: timetable of Tuesday 12 Jan 2027, vehicles seen on 28 Dec 2026 · trains: 11–15 Jan 2027",
+ "lede": "The regional buses, the town bus of Turnov and the trains of Semilsko.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. S:20 is 20 past an even hour, L:20 past an odd one, :20 past every hour. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> a green frame is a real bus seen on the line on 28 December 2026 (a school holiday). A dashed one is chosen: a bus of the operator that suits the line and was not seen there."
+ ],
+ "groups": [
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@semilsko",
+     "l-301",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-302",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-310",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-311",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-350",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-353",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-355",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-358",
+     {
+      "label": "358 + 553"
+     }
+    ],
+    [
+     "@semilsko",
+     "l-364",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-365",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-501",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-502",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-505",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-530",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-541",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-542",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-543",
+     {
+      "label": "541 + 543"
+     }
+    ],
+    [
+     "@semilsko",
+     "l-546",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-550",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-553",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-555",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-861",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-862",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-864",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-900",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-940",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-941",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-942",
+     {
+      "label": "945 + 942"
+     }
+    ],
+    [
+     "@semilsko",
+     "l-944",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-945"
+    ],
+    [
+     "@semilsko",
+     "l-946",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-947",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-948"
+    ],
+    [
+     "@semilsko",
+     "l-949",
+     {
+      "label": "949 + 948"
+     }
+    ],
+    [
+     "@semilsko",
+     "l-951",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-952",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-953",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-960",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-963",
+     {
+      "label": "963 + 966"
+     }
+    ],
+    [
+     "@semilsko",
+     "l-964",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-965",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-966",
+     {}
+    ],
+    [
+     "@semilsko",
+     "l-968",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "@semilsko_rail",
+     "l3",
+     {}
+    ],
+    [
+     "@semilsko_rail",
+     "l9",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> your save of 28 Dec has one older bus line of this page (1 bus), without a timetable: 510365. Build card 365 here instead, then delete it.</p><p class=\"sub\"><b>Trains that are not in your save of 28 Dec</b>, and what of their track is there:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>L3:</b> The stations Turnov and Jaroměř are there, the track between them is not.</li><li><b>L9:</b> None of its track is built.</li></ul>"
+  },
+  {
+   "id": "works",
+   "nav": "Works in 2027",
+   "html": "<h2 id=\"works\">Railway works in 2027</h2><p class=\"sub\">L3: Stará Paka – Semily is closed 2 September – 1 October. L9: the whole line 7 – 24 June. Buses run instead; the cards show the regular timetable.</p>"
+  },
+  {
+   "id": "stations",
+   "nav": "Stations and stops",
+   "html": "<h2 id=\"stations\">Stations and stops</h2><p class=\"sub\"><b>Ordinary stops.</b> Every name starts with VZ-StationsLBK- and ends with -L for the far side of the road (north or west), -P for the near side, or -BS: the shelter on the far side and a sign on the other. The places are those seen on pictures of 2022–26. Elsewhere take the sign alone (about every second stop) or the timber or plastered hut, the commonest shelters.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Sign only, regional stops:</b> Stop-IDOL-Sign-Verge (post in the grass), Stop-IDOL-Sign-Paving (on a pavement)</li><li><b>Glass shelter, flat roof:</b> Stop-IDOL-Glass: Horní Branná, Valteřice</li><li><b>Timber hut:</b> Stop-IDOL-Timber: Líšný; Mírová pod Kozákovem, Loktuše, na Špici; Stružinec, odbočka; Turnov, Pelešany; Čistá u Horek, obecní úřad</li></ul>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">14 entries. Most are lines simplified to a plain interval: few rows, at least as many buses 12:00–20:00 as the real line has (the exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost; its bus counts are those of the line named, not of the whole card.</p><details class=\"sub\"><summary>The 14 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>350:</b> The real minutes. Between Liberec and Turnov most of these buses run within 2 minutes of a bus of 550, from Liberec in hours when no real 550 runs. The other way: every 120 half-way between the buses of 550 (Liberec :30 and Jičín :15 in even hours), the same 2 buses; then the real buses to and from Jičín are 22 to 37 minutes from a departure.</p><p class=\"sub\"><b>355:</b> The real 14:20 from Vyskeř is typed at 14:05 and the 18:33 from Turnov at 18:22. All buses go by Mokrý and Ploukonice, 5 to 7 minutes more. The other way: straight through Všeň, and a line of its own for the 13:31 by Ploukonice and the 14:20 back, 1 bus more.</p><p class=\"sub\"><b>364:</b> Typed every 90. The real 15:05, 15:40 and 18:35 from Turnov are 15 to 20 minutes from a departure and the 15:35 from Svijany 35; no real 364 leaves Turnov at 12:20, 16:50 and 19:50 or Svijany at 13:10, 17:40 and 19:10. The other way: the real minutes, every 480 with four times each way, 2 buses instead of 1.</p><p class=\"sub\"><b>501:</b> By Pohoří typed every 60. The real 18:35 from Semily is 28 minutes from a departure; in the hours without a real bus by Pohoří, 12:03, 13:03, 16:03, 17:03 and 19:03 from Semily, the bus runs all the same. The other way: by Pohoří the real minutes, every 480 with five times each way, the same 2 buses.</p><p class=\"sub\"><b>502:</b> The 12:32 and the 18:32 leave Jičín together with a bus of 501; really only the 502 runs in these two hours. The other way: both, and the 19:30 from Semily, 14 minutes earlier, half-way between two buses of 501, the same 1 bus; then Libštát and Košťálov have uneven gaps.</p><p class=\"sub\"><b>505:</b> The closure timetable, in force until 30 May 2027. The real 13:22 from Řeky goes to Spálov by Nouzov and Příkrý (952 runs there every hour) and the 15:50 to the school by Podolí (960); here both take the straight road. The other way: the regular timetable, the same 2 buses: from Benešov, škola the midday bus comes back by Podolí and the hospital, and the last one goes on to Podolí.</p><p class=\"sub\"><b>550:</b> Every bus runs all the way to Liberec. The real 19:05 from Lomnice is typed at 18:46. The bus to Vesecko runs together with the hourly one between Lomnice and Turnov. The other way: 550 Vesecko only between Turnov, Terminál (13:35) and Vesecko, the same 1 bus; then the passengers change at Turnov.</p><p class=\"sub\"><b>861:</b> Typed every 60. The real 13:45 from Semily is 10 minutes from a departure and the 17:15 from Železný Brod 15; three departures each way have no real bus. The other way: the real minutes, every 480 with five times each way, 2 buses instead of 1.</p><p class=\"sub\"><b>862:</b> All buses out go round by Prosíčka and Vrát, 8 to 11 minutes more from Koberovy to Železný Brod. The other way: straight from Koberovy to Železný Brod, the same 2 buses; then Prosíčka and Vrát have no bus.</p><p class=\"sub\"><b>864:</b> Typed every 120. The real 13:40 from Železný Brod is typed at 13:55; the 14:13 to Vranové is left out. The other way: the real minutes, every 480 with four times each way, 3 buses instead of 1.</p><p class=\"sub\"><b>900:</b> Left out: the 17:00 from Praha to Jablonec. The real 12:43 and 14:45 from Rokytnice do not call at Turnov and reach Praha 15 minutes sooner. The other way: a line of its own for the 17:00, 1 bus more, which runs back to Praha empty.</p><p class=\"sub\"><b>941:</b> Road works at Rokytnice. Until about 31 March 2027 the lines 900, 941, 942, 944, 945, 951 and 952 run by a diversion timetable: the same trips, up to 7 minutes earlier or later, and the morning round of 944 half an hour later (Rokytnice 9:03, Paseky 9:25). The works go on to the end of 2027; the timetables after March are not out. Typed is the regular timetable. The other way: the minutes of the diversion timetable.</p><p class=\"sub\"><b>953:</b> Every second bus goes by Stanový. In even hours Sklenařice has no 953: the real 16:06 and 18:06 from Tanvald go there. The other way: all buses by Sklenařice, the same 3 buses, and a line of its own for Stanový, 1 bus more.</p><p class=\"sub\"><b>960:</b> Every hour between Liberec and Jilemnice, really five buses from Liberec and four to Liberec in the afternoon; every two hours to Vrchlabí, really two each way. The other way: one line every 60 between Liberec and Jilemnice, 5 buses instead of 6; then no bus runs from Semily to Vrchlabí without a change.</p><p class=\"sub\">These typed departures of the every-480 lines (12:00–20:00) have no real bus over the whole road of their row within 3 minutes; a shorter real bus, or one on another road, may leave then:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>301</b> from Kacanovy, Kulturní dům: no real bus within 3 minutes of 18:06.</li><li><b>311</b> from Turnov, nemocnice: no real bus within 3 minutes of 13:31, 15:45, 19:35.</li><li><b>311</b> from Turnov, Bukovina: no real bus within 3 minutes of 14:03, 16:17.</li><li><b>350</b> from Liberec, autobusové nádraží: no real bus within 3 minutes of 20:00.</li><li><b>350</b> from Jičín, autobusová stanice: no real bus within 3 minutes of 12:25.</li><li><b>546</b> from Semily, Terminál: no real bus within 3 minutes of 18:26.</li><li><b>546</b> from Turnov, Valdštejnsko: no real bus within 3 minutes of 19:33.</li><li><b>365</b> from Turnov, Na Lukách: no real bus within 3 minutes of 19:35.</li><li><b>365</b> from Sobotka, náměstí: no real bus within 3 minutes of 18:30.</li><li><b>502</b> from Semily, Terminál: no real bus within 3 minutes of 14:15, 19:30.</li><li><b>505</b> from Semily, Spálov: no real bus within 3 minutes of 16:51.</li><li><b>505 Benešov</b> from Semily, Řeky: no real bus within 3 minutes of 19:53.</li><li><b>505 Benešov</b> from Benešov u Semil, škola: no real bus within 3 minutes of 12:16, 17:44.</li><li><b>862</b> from Turnov, Terminál u železniční stanice: no real bus within 3 minutes of 17:31.</li><li><b>940</b> from Jilemnice, autobusové nádraží: no real bus within 3 minutes of 13:40.</li><li><b>944</b> from Paseky nad Jizerou, střed: no real bus within 3 minutes of 17:44.</li><li><b>946</b> from Jilemnice, autobusové nádraží: no real bus within 3 minutes of 17:28.</li><li><b>966</b> from Lomnice nad Popelkou, autobusové nádraží: no real bus within 3 minutes of 17:02.</li><li><b>965 + 963</b> from Jilemnice, autobusové nádraží: no real bus within 3 minutes of 13:10.</li><li><b>964 Studenec</b> from Jilemnice, autobusové nádraží: no real bus within 3 minutes of 19:57.</li></ul></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Víchová nad Jizerou, Horní Sytová</b> (960): One bus of 960 each way calls here in the afternoon (17:02 and 17:59). The two other stops of Horní Sytová have 941, 946 and 953.</li><li><b>368:</b> Turnov – Svijanský Újezd – Turnov, three rounds a day (7:43, 20:45 and 22:33), none in the afternoon. Its stops have 362 and 366 (Liberecko page), 310, 364 and 365.</li><li><b>The weekend buses MHD Turnov (670322) and Rokytnice – Vysoké – Bozkov – Semily (670954), and the Sunday 900 (672900):</b> They run at weekends and on holidays only.</li><li><b>Turnov – Sychrov (670363), Turnov – Hrubá Skála – Jičín (670391, 671391), Semily – Kozákov – Troskovice (670591) and the Krkobus Harrachov – Malá Úpa (670990):</b> They run in the summer season only.</li><li><b>Lines of other pages in these towns:</b> 720, 730, 717 and 405 are on Mladoboleslavsko, 370, 551 and 536 + 535 on Hradecko · Jičínsko, 975 on Trutnovsko.</li><li><b>L3, Sp:</b> Liberec 13:23 – Stará Paka 14:52 once a day; Semily 5:11 and Horka u Staré Paky 5:12 – Liberec in the morning.</li><li><b>L3 on Fridays:</b> Stará Paka 14:59 – Turnov.</li><li><b>L3, early and late:</b> Semily 4:13, 4:49, 6:03 and 22:00 – Liberec; Stará Paka 4:27 – Semily, 4:41 and 6:33 – Jaroměř; Turnov 5:38 – Nová Paka and back 6:53; Liberec 21:52 – Stará Paka, 22:41 and 23:35 – Semily.</li><li><b>L9:</b> Jilemnice 4:52 – Martinice v Krkonoších and back 20:58.</li><li><b>Summer and weekends only:</b> L35 Liberec – Turnov – Spálov, L34 Liberec – Rovensko pod Troskami (May and June), V5 Hradec Králové – Turnov, and the steam trains.</li><li><b>On other pages:</b> V50 Turnov and V50 Turnov extra (Rovensko pod Troskami, Hrubá Skála, Turnov), V41 (Roztoky u Jilemnice, Martinice v Krkonoších), L5 and V51 Lomnice (Lomnice nad Popelkou) on Hradecko · Jičínsko; R14 Pardubice – Turnov – Liberec on Trutnovsko; S35 Mladá Boleslav – Turnov on Mladoboleslavsko; R21 Praha – Turnov – Tanvald and L31 (Spálov) on Jablonecko.</li><li><b>Coach 169221:</b> Praha – Jičín – Jilemnice – Vrchlabí – Špindlerův Mlýn runs on Fridays and Sundays only; it has a card on Trutnovsko.</li><li><b>Coach 690110:</b> Praha – Jičín – Jilemnice – Špindlerův Mlýn runs on Saturdays only (also named on Trutnovsko).</li><li><b>Coach 000187:</b> Turnov – Praha – Brno – Tjačiv no longer seems to run: nobody has recorded a coach for years.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "semilsko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "semilsko"
+  }
+ ],
+ "register": "semilsko"
+}

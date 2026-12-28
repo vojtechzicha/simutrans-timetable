@@ -9413,6 +9413,136 @@
      "note": "Railway closures of 2027 from the plan of July 2026; no value changes"
     }
    ]
+  },
+  {
+   "file": "Liberec (city).html",
+   "name": "Liberec (city)",
+   "slug": "liberec-city",
+   "status": "active",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "region": "Liberecký kraj",
+   "kind": "kraj",
+   "planId": "liberec",
+   "summary": "The four tram lines and the town buses of Liberec: 40 Simutrans lines on plain intervals at their real frequency, 88 vehicles, chosen from the fleet in service.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 -X utf8 liberec/scripts/run.py --audits; python3 -I registers/LBK/roster.py; python3 -I registers/LBK/roster_city.py; python3 -I registers/LBK/pak_map.py; SIMU_REPO=<clean clone> python3 -X utf8 registers/LBK/pages.py liberec (from pipeline/; --draft builds into $LBK_DRAFTS)",
+   "vehicleDay": "fleet in service, vehicle register of 28 Dec 2026",
+   "networkDate": "CIS JŘ export of 25 Dec 2026, Tue 12 Jan 2027",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 28 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks and two last readers. No source says which vehicle runs on which line: all chosen (registers/LBK/roster_city.py). It keeps its own built marks (register in kraj/sheets/liberec.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T12:28:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
+  },
+  {
+   "file": "Liberecko - Frýdlantsko.html",
+   "name": "Liberecko · Frýdlantsko",
+   "slug": "liberecko-frydlantsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Liberecký kraj",
+   "kind": "kraj",
+   "planId": "liberecko",
+   "summary": "The regional buses, the coaches and the trains of Liberecko and Frýdlantsko: 56 Simutrans lines on plain intervals at their real frequency, 79 vehicles, 49 of them seen on their line.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 -X utf8 liberecko/scripts/run.py --audits; python3 -I registers/LBK/roster.py; python3 -I registers/LBK/roster_city.py; python3 -I registers/LBK/pak_map.py; SIMU_REPO=<clean clone> python3 -X utf8 registers/LBK/pages.py liberecko (from pipeline/; --draft builds into $LBK_DRAFTS)",
+   "vehicleDay": "IDOL live map of 28 Dec 2026 from 11:15 (registers/LBK/live), vehicle register of 28 Dec 2026",
+   "networkDate": "CIS JŘ export of 25 Dec 2026, Tue 12 Jan 2027 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 28 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks and two last readers. Buses are handed out over the whole kraj in one run (registers/LBK/roster.py), so none is on two pages. Trains: local-rail/jr27_liberecky.py and the four parts beside it. It keeps its own built marks (register in kraj/sheets/liberecko.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T12:28:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
+  },
+  {
+   "file": "Jablonecko.html",
+   "name": "Jablonecko",
+   "slug": "jablonecko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Liberecký kraj",
+   "kind": "kraj",
+   "planId": "jablonecko",
+   "summary": "The town buses of Jablonec nad Nisou, the regional buses and the trains of Jablonecko: 50 Simutrans lines on plain intervals at their real frequency, 69 vehicles, 44 of them seen on their line.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 -X utf8 jablonecko/scripts/run.py --audits; python3 -I registers/LBK/roster.py; python3 -I registers/LBK/roster_city.py; python3 -I registers/LBK/pak_map.py; SIMU_REPO=<clean clone> python3 -X utf8 registers/LBK/pages.py jablonecko (from pipeline/; --draft builds into $LBK_DRAFTS)",
+   "vehicleDay": "IDOL live map of 28 Dec 2026 from 11:15 (registers/LBK/live), vehicle register of 28 Dec 2026",
+   "networkDate": "CIS JŘ export of 25 Dec 2026, Tue 12 Jan 2027 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 28 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks and two last readers. Buses are handed out over the whole kraj in one run (registers/LBK/roster.py), so none is on two pages. Trains: local-rail/jr27_liberecky.py and the four parts beside it. It keeps its own built marks (register in kraj/sheets/jablonecko.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T12:28:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
+  },
+  {
+   "file": "Českolipsko.html",
+   "name": "Českolipsko",
+   "slug": "ceskolipsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Liberecký kraj",
+   "kind": "kraj",
+   "planId": "ceskolipsko",
+   "summary": "The town buses of Česká Lípa, the regional buses and the trains of Českolipsko: 62 Simutrans lines on plain intervals at their real frequency, 84 vehicles, 57 of them seen on their line.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 -X utf8 ceskolipsko/scripts/run.py --audits; python3 -I registers/LBK/roster.py; python3 -I registers/LBK/roster_city.py; python3 -I registers/LBK/pak_map.py; SIMU_REPO=<clean clone> python3 -X utf8 registers/LBK/pages.py ceskolipsko (from pipeline/; --draft builds into $LBK_DRAFTS)",
+   "vehicleDay": "IDOL live map of 28 Dec 2026 from 11:15 (registers/LBK/live), vehicle register of 28 Dec 2026",
+   "networkDate": "CIS JŘ export of 25 Dec 2026, Tue 12 Jan 2027 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 28 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks and two last readers. Buses are handed out over the whole kraj in one run (registers/LBK/roster.py), so none is on two pages. Trains: local-rail/jr27_liberecky.py and the four parts beside it. It keeps its own built marks (register in kraj/sheets/ceskolipsko.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T12:28:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
+  },
+  {
+   "file": "Semilsko.html",
+   "name": "Semilsko",
+   "slug": "semilsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Liberecký kraj",
+   "kind": "kraj",
+   "planId": "semilsko",
+   "summary": "The regional buses, the town bus of Turnov and the trains of Semilsko: 52 Simutrans lines on plain intervals at their real frequency, 76 vehicles, 47 of them seen on their line.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 -X utf8 semilsko/scripts/run.py --audits; python3 -I registers/LBK/roster.py; python3 -I registers/LBK/roster_city.py; python3 -I registers/LBK/pak_map.py; SIMU_REPO=<clean clone> python3 -X utf8 registers/LBK/pages.py semilsko (from pipeline/; --draft builds into $LBK_DRAFTS)",
+   "vehicleDay": "IDOL live map of 28 Dec 2026 from 11:15 (registers/LBK/live), vehicle register of 28 Dec 2026",
+   "networkDate": "CIS JŘ export of 25 Dec 2026, Tue 12 Jan 2027 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 28 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks and two last readers. Buses are handed out over the whole kraj in one run (registers/LBK/roster.py), so none is on two pages. Trains: local-rail/jr27_liberecky.py and the four parts beside it. It keeps its own built marks (register in kraj/sheets/semilsko.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T12:28:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
   }
  ]
 }

@@ -1,0 +1,73 @@
+======== jablonecko 34 legs read at a midpoint
+[ok] 115 Hodkovice: autobusové nádraží -> Jablonecké Paseky, ELP (core_to Jablonec nad Nisou, autobusové nádraž)
+      afternoon trips {'path': 1}; window slots [('15:05', 'path', 'Jablonec nad Nisou, autobusové nádraží')]
+[ok] 141: autobusové nádraží -> autobusové nádraží (core_to Jablonec nad Nisou, Jablonecké Paseky)
+      afternoon trips {'term': 7}; window slots [('15:55', 'empty', ''), ('16:25', 'empty', ''), ('16:55', 'empty', ''), ('17:25', 'empty', '')]
+[ok] 141: autobusové nádraží -> autobusové nádraží (core_to Liberec, Fügnerova)
+      afternoon trips {'term': 7, 'path': 3}; window slots [('15:50', 'term', 'Liberec, autobusové nádraží'), ('16:20', 'term', 'Liberec, autobusové nádraží'), ('16:50', 'term', 'Liberec, autobusové nádraží'), ('17:20', 'term', 'Liberec, autobusové nádraží')]
+[ok] 740: Průmyslová zóna Jih -> Terminál u železniční stanic (core_to Tanvald, centrum)
+      afternoon trips {'path': 1}; window slots [('14:20', 'path', 'Tanvald, centrum')]
+[ok] 741: autobusové nádraží -> odbočka (core_to Tanvald, centrum)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('14:02', 'term', 'Desná, odbočka')]
+[ok] 741: odbočka -> autobusové nádraží (core_to Jablonec nad Nisou, Jablonecké Paseky)
+      afternoon trips {'term': 1}; window slots [('15:04', 'empty', '')]
+[ok] 742: hlavní nádraží -> Terminál u železniční stanic (core_to Tanvald, centrum)
+      afternoon trips {'path': 1, 'term': 3}; window slots [('15:34', 'term', 'Tanvald, Terminál u železniční stanice')]
+[ok] 742: Terminál u železniční stanic -> hlavní nádraží (core_to Jablonec nad Nisou, autobusové nádraž)
+      afternoon trips {'term': 3}; window slots [('15:45', 'term', 'Jablonec nad Nisou, hlavní nádraží')]
+[ok] 742 Harrachov: autobusové nádraží -> hlavní nádraží (core_to Jablonec nad Nisou, autobusové nádraž)
+      afternoon trips {'term': 1}; window slots [('14:10', 'term', 'Jablonec nad Nisou, hlavní nádraží'), ('18:10', 'path', 'Jablonec nad Nisou, autobusové nádraží')]
+[ok] 742 Horní Ves: hlavní nádraží -> autobusové nádraží (core_to Tanvald, Terminál u železniční stanic)
+      afternoon trips {'path': 3}; window slots [('14:34', 'path', 'Tanvald, Terminál u železniční stanice'), ('18:34', 'empty', '')]
+[ok] 742 Horní Ves: autobusové nádraží -> hlavní nádraží (core_to Jablonec nad Nisou, autobusové nádraž)
+      afternoon trips {'term': 1}; window slots [('12:10', 'term', 'Jablonec nad Nisou, hlavní nádraží'), ('16:10', 'empty', '')]
+[ok] 744: centrum -> Terminál u železniční stanic (core_to Jiřetín pod Bukovou, obecní úřad)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('14:15', 'term', 'Tanvald, Terminál u železniční stanice'), ('16:30', 'empty', ''), ('18:35', 'path', 'Tanvald, centrum')]
+[ok] 744: Terminál u železniční stanic -> centrum (core_to Jiřetín pod Bukovou, obecní úřad)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('12:32', 'path', 'Tanvald, Terminál u železniční stanice'), ('15:02', 'term', 'Tanvald, centrum'), ('17:10', 'empty', '')]
+[ok] 745 + 747: centrum -> odbočka (core_to Tanvald, Český Šumburk, otočka)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('13:40', 'path', 'Tanvald, Český Šumburk, otočka'), ('15:20', 'term', 'Desná, odbočka'), ('17:15', 'term', 'Desná, odbočka')]
+[ok] 746: centrum -> centrum (core_to Tanvald, sídliště)
+      afternoon trips {'term': 9}; window slots [('15:38', 'term', 'Tanvald, centrum'), ('16:18', 'term', 'Tanvald, centrum'), ('16:58', 'term', 'Tanvald, centrum')]
+[ok] 747: centrum -> náměstí (core_to Kořenov, Příchovice, Motorest)
+      afternoon trips {'term': 1, 'path': 3}; window slots [('15:58', 'path', 'Kořenov, Příchovice, ZD'), ('16:58', 'path', 'Kořenov, Příchovice, ZD')]
+[ok] 841: autobusové nádraží -> Terminál u železniční stanic (core_to Pěnčín)
+      afternoon trips {'term': 5}; window slots [('16:15', 'term', 'Železný Brod, Terminál u železniční stanice'), ('17:15', 'term', 'Železný Brod, Terminál u železniční stanice')]
+[ok] 851: autobusové nádraží -> Terminál u železniční stanic (core_to Držkov, náměstí)
+      afternoon trips {'term': 3}; window slots [('13:50', 'empty', ''), ('15:10', 'empty', '')]
+[ok] 851: Terminál u železniční stanic -> autobusové nádraží (core_to Držkov, náměstí)
+      afternoon trips {'term': 2}; window slots [('13:40', 'empty', ''), ('15:00', 'empty', '')]
+[beyond] 851 Horská Kamenice: Terminál u železniční stanic -> Terminál u železniční stanic (core_to Železný Brod, Horská Kamenice)
+      afternoon trips {'beyond': 1}; window slots [('13:50', 'empty', '')]
+      ends off the path: {'beyond: Železný Brod, Jirkov': 1}
+[ok] 852: škola -> Terminál u železniční stanic (core_to Tanvald, centrum)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('16:05', 'empty', ''), ('17:05', 'term', 'Tanvald, Terminál u železniční stanice')]
+[ok] 853: Terminál u železniční stanic -> Vlastiboř [JN] (core_to Držkov, náměstí)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:40', 'path', 'Držkov, náměstí')]
+[ok] 853: Vlastiboř [JN] -> Terminál u železniční stanic (core_to Tanvald, centrum)
+      afternoon trips {'path': 1}; window slots [('17:11', 'empty', '')]
+[ok] 853: Terminál u železniční stanic -> Vlastiboř [JN] (core_to Držkov, náměstí)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:40', 'path', 'Držkov, náměstí')]
+[ok] 853: Vlastiboř [JN] -> Terminál u železniční stanic (core_to Tanvald, centrum)
+      afternoon trips {'term': 1}; window slots [('16:11', 'empty', '')]
+[ok] MHD Jablonec nad Nisou 103 + 102: Proseč nad Nisou, Horní Pros -> Jablonecké Paseky, ELP (core_to Jablonec nad Nisou, autobusové nádraž)
+      afternoon trips {'term': 1}; window slots [('15:55', 'empty', ''), ('16:55', 'empty', '')]
+[ok] MHD Jablonec nad Nisou 103 + 102: Jablonecké Paseky, ELP -> Proseč nad Nisou, Horní Pros (core_to Jablonec nad Nisou, Proseč nad Nisou,)
+      afternoon trips {'term': 1, 'path': 4}; window slots [('16:01', 'path', 'Jablonec nad Nisou, Proseč nad Nisou, U Tenisu'), ('17:01', 'path', 'Jablonec nad Nisou, Proseč nad Nisou, U Tenisu')]
+[ok] MHD Jablonec nad Nisou 104: Rýnovice, průmyslová zóna -> Horní Maxov, kostel (core_to Jablonec nad Nisou, autobusové nádraž)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('16:01', 'empty', ''), ('17:01', 'term', 'Lučany nad Nisou, Horní Maxov, kostel')]
+[BRANCH] MHD Jablonec nad Nisou 104: Horní Maxov, kostel -> Lukášov, Koruna (core_to Jablonec nad Nisou, autobusové nádraž)
+      afternoon trips {'branch': 1, 'term': 4}; window slots [('15:49', 'term', 'Jablonec nad Nisou, Lukášov, Koruna'), ('16:49', 'term', 'Jablonec nad Nisou, Lukášov, Koruna')]
+      ends off the path: {'branch: Jablonec nad Nisou, Rýnovice, průmyslová zóna': 1}
+[beyond] MHD Jablonec nad Nisou 104: Lukášov, Koruna -> škola (core_to Jablonec nad Nisou, autobusové nádraž)
+      afternoon trips {'term': 5, 'beyond': 2}; window slots [('16:29', 'term', 'Lučany nad Nisou, škola'), ('17:29', 'term', 'Lučany nad Nisou, škola')]
+      ends off the path: {'beyond: Lučany nad Nisou, Horní Maxov, kostel': 2}
+[BRANCH] MHD Jablonec nad Nisou 104: škola -> Rýnovice, průmyslová zóna (core_to Jablonec nad Nisou, autobusové nádraž)
+      afternoon trips {'term': 3, 'branch': 7}; window slots [('16:26', 'term', 'Jablonec nad Nisou, Rýnovice, průmyslová zóna'), ('17:26', 'term', 'Jablonec nad Nisou, Rýnovice, průmyslová zóna')]
+      ends off the path: {'branch: Jablonec nad Nisou, Lukášov, Koruna': 7}
+[ok] MHD Jablonec nad Nisou 105: Proseč nad Nisou, Horní Pros -> Kokonín, IMP (core_to Jablonec nad Nisou, autobusové nádraž)
+      afternoon trips {'term': 6, 'path': 3}; window slots [('15:44', 'term', 'Jablonec nad Nisou, Kokonín, IMP'), ('16:14', 'term', 'Jablonec nad Nisou, Kokonín, IMP'), ('16:44', 'path', 'Jablonec nad Nisou, autobusové nádraží'), ('17:14', 'path', 'Jablonec nad Nisou, autobusové nádraží')]
+[ok] MHD Jablonec nad Nisou 109: Rýnovice, průmyslová zóna -> Jablonecké Paseky, nádraží (core_to Jablonec nad Nisou, Jablonecké Paseky)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:10', 'term', 'Jablonec nad Nisou, Jablonecké Paseky, nádraží'), ('14:43', 'path', 'Jablonec nad Nisou, Jablonecké Paseky, ELP')]
+[ok] MHD Jablonec nad Nisou 112: Rýnovice, průmyslová zóna -> Rýnovice, průmyslová zóna (core_to Jablonec nad Nisou, autobusové nádraž)
+      afternoon trips {'term': 3, 'path': 2}; window slots [('13:13', 'empty', ''), ('14:13', 'term', 'Jablonec nad Nisou, Rýnovice, průmyslová zóna')]

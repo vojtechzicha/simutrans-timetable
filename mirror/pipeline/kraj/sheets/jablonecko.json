@@ -1,0 +1,282 @@
+{
+ "slug": "jablonecko",
+ "page_title": "Jablonecko",
+ "output": "Jablonecko.html",
+ "title": "Jablonecko",
+ "eyebrow": "Liberecký kraj · buses: timetable of Tuesday 12 Jan 2027, vehicles seen on 28 Dec 2026 · trains: 11–15 Jan 2027",
+ "lede": "The town buses of Jablonec nad Nisou, regional buses and trains of Jablonecko.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. S:20 is 20 past an even hour, L:20 past an odd one, :20 past every hour. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> a green frame is a real bus seen on the line on 28 December 2026 (a school holiday). A dashed one is chosen: a bus of the operator that suits the line and was not seen there."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@jablonecko",
+     "l-535101",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-535102"
+    ],
+    [
+     "@jablonecko",
+     "l-535103",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-535104",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-535105",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-535106"
+    ],
+    [
+     "@jablonecko",
+     "l-535107",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-535108",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-535109",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-535110",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-535112",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-535113",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-535116"
+    ],
+    [
+     "@jablonecko",
+     "l-535126",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@jablonecko",
+     "l-115",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-141",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-150",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-151",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-152",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-341",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-342",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-740",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-741",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-742",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-744",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-745",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-746",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-747",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-748",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-750",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-841",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-842",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-851",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-852",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-853",
+     {}
+    ],
+    [
+     "@jablonecko",
+     "l-943",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "@jablonecko_rail",
+     "l1",
+     {}
+    ],
+    [
+     "@jablonecko_rail",
+     "l1d",
+     {}
+    ],
+    [
+     "@jablonecko_rail",
+     "l12",
+     {}
+    ],
+    [
+     "@jablonecko_rail",
+     "l31t",
+     {}
+    ],
+    [
+     "@jablonecko_rail",
+     "r21",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> none of the bus lines of this page is in your save of 28 Dec.</p><p class=\"sub\"><b>Trains with something to type</b> (entry numbers are those of your save of 28 Dec, before any change):</p><ul class=\"sub\" style=\"padding-left:20px\"><li id=\"chg-t-r21\"><b>R21 (built part):</b> In your save: R21/1 [R21] Praha hl.n. - Tanvald (4 trains). To type: entry 3, Praha hl. n. (towards Turnov): offset 22 → 21; trains 4 → 3: send one to the depot, the one that stands at Mladá Boleslav hl. n. until :41. The full line to Tanvald needs four again.</li></ul><p class=\"sub\"><b>Trains that are not in your save of 28 Dec</b>, and what of their track is there:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>L1:</b> Only a piece of the station Liberec (ten tracks) stands there, without track to it.</li><li><b>L1 Dolní Polubný:</b> Nothing of it but the piece of the station Liberec.</li><li><b>L12:</b> None of its track is built.</li><li><b>L31 + L18:</b> None of its track is built.</li></ul>"
+  },
+  {
+   "id": "trains-check",
+   "nav": "Trains to check",
+   "html": "<h2 id=\"trains-check\">Trains to check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>R21, 3 or 4 trains to Turnov:</b> three fill the round. By the running times of your game a train is back at Praha-Malešice about 5 min before it has to leave again (L:10). If trains leave there late, put the fourth one back.</li><li><b>L31 + L18, a plainer form:</b> one train of its own instead of the three cars that ride with L1, nothing coupled, everybody changes at Tanvald: Železný Brod every 120 at offset 119, Tanvald towards Plavy 30, Plavy 73, Tanvald towards Železný Brod 89, all Terminal. The minutes are the same. No line of the coupled form runs in your game yet, so the plainer form is the quicker start: 4 values and one train instead of 18 and three.</li><li><b>L1 in Poland:</b> the line runs to its real end. If you would rather turn at Polana Jakuszycka, the first station beyond the border: from there every 60 at offset 45 (it comes in at :06), also 4 trains. The card runs every train into Poland. On workdays from mid-March to late May and from October only every second train runs into Poland (6:35, 8:35 and so on to 16:35 from Liberec); the 7:35 to 15:35 end at Harrachov and the 18:35 at Desná-Riedlova vila.</li></ul>"
+  },
+  {
+   "id": "stations",
+   "nav": "Stations and stops",
+   "html": "<h2 id=\"stations\">Stations and stops</h2><p class=\"sub\"><b>Ordinary stops.</b> Every name starts with VZ-StationsLBK- and ends with -L for the far side of the road (north or west), -P for the near side, or -BS: the shelter on the far side and a sign on the other. The places are those seen on pictures of 2022–26. Elsewhere take the sign alone (about every second stop) or the timber or plastered hut, the commonest shelters.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Sign only, regional stops:</b> Stop-IDOL-Sign-Verge (post in the grass), Stop-IDOL-Sign-Paving (on a pavement)</li><li><b>Town stops of Jablonec nad Nisou:</b> Stop-Jablonec</li><li><b>Glass shelter, row of small arches:</b> Stop-IDOL-Arched: Desná, odbočka</li><li><b>Glass shelter, one arch:</b> Stop-IDOL-Curved: Desná, Černá Říčka, u Švýcar</li><li><b>Glass shelter, roof rising to the road:</b> Stop-IDOL-Tilted: Smržovka, železniční zastávka Luční</li><li><b>Corrugated sheet:</b> Stop-IDOL-Sheet: Frýdštejn, Sestroňovice, odbočka</li><li><b>Timber hut:</b> Stop-IDOL-Timber: Janov nad Nisou, pošta; Kořenov, Údolní bouda; Loužnice; Pěnčín, Dolní Černá Studnice; Rádlo, restaurace na Rychtě; Skuhrov, Huntířov, hostinec</li></ul>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">16 entries. Most are lines simplified to a plain interval: few rows, at least as many buses 12:00–20:00 as the real line has (the exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost; its bus counts are those of the line named, not of the whole card.</p><details class=\"sub\"><summary>The 16 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>Town lines of Jablonec:</b> A new bus terminal is being built in Kamenná street until summer 2028. The lines are typed as they run during the works: no bus stops at Kamenná or Mírové náměstí. Both stops come back in summer 2028; the minutes stay the same. The other way: the two stops put in from the start, no bus more.</p><p class=\"sub\"><b>115:</b> Typed every 60 to Rychnov. The real 15:30 and 16:31 from Jablonec are half an hour from a departure, and so are the 16:15, 17:15 and 18:15 from Rychnov. The other way: the real minutes, every 480 with five times each way, the same 1 bus.</p><p class=\"sub\"><b>151:</b> Typed every 80. The real 12:45, 14:05, 17:20 and 18:35 from Jablonec are 20 to 25 minutes from a departure. The other way: the real minutes, every 480 with six times each way, the same 1 bus.</p><p class=\"sub\"><b>742:</b> The buses to Harrachov leave the Jablonec railway station at :34 like those to Tanvald. The real 12:22 leaves 12 minutes later, and the real 15:32 from Tanvald, centrum to Harrachov 22 minutes earlier. The other way: to Harrachov at :22 in even hours, the same buses, but then the buses from Jablonec to Tanvald no longer leave every hour at one minute.</p><p class=\"sub\"><b>744:</b> The real 16:40 from Tanvald leaves at 16:30, and the real 17:05 from Jiřetín back by Albrechtice at 17:26. The other way: the 16:40 to Jiřetín and the 17:05 back as a line of their own, every 480, 1 bus more.</p><p class=\"sub\"><b>746:</b> Typed every 40. The real 12:38, 14:38 and 18:38 are 20 minutes from a departure, the 13:08 and the 15:13 10 and 15. The other way: every 30 at :08 and :38, the same 1 bus, but sixteen rounds from noon to eight for twelve real ones.</p><p class=\"sub\"><b>747:</b> Typed every 60 to Vysoké nad Jizerou, eight buses each way from noon to eight. Really five leave Tanvald, two of them for Vysoké. The other way: the 12:58 and the 14:03 to Vysoké and the others to Příchovice on two lines at the real minutes, 4 buses instead of 2.</p><p class=\"sub\"><b>748:</b> Typed every 60, eight buses each way from noon to eight for four real ones. The real 17:49 from Desná, otočka leaves at 18:05. The other way: the real minutes, every 480 with four times each way, the same 1 bus.</p><p class=\"sub\"><b>841:</b> The real 14:40 from Železný Brod to Pěnčín and the 15:05 back are 25 to 30 minutes from a departure, the 12:25 from Železný Brod 20. The other way: the two short buses as a line of their own, every 480, 1 bus more.</p><p class=\"sub\"><b>842:</b> Typed every 60. The real 13:08 from Jablonec is 20 minutes from a departure, the 12:05 and the 18:05 from Železný Brod 28. All eight buses back go by Líšný and the LIGLASS works in 52 minutes; really only the 14:32 does, the 12:05 takes 47 and the last three 43. The other way: the hourly buses back straight to Huntířov and the 14:32 by Líšný as a line of its own, every 480, 1 bus more; or all real minutes, every 480 with six times each way, 3 buses instead of 2.</p><p class=\"sub\"><b>851:</b> Typed every 80. The real 15:30 from Jablonec is 20 minutes from a departure, the 14:39, 15:28, 17:20 and 19:20 from Železný Brod 20 to 30. The other way: the real minutes, every 480, 3 buses instead of 2.</p><p class=\"sub\"><b>853:</b> The real 14:03 from Vlastiboř by Radčice, Loužnice and Zásada to Tanvald has no departure of its own: from Radčice and Loužnice people take 851 at almost the same minute and change at Držkov. The other way: the 13:37 from Tanvald to Vlastiboř and that 14:03 back as a line of their own, every 480, 1 bus more.</p><p class=\"sub\"><b>MHD 104:</b> Lukášov, Koruna has eight buses each way from noon to eight for ten real ones. The 15:02 and the 15:59 from there and the 14:26 and the 15:26 from Lučany, škola to Lukášov have no departure; another 104 leaves about half an hour before or after, and 141 stops at Lukášov too. The other way: the four as a line of their own, every 480, 2 buses more.</p><p class=\"sub\"><b>MHD 105:</b> Typed every 30 all afternoon, sixteen buses each way from noon to eight. Really nine leave Horní Proseč, from 13:44 to 17:44, and one U Tenisu at 13:18. The other way: every 60, 1 bus instead of 2, but then Proseč nad Nisou, U Tenisu has 16 buses each way with 103 for 18 real ones.</p><p class=\"sub\"><b>MHD 108 and 112:</b> Typed every 60. The real buses run every 30 minutes in the middle of the afternoon, so every second one of them is half an hour from a departure. The other way: every 30: 108 with the same 1 bus, 112 with 2 buses instead of 1, but then they run twice as often as really from noon to eight.</p><p class=\"sub\"><b>MHD 126:</b> Typed every 90. The real 15:10 and 16:40 from Janov and the 15:33 and 17:03 from Hrabětice are half an hour from a departure. The other way: the real minutes, every 480 with five times each way, the same 1 bus, which then turns at once at Hrabětice at 14:55.</p><p class=\"sub\">These typed departures of the every-480 lines (12:00–20:00) have no real bus over the whole road of their row within 3 minutes; a shorter real bus, or one on another road, may leave then:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>741 Rýnovice</b> from Tanvald, centrum: no real bus within 3 minutes of 12:58.</li><li><b>744</b> from Tanvald, centrum: no real bus within 3 minutes of 16:30.</li><li><b>744</b> from Tanvald, Terminál u železniční stanice: no real bus within 3 minutes of 17:10.</li><li><b>744 Josefův Důl</b> from Tanvald, centrum: no real bus within 3 minutes of 17:30, 19:30.</li><li><b>744 Josefův Důl</b> from Josefův Důl, železniční stanice: no real bus within 3 minutes of 17:56, 19:56.</li><li><b>851 Na Hutích</b> from Železný Brod, Terminál u železniční stanice: no real bus within 3 minutes of 13:10.</li><li><b>MHD Jablonec nad Nisou 103 Jindřichov</b> from Jablonec nad Nisou, Jablonecké Paseky, ELP: no real bus within 3 minutes of 15:08.</li><li><b>MHD Jablonec nad Nisou 103 Jindřichov</b> from Lučany nad Nisou, Jindřichov, konečná: no real bus within 3 minutes of 15:18.</li><li><b>MHD Jablonec nad Nisou 109</b> from Jablonec nad Nisou, Jablonecké Paseky, nádraží: no real bus within 3 minutes of 13:24.</li></ul></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Jablonec nad Nisou, základní škola 5. května</b> (102): Two buses of 102 go by the school in the afternoon (12:47 and 13:40) and one in the morning, in place of the stop Podhorská, where 102 and 103 stop every hour.</li><li><b>MHD Jablonec nad Nisou 122:</b> Two morning trips: 6:30 from the Jablonec bus station to Nová Ves nad Nisou and 7:02 from there by sídliště Šumava and the bus station to Rýnovice. Nová Ves has 742 every hour, the other stops have the town lines.</li><li><b>MHD Jablonec nad Nisou 123:</b> One morning trip at 7:07 from Horní Proseč by Rýnovice and Mšeno to Žižkův vrch. All its stops but Jízdárna have other lines.</li><li><b>MHD Jablonec nad Nisou 124:</b> One morning trip at 7:17 from Janov nad Nisou by Rýnovice and Mšeno to the Jablonec bus station. 101 serves all its stops but Rýnovice, samoobsluha, where 107 and 141 stop.</li><li><b>MHD Jablonec nad Nisou 103:</b> The evening buses of line 103, run by Jablonecká dopravní from 20:31 to 23:05. On the card of 103 the line runs every hour, also in the evening.</li><li><b>Jablonec – Nová Ves – Tanvald – Harrachov – Rokytnice (530743):</b> It runs only on Saturdays, Sundays and holidays.</li><li><b>MHD Jablonec nad Nisou 114 (535114) and 121 (535121):</b> 114 runs only on Saturdays, Sundays and holidays, 121 at winter weekends and in the school holidays.</li><li><b>MHD Jablonec nad Nisou 131 (535131):</b> Its timetable ended on 31 December 2026. It was one bus on school days, 7:31 from Jablonecké Paseky, ELP to Mšeno, Arbesova; 109 has the same bus. Both places have lines every hour.</li><li><b>L1:</b> Liberec 23:35 – Desná (Monday to Thursday) and Tanvald 20:27 – Harrachov (Fridays).</li><li><b>L12:</b> the extra round 14:42 / 14:56, Tanvald 3:41 – Josefův Důl and Josefův Důl 23:26 – Tanvald.</li><li><b>L31:</b> Železný Brod 14:14 – Tanvald, one Arriva train a day beside the ČD trains.</li><li><b>R21:</b> Mladá Boleslav hl. n. 5:19 – Praha hl. n. and Praha hl. n. 21:21 – Mladá Boleslav hl. n.</li><li><b>Weekends and summer only:</b> L35 Liberec – Turnov – Spálov, and the steam trains Tanvald – Kořenov – Harrachov.</li><li><b>On other pages:</b> L3 Liberec – Turnov – Železný Brod on Semilsko, R14 Pardubice – Turnov – Liberec on Trutnovsko, S35 and R43 on Mladoboleslavsko.</li><li><b>Coach 167221:</b> Praha – Jablonec nad Nisou runs on Fridays and Sundays only.</li><li><b>Coach 671700:</b> Praha – Turnov – Tanvald – Harrachov runs at weekends and on holidays only. On workdays the same road has 700 on Mladoboleslavsko.</li><li><b>Coach 000288:</b> Dnipro – Jablonec nad Nisou – Liberec – Praha no longer seems to run; it was last seen in January 2025.</li><li><b>Coach 000446:</b> Jablonec nad Nisou – Praha – Brno – Odesa. Its timetable has a coach every day, but none has ever been recorded on it, so it seems not to run (also named on Brno: buses).</li><li><b>Night bus 130 of Jablonec nad Nisou (535130):</b> one round from the bus station at 1:26, on Saturdays and Sundays only.</li><li><b>Summer lines:</b> 395 Liberec – Bedřichov – Jablonec nad Nisou (530395) and 795 Jablonec nad Nisou – Bedřichov – Tanvald – Kořenov, Jizerka (530795) run from 24 April to 28 September.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "jablonecko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "jablonecko"
+  }
+ ],
+ "register": "jablonecko"
+}

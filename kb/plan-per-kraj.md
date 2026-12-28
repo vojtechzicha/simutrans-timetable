@@ -115,14 +115,18 @@ Published 28 Dec 2026: designed 22–28 Dec from the real timetable with a desig
 - Still open: S32 and U32 Štětí with RegioJet 650 instead of the ČD sets (the owner's answer); the recordings of 4 and 12 January; more trains than U1 and U51 on Ústí nad Labem západ – Most need the second track; coach 141100 Praha – Karlovy Vary by Chomutov (no page yet).
 
 ### Liberecký: 5 sheets
+Published 28 Dec 2026, whole kraj in one day: designer, independent review and confirmation per page and for the trains, the kraj-wide checks (`audit/share_check.py`, `village_check.py`, `registers/LBK/settle_check.py`, `far_check.py`, `places_check.py`) and two fresh readers over the finished pages.
+200 of the 396 vehicles were seen on their own line (IDOL live map of 28 Dec from 11:15, a school holiday; three coaches: vehicle records), the others are real buses of the operator that suit the line (`registers/LBK/roster.py`, `tools/vehicle_check.py`); none is on two lines, other kraje included. The city's vehicles are all chosen: no source says which runs where (`roster_city.py`).
 
-| Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
-|---|---:|---:|---:|---:|---|---|
-| Liberec (city) | 36 | 0 | 0 | 0 | – | new |
-| Liberecko · Frýdlantsko | 44 | 5 | 6 | 0 | – | new |
-| Jablonecko | 42 | 1 | 5 | 0 | – | new |
-| Českolipsko | 50 | 0 | 4 | 0 | – | new |
-| Semilsko | 50 | 5 | 3 | 0 | – | new |
+| Sheet | Cards | Simutrans lines | Vehicles | Built | State |
+|---|---:|---:|---|---|---|
+| Liberec (city) | 29 | 40 | 19 trams, 69 buses | – | published |
+| Liberecko · Frýdlantsko | 47 | 56 | 79 buses (7 of them foreign coaches) | – | published |
+| Jablonecko | 41 | 50 | 69 buses | R21 to Turnov is a built part | published |
+| Českolipsko | 51 | 62 | 84 buses | R22, L4, L2: built parts | published |
+| Semilsko | 45 | 52 | 76 buses | – | published |
+
+- Borders: ODIS, KHK has 370, 551, 513, 530, 535, 975, 406, 102, 457, V50, L5 and R14 Pardubice – Liberec; Mladoboleslavsko 345, 427, 700, 720 – 722, 730, 733, 405; Mělnicko 400, 410; the Ústecký kraj 402, 423, 633, 682. L2, L3, L4, L7 and R22 are here.
 
 ### Královéhradecký: 5 sheets
 Published 22 Dec 2026 on the rules of that day: designer, independent review and two confirmations per page and for the trains, the kraj-wide checks, two last readers (sentences; every value recomputed). Service day Tue 12 Jan 2027 from the export of 22 Dec. Brief, rulings and reports: `registers/HKK/`.
