@@ -59,7 +59,7 @@ for l in list(game) + list(gl):
             t = re.sub(r'\s*\[[^\]]*\]', '', part.split(', ')[0]).strip()
             t = re.sub(r'\s*<[^>]*>', '', t).strip()
             if t and not any(ch.isdigit() for ch in t): towns_game.add(t)
-WORDS = [(r'\baut\.st\.', 'autobusové stanoviště'), (r'\baut\.nádr\.', 'autobusové nádraží'), (r'\bžel\.st\.', 'železniční stanice'),
+WORDS = [(r'\baut\.st\.', 'autobusové stanoviště'), (r'\baut\.nádr\.', 'autobusové nádraží'), (r'\b(pod|nad) žel\.st\.', r'\1 železniční stanicí'), (r'\bžel\.st\.', 'železniční stanice'),
          (r'\bžel\.zast\.', 'železniční zastávka'), (r'\bnám\.', 'náměstí '), (r'\brozc\.', 'rozcestí '), (r'\bodb\.', 'odbočka '),
          (r'\bkřiž\.', 'křižovatka'), (r'\bhl\.sil\.', 'hlavní silnice'), (r'\bzast\.', 'zastávka'), (r'\bnádr\.', 'nádraží'),
          (r'\bsídl\.', 'sídliště '), (r'\bnem\.', 'nemocnice'), (r'\bzáv\.', 'závod'), (r'\bkult\.dům', 'kulturní dům'),

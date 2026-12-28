@@ -2,13 +2,15 @@
 // The caller vouches for that; the tool shows the words that differ and refuses a card whose mark was not up to date before, or whose tables or stop lists differ.
 // Run BEFORE pnpm sync with the newly built page, then build the page again: its change list reads the marks.
 //
-//   node tools/carry-words-marks.mjs [--dry] <new page.html> <slug> <line id> [<line id> ...]
+//   node tools/carry-words-marks.mjs [--dry] [--names="old name=new name;..."] <new page.html> <slug> <line id> [<line id> ...]
+// --names: a stop only got its right spelling; the old card is read with the new name before the tables and stop lists are compared.
 import fs from 'node:fs';
 import path from 'node:path';
 import { extractLines } from './lines.mjs';
 
 const ROOT = path.dirname(path.dirname(new URL(import.meta.url).pathname));
 const DRY = process.argv.includes('--dry');
+const NAMES = (process.argv.find((a) => a.startsWith('--names=')) ?? '--names=').slice(8).split(';').filter(Boolean).map((x) => x.split('='));
 const [page, slug, ...ids] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const file = path.join(ROOT, 'data/built.json');
 const raw = fs.readFileSync(file, 'utf8'), built = JSON.parse(raw);
@@ -20,7 +22,7 @@ const words = (c) => c.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, ' ').replace(
 let n = 0;
 for (const id of ids) {
   const m = built.sheets[slug]?.lines?.[id];
-  const a = card(old, id), b = card(now, id);
+  const a = NAMES.reduce((h, [x, y]) => h.replaceAll(y, x).replaceAll(x, y), card(old, id)), b = card(now, id);
   if (!m || !a || !b) { console.log(`${id}: not built or no such card`); continue; }
   if (m.hash !== hash(old, id)) { console.log(`${id}: changed since it was built already, left as it is`); continue; }
   if (typed(a) !== typed(b)) { console.log(`${id}: a table or a stop list differs, left as it is`); continue; }

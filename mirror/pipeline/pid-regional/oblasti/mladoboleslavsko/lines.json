@@ -65,7 +65,7 @@
     "Mnichovo Hradiště, náměstí",
     "Liberec, autobusové nádraží"
    ],
-   "note": "Praha, Černý Most – Mladá Boleslav – Mnichovo Hradiště – Hodkovice nad Mohelkou – Liberec, hourly: Praha :30 (no 13:30) and Liberec, autobusové nádraží :40 (no 12:40; Mnichovo Hradiště, náměstí 13:23 fills it). Modelled at 16:00 by hand: 13:40–15:40 is busier only by the Mladá Boleslav – Mnichovo Hradiště short trips (13:43, 13:53, 14:30, typed on cards 734 and 733) and Praha 13:45 → Mladá Boleslav, listed. Those shorts run on 733 buses that come in at náměstí (PID's vehicle blocks): 13:43 (from Sezemice, in 13:42) and Mladá Boleslav 14:30 back on Simutrans line 734 + 733 + 345 (card 734); 13:53 (from Turnov, in 13:52) on 733 + 345 (card 733). The 17:30 from Praha goes on at Liberec as Liberec line 630 to Frýdlant (19:30; PID's vehicle block): not modelled, 630 is on no sheet yet.",
+   "note": "Praha, Černý Most – Mladá Boleslav – Mnichovo Hradiště – Hodkovice nad Mohelkou – Liberec, hourly: Praha :30 (no 13:30) and Liberec, autobusové nádraží :40 (no 12:40; Mnichovo Hradiště, náměstí 13:23 fills it). Modelled at 16:00 by hand: 13:40–15:40 is busier only by the Mladá Boleslav – Mnichovo Hradiště short trips (13:43, 13:53, 14:30, typed on cards 734 and 733) and Praha 13:45 → Mladá Boleslav, listed. Those shorts run on 733 buses that come in at náměstí (PID's vehicle blocks): 13:43 (from Sezemice, in 13:42) and Mladá Boleslav 14:30 back on Simutrans line 734 + 733 + 345 (card 734); 13:53 (from Turnov, in 13:52) on 733 + 345 (card 733). The 17:30 from Praha goes on at Liberec as Liberec line 630 to Frýdlant (19:30; PID's vehicle block): not modelled; 630 is named on the page Liberecko · Frýdlantsko.",
    "anchor": "16:00",
    "sim": [
     {
@@ -1280,6 +1280,9 @@
        "to": "Kopidlno, náměstí",
        "at": [
         "16:40"
+       ],
+       "stops_via": [
+        "Libáň, Křešice"
        ]
       }
      ],
@@ -3475,6 +3478,15 @@
     "label": "738",
     "lines": [
      "Nothing to type on 738: its Simutrans line, stops and buses stay as built. Only a note in its bus list changed: 8603, seen on 738 but not needed there, now runs the new line 717 16:50 (card 717)."
+    ]
+   },
+   {
+    "card": "723",
+    "label": "723",
+    "lines": [
+     "One stop more on the way back: Libáň, Křešice, after entry 58 (Libáň, Psinice, transformátor), before Kopidlno, Ledkov. No time there.",
+     "The real 13:40 from Mladá Boleslav stops there (14:32); until now the line stopped there only towards Mladá Boleslav.",
+     "Times, offsets and buses stay."
     ]
    }
   ]
