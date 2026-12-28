@@ -103,7 +103,7 @@ CHECKS = [
   'the real minutes, every 480 with four times each way, the same 1 bus.'],
  ['821', 'Eight buses each way to Klatovy, really four out and six back. The real 13:31 from Domažlice and the 13:33 and 14:33 from Klatovy are 27 or 28 minutes from a departure; no real bus goes to Klatovy at 12:03, 18:03 and 19:03 or leaves Klatovy at 13:00 and 19:00.',
   'Klatovy every 90, the same 2 buses, but the buses to Kdyně then leave at uneven minutes.'],
- ['833', 'Typed every 60 round by Tlumačov. The real 14:15 and 16:08 from Domažlice are 23 and 30 minutes from a departure of the round; no real bus of the round leaves at 13:38.',
+ ['833', 'Typed every 60 round by Tlumačov. The real 14:15 and 16:08 from Domažlice are 23 and 30 minutes from a departure of the round; no real bus of the round leaves at 12:38 or 13:38 (the real 12:12 is typed as 833 Všeruby).',
   'the short buses of 15:38, 16:38 and 17:38 to Mrákov and straight back as a line of their own, 1 bus more.'],
  ['831', 'Typed every 90. The real 15:15 and 16:15 from Domažlice are 30 minutes from a departure, the 17:30 is 15; from Folmava the 15:45 and the 16:47 are 27 to 37.',
   'the real minutes, every 480 with five times each way, 2 buses instead of 1.'],
