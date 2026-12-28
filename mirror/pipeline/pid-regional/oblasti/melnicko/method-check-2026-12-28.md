@@ -15,3 +15,25 @@ Rules used: real frequency and real ends (19 Dec), simplified cards (22 Dec), ex
 - Two buses leave together once in 8 hours: Letňany 9:30 / 17:30, Nový Bor 14:25 (there before this change too), Varnsdorf 13:45. Named on the card.
 - Buses: 1090 from the 2 Nov poll; 1088 and 1085 ran the 14:30 and 16:30 on 15 Dec; 1087 ran 400 on 15 Dec, none was recorded on the short trips. Pinned in `data/pins_2026-12-28.json`.
 - Not served: Cvikov (3 stops of one evening trip).
+
+# 372, 410, 668, 691 and 692 at real frequency (28 Dec 2026)
+
+The owner, 28 Dec, on the four thin lines 372, 410, 668 and 692: yes. Real / typed departures 12:00–20:00 (over all PID lines; before in brackets):
+
+| Line | Typed now | Relation | Real | Typed |
+|---|---|---|---|---|
+| 372 every 60, 3 buses (120, 2) | Kobylisy :05, Kralupy :55, the minutes it had | Kobylisy – Úžice | 10 out, 7 back | 12, 12 (4, 4) |
+| 372 Úžice every 120, 1 bus (new) | Kobylisy 16:28, Úžice 17:03 | Kobylisy – Zlosyň | 7, 6 | 8, 8 (4, 4) |
+| 410 every 480, 3 buses (1) | Letňany 12:30 15:00 17:00; Mimoň 9:25 11:25 14:26 (17:25, 19:25) | Dubá – Doksy | 3, 1 | 3, 3 (1, 1) |
+| 668 every 60, 2 buses (120, 1) | Mělník :30, Mšeno :30, the minutes it had | Mělník – Nebužely | 7, 7 | 9, 9 (4, 4) |
+| 668 Mělnické Vtelno every 480, 1 bus (new) | 15:15, 16:20 | Řepín – Mělnické Vtelno | 1, 1 | 1, 1 (0, 0) |
+| 691 every 120, 1 bus (691 + 692 every 240, 2) | Mělník 14:47, Vidim 15:45 | Pšovka – Vidim | 3, 2 | 4, 4 (2, 2) |
+| 692 every 120, 1 bus | Pšovka 14:24, 16:24, Kokořín 15:15, on as 691 at Liběchov | Liběchov – Kokořín | 4, 3 | 5, 5 (3, 3) |
+| 692 Šemanovice every 480, 1 bus (new) | Kokořín 13:00 14:00, Šemanovice 13:45 14:15 | Kokořín – Šemanovice | 5, 6 | 7, 7 (3, 3) |
+
+- 668: intervals 60, 80 and 120 were scored on every offset; :30 / :30 is within 2 minutes of the best sum of waits and keeps the values.
+- 691 and 692 apart need the same two buses as together (cycle 120 each instead of 480 for both). The through run at Liběchov (15:52, 0 min) stays on one line; at Pšovka everyone gets off.
+- Still under the real number: Veltrusy → Praha 8 for 11 (370, built, passes Veltrusy only on some trips back; 4 before) and Řepín → Mělník 1 for 2 (the hourly 668 passes Řepín on the way out only).
+- The save of 28 Dec 9:35 has 372 as the old card said (every 120, offsets 4 and 114) and 400 and 400 Varnsdorf as far as Česká Lípa with their buses, not ticked on the site: change lists for both on the page.
+- Buses from the live maps of 14 and 15 Dec, all free before: 8068, 8085 (372), 11646, 11688 (410), 8012, 8016 (668), 8117 (692 Šemanovice).
+

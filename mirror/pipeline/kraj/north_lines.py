@@ -39,8 +39,7 @@ def also_here(sid, me):
 PER = {
  'melnicko': dict(
   carried=['<b>480</b> (250480): on card 747, Simutrans line 747 (the 480 buses go on at Všetaty as 747 to Mělník, and the 747 buses come back to Kostelec).',
-           '<b>692</b> (250692, 251692): on card 691, Simutrans line 691 (Pšovka – Kokořín – Liběchov: the 691 and 692 buses are one pool), and its Kokořín – '
-           'Šemanovice shuttle 16:00 and the 16:15 back on card 694, Simutrans line 694 (its 11:00, 13:00 and 14:00 shuttles are listed on card 692).',
+           '<b>692</b> (250692, 251692): card 692; its Kokořín – Šemanovice shuttle 16:00 and the 16:15 back are on card 694, Simutrans line 694.',
            '<b>693</b> (250693): its afternoon trips run on the buses of 695, 696 and 697: on card 696, Simutrans line 693 + 695 + 696, and on card 697, '
            'Simutrans lines 697 + 693 and 697 + 693 Libovice.'],
   other=['<b>On the ' + A('kladensko', 'Kladensko') + ' page:</b> 856 Kralupy nad Vltavou – Velvary (220856, 221856), card 856.',
@@ -60,7 +59,8 @@ PER = {
    'from Mělník 13:35 (Spomyšl 14:07) goes on as 466 14:13 to Nová Ves, u dálnice and as 646 14:32 to Kralupy: Simutrans line 466 + 646 (card 646), from '
    'Spomyšl, because the 13:35 is a slot of 464.',
    '<b>691 ⇄ 692</b> at Mělník, Pšovka and Liběchov: the buses take turns on the two lines all day (691 from Vidim in at Pšovka 14:20, 16:10, out as 692 at '
-   '14:24, 16:24; 692 from Kokořín in at Liběchov 15:52, out as 691 at once; 691 → 692 at Liběchov 12:05 and 18:05): one Simutrans line, 691 (card 691).',
+   '14:24, 16:24; 692 from Kokořín in at Liběchov 15:52, out as 691 at once; 691 → 692 at Liběchov 12:05 and 18:05). The 15:52 is typed that way: Simutrans line 692 runs on as 691 to Mělník (card 692). '
+   'At Pšovka everyone gets off, and one line would need 2 buses, as many as apart: 691 is its own line (card 691).',
    '<b>694 ⇄ 692</b> at Kokořín: one bus runs 694 and the 692 Šemanovice shuttles in turn (692 in 14:30, out as 694 14:43; 694 in 15:58, out as 692 16:00): '
    'one Simutrans line, 694, with the 16:00 shuttle (card 694; apart the shuttle would need a bus of its own).',
    '<b>349 ⇄ 369</b> at Praha, Ládví, Mělník, Podolí and Mělník, Mlazice: 369\'s afternoon stream (Ládví :45, Podolí :12) runs on 349 buses, which change line '

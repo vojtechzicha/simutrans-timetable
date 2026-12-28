@@ -551,11 +551,11 @@
     "Zlosyň",
     "Kralupy nad Vltavou, železniční stanice"
    ],
-   "note": "Praha, Kobylisy – Odolena Voda – Úžice – Dřínov – Hostín – Vojkovice – Zlosyň – Veltrusy – Kralupy nad Vltavou. Kobylisy hourly at :05 from 15:05 (odd hours to Kralupy, even hours to Zlosyň) with Odolena Voda and Úžice shorts; Kralupy back 13:42, 14:12, 14:47, 16:55, 17:55. The buses sleep out (the morning runs into Prague), so the line is timed at the window's one trip each way, every 120 as the Kralupy departures run. Off: Kobylisy 12:10, 13:28 (Dřínov), 14:03, 16:05, 18:05 (Zlosyň: no trip comes back towards Prague from Zlosyň between 15:03 and 17:11), 14:55, 15:55, 16:55, 18:15 (Odolena Voda), 16:28, 17:28 (Úžice); Kralupy 12:37, 13:42, 14:12, 14:47, 17:55; Úžice 17:00.",
+   "note": "Praha, Kobylisy – Odolena Voda – Úžice – Dřínov – Hostín – Vojkovice – Zlosyň – Veltrusy – Kralupy nad Vltavou. Out of Kobylisy 12:00–20:00: every hour at about :05 to Zlosyň, every second one on to Kralupy (12:08, 15:05, 17:05, 19:05; Zlosyň 14:05, 16:05, 18:05), 13:23 to Dřínov, 16:28 and 17:28 to Úžice, and 14:57, 15:57, 16:57 and 18:25 to Odolena Voda. Back: Kralupy 12:37, 13:42, 14:12, 14:55, 16:55, 17:55 and Úžice 17:03. Simplified: 372 runs every hour the whole way to Kralupy, and 372 Úžice every 2 hours stands for the short trips to Úžice and Odolena Voda. Towards Praha more buses run here than really.",
    "sim": [
     {
      "name": "372",
-     "every": 120,
+     "every": 60,
      "legs": [
       {
        "fr": "Praha, Kobylisy",
@@ -572,7 +572,28 @@
        ]
       }
      ],
-     "why": "Kobylisy 17:05 (also 15:05, 19:05) → Odolena Voda → Úžice → Dřínov, náves → Hostín u Vojkovic → Vojkovice → Zlosyň → Veltrusy → Kralupy, 58 min; Kralupy 16:55 → Zlosyň → Újezdec → Dřínov, u rybníka → Úžice → Kobylisy, 68 min. 2 buses."
+     "why": "Kobylisy 15:05, 16:05 … → Odolena Voda → Úžice → Dřínov, náves → Hostín u Vojkovic → Vojkovice → Zlosyň → Veltrusy → Kralupy, 58 min; Kralupy 15:55, 16:55 … → Zlosyň → Újezdec → Dřínov, u rybníka → Úžice → Kobylisy, 68 min. 3 buses."
+    },
+    {
+     "name": "372 Úžice",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Praha, Kobylisy",
+       "to": "Úžice [ME]",
+       "at": [
+        "16:28"
+       ]
+      },
+      {
+       "fr": "Úžice [ME]",
+       "to": "Praha, Kobylisy",
+       "at": [
+        "17:03"
+       ]
+      }
+     ],
+     "why": "Kobylisy 12:28, 14:28, 16:28, 18:28 → Odolena Voda → Úžice, 29 min; Úžice 13:03, 15:03, 17:03, 19:03 back, 32 min. 1 bus."
     }
    ],
    "stands": {
@@ -592,7 +613,7 @@
     "Varnsdorf, autobusové nádraží",
     "Rumburk, železniční stanice"
    ],
-   "note": "Praha, Letňany – Mělník – Liběchov – Dubá – Česká Lípa – Nový Bor – Varnsdorf – Rumburk (ČSAD Liberec and ČSAD Střední Čechy). Out of Letňany 12 buses run 12:00–20:00: at :30 to Nový Bor via Dubá (13:30–17:30, and 19:40 on to Cvikov), at :10 direct via Medonosy to Varnsdorf (12:40, 14:10–17:10; beyond Nový Bor via Svor, Jiřetín pod Jedlovou, Lesné and Dolní Podluží) and 18:40 to Rumburk. Back run eight: Nový Bor 12:25, 13:55, 16:25, Varnsdorf 12:45, 14:45, 16:45, 17:45 and Rumburk 13:30. So 400 leaves Letňany every hour, and towards Praha more buses run here than really. Between Nový Bor and Varnsdorf a bus runs about every hour each way: 400 Varnsdorf and, in the hours between, 400 Nový Bor – Varnsdorf. The real short buses leave Nový Bor at 15:05 and Varnsdorf at 15:45 and 18:50; the others come from Praha. Rumburk has a line of its own every 480. Cvikov is not served. Once in 8 hours two buses leave together: Letňany 9:30 and 17:30 and Nový Bor 14:25 (400 and 400 Rumburk), Varnsdorf 13:45 (400 Rumburk and 400 Nový Bor – Varnsdorf).",
+   "note": "Praha, Letňany – Mělník – Liběchov – Dubá – Česká Lípa – Nový Bor – Varnsdorf – Rumburk (ČSAD Liberec and ČSAD Střední Čechy). Out of Letňany 12 buses run 12:00–20:00: 13:30, 14:30, 15:30, 16:30 and 17:30 to Nový Bor via Dubá, 12:40, 14:10, 15:10, 16:10 and 17:10 to Varnsdorf direct via Medonosy (beyond Nový Bor via Svor, Jiřetín pod Jedlovou, Lesné and Dolní Podluží), 18:40 to Rumburk and 19:40 to Cvikov. Nine run back: Nový Bor 12:25, 13:55, 16:25, Varnsdorf 12:45, 14:45, 16:45, 17:45, 19:55 and Rumburk 13:30. So 400 leaves Letňany every hour, and towards Praha more buses run here than really. Between Nový Bor and Varnsdorf a bus runs about every hour each way: 400 Varnsdorf and, in the hours between, 400 Nový Bor – Varnsdorf. The real short buses leave Nový Bor at 15:05 and Varnsdorf at 15:45 and 18:50; the others run through to or from Praha. Without a change at Nový Bor five buses run between Praha and Varnsdorf each way here, really six. Rumburk has a line of its own every 480. Cvikov, on the way of the real 17:10 and 19:40, is not served here. Once in 8 hours two buses leave together: Letňany 9:30 and 17:30 and Nový Bor 14:25 (400 and 400 Rumburk), Varnsdorf 13:45 (400 Rumburk and 400 Nový Bor – Varnsdorf).",
    "sim": [
     {
      "name": "400",
@@ -669,14 +690,16 @@
        "to": "Praha, Letňany",
        "at": [
         "13:30"
-       ]
+       ],
+       "rt": 175
       },
       {
        "fr": "Praha, Letňany",
        "to": "Rumburk, železniční stanice",
        "at": [
         "9:30"
-       ]
+       ],
+       "rt": 180
       }
      ],
      "why": "Rumburk 13:30 → Varnsdorf → Nový Bor → Česká Lípa → Letňany, 175 min; back Letňany 9:30 (in the game also 17:30), by Dubá, 180 min. Every 480, 1 bus."
@@ -692,6 +715,8 @@
         "15:05"
        ],
        "only": [
+        "5:00",
+        "6:45",
         "15:05"
        ]
       },
@@ -721,7 +746,7 @@
     "Mimoň, Žitavská",
     "Jablonné v Podj., železniční stanice"
    ],
-   "note": "Jablonné v Podj. – Mimoň – Ralsko – Doksy – Dubá – Mělník – Praha, Letňany (ČSAD Liberec, Liberecký kraj licence). Afternoon: Letňany 12:30 → Mimoň, 15:00 and 17:00 → Mimoň, Žitavská; Mimoň, Žitavská 14:26 → Letňany; Jablonné 14:40 → Doksy. Every stop beyond Dubá is in Liberecký kraj and only on 410, so two lines every 480 hold one real round each.",
+   "note": "Jablonné v Podj. – Mimoň – Ralsko – Doksy – Dubá – Mělník – Praha, Letňany (ČSAD Liberec, Liberecký kraj licence). Three buses leave Letňany 12:00–20:00: 12:30, 15:00 and 17:00 to Mimoň; Mimoň 9:25, 11:25 and 14:26 run to Praha. All six are typed on their real minutes; the 9:25, 11:25 and 12:30 really start or end at Mimoň, autobusové stanoviště, one stop short of Žitavská. Jablonné 14:40 → Doksy is a line of its own. Every stop beyond Dubá is in Liberecký kraj and only on 410.",
    "sim": [
     {
      "name": "410",
@@ -731,6 +756,8 @@
        "fr": "Praha, Letňany",
        "to": "Mimoň, Žitavská",
        "at": [
+        "12:30",
+        "15:00",
         "17:00"
        ]
       },
@@ -738,11 +765,13 @@
        "fr": "Mimoň, Žitavská",
        "to": "Praha, Letňany",
        "at": [
+        "9:25",
+        "11:25",
         "14:26"
        ]
       }
      ],
-     "why": "Letňany 17:00 → Mělník → Dubá → Nový Berštejn → Doksy → Hradčany → Boreček → Mimoň, Žitavská, 120 min; Mimoň, Žitavská 14:26 → Letňany, 129 min: the real round of one bus (14:26 in, 16:35 → 17:00 out). Every 480; 12:30 and 15:00 out are off. 1 bus."
+     "why": "Letňany 12:30, 15:00, 17:00 → Mělník → Dubá → Nový Berštejn → Doksy → Hradčany → Boreček → Mimoň, Žitavská, 120 min; Mimoň, Žitavská 9:25, 11:25, 14:26 (again 17:25, 19:25) → Letňany, 129 min. Every 480, 3 buses."
     },
     {
      "name": "410 Jablonné",
@@ -1373,11 +1402,11 @@
     "Kanina",
     "Mšeno"
    ],
-   "note": "Mělník – Lhotka – Střemy – Nebužely – Řepín or Kanina – Mšeno (and Řepín – Mělnické Vtelno). No fixed minute: Mělník 13:05, 14:45, 15:15 (Mělnické Vtelno), 16:30, 17:20 (Řepín), 18:34; back Mšeno 12:55, 14:10, 15:30, 17:29, 19:10 and Mělnické Vtelno 16:20; Mšeno – Řepín school shuttles. The Mšeno trips run either through Řepín or through Kanina; 668 is every 120 on the window's real round (one bus), out through Řepín and back through Kanina. Listed: the Mělnické Vtelno round 15:15 → 16:08, 16:20 → 17:04 (its stops are on 668 and 696, except Řepín, Libeňská, a coverage exception 660 m from Řepín). The school shuttle Mšeno, škola 13:58 → Řepín, 14:12 back to Mšeno goes on at once as 690 14:29 to Kadlín and 14:42 back (PID's vehicle block; bus 1362 on 15 Dec): Simutrans line 668 + 690 on this card.",
+   "note": "Mělník – Lhotka – Střemy – Nebužely – Řepín or Kanina – Mšeno (and Řepín – Mělnické Vtelno). Out of Mělník 12:00–20:00 seven buses run, at no fixed minute: 12:05, 13:05, 14:45, 16:30 and 18:34 to Mšeno, 15:15 to Mělnické Vtelno, 17:20 to Řepín. Seven run back: Řepín 12:00, Mšeno 12:55, 14:10, 15:30, 17:29, 19:10 and Mělnické Vtelno 16:20. The Mšeno trips run through Řepín or through Kanina. Simplified: 668 runs every hour, out through Řepín and back through Kanina, and the Mělnické Vtelno trip has a line of its own. The school shuttle Mšeno, škola 13:58 → Řepín, 14:12 back to Mšeno goes on at once as 690 14:29 to Kadlín and 14:42 back: Simutrans line 668 + 690.",
    "sim": [
     {
      "name": "668",
-     "every": 120,
+     "every": 60,
      "legs": [
       {
        "fr": "Mělník, autobusové nádraží",
@@ -1401,7 +1430,36 @@
        ]
       }
      ],
-     "why": "Mělník 16:30 → Mělník, silo → Kokořínská → Lhotka → Střemy → Nebužely → Řepín → Chorušice, Velký Újezd → Kanina → Mšeno (the 16:30's own path), 49 min; Mšeno 15:30 → Kanina → Nebužely → Lhotka → Velký Borek → Mělník (the 15:30's path; 17:29 back is its repeat), 45 min. 1 bus."
+     "why": "Mělník 16:30 → Mělník, silo → Kokořínská → Lhotka → Střemy → Nebužely → Řepín → Chorušice, Velký Újezd → Kanina → Mšeno (the 16:30's own path), 49 min; Mšeno 15:30 → Kanina → Nebužely → Lhotka → Velký Borek → Mělník (the 15:30's path; 17:29 back is its repeat), 45 min. Every 60, 2 buses."
+    },
+    {
+     "name": "668 Mělnické Vtelno",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Mělník, autobusové nádraží",
+       "to": "Mělnické Vtelno",
+       "at": [
+        "15:15"
+       ],
+       "only": [
+        "4:55",
+        "15:15"
+       ]
+      },
+      {
+       "fr": "Mělnické Vtelno",
+       "to": "Mělník, autobusové nádraží",
+       "at": [
+        "16:20"
+       ],
+       "only": [
+        "5:39",
+        "16:20"
+       ]
+      }
+     ],
+     "why": "The real trip: Mělník 15:15 → Lhotka → Nebužely → Řepín → Řepín, Libeňská → Mělnické Vtelno 16:08; back 16:20 → Mělník 17:04. Every 480, 1 bus."
     },
     {
      "name": "668 + 690",
@@ -1569,11 +1627,11 @@
     "Liběchov",
     "Vidim"
    ],
-   "note": "Mělník – Pšovka – Liběchov – Želízy – Tupadly – Vidim. Afternoon: Pšovka 13:23 and Mělník 14:47 → Vidim; Vidim 13:55, 15:45 → Pšovka; Liběchov 15:52 → Mělník; 17:47 → Liběchov; 19:00 → Vidim. 691 and 692 share their buses all day: the trips from Vidim end at Pšovka and go on as 692 to Kokořín (14:20 → 14:24, 16:10 → 16:24), 692 from Kokořín ends at Liběchov and goes on as 691 to Mělník (15:52, 0 min), and 691 to Liběchov goes on as 692 (12:05 and 18:05, 0 min; on 15 Dec 7984, 8093 and 7983). So 691 and 692 are one Simutrans line, 691, every 240 on the 14:47 / 15:45 round and 692's 16:24 / 15:15 pair, 2 buses (691 and 692 had one each; repeat 18:47 for the real 19:00).",
+   "note": "Mělník – Pšovka – Liběchov – Želízy – Tupadly – Vidim. 12:00–20:00 three buses run to Vidim (Pšovka 13:23, Mělník 14:47 and 19:00) and two back (Vidim 13:55, 15:45), besides 17:48 to Liběchov and 15:52 back, which are the ends of 692 trips. Here every 2 hours on the 14:47 and the 15:45. 692 is a Simutrans line of its own (card 692); as one line the two would need the same two buses and run half as often.",
    "sim": [
     {
      "name": "691",
-     "every": 240,
+     "every": 120,
      "stop_list": true,
      "legs": [
       {
@@ -1592,35 +1650,12 @@
       },
       {
        "fr": "Mělník, Pšovka",
-       "to": "Kokořín",
-       "lines": [
-        "692"
-       ],
-       "at": [
-        "16:24"
-       ]
-      },
-      {
-       "fr": "Kokořín",
-       "to": "Liběchov",
-       "lines": [
-        "692"
-       ],
-       "at": [
-        "15:15"
-       ],
-       "through": true
-      },
-      {
-       "fr": "Liběchov",
        "to": "Mělník, autobusové nádraží",
-       "at": [
-        "15:52"
-       ],
-       "lay": 0
+       "untimed": true,
+       "board": true
       }
      ],
-     "why": "One line with 692, as the buses run. Mělník 14:47 → Liběchov → Želízy, Beránek → Tupadly → Medonosy, Chudolazy → Medonosy → Osinalice → Nové Osinalice → Vidim, Dolní → Vidim, 49 min; Vidim 15:45 → Liběchov → Pšovka, 25 min, where the number changes; Pšovka 16:24 as 692 → Liběchov → Dolní Zimoř → Kokořín, Šemanovice → Kokořín, 49 min; Kokořín 15:15 → Liběchov, 37 min, on at once as 691 → Pšovka → Mělník, 16 min (the 7984 round on 15 Dec). Every 240, 2 buses."
+     "why": "Mělník 14:47 → Pšovka → Liběchov → Želízy, Beránek → Tupadly → Medonosy, Chudolazy → Medonosy → Osinalice → Nové Osinalice → Vidim, Dolní → Vidim, 49 min; Vidim 15:45 → Liběchov → Pšovka, 25 min, and on to Mělník. Every 120, 1 bus."
     }
    ]
   },
@@ -1633,8 +1668,85 @@
     "Kokořín, Šemanovice",
     "Kokořín"
    ],
-   "note": "Mělník, Pšovka – Liběchov – Želízy – Dolní Zimoř – Sitné – Kokořín (with Kokořín – Truskavna – Šemanovice shuttles). Pšovka 14:24, 16:24 → Kokořín; Kokořín 15:15 → Liběchov (goes on as 691 to Mělník), 19:00 → Mlazice; the shuttles 13:00, 14:00, 16:00 and back. The Pšovka trips are 691 buses from Vidim and the Kokořín 15:15 runs on as 691, so 692 is typed on card 691, Simutrans line 691 (Pšovka 16:24, Kokořín 15:15, every 240). The Kokořín – Šemanovice shuttles are run by the 694 bus (1358 on 15 Dec): the 16:00 and the 16:15 back are typed on card 694 (Simutrans line 694); the 11:00, 13:00 and 14:00 are listed. Off: 14:24, 19:00; listed: 18:05 Liběchov → Kokořín (stops on the line) and the Truskavna shuttle.",
-   "sim": []
+   "note": "Mělník, Pšovka – Liběchov – Želízy – Dolní Zimoř – Sitné – Kokořín, with Kokořín – Truskavna – Šemanovice shuttles. 12:00–20:00 four buses run by Liběchov to Kokořín or Truskavna (Liběchov 12:05, Pšovka 14:24, 16:24, Liběchov 18:05) and three back (Truskavna 12:35, Kokořín 15:15, 19:00). Here every 2 hours on the 14:24 / 16:24 and the 15:15. The 15:15 goes on at Liběchov as 691 to Mělník (0 min): one Simutrans line. Of the three shuttles the 16:00 is on card 694 (its bus runs it), the 13:00 and 14:00 are on 692 Šemanovice.",
+   "sim": [
+    {
+     "name": "692",
+     "every": 120,
+     "stop_list": true,
+     "legs": [
+      {
+       "fr": "Mělník, Pšovka",
+       "to": "Kokořín",
+       "at": [
+        "16:24"
+       ]
+      },
+      {
+       "fr": "Kokořín",
+       "to": "Liběchov",
+       "at": [
+        "15:15"
+       ],
+       "through": true
+      },
+      {
+       "fr": "Liběchov",
+       "to": "Mělník, autobusové nádraží",
+       "lines": [
+        "691"
+       ],
+       "at": [
+        "15:52"
+       ],
+       "lay": 0
+      },
+      {
+       "fr": "Mělník, autobusové nádraží",
+       "to": "Mělník, Pšovka",
+       "lines": [
+        "691"
+       ],
+       "untimed": true,
+       "board": true
+      }
+     ],
+     "why": "Pšovka 14:24, 16:24 → Liběchov → Dolní Zimoř → Kokořín, Šemanovice → Kokořín, 49 min; Kokořín 15:15 → Liběchov, 37 min, on at once as 691 → Pšovka → Mělník, 16 min, and on to Pšovka again. Every 120, 1 bus."
+    },
+    {
+     "name": "692 Šemanovice",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Kokořín",
+       "to": "Kokořín, Šemanovice",
+       "at": [
+        "13:00",
+        "14:00"
+       ],
+       "only": [
+        "13:00",
+        "14:00"
+       ],
+       "lay": 0
+      },
+      {
+       "fr": "Kokořín, Šemanovice",
+       "to": "Kokořín",
+       "at": [
+        "13:45",
+        "14:15"
+       ],
+       "only": [
+        "13:45",
+        "14:15"
+       ],
+       "lay": 0
+      }
+     ],
+     "why": "The shuttles Kokořín 13:00 and 14:00 → Truskavna → Šemanovice, 15 min, back 13:45 and 14:15. Every 480, 1 bus."
+    }
+   ]
   },
   "693": {
    "core": [
@@ -2389,7 +2501,6 @@
  "coverage_exceptions": {
   "Straškov-Vodochody, škola": "one afternoon passing (413 14:10, at the school 14:41; also 12:10); 380 m from Straškov-Vodochody, served hourly by 413",
   "Vraňany": "two afternoon passings (466 12:50 and 14:50, at 13:17 and 15:17); 230 m from Vraňany, škola on 464, which also serves Vraňany, železniční stanice and u nadjezdu",
-  "Řepín, Libeňská": "two afternoon passings (668 15:15 → Mělnické Vtelno at 15:56, 16:20 back at 16:32); 660 m from Řepín, served by 668",
   "Kostelec nad Labem, u váhy": "on 482 every 30 (Praha-východ sheet, on its game path); here only on 480's 13:10 and 13:46 Kostelec – Neratovice trips",
   "Kostelec nad Labem, závod": "on 482 every 30 (Praha-východ sheet, on its game path); here only on 480's 13:10 and 13:46 Kostelec – Neratovice trips",
   "Kostelec nad Labem, Jiřice": "on 482 every 30 (Praha-východ sheet, on its game path); here only on 480's 13:10 and 13:46 Kostelec – Neratovice trips",
@@ -2403,11 +2514,6 @@
   "Neratovice, Lobkovice, hřbitov": "two afternoon trips (480 13:10 Kostelec → Neratovice and 13:46 back); served by 482 every 30 (Praha-východ sheet)"
  },
  "owner_checks": [
-  [
-   "413, 466, 668, 480",
-   "The sheet's roadside-stop check: six stops with one or two afternoon passings, each near a served stop of the same village, are coverage exceptions, not served: Straškov-Vodochody, škola (413 12:10 and 14:10; 380 m from Straškov-Vodochody, 413 hourly); Vraňany (466 12:50 and 14:50; 230 m from Vraňany, škola on 464); Řepín, Libeňská (the 668 Mělnické Vtelno round 15:15 / 16:20; 660 m from Řepín on 668); Neratovice, Lobkovice, škola, V Lukách and statek (480 13:46 from Neratovice; 350, 350 and 540 m from Lobkovice, hřbitov, 482 every 30 on the Praha-východ sheet).",
-   "Serve them all: +2 buses (668 Mělnické Vtelno every 480 on the 15:15 / 16:20 round, 1 bus; a 480 Neratovice line every 480 on the 13:10 / 13:46 round, 1 bus), plus 413 back via the school (every trip 5 min longer, no bus) and 466 out via Vraňany village (no bus, but that road skips Spomyšl, the line's core point)."
-  ],
   [
    "476",
    "476 is set every 120 on Mělník 13:24 and Kostelec 14:42 (and 16:42), all exact, 2 buses: the bus back in Mělník at 15:24 cannot take the 15:24 slot, which stands for no real trip (Mělník's other afternoon departures are 12:29 and 17:15).",
@@ -2489,7 +2595,7 @@
        "note": "",
        "lines": [
         "370 → Praha 12:16, 14:16, 16:16, 18:16, 12:56, 14:56, 16:56, 18:56, 13:26, 15:26, 17:26, 19:26, 13:56, 15:56, 17:56, 19:56",
-        "372 → Praha 12:55, 14:55, 16:55, 18:55",
+        "372 → Praha :55",
         "466 Nelahozeves → Nelahozeves :25",
         "470 → Obříství"
        ]
@@ -2602,5 +2708,33 @@
  ],
  "cross_trips": {
   "482": "praha-vychod"
+ },
+ "ingame_changes": {
+  "title": "In the game: changes",
+  "lede": "Lines you have in the game that change. The cards below have the values in their rows.",
+  "items": [
+   {
+    "card": "372",
+    "label": "372",
+    "lines": [
+     "Praha, Kobylisy: Every 120 → 60 (Offset 4 stays).",
+     "Kralupy nad Vltavou, železniční stanice towards Praha: Every 120 → 60, Offset 114 → 54.",
+     "Buses: 8003 and 8123 stay, 8068 in.",
+     "New Simutrans line 372 Úžice, every 120, bus 8085: build it from the card."
+    ]
+   },
+   {
+    "card": "400",
+    "label": "400",
+    "lines": [
+     "Your save has 400 and 400 Varnsdorf as far as Česká Lípa; these are the changes for that part.",
+     "400, Praha, Letňany: Every 120 → 60 (Offset 29 stays).",
+     "400, Česká Lípa, autobusové nádraží towards Praha: Offset 110 stays, Also at 80 (14:20, the bus that leaves Nový Bor at 13:55).",
+     "Buses of 400: as far as Česká Lípa 5 are enough, so 1090 and 1088 in; on the whole road to Nový Bor 6, with 1085.",
+     "400 Varnsdorf, Česká Lípa towards Praha: Offset 25 → 50. The 25 is the minute of Nový Bor (17:25); at Česká Lípa the bus leaves at 17:50.",
+     "400 Rumburk and 400 Nový Bor – Varnsdorf are new: build them when the road goes on beyond Česká Lípa."
+    ]
+   }
+  ]
  }
 }

@@ -54,6 +54,9 @@ amber = [c[1] for c in rail if (m := _REG.get(c[0], {}).get('lines', {}).get(c[1
 sections = [x for x in XS.get('top', [])] + [
     dict({'from': 'trains-pid', 'id': 'changes', 'only_cards': amber, 'rename': 't-', 'title': 'In the game: trains, changes from the 2026 sheets',
           'nav': 'Train changes', 'new_id': 'chg-trains'})] * bool(amber) + [
+    # the PID sheet's bus change list (372 built, 400 begun in the save: 28 Dec 2026); skipped when the sheet has none
+    *([{'from': SRC, 'id': 'changes', 'new_id': 'chg-buses', 'nav': 'Changes: buses', 'place': 'top', 'title': 'In the game: buses to change',
+       'only_cards': [c[1] for c in bus]}] if b_.src(SRC).h2('changes') else []),
     {'from': SRC, 'id': 'stations', 'nav': 'Transfer stops'},
     {'from': SRC, 'id': 'checks', 'nav': 'To check'},
     {'from': SRC, 'id': 'unmodelled', 'nav': 'Not modelled'},

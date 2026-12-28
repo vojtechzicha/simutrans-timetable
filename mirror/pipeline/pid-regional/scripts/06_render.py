@@ -124,6 +124,8 @@ def fix18(line): return OID in FIX_18DEC and (OID, str(line)) not in FIX_18DEC_K
 # stop 1 of a stop list says 'numbered X from here' when the round's last leg has another number (north review, 18 Dec 2026: 443, 599, 694,
 # 737 + 412). Opt-in per oblast: on the other oblasti it would change their joint lines' cards (built ones included); add them with change lists.
 NORTH_STOP1 = {'melnicko', 'mladoboleslavsko', 'nymbursko'}
+# owner, 28 Dec 2026: where the number changes anywhere in the list, stop 1 always has its number too
+STOP1_ALWAYS = {'melnicko'}
 
 def leg_rows(s, timed=(), stands=None, L_=None):
     stands = stands or {}
@@ -323,6 +325,7 @@ def stop_list(L, s):
     """lines.json stop_list: the Simutrans line's whole round as one numbered list, the order the stops are typed in (owner, 10 Dec
     2026). A stop with a typed time is bold; a through bus's change of number is marked, with no time there."""
     thr = through_legs(L, s); li = []; P = s['every']
+    multi = len({LAB(g['lines'][0]) for g in s['legs']}) > 1
     for i, g in enumerate(s['legs']):
         num = LAB(g['lines'][0]); prev = LAB(s['legs'][i - 1]['lines'][0])
         for j, z in enumerate(g['stops'][:-1]):
@@ -340,7 +343,7 @@ def stop_list(L, s):
                         if P % p_ == 0 and len(ss) >= 2 and {(x + p_) % P for x in ss} == ss: P_ = p_; sets = sorted({v % p_ for v in sets}); break
                 note = f'every {P_}, Offset {sets[0]}' + (f', Also at {", ".join(str(v) for v in sets[1:])}' if len(sets) > 1 else '')
                 if i: note += '; turns round' + (f', numbered {num} from here' if num != prev else '')
-                elif num != prev and OID in NORTH_STOP1: note += f'; numbered {num} from here'
+                elif num != prev and OID in NORTH_STOP1 or multi and OID in STOP1_ALWAYS: note += f'; numbered {num} from here'
             li.append(f'<li><b>{E(z)}</b> <small style="color:var(--ink2)">({E(note)})</small></li>' if i - 1 not in thr else f'<li>{E(z)} <small style="color:var(--ink2)">({E(note)})</small></li>')
     last = s['legs'][-1]['stops'][-1].split(', ')[-1]
     return (f'<p style="font-size:13px;margin-top:8px"><b>Stops to type, in order</b></p><ol style="margin:2px 0 4px;padding-left:28px;font-size:13px;columns:2 210px;column-gap:24px">{"".join(li)}</ol>'
