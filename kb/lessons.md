@@ -1167,3 +1167,6 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **Trolleybuses need their own group** (`trolley` in `pages.json`): right word, right colour, and one sentence about the wires. The reader found it, no check did.
 - **An okres code on a stop breaks the search by name** in `set_lines.py`. Look for the bare name first (`bare()`), then the codes can come at the very end.
 - **The address of a page is the name its built marks are kept under** (`register` in the spec, from the file name). A city page ends in `-city`.
+
+## 28 Dec — a shorter name can join two stops
+- The pages cut the distance off `rozcestí 0.5`, because the game does not need it. Four times in the Jihočeský kraj and on Domažlicko the distance was all that told two turn-offs of a village apart. After any rule that shortens names, count the names before and after: fewer names = two stops became one.

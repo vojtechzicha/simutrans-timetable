@@ -368,6 +368,8 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   - *When:* the full stop name already stands for another place on any page or in the save. Not every village that has a namesake somewhere.
   - *Which one:* a stop that is in the save keeps the name it has there. Otherwise the page made later marks its own; a published page changes only with its next version, never just for this.
   - *Not any more in new text:* `(okres …)` behind a name. Existing ones stay until their card changes anyway, because a changed name turns a built card amber.
+  - *Two turn-offs of one village (28 Dec 2026, found by the Jihočeský session):* the pages drop the distance in `rozcestí 0.5`. Where a village has two different turn-offs, both would get one name, so there the distance stays, in brackets:
+    `Drahotín, Bílovice, rozcestí (1.2 km)` and `(2.0 km)`. Before publishing compare the stop names of the kraj without the distance.
 - **Bunching that is real stays (owner, 23 Dec 2026).** "Plzeň moved tram from real timetable! Someone also moved 415 line off real timetable! It did it to fix bunching - but the bunching was in real timetable. The rule about bunching was to help when you branch to not make the branch use the same
   slot, not to move the real timetable. If in reality buses move one after another, your timetable should show it."
   - *Meant:* a whole line is not moved away from another one when the real two run together. Count the real departures first (`audit/bunch_check.py`). A line that was moved so goes back to its real times (Plzeň trams 1 and 2).
