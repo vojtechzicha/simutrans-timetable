@@ -154,7 +154,7 @@ def info(v, town=None):
     w = INFO.get(v, {}); r = REG.get(w.get('car_id') or '', {})
     op = opn(w.get('operator') or r.get('operator', ''))
     # the 22 Nov register by fleet number, for a bus whose live-map window names no type (8610, 8624 OAD Kolín; 10 Dec 2026)
-    ty = w.get('type') or r.get('maker_type') or REG2.get(f'num:{op}|{v}', {}).get('maker_type') or ''
+    ty = w.get('type') or r.get('maker_type') or REG2.get(f'num:{op}|{v}', {}).get('maker_type') or SH['pak'].get('type_by_vehicle', {}).get(str(v), '')
     note = ''
     if not ty and op in SH['pak'].get('untyped', {}) and town:
         # MHD Kolín: the live map gives no type; the fleet desk's fleet list (17 Conecto LF II, 2 NovoCiti Life, all white)

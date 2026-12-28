@@ -1073,3 +1073,11 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **A recording is no reason to change a built line's bus** (owner). Only two things are: the bus is needed on another line and can't be replaced, or the line runs another kind of bus (minibus, normal, articulated). The rule is in `rules/in-game.md`. The eight built Moravskoslezský cards were checked against it: the sizes fit, nothing to change.
 - **"One full day" was not one.** The PID recording of 15 Dec has three holes of 27 to 48 minutes (lost network), found only when a script looked for them. Test a recording for holes before calling it complete: `recorders.py check <kind> <folder>`.
 - **Test a scheduled job through the scheduler,** not from a shell: folder rights, the Python version and the output folder differ there. December's PID job wrote to a wrong folder and was never restarted after a lost connection.
+
+## 28 Dec — pins are tested by running the roster, not by reading the list
+- **A list of pins from memory was too short.** The handover named the hand-set buses of six lines. Running `04_vehicles.py` and `04c_pins.py` in a sandbox and comparing every bus with the published roster showed two more lines that would have changed
+  because of them (347 + 358, built, and 417 + 628). Before a roster runs again: sandbox run, compare all sheets, zero differences.
+- **A sandbox of the PID pipeline** needs real copies of `ostrava`, `ostrava-bus`, `ostrava-trolleybus` and `brno-trolleybus` too (the scheduler loads their libraries), next to `odis-regional-hko`, `audit`, `kraj`, `praha-bus`, `local-rail` and `cr-plan`.
+  `cp -Rc` clones them at once and takes no space.
+- **A type found later is no change for a built line** when the game has a bus of the same kind: 1469 on 340 is a Crossway LE CITY in the save and a Crossway LE LINE in reality. Look in the save export before writing a change-list entry.
+- **seznam-autobusu.cz shows a browser check to sessions.** They don't go through it. The owner may save single pages by hand; everything is published without them, buses without a plate as chosen.

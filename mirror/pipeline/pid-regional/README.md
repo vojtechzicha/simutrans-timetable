@@ -288,3 +288,13 @@ modelled, or why not (the receiving trip is a slot of a periodic line, a garage 
 - Sandboxes for design work must hold real copies of `odis-regional-hko` and `audit`: run_oblast starts their scripts with cwd there and a relative
   `--base pid-regional/...`, which through a symlink resolves into the working folder (18 Dec 2026: sandbox runs rewrote schedule.json here).
 - The PID sheets (`PID *.html`) left the site on 18 Dec 2026 (repo catalog status `retired`); they stay the inputs of the per-kraj pages.
+
+## 28 Dec 2026: pins, 523 and types (session Coordinate)
+- **After any `04_vehicles.py`: `python3 -I scripts/04c_pins.py .`** Its last function, `pin_2026_12_28` with `data/pins_2026-12-28.json`, holds the buses set by hand on 23 Dec (300 Kladno, 300 Libušín, 300 Hřebeč,
+  805 Kutná Hora, 415 Nové Strašecí, 711 Třeboc) and the lines 04 changes because of them (300 + 322, 347 + 358, 417 + 628, 664, 304 + 305, 415, 711). Tested in a sandbox: 04 and then 04c give all 1,290 buses exactly as published.
+  It pins nothing when one of these lines needs another number of buses: then make the data file new.
+- **`oblasti/rakovnicko/hand_415_711.py`** runs after `05b_game.py rakovnicko` and before `06_render.py rakovnicko`: without it card 711 says "no line 711 in the save" and the passing times of 415 and 711 are wrong.
+- **523 (Příbramsko):** PID's feed lacks the stop Spálené Poříčí, Hořehledy, rozcestí 1.1 on the way to Rožmitál; `scripts/02d_trip_patches.py` adds it, 1 minute after Hvížďalka (national export of 22 Dec). Recheck after 20 July 2027.
+- **`config.pak.type_by_vehicle`:** types of buses that the polls of 2 and 3 Nov don't name (7965, 7966: Citaro C2 GÜ; 1466, 1468, 1469: Crossway LE LINE 12M; live map of 15 Dec). Příbramsko 317 and 319 are published with them.
+  Praha-západ 340 is not rebuilt for 1469: the line is built, and the save has 1469 as a Crossway LE CITY, the same kind of bus. Its card gets the type with the page's next version, with nothing to type.
+- **Built lines since these pins were written:** Mělnicko is being built since 27 Dec 2026. `pin_north` and `pin_north_first` call it "not built"; run `pnpm built` before a new recording goes in.

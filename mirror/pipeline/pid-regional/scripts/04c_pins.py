@@ -1020,3 +1020,40 @@ def pin_csouth():
 pin_csouth()
 
 pin_pribram_split()
+
+def pin_2026_12_28():
+    """Coordinator, 28 Dec 2026: the lines whose buses were set by hand on 23 Dec (300 Kladno, 300 Libušín, 300 Hřebeč, 805 Kutná Hora, 415 Nové Strašecí,
+    711 Třeboc) and those 04 changes because of them (300 + 322, 347 + 358, 417 + 628, 664, 304 + 305, 415, 711), exactly as published: data/pins_2026-12-28.json.
+    Runs last. Nothing is pinned when a bus stands on a line that is not set here, or a line needs another number of buses now."""
+    T = json.load(open(os.path.join(H, 'data', 'pins_2026-12-28.json'), encoding='utf-8'))['targets']
+    def rp(o): return os.path.join(H, 'oblasti', o, 'data', 'derived', 'roster.json')
+    R = {o: json.load(open(rp(o), encoding='utf-8')) for o in sorted(os.listdir(os.path.join(H, 'oblasti'))) if os.path.exists(rp(o))}
+    key = lambda t: (t['oblast'], t['line'], t['name'])
+    mine = {key(t) for t in T}; want = {b['num']: key(t) for t in T for b in t['seen'] + t['designed']}
+    for o, r in R.items():
+        for L, ss in r['lines'].items():
+            for x in ss:
+                for b in x['seen'] + x['designed']:
+                    if b['num'] in want and (o, L, x['name']) not in mine:
+                        print(f"pin_2026_12_28: {b['num']} is counted on {o} {x['name']}, not a line set here; nothing pinned"); return
+    at = {(o, L, x['name']): x for o, r in R.items() for L, ss in r['lines'].items() for x in ss}
+    for t in T:
+        s = at.get(key(t))
+        if not s or s['need'] != t['need']: print(f"pin_2026_12_28: {t['oblast']} {t['name']}: {'gone' if not s else 'needs ' + str(s['need']) + ', not ' + str(t['need'])}; nothing pinned"); return
+    moved = set()
+    for t in T:
+        s = at[key(t)]; old = [b['num'] for b in s['seen'] + s['designed']]; new = [b['num'] for b in t['seen'] + t['designed']]
+        for k in ('seen', 'designed', 'not_needed'): s[k] = [dict(b) for b in t[k]]
+        moved |= set(old) - set(new)
+        if old != new: print(f"pin_2026_12_28: {t['oblast']} {t['name']}: {old} -> {new}")
+    counted = {b['num'] for x in at.values() for b in x['seen'] + x['designed']}
+    for o, r in R.items():
+        for ss in r['lines'].values():
+            for x in ss:
+                for y in x['not_needed']:
+                    if y.get('elsewhere') and y['num'] in moved and y['num'] not in counted: y.pop('elsewhere')      # its line lost it here
+        r['totals']['seen'] = sum(len(x['seen']) for ss in r['lines'].values() for x in ss)
+        r['totals']['designed'] = sum(len(x['designed']) for ss in r['lines'].values() for x in ss)
+        json.dump(r, open(rp(o), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+pin_2026_12_28()
