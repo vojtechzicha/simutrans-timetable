@@ -56,7 +56,7 @@ LINES = [
         'wait_points': {('out', SM): 'crossing with R10 to Praha', ('in', SM): 'crossing with R10 to Trutnov'},
         'notes': ['Every 2 h from Hradec Králové at L:33 and from Jaroměř at S:03, between the trains of 031 Jaroměř, so Hradec Králové – Jaroměř has a train every hour. The real 14:03 from Jaroměř leaves at 14:26.',
                   'Turns: 6 min at Jaroměř, 1 h 06 min at Hradec Králové.',
-                  V640, ASIS],
+                  'Vehicles: ČD 640.2 RegioPanter, three cars: 640.2 + 642.2 + 641.2 (2027 formation).', ASIS],
         'game': {'line': 2267},
     },
     {

@@ -46,9 +46,9 @@ LINES = [
             'Turns: 1 h at Krnov, 1 h 50 min at Opava.',
             'Tracks: Opava východ 5, the long one at 5730,2287 (S13 has the short track 5), because it stands there from L:05 to S:55 and R27 and R61 pass on 2. The trains cross at Opava západ (S:59 – L:00): towards Krnov on 2, towards Opava on 1. Krnov 3.',
             'Opava – Skrochovice is in okres Opava.',
-            'Vehicles: ČD 843 with two trailers, as in the save (2026 formation 843 + Bdtn757 + Bftn791, some trains one 814); the second train is the 843 + 814 from Os310/1.', LEAVE,
+            'Vehicles: ČD 690.0 RegioPanter, one two-car unit (2027 formation).', LEAVE,
         ],
-        'game': {'line': 1115, 'trains': 'trains 1 → 2: the 843 + 814 from Os310/1'},
+        'game': {'line': 1115, 'trains': 'trains 1 → 2, both 690.0 RegioPanter (new); the 843 with its two trailers is left over'},
     },
     {
         'id': 'o-s19', 'name': 'S19', 'area': A_B, 'svc': '8019', 'every': 120, 'terminal': [KR, RY],
@@ -58,7 +58,7 @@ LINES = [
             'Krnov – Bruntál – Valšov – Rýmařov every 2 h: from Krnov at S:17, from Rýmařov at S:30.',
             'Turns: 1 h 2 min at Rýmařov, 39 min at Krnov. The trains cross at Valšov (L:58 – L:01), on two tracks.',
             'To build: Valšov – Rýmařov (Břidličná lesy, Břidličná, Břidličná zastávka, Velká Štáhle, Jamartice, Rýmařov).',
-            'Vehicles: ČD 814 RegioNova (2026 formation: one).', LEAVE,
+            'Vehicles: ČD 814 RegioNova, one unit (2027 formation).', LEAVE,
         ],
     },
     {
@@ -69,9 +69,9 @@ LINES = [
             'Krnov – Valšov on the real minutes: from Krnov at S:17, from Valšov at L:00.',
             'It turns in 2 min at Valšov (in :58, out :00), as your line does now, so one train is enough; the full line needs two.',
             'Tracks: Krnov 5, because it stands there :38 – :17, when S10 stands on 3.',
-            'Vehicles: the double ČD 814 RegioNova you have there; the 2026 formation is one 814.', LEAVE,
+            'Vehicles: ČD 814 RegioNova, one unit (2027 formation).', LEAVE,
         ],
-        'game': {'line': 1114, 'trains': 'trains 2 → 1: the double 814 stays, the 843 + 814 goes to S10'},
+        'game': {'line': 1114, 'trains': 'trains 2 → 1, one 814: half of your double 814 stays, the other half is for the full line to Rýmařov; the 843 + 814 is left over'},
     },
     {
         'id': 'o-s17', 'name': 'S17', 'area': A_B, 'svc': '8017', 'every': 120, 'min_turn': 5, 'terminal': [MI, VR],
