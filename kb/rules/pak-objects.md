@@ -70,4 +70,4 @@ city and show me clearly which."
   object in the game, check that its en/cz text names the operator.
 - Renames of objects that the save uses go through the save-migration flow on the pak side; renames of save objects (stops, lines)
   go through the engine's rename service (see [../related-projects.md](../related-projects.md)).
-- **Small railway stations: only the distinct ones** (owner, 28 Dec 2026, about Praha and the Středočeský kraj): "only if it makes sense and they are distinct, I expect around 10 stations per regions but if they are distinct, there can be more". Choose by what stands out in photographs; ordinary stations keep their objects.
+- **Small railway stations: only the distinct ones, in every region** (owner, 28 and 29 Dec 2026): about 10 per region, more only where they really stand out. Never offer or start a whole kraj; make a short list with pictures. Choose by what stands out in photographs; ordinary stations keep their objects.
