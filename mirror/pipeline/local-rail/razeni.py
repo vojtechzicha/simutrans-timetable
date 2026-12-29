@@ -20,7 +20,8 @@ HOLD = {**dict.fromkeys(('Sp 1621', 'Sp 1622', 'Sp 1623', 'Sp 1624', 'Os 2946', 
         **dict.fromkeys(('RJ 1001', 'RJ 1003', 'RJ 1007', 'RJ 1008', 'RJ 1009', 'RJ 1011', 'RJ 1012', 'RJ 1031', 'RJ 1033', 'RJ 1037', 'RJ 1041', 'RJ 1043', 'RJ 1045'), 'exception: keeps its cars from the game, the short formation of 2027 is temporary (owner, 28 Dec 2026)'),
         **dict.fromkeys(('Os 9019', 'Os 19015'), 'exception: the two trains of 210 Čerčany + Dobříš keep two units (owner, 29 Dec 2026)'),
         'Os 4120': 'goes to S6 Nemotice as it is (IDS JMK, Pardubice, 28 Dec 2026)'}      # the change list of the card already says what becomes of these trains
-SAYS = {('128', 'Os 9068'): 'leaves the line. The 754 with its cars is a long train, and every train here also goes to Čisovice. One 847 takes its place, best named Os 19019: the unit that Os 7717 gives up on S75, or a new one',
+SAYS = {('128', 'Os 9068'): 'leaves the line. The 754 with its cars is a long train, and every train here also goes to Čisovice. The line has four trains now',
+        ('128', 'Os 9069'): 'goes to the new line Os210/3 (card 210 Čerčany + Čisovice, coupled) as it is, with one 847',
         ('128', 'Os 9019'): 'goes to the line Os210/2 (Čerčany + Dobříš) as it is, with both 847s', ('129', 'Os 19010'): 'goes to the line Os210/1 (Čerčany + Čisovice) as it is, with one 847'}      # (line of the save, train) -> own words instead of the comparison (210, owner, 29 Dec 2026: no long trains on both branches)
 MISSING = ()      # types a new formation needs that the pakset does not have: ordered from Art, the card says so (Bp100.9, B9mnopuz, Bdmtee265 and 266 are in since 28 Dec 2026)
 CARD = {'l2r': ([1523], 'Rájec'), 'l9': ([1148], 'Břeclav'), 'l6': ([711], 'Uherské Hradiště'), 'l56': ([2355, 713], 'Staré Město'), 's12': ([437], 'Poříčany'), 's35': ([1739], 'Turnov'), 'o-s2': ([1794, 2522], 'Mosty'),

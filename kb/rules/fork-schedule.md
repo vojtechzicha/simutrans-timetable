@@ -124,6 +124,9 @@ its `CLAUDE.md` has the "Coupling trains" section). Engine questions go to an en
   one runs more often than the other, type its whole round over the longer interval and set "Couple with" only at the one entry where
   the partner really comes (018 Vysoké Mýto with 018 Litomyšl, both every 180). Read in the engine code on 11 Dec 2026, not yet
   tried in the game.
+  A circuit that couples only on some of its rounds is split: the trains that couple get a line of their own with the partner's interval (210, 29 Dec 2026: two of six trains).
+  **A circuit that calls twice at the coupling station with the same next stop carries the "Couple with" itself**, at the one entry where the partner comes. S8 and S88 both go on from Praha hl. n. to Praha-Vršovice: as the
+  other line, the circuit would wait for the partner at its S88 entry too. The unit line then leads, so at the end it leaves for the depot only after the circuit's train behind it has gone.
   **Exception, a once-a-day extra unit on an hourly line (JMK S2 and S3, 19 Dec 2026):** the hourly line carries "Couple with
   <unit line>, wait up to 1 min" at the one station, and the unit line (every 480, one train, its made-up legs labelled) is the
   primary and leads. The hourly trains then leave at most 1 min late in the hours without the unit and make it up at the next timed

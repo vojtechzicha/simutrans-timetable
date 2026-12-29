@@ -6,10 +6,10 @@ REPO = '/Users/vojtechzicha/Developer/github-vojtechzicha/simutrans-timetable/'
 P = json.load(open('data/derived/plan.json'))
 KN = {'PHA': 'Praha', 'STC': 'Středočeský', 'JHC': 'Jihočeský', 'PLK': 'Plzeňský', 'KVK': 'Karlovarský', 'ULK': 'Ústecký', 'LBK': 'Liberecký',
       'HKK': 'Královéhradecký', 'PAK': 'Pardubický', 'VYS': 'Vysočina', 'JMK': 'Jihomoravský', 'OLK': 'Olomoucký', 'ZLK': 'Zlínský', 'MSK': 'Moravskoslezský'}
-# train cards shown on another page than the plan says (Vysočina, 28 Dec 2026): 225 stands on Jihlavsko, S31 of Brno-venkov also on Žďársko; MOVE (card, from, to), ALSO {sheet: cards}
+# train cards shown on another page than the plan says (Vysočina, 28 Dec 2026): 225 stands on Jihlavsko, S31 of Brno-venkov also on Žďársko; the coupled 210 lines (29 Dec 2026) on Benešovsko; MOVE (card, from, to), ALSO {sheet: cards}
 for card, a, b in [(['trains-pid', 'l225'], 'havlickobrodsko', 'jihlavsko')]:
     q = [c for c in P['S'][a]['cards'] if c[:2] == card]; P['S'][a]['cards'] = [c for c in P['S'][a]['cards'] if c[:2] != card]; P['S'][b]['cards'] += [c for c in q if c[:2] not in [d[:2] for d in P['S'][b]['cards']]]
-for b, cs in {'zdarsko': [['brnensko', 't-l31', 'S31', False]]}.items(): P['S'][b]['cards'] += [c for c in cs if c[:2] not in [d[:2] for d in P['S'][b]['cards']]]
+for b, cs in {'zdarsko': [['brnensko', 't-l31', 'S31', False]], 'benesovsko': [['trains-pid', 'l210e', '210 Čerčany + Čisovice, coupled', False], ['trains-pid', 'l210u', '210 2nd unit', False]]}.items(): P['S'][b]['cards'] += [c for c in cs if c[:2] not in [d[:2] for d in P['S'][b]['cards']]]
 out = []
 for k, n in KN.items():
     sh = [dict(id=i, name=s['name'], lines=len(s['lines']), trains=len(s['trains']), cards=[[c[0], c[1]] for c in s['cards']])

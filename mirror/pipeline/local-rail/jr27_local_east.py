@@ -39,7 +39,43 @@ L['legs'] = ['19013', '19020', '9015', '9018']
 L.pop('extra_real', None)
 L['wait_points'] = {('9015', 'Týnec nad Sázavou'): 'crossing with the train to Praha',
                     ('9018', 'Jílové u Prahy'): 'crossing with the train to Čerčany'}
+L['also'] = [120]                          # the third hour belongs to l210e since 29 Dec 2026
 by_id['l210d'].pop('extra_real', None)
+
+# Every second Čerčany train long (owner, 29 Dec 2026): two of the six trains of the Čisovice circuit become l210e, and a second unit rides with each of them to Čerčany and back.
+# The line of its own gives both the same interval, so nobody waits for a partner that is not due. "Couple with" stands on l210e, only at Praha hl. n. towards Čerčany: with it on the
+# second unit's line, l210e (the primary then) would also wait at its :25 entry to Čisovice, because S8 and S88 both go on to Praha-Vršovice (fork-schedule.md, Coupling).
+PH, DEPO = 'Praha hl. n.', 'Praha - odstav Depo Vršovice'      # the save's depot halt (R43 uses its track 2)
+NAME_E, NAME_U = '210 Čerčany + Čisovice, coupled', '210 2nd unit'
+
+
+def empty(num, a, t0, b, t1):
+    return {'num': num, 'svc': None, 'all5': True, 'depot': True, 'raw': [],
+            'stops': [{'name': a, 'arr': None, 'dep': t0, 'req': False}, {'name': b, 'arr': t1, 'dep': None, 'req': False}]}
+
+
+_load = base.load
+
+
+def load():
+    by_num, workday = _load()
+    by_num['empty in'] = empty('empty in', DEPO, 17 * 60 + 41, PH, 17 * 60 + 45)       # 4 min as R43; made up, the real Os 9013 comes in at 14:34 for 14:55
+    by_num['empty out'] = empty('empty out', PH, 21 * 60 + 26, DEPO, 21 * 60 + 30)     # after the other train has left at :25
+    return by_num, workday
+
+
+base.load = load
+_i = LINES.index(by_id['l210d'])
+LINES[_i:_i] = [
+    {'id': 'l210e', 'name': NAME_E, 'area': 'Posázavský pacifik', 'svc': ['1008', '1088'], 'every': 240, 'step': 60,
+     'legs': ['19019', '19022', '9019', '9022'], 'turns': [60, 5, 5, 5], 'terminal': [PH],
+     'couple': {('9019', PH): (NAME_U, 10)},
+     'wait_points': {('9019', 'Týnec nad Sázavou'): 'crossing with the train to Praha', ('9022', 'Jílové u Prahy'): 'crossing with the train to Čerčany'}},
+    {'id': 'l210u', 'name': NAME_U, 'area': 'Posázavský pacifik', 'svc': ['1008'], 'every': 240, 'step': 60, 'shift': 120, 'couple_with': NAME_E,
+     'legs': ['empty in', '9019', '9022', 'empty out'], 'turns': [5, 5, 5, 5], 'terminal': [],
+     'wait_points': {('9019', 'Týnec nad Sázavou'): 'crossing with the train to Praha', ('9022', 'Jílové u Prahy'): 'crossing with the train to Čerčany'}},
+]
+by_id = {L['id']: L for L in LINES}
 
 for i in ('l235', 'l235z'):
     by_id[i]['wait_points'] = {**by_id[i]['wait_points'], ('in', 'Malešov'): 'crossing with the train going out'}
@@ -76,15 +112,30 @@ NOTES = {
               'Vehicles: ČD 814 RegioNova.'],
     'l210c': ['A circuit through Praha hl. n., as the real trains run: in from Čerčany at :04, out to Čisovice at :25; in from Čisovice at :34, out to Čerčany at :55. Both Praha hl. n. entries are stop type terminal.',
               'Every train is one 847, because each also goes to Čisovice.',
-              'Every 240 with Also at: three hours in four; the fourth belongs to 210 Čerčany + Dobříš.',
+              'Every 240 with Also at: two hours in four. The other two belong to 210 Čerčany + Čisovice, coupled and 210 Čerčany + Dobříš.',
               'Single track to Čerčany: the train to Čerčany waits 38 min at Týnec nad Sázavou, the train to Praha 12 min at Jílové u Prahy.',
               'Waits: 1 h 16 min at Čisovice, 8 min at Čerčany (real minutes).',
               'Vehicles: ČD 847 RegioFox, one unit each.'],
     'l210d': ['The same circuit as 210 Čerčany + Čisovice in the fourth hour: Praha hl. n. :25 to Dobříš, back in at :34, out to Čerčany at :55.',
-              'Both trains have two 847s, so every Dobříš train is long, and one Čerčany train in four: from Praha hl. n. at 13:55, 17:55 and 21:55, from Čerčany at 16:17 and 20:17. The units stay together, nothing couples.',
+              'Both trains have two 847s, so every Dobříš train is long, and one Čerčany train in four: from Praha hl. n. at 13:55, 17:55 and 21:55, from Čerčany at 16:17 and 20:17. The units stay together. With 210 2nd unit every second Čerčany train is long.',
               'One train on the Dobříš branch.',
               'Until you do the Dobříš buses the train turns at Mníšek pod Brdy: there every 240, offset 210 (16:30), and no time at Dobříš.',
               'Vehicles: ČD 847 RegioFox, two units each.'],
+    'l210e': ['The same circuit as 210 Čerčany + Čisovice in one hour of four: Praha hl. n. :25 to Čisovice, back in at :34, out to Čerčany at :55, back in at :04. Both Praha hl. n. entries are stop type terminal.',
+              'To Čerčany and back it runs coupled with 210 2nd unit: from Praha hl. n. at 15:55 and 19:55, from Čerčany at 18:17 and 22:17. To Čisovice it runs alone.',
+              'Coupling: only the Praha hl. n. entry towards Čerčany says "Couple with 210 2nd unit, wait up to 10 min". No other entry, and nothing on the line 210 2nd unit.',
+              'The coupling is not tried in the game yet. This line works without it: build it now without "Couple with", and add that together with 210 2nd unit after the trial on a copy of your save.',
+              'In the game: a copy of Os210/1 with the times of this card, named Os210/3 [S8,S88] Praha hl.n. - Čerčany/Čisovice.',
+              'Trains: Os 9069 from Os210/1 and one more 847, best named Os 19019 (the unit that Os 7717 gives up on S75, or a new one).',
+              'Vehicles: ČD 847 RegioFox, one unit each.'],
+    'l210u': ['The second 847 of every second Čerčany train: with 210 Čerčany + Dobříš, which is always long, trains with two units leave Praha hl. n. at 13:55, 15:55, 17:55, 19:55 and 21:55.',
+              'It comes empty from the depot, couples at Praha hl. n. with 210 Čerčany + Čisovice, coupled, and stays with it to Čerčany and back. At Praha hl. n. everyone gets off and the two part, because one goes on to Praha-Vršovice and this one to the depot.',
+              'This unit runs in front, so it leaves for the depot after the other train has gone at :25. No timetable at Praha hl. n. before the depot run.',
+              'The stops between Praha hl. n. and Čerčany must be exactly those of 210 Čerčany + Čisovice, coupled, both ways, with the same timed entries. No "Couple with" on this line.',
+              'Depot: your "Praha - odstav Depo Vršovice" (all off); R43 uses track 2 there, tracks 3, 4 and 5 are free. The depot minutes are made up.',
+              'In reality the 14:55 (two 847s) and the 15:55 (two 814s) are the long trains to Čerčany in the afternoon.',
+              'In the game: a new line Os210/3a [S8] Praha hl.n. - Čerčany, with two new 847s. Wait for the trial of the coupling.',
+              'Vehicles: ČD 847 RegioFox, one unit each.'],
     'l212': ['Every 2 h from Čerčany at L:16 to Zruč nad Sázavou; 212 Sázava runs the other hours, so Čerčany – Sázava has a train every hour.',
              'Single track: the train to Čerčany waits 6 min at Ledečko and 4 min at Samechov for the trains going out.',
              'Vehicles: ČD 814 RegioNova, some trains two units.'],
@@ -124,7 +175,7 @@ SHARED = {
     'Kolín area': ['012 and 012 short alternate hours from Pečky (:14); 014 starts at Kolín.'],
     'Kutná Hora area': ['From Kutná Hora hl. n.: L:08 235 to Zruč, S:08 235 short to Zbraslavice, L:17 235 město.'],
     'Posázavský pacifik': [
-        'Both 210 lines are circuits through Praha hl. n.: in from Čerčany :04, out to Čisovice or Dobříš :25; in from there :34, out to Čerčany :55.',
+        'The 210 lines are circuits through Praha hl. n.: in from Čerčany :04, out to Čisovice or Dobříš :25; in from there :34, out to Čerčany :55.',
         '212 and 212 Sázava alternate hours from Čerčany (:16). At Zruč nad Sázavou 212, 212 Havlíčkův Brod and 235 meet; none runs through.',
     ],
     'Havlíčkův Brod – Jihlava': [
