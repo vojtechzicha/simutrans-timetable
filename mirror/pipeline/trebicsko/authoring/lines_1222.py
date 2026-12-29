@@ -248,9 +248,9 @@ COVERAGE = {
  'Bačice, Udeřice, rozcestí 1.0': "On one trip of 482 in the afternoon (from Tavíkovice at 14:07); the stop in Udeřice is on 372 and 482."}
 STATE = [['in', 'Timetables valid from 13 December 2026', 'Every line runs its regular timetable on 12 January 2027.'],
          ['out', 'Lines of other pages in these towns', '420, 350, 337, 400, 410, 932, 933, 470 + 471 and 472 + 471 on Jihlavsko; 460, 102 and 107 on Velkomeziříčsko · Bystřicko; 441, 442, 812, 813, 814, 815 and the coach 102 on Znojemsko; 401, 420, 423, 430 and the coach 330 on Brno-venkov; the coach 332001 on Olomoucko and the coach 000435 on Zlínsko.'],
-         ['out', '340912, 340915 – 340919 and 346912, round Jemnice and Želetava', 'Lines of the Jihočeský kraj from Dačice and Slavonice, which has no page yet. Pálovice, Menhartice, Lovčovice, Bačkovice, Radotice and Panenská (part of Jemnice) have a bus only on them.'],
-         ['out', 'Coaches České Budějovice – Brno through Třebíč (320920, 320926, 320928, 322006)', 'They belong to the Jihočeský kraj, which has no page yet.'],
-         ['out', 'Coach Kaplice – České Budějovice – Telč – Třebíč – Brno (332004)', 'One trip each way every workday, from Třebíč at 9:35 to Brno and at 13:35 from Brno. It has no page yet either.'],
+         ['out', '340912, 340915 – 340919 and 346912, round Jemnice and Želetava', 'On Jindřichohradecko. Pálovice, Menhartice, Lovčovice, Bačkovice, Radotice and Panenská (part of Jemnice) have a bus only on them.'],
+         ['out', 'Coaches České Budějovice – Brno through Třebíč (320920, 320926, 320928, 322006)', 'On Českobudějovicko. 320926 was last seen in December 2024 and has no card.'],
+         ['out', 'Coach Kaplice – České Budějovice – Telč – Třebíč – Brno (332004)', 'One trip each way every workday, from Třebíč at 9:35 to Brno and at 13:35 from Brno. On Českobudějovicko.'],
          ['out', 'Coaches that run only on Fridays and at weekends', '790902 Třebíč – Praha on Sundays, 840703 Velké Meziříčí – Třebíč – Praha on Fridays and Sundays, 830800 Znojmo – Moravské Budějovice – Praha on Fridays, Saturdays and Sundays, 760701 Telč – Jemnice – Moravské Budějovice – Brno on Fridays and Sundays.'],
          ['out', 'Znojmo – Třebíč – Velké Meziříčí – Praha – Most (721392)', 'A weekend coach with a timetable of May 2017; no coach is recorded on it.'],
          ['out', '790803 Praha – Pec pod Sněžkou – Malá Úpa', 'It starts at Třebíč only from 24 to 31 December 2027.']]

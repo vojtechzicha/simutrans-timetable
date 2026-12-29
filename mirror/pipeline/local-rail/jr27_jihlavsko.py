@@ -104,7 +104,6 @@ DELETE = {1520: 'Sp227/1 Havlíčkův Brod - Slavonice is empty; only three earl
 TO_CHECK = [
     '<b>227 Sp and Sp Znojmo, a train that parts at Jihlava:</b> once a day the Sp is two units from Havlíčkův Brod to Jihlava; one goes on to Dačice město, the other to Znojmo, and they join again on the way back. Not on a card. It would be a line of its own every 8 h with one more train '
     '(Havlíčkův Brod 17:03, Jihlava 17:34, Znojmo 19:06; Znojmo 20:52, Jihlava 22:24, Havlíčkův Brod 22:57), and 227 Sp would wait for it at Havlíčkův Brod and Jihlava also in the hours when it does not come. The Dačice part has to stand in front, because the train to Znojmo can leave only when R11 from Brno has come in (17:33). It needs the track Jihlava – Znojmo and a test in the game first.',
-    '<b>R11 on to Plzeň:</b> in reality the same train runs on as R31 (České Budějovice S:04 – Plzeň L:55, back Plzeň S:04 – České Budějovice L:54). As one line Brno – Plzeň it needs 7 trains instead of 5.',
 ]
 WORKS = ('<b>Works in 2027.</b> R11 and 224: buses Kostelec u Jihlavy – Horní Cerekev 21 April – 16 November; R11 also Počátky-Žirovnice – Horní Cerekev 30 June – 8 August and Veselí nad Lužnicí – Počátky-Žirovnice '
          '30 June – 16 November. 227: nothing in 2027. The cards show the regular timetable.')

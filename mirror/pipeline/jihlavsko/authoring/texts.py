@@ -86,7 +86,7 @@ EXC = {
  'Jihlava, Heroltice': "On 184's trips at 13:02 and 13:20; line 4 of the Jihlava town network ends there.",
  'Jihlava, Heroltice, Švábka': "On 184's trips at 13:02 and 13:20; line 4 of the Jihlava town network stops there.",
  'Jihlava, Motorpal hala': "A factory stop where single trips of 331 and 420 start or end; trolleybuses and line 8 of the Jihlava town network stop there.",
- 'Studená, Horní Bolíkov': "One school trip of 931 at 7:43. 909 of the Jihočeský kraj stops at its turn-off and has no page yet.",
+ 'Studená, Horní Bolíkov': "One school trip of 931 at 7:43. 909 (Jindřichohradecko) stops at its turn-off.",
  'Nadějov, u křížku': "On the 13:32 of 202 from Arnolec, which goes round by Zhoř; Nadějov has its other stop on every bus.",
  'Třešť, učiliště': "On the 13:00 of 336 and in the morning on 330; the other stops of Třešť have a bus all day.",
  **{f'Třebíč, {z}': "On 420's trips to and from Třebíč, Znojemská (12:05, 14:08 and 14:38); Třebíč town lines stop there." for z in ('Sýpky', 'Na Holečku', 'Marie Majerové', 'Hotel Atom', 'Znojemská')},
@@ -96,8 +96,8 @@ STATE = [
  ['in', 'Timetables valid from 13 December 2026', 'Every line runs its regular timetable on 12 January 2027, except 261.'],
  ['in', '261 Jihlava – Dudín, bridge closure at Hlávkov until 30 April 2027', 'The timetable of the closure is typed; Šimanov, rozcestí Trojan has no bus.'],
  ['out', '259 Humpolec – Pelhřimov', 'On the Pelhřimovsko page. Only its trips that run on as 263 at Mysletín are here, as 259 + 263.'],
- ['out', '908 Jindřichův Hradec – Panské Dubenky – Studená (340908) and 909 Jindřichův Hradec – Studená – Telč (340909, 344909)', 'Lines of the Jihočeský kraj, which has no page yet. Most buses from Telč to Krahulčí and Studená are 909.'],
- ['out', 'Coaches through Telč to České Budějovice and Brno (320920, 320926, 320928, 322006, 332004)', 'They belong to the Jihočeský kraj, which has no page yet.'],
+ ['out', '908 Jindřichův Hradec – Panské Dubenky – Studená (340908) and 909 Jindřichův Hradec – Studená – Telč (340909, 344909)', 'On Jindřichohradecko. Most buses from Telč to Krahulčí and Studená are 909.'],
+ ['out', 'Coaches through Telč to České Budějovice and Brno (320920, 320926, 320928, 322006, 332004)', 'On Českobudějovicko. 320926 was last seen in December 2024 and has no card.'],
  ['out', 'Coaches on other pages', '172100 and 721309 Brno – Jihlava – Praha on Brno: buses, 102 Znojmo – Praha on Znojemsko, 330 Třebíč – Praha on Brno-venkov, 790200, 790802 and 172101 on Třebíčsko, 332001 Olomouc – České Budějovice on Olomoucko, 000435 Zlín – Český Krumlov on Zlínsko, 000414 Praha – Kyjev on Karvinsko · Orlovsko · Havířovsko.'],
  ['out', 'Coaches that run only on Fridays and at weekends', '760701 Telč – Brno and 380900 Strakonice – Jihlava – Brno on Fridays and Sundays, 840703 Velké Meziříčí – Jihlava – Praha on Fridays and Sundays, 830800 Znojmo – Jihlava – Praha from Friday to Sunday, 790801 Jemnice – Telč – Praha on Saturdays and Sundays, 790902 Třebíč – Jihlava – Praha on Sundays.']]
 exec(open(os.path.join(ROOT, 'authoring', 'checks.py'), encoding='utf-8').read()); CHECKS = checks()
