@@ -60,7 +60,8 @@ SHEETS = {
         'covers': 'The long-distance trains in the game: Ex, R, IC, Leo Express and RegioJet lines with a national number.',
         # lines cut at the end of the game's track whose whole route has a card on a kraj page: (name, to, page, slug)
         'full': [('R15', 'Cheb', 'Karlovarsko', 'karlovarsko'), ('R16', 'Klatovy', 'Klatovsko', 'klatovsko'), ('R20', 'Děčín', 'Děčínsko · Ústecko', 'decinsko-ustecko'), ('Ex5', 'Bad Schandau', 'Děčínsko · Ústecko', 'decinsko-ustecko'),
-                 ('Ex6', 'Cheb', 'Chebsko', 'chebsko'), ('Ex36', 'Furth im Wald', 'Domažlicko', 'domazlicko')],
+                 ('Ex6', 'Cheb', 'Chebsko', 'chebsko'), ('Ex36', 'Furth im Wald', 'Domažlicko', 'domazlicko'), ('R17', 'České Budějovice and České Velenice', 'Českobudějovicko', 'ceskobudejovicko'),
+                 ('Ex7', 'České Budějovice and Linz', 'Českobudějovicko', 'ceskobudejovicko'), ('R26', 'České Budějovice', 'Písecko', 'pisecko')],
         'parts': [],
     },
 }

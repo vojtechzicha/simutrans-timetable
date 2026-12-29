@@ -29,7 +29,7 @@ lines = ('<h2 id="lines">Every line of the okres</h2>' + LI(
     '<b>On the Benešovsko page:</b> X390 Rabyně – Slapy, 408. <b>On the Praha-západ page:</b> 446, 447, 688. <b>On the Berounsko · Rakovnicko '
     'page:</b> 531, 639, 640, 642, 643.',
     '<b>Trains elsewhere:</b> 223 Benešov – Sedlčany (Benešovsko page); the S60 trains Blatná – Strakonice beyond the end of the game\'s track '
-    '(no card yet, for Strakonicko); R26 Praha – Příbram – Písek – České Budějovice (no card yet, for Písecko).',
+    '(<a href="/sheet/strakonicko" target="_top">Strakonicko</a>); R26 Praha – Příbram – Písek – České Budějovice (<a href="/sheet/pisecko" target="_top">Písecko</a>).',
     '<b>Left out:</b> MHD Příbram 565 (seven trips 8:05–13:05; every stop is on 500 and 501; its 13:05 is typed on card 507, Simutrans line 565 + 507); 961 (night line).'))
 partners = ('<h2 id="partners">Buses that run on as another line</h2>' + LI(
     '<b>393 → 472</b> at Příbram, Jiráskovy sady (0 min): the 393 buses from Praha, Smíchovské nádraží :30 go on as 472 to Březnice (16:19, '
