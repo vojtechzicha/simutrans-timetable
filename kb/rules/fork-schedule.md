@@ -126,7 +126,9 @@ its `CLAUDE.md` has the "Coupling trains" section). Engine questions go to an en
   tried in the game.
   A circuit that couples only on some of its rounds is split: the trains that couple get a line of their own with the partner's interval (210, 29 Dec 2026: two of six trains).
   **A circuit that calls twice at the coupling station with the same next stop carries the "Couple with" itself**, at the one entry where the partner comes. S8 and S88 both go on from Praha hl. n. to Praha-Vršovice: as the
-  other line, the circuit would wait for the partner at its S88 entry too. The unit line then leads, so at the end it leaves for the depot only after the circuit's train behind it has gone.
+  other line, the circuit would wait for the partner at its S88 entry too. The unit line then leads. **Tried on a copy of the save**
+  (29 Dec 2026, 16 hours): coupled 5 of 5 times and left on time, parted 4 of 4 times, no wait at the S88 entry, no other line later. The leading unit left for the depot at once, although the other train stood behind it.
+  Partner 22 min late: they leave together 4 min late; 40 min late: each goes alone, and the next pair is normal.
   **Exception, a once-a-day extra unit on an hourly line (JMK S2 and S3, 19 Dec 2026):** the hourly line carries "Couple with
   <unit line>, wait up to 1 min" at the one station, and the unit line (every 480, one train, its made-up legs labelled) is the
   primary and leads. The hourly trains then leave at most 1 min late in the hours without the unit and make it up at the next timed

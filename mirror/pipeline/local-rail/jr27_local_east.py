@@ -60,7 +60,7 @@ _load = base.load
 def load():
     by_num, workday = _load()
     by_num['empty in'] = empty('empty in', DEPO, 17 * 60 + 41, PH, 17 * 60 + 45)       # 4 min as R43; made up, the real Os 9013 comes in at 14:34 for 14:55
-    by_num['empty out'] = empty('empty out', PH, 21 * 60 + 26, DEPO, 21 * 60 + 30)     # after the other train has left at :25
+    by_num['empty out'] = empty('empty out', PH, 21 * 60 + 6, DEPO, 21 * 60 + 10)      # at once after the return; the trial of 29 Dec 2026 on a copy of the save: at the depot :07 to :11
     return by_num, workday
 
 
@@ -72,7 +72,7 @@ LINES[_i:_i] = [
      'couple': {('9019', PH): (NAME_U, 10)},
      'wait_points': {('9019', 'Týnec nad Sázavou'): 'crossing with the train to Praha', ('9022', 'Jílové u Prahy'): 'crossing with the train to Čerčany'}},
     {'id': 'l210u', 'name': NAME_U, 'area': 'Posázavský pacifik', 'svc': ['1008'], 'every': 240, 'step': 60, 'shift': 120, 'couple_with': NAME_E,
-     'legs': ['empty in', '9019', '9022', 'empty out'], 'turns': [5, 5, 5, 5], 'terminal': [],
+     'legs': ['empty in', '9019', '9022', 'empty out'], 'turns': [5, 5, 2, 5], 'terminal': [],
      'wait_points': {('9019', 'Týnec nad Sázavou'): 'crossing with the train to Praha', ('9022', 'Jílové u Prahy'): 'crossing with the train to Čerčany'}},
 ]
 by_id = {L['id']: L for L in LINES}
@@ -124,17 +124,18 @@ NOTES = {
     'l210e': ['The same circuit as 210 Čerčany + Čisovice in one hour of four: Praha hl. n. :25 to Čisovice, back in at :34, out to Čerčany at :55, back in at :04. Both Praha hl. n. entries are stop type terminal.',
               'To Čerčany and back it runs coupled with 210 2nd unit: from Praha hl. n. at 15:55 and 19:55, from Čerčany at 18:17 and 22:17. To Čisovice it runs alone.',
               'Coupling: only the Praha hl. n. entry towards Čerčany says "Couple with 210 2nd unit, wait up to 10 min". No other entry, and nothing on the line 210 2nd unit.',
-              'The coupling is not tried in the game yet. This line works without it: build it now without "Couple with", and add that together with 210 2nd unit after the trial on a copy of your save.',
+              'Tried on a copy of your save, 16 hours: the two couple and part on time every time, and this train never waits at :25. The line also works alone: set "Couple with" when 210 2nd unit has its trains.',
               'In the game: a copy of Os210/1 with the times of this card, named Os210/3 [S8,S88] Praha hl.n. - Čerčany/Čisovice.',
               'Trains: Os 9069 from Os210/1 and one more 847, best named Os 19019 (the unit that Os 7717 gives up on S75, or a new one).',
               'Vehicles: ČD 847 RegioFox, one unit each.'],
     'l210u': ['The second 847 of every second Čerčany train: with 210 Čerčany + Dobříš, which is always long, trains with two units leave Praha hl. n. at 13:55, 15:55, 17:55, 19:55 and 21:55.',
               'It comes empty from the depot, couples at Praha hl. n. with 210 Čerčany + Čisovice, coupled, and stays with it to Čerčany and back. At Praha hl. n. everyone gets off and the two part, because one goes on to Praha-Vršovice and this one to the depot.',
-              'This unit runs in front, so it leaves for the depot after the other train has gone at :25. No timetable at Praha hl. n. before the depot run.',
+              'It runs in front, and leaves for the depot as soon as it is back. No timetable at Praha hl. n. before the depot run.',
               'The stops between Praha hl. n. and Čerčany must be exactly those of 210 Čerčany + Čisovice, coupled, both ways, with the same timed entries. No "Couple with" on this line.',
-              'Depot: your "Praha - odstav Depo Vršovice" (all off); R43 uses track 2 there, tracks 3, 4 and 5 are free. The depot minutes are made up.',
+              'Depot: your "Praha - odstav Depo Vršovice" (all off); R43 uses track 2 there, tracks 3, 4 and 5 are free. The depot minutes are made up. Leave up to: 30 min on every timed entry.',
               'In reality the 14:55 (two 847s) and the 15:55 (two 814s) are the long trains to Čerčany in the afternoon.',
-              'In the game: a new line Os210/3a [S8] Praha hl.n. - Čerčany, with two new 847s. Wait for the trial of the coupling.',
+              'In the game: a new line Os210/3a [S8] Praha hl.n. - Čerčany, with two new 847s. The easiest way is a copy of Os210/3 without the Čisovice half and with the depot in front.',
+              'If the train from Čisovice is late, this unit waits up to 10 min and they leave together; after that each goes alone, and the next pair is normal again.',
               'Vehicles: ČD 847 RegioFox, one unit each.'],
     'l212': ['Every 2 h from Čerčany at L:16 to Zruč nad Sázavou; 212 Sázava runs the other hours, so Čerčany – Sázava has a train every hour.',
              'Single track: the train to Čerčany waits 6 min at Ledečko and 4 min at Samechov for the trains going out.',
