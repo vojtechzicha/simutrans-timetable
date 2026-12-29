@@ -29,7 +29,7 @@ COVER = {
     'praha-zapad': {'290448': 'card l-448 (one line, licences 290448 + 291448; the card names 291448)',
                     '290751': 'left out: one trip a day at 7:08, stops on 311 / 672 (PID Praha-západ, Not modelled)'}}
 TRAINS = {'benesovsko': {'1090': ['s220'], '1009': ['s9m', 's9b'], '1099': ['s222'], '1098': ['s223'], '1080': ['l212', 'l212s'],
-                         '1149': ['r49', 'r49o'], '1008': ['l210c']},
+                         '1149': ['r49', 'r49o'], '1008': ['l210c', 'l210e', 'l210u']},
           'pribramsko': {'1088': ['l210d'], '1060': ['s60']},
           'praha-zapad': {'1049': ['s49'], '1065': ['s65', 's65h'], '1054': ['s54'],
                           'Středočeský kraj: Hostivice – Praha-Zličín': []}}   # Os 25981 4:30: Trains: PID lists it (coverage-6 "Hostivice – Praha-Zličín

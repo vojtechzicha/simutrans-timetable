@@ -16,8 +16,8 @@ bus = [c[1] for c in cards if c[0] == SRC]
 TOWN = {'l-501', 'l-502', 'l-503', 'l-505', 'l-506', 'l-507', 'l-508'}          # MHD Příbram, licences 305xxx
 rail = [c[1] for c in cards if c[0] == 'trains-pid']
 import benesovsko_text as T
-LEAD = {'l210d': 'Two Simutrans lines share these trains: together they leave Praha hl. n. every hour, at :25 to Čisovice or Dobříš and at :55 '
-                 'to Čerčany. This line runs one hour in four; <b>210 Čerčany + Čisovice</b>, on the Benešovsko page, runs the other three.'}
+LEAD = {'l210d': 'Three Simutrans circuits share these trains: together they leave Praha hl. n. every hour, at :25 to Čisovice or Dobříš and at :55 '
+                 'to Čerčany. This line runs one hour in four; <b>210 Čerčany + Čisovice</b> and <b>210 Čerčany + Čisovice, coupled</b>, on the Benešovsko page, run the other three.'}
 lab = lambda ids: [b.text_of(b.inner('a', b.src(SRC).article(i), 'badge')) for i in ids]
 rn = [b.text_of(b.inner('h3', b.src('trains-pid').section(i))).split(' · ')[0] for i in rail]
 LI = T.LI

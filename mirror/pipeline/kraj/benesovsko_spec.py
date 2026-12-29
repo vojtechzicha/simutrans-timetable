@@ -20,9 +20,9 @@ import benesovsko_text as T
 sp.update(stats=T.stats_of('pid-benesovsko'), slug='benesovsko', status='active', page_title='Benešovsko', output='Benešovsko.html', title='Benešovsko', how=T.HOW,
           lede='The town buses of Benešov and the regional buses and trains of okres Benešov; the lines of the okres that are on other pages '
                'are listed under Every line. Buses as seen on Monday 2 Nov 2026, trains of an ordinary workday in January 2027.')
-TWO = ('Two Simutrans lines share these trains: together they leave Praha hl. n. every hour, at :25 to Čisovice or Dobříš and at :55 '
+TWO = ('Three Simutrans circuits share these trains: together they leave Praha hl. n. every hour, at :25 to Čisovice or Dobříš and at :55 '
        'to Čerčany.')
-LEAD = {'l210c': f'{TWO} This line runs three hours in four; <b>210 Čerčany + Dobříš</b>, on the Příbramsko page, runs the fourth '
+LEAD = {'l210c': f'{TWO} This line runs two hours in four, <b>210 Čerčany + Čisovice, coupled</b> the third with a second unit to Čerčany, and <b>210 Čerčany + Dobříš</b>, on the Příbramsko page, the fourth '
                  '(Praha hl. n. 14:25 to Dobříš, 13:55 to Čerčany).',
         'l212': 'The rest of 212, <b>212 Havlíčkův Brod</b> (Zruč nad Sázavou – Havlíčkův Brod), is on <a href="/sheet/havlickobrodsko" target="_top">Havlíčkobrodsko</a>.'}
 for g in sp['groups']:
