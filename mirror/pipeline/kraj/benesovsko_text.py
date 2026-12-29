@@ -53,7 +53,7 @@ def chg_sections(cards_, bus_src):
     bus = [cid for s, cid in ch if s == bus_src]; tr = [cid for s, cid in ch if s == 'trains-pid']
     if bus and '<h2 id="changes"' in b.src(bus_src).html:
         out.append(dict(id='changes', new_id='chg-buses', nav='Changes: buses', place='top', only_cards=bus, title='In the game: buses to change', **{'from': bus_src}))
-    if tr: out.append(dict(id='changes', new_id='chg-trains', nav='Changes: trains', place='top', only_cards=tr, rename='t-', title='In the game: trains to change, against the save of 28 Dec 2026', **{'from': 'trains-pid'}))
+    if tr: out.append(dict(id='changes', new_id='chg-trains', nav='Changes: trains', place='top', only_cards=tr, rename='t-', title='In the game: trains to change, against the save of 2 Dec 2026', **{'from': 'trains-pid'}))
     return out
 
 

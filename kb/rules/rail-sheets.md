@@ -53,12 +53,13 @@ local lines: `mirror/pipeline/local-rail/README.md` (one section per sheet).
   (`local-rail/vagonweb.py`; needs `zeme=%C4%8CD`, a PHPSESSID cookie and a referer).
 - Offer the realistic variant (sidings, empty runs) but expect the owner may prefer the simpler line once both are shown
   (210 at Praha hl. n.). Decide one-off workings yourself ("model what happens in reasonable matters").
-- **A circuit through a main station must not mix branches with long and short trains** (owner, 28 Dec 2026, 210), and a short stand there is no reason for it. A depot run or a 50-minute stand is no way out either:
-  look for the slot. S8 and S88 changed the slots they come back in (S8 in :34, out :55; S88 in :04, out :25), so each stands 21 min and the shared track keeps its real minutes. The real minutes give way only
-  where the train crosses itself.
-  Hourly line on single track: trains = the sum of the sections between crossing stations, each rounded up to 60 min for out + back; more waiting at the end costs nothing, one section over 60 costs a train.
+- **A circuit over two branches is fine when the real units run it, but all its trains have one length** (owner, 28 and 29 Dec 2026, 210), because each train goes on every branch. The long train leaves the circuit; the branches and the real
+  minutes stay. Read first which train each unit goes on as (vagonweb, "previous / next"): S8 in :04 goes on as S88 out :25, S88 in :34 as S8 out :55, all single 847s. No depot run and no 50-minute stand at Praha hl. n. either.
+  **Never pay for vehicles with minutes:** three separate lines with shifted slots lived one night and were turned down (S8 back from Čerčany 20 min later, up to 25 min of waiting at other stations).
+- Hourly line on single track: trains = the sum of the sections between crossing stations, each rounded up to 60 min for out + back; more waiting at the end costs nothing, one section over 60 costs a train.
   Check with `check_track.py` (made-up trains need the new minutes in `raw` too) and look in the export whether the crossing station has a loop with signals both ways.
-- A line that is split in the game gets hand-written steps (`save_steps` in `jr27_parts`): the compared list does not know directions and gave a time to the wrong one.
+- **Trains with two units: follow each unit to its next train** (owner, 29 Dec 2026), and say on the card or under "Trains not modelled" where the second one parts and what it does next.
+- A line that is split in the game gets hand-written steps (`save_steps` in `jr27_parts`): the compared list does not know directions and gave a time to the wrong one. A train that leaves a line gets its own words with `SAYS` in `razeni.py`.
 - Use Also at (interval 240) for uneven hourly patterns before adding lines.
 - Prefer one uniform pattern on real trains that cross at real crossing stations (S57/U12); check with `local-rail/check_meetings.py`.
 - **No stays at a halt on the main line** (owner, 10 Dec 2026, Mosty u Jablunkova zastávka: "won't it block?"). Before a train

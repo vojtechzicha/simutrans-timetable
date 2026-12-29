@@ -19,6 +19,7 @@ HOLD = {**dict.fromkeys(('Sp 1621', 'Sp 1622', 'Sp 1623', 'Sp 1624', 'Os 2946', 
         **dict.fromkeys(('Sp 1762', 'Sp 1773'), 'Sp340/2 is to be deleted (IDS JMK, Pardubice, card S6 Sp on Vyškovsko, 28 Dec 2026)'),
         **dict.fromkeys(('RJ 1001', 'RJ 1003', 'RJ 1007', 'RJ 1008', 'RJ 1009', 'RJ 1011', 'RJ 1012', 'RJ 1031', 'RJ 1033', 'RJ 1037', 'RJ 1041', 'RJ 1043', 'RJ 1045'), 'exception: keeps its cars from the game, the short formation of 2027 is temporary (owner, 28 Dec 2026)'),
         'Os 4120': 'goes to S6 Nemotice as it is (IDS JMK, Pardubice, 28 Dec 2026)'}      # the change list of the card already says what becomes of these trains
+SAYS = {('128', 'Os 9068'): 'leaves the line. The 754 with its cars is a long train, and every train here also goes to Čisovice. The second 847 of Os 9019 takes its place, best named Os 19019'}      # (line of the save, train) -> own words instead of the comparison (210, owner, 29 Dec 2026: no long trains on both branches)
 MISSING = ()      # types a new formation needs that the pakset does not have: ordered from Art, the card says so (Bp100.9, B9mnopuz, Bdmtee265 and 266 are in since 28 Dec 2026)
 CARD = {'l2r': ([1523], 'Rájec'), 'l9': ([1148], 'Břeclav'), 'l6': ([711], 'Uherské Hradiště'), 'l56': ([2355, 713], 'Staré Město'), 's12': ([437], 'Poříčany'), 's35': ([1739], 'Turnov'), 'o-s2': ([1794, 2522], 'Mosty'),
         'ld-ex4-warszawa': ([2157, 2625], 'Warszawa'),
@@ -152,6 +153,8 @@ for l in E['lines']:
         show += (re.match(r'/\d+', c['name'][m.end():]) or [''])[0] if sum(C[x]['name'].startswith(m[0]) for x in l['convoy_ids']) > 1 else ''      # Os 9105 and Os 9105/2: two trains of one number
         if k in HOLD:
             st['held back'] += 1; held.append(k); continue
+        if (str(l['id']), k) in SAYS:
+            st['own words'] += 1; add(f"{show}: {SAYS[str(l['id']), k]}"); continue
         if k in GONE:
             st['gone'] += 1; add(f'{show}: this train is no longer in the timetable, and no other runs at its time.'); continue
         new, how = (TYPO[k], 'typo') if k in TYPO else NOW.get(k, (None, None))
