@@ -80,7 +80,6 @@ LINES = [
         'real_nums': [(BR, CB, '664 662 660 658 656 654 652'), (CB, PL, '638 636 634 632 630 628 626 624'), (PL, CB, '625 627 629 631 633 635 637 639'), (CB, BR, '651 653 655 657 659 661 663 665')],
         'notes': ['One train Brno – Jihlava – Jindřichův Hradec – České Budějovice – Strakonice – Plzeň every 2 h, R11 as far as České Budějovice and R31 beyond, as the real coaches run: from Brno hl. n. at L:44, from Plzeň hl. n. at S:04, as in reality all day.',
                   'It stands at České Budějovice 9 min towards Plzeň and 8 min towards Brno.',
-                  'R11 Brno – České Budějovice on Jihlavsko is the same train with the same times; type this line only.',
                   'The train reverses at Jihlava: 7 min there, 8 min on the way back.',
                   'Single track: its trains cross at Krahulov, Kostelec u Jihlavy, Jindřichův Hradec and Katovice, and it crosses S1 at Protivín.',
                   'Turns: 9 min at Plzeň hl. n. In Brno it is at the main station at S:14 and leaves at L:44; in between it stands at Brno odstavné nádraží, 15 min away. A round takes 14 h: 7 trains. Start: seven trains at Brno odstavné nádraží, 2 h apart.',
@@ -123,7 +122,7 @@ DELETE = {550: 'Os200/2 [S60] Beroun - Strakonice is empty. The card writes the 
           1700: 'Os203 Blatná - Strakonice is empty: use it for S60 Blatná.', 1592: 'Sp191 Plzeň hl.n. - Strakonice is empty: delete it.',
           692: 'R11/1 [R11] Brno hl.n. - Plzeň hl.n. is empty: use it for R11 + R31.'}
 TO_CHECK = [
-    '<b>R11 + R31:</b> one line of 7 trains for the real through train. The other way: R11 Brno – České Budějovice (5 trains) and R31 České Budějovice – Plzeň (2 trains), as the R11 card on Jihlavsko has it; the same number of trains, but everyone changes at České Budějovice.',
+    '<b>R11 + R31:</b> one line of 7 trains for the real through train. The other way: R11 Brno – České Budějovice (5 trains) and R31 České Budějovice – Plzeň (2 trains); the same number of trains, but everyone changes at České Budějovice.',
     '<b>R11 + R31:</b> Veselí nad Lužnicí – Počátky-Žirovnice is closed 30 June – 16 November 2027, Počátky-Žirovnice – Horní Cerekev 30 June – 8 August and Horní Cerekev – Kostelec u Jihlavy 21 April – 16 November. No timetable for that time is published; the card shows the annual one.',
     '<b>S7:</b> one line for Nové Údolí and Prachatice, 4 trains. The other way: two lines, one to each end, with 3 and 2 trains.',
     '<b>P1J Strakonice:</b> two trains each way in 8 h. The other way: once in 8 h, the real 17:51 and 15:59, also one train.',
