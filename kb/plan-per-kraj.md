@@ -61,18 +61,24 @@ Published 18 Dec 2026 as per-kraj pages (Mladá Boleslav new, its buses from the
 | Mladá Boleslav (city) | 21 | 0 | 0 | 0 | – | new |
 
 ### Jihočeský: 9 sheets
+Published 28 Dec 2026 (České Budějovice) and 29 Dec 2026 (the other eight): a designer, an independent review and a confirmation per page and for the trains, the kraj-wide checks (`audit/kraj_check.py` and the checks in `registers/JHC/`), two last readers of the finished pages. Service day Tue 12 Jan 2027 from the export of 25 Dec. Files: `registers/JHC/` in the working folder.
+511 of 567 vehicles were seen on their own line (live map of 28 and 29 Dec, a school holiday; the city also from its register of 15 Dec). The others are free buses of the same operator, first of the same garage (`registers/JHC/roster.py`). None is on two lines, other kraje included.
 
-| Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
-|---|---:|---:|---:|---:|---|---|
-| České Budějovice (city) | 22 | 0 | 0 | 0 | – | new |
-| Tábor (city) | 16 | 0 | 0 | 0 | – | new |
-| Českobudějovicko | 64 | 7 | 4 | 2 | 2 | new |
-| Českokrumlovsko | 36 | 3 | 2 | 0 | – | new |
-| Jindřichohradecko | 53 | 0 | 2 | 0 | – | new |
-| Písecko | 42 | 1 | 3 | 1 | 1 | new |
-| Prachaticko | 46 | 8 | 1 | 0 | – | new |
-| Strakonicko | 40 | 0 | 3 | 0 | – | new |
-| Táborsko | 39 | 1 | 3 | 0 | – | new |
+| Sheet | Cards | Simutrans lines (buses) | Vehicles | State |
+|---|---:|---:|---|---|
+| České Budějovice (city) | 20 | 28 | 95 vehicles, 94 seen on their line | published |
+| Tábor (city) | 16 | 22 | 29 buses, 25 seen on their line | published |
+| Českobudějovicko | 70 | 62 | 105 buses, 98 seen on their line; 13 coaches | published |
+| Českokrumlovsko | 35 | 32 | 47 buses, 41 seen on their line; 6 coaches | published |
+| Jindřichohradecko | 51 | 59 | 79 buses, 75 seen on their line; 1 coach | published |
+| Písecko | 44 | 50 | 57 buses, 46 seen on their line | published |
+| Prachaticko | 43 | 41 | 53 buses, 40 seen on their line; 4 coaches | published |
+| Strakonicko | 42 | 44 | 52 buses, 46 seen on their line | published |
+| Táborsko | 36 | 40 | 50 buses, 46 seen on their line | published |
+
+- Coaches: 14 cards (`kraj/jhc_coaches.py`, second reading `registers/JHC/coach_check.py`). Four have recorded coaches whose type is not known; the other ten have a chosen white coach, because nobody has read their records.
+- Trains stay on `local-rail/jr27_jhc.py` and its parts; S1, S2, S23, R17, Ex7 and R26 have built parts.
+- Still open: a type for the two StiBus lines (148, 930); newer sightings after the January recordings.
 
 ### Plzeňský: 6 sheets
 Published 28 Dec 2026: a designer, an independent review and a confirmation by a fresh reader per page and for the trains, the kraj-wide checks, two last readers of the finished pages, every typed value read back from the HTML. Service day Tue 12 Jan 2027 from the export of 22 Dec with the changes of 4 January; the city from PMDP's own feed. Files: `registers/PLK/` in the working folder.

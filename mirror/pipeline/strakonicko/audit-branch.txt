@@ -1,0 +1,30 @@
+======== strakonicko 14 legs read at a midpoint
+[ok] 709: Předslavice -> autobusové nádraží (core_to Volyně, náměstí)
+      afternoon trips {'term': 1}; window slots [('12:40', 'term', 'Strakonice, autobusové nádraží'), ('13:40', 'empty', ''), ('15:40', 'term', 'Strakonice, autobusové nádraží')]
+[ok] 725: autobusové nádraží -> autobusová stanice (core_to Čestice)
+      afternoon trips {'term': 5}; window slots [('17:15', 'term', 'Vacov, autobusová stanice')]
+[ok] 727: autobusové nádraží -> Němčice [ST] (core_to Sousedovice)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('16:30', 'empty', '')]
+[ok] 729: Mnichov [ST] -> autobusové nádraží (core_to Katovice)
+      afternoon trips {'path': 2}; window slots [('13:17', 'path', 'Katovice'), ('15:11', 'path', 'Katovice'), ('17:39', 'empty', '')]
+[ok] 735: autobusové nádraží -> železniční stanice (core_to Třebohostice)
+      afternoon trips {'term': 2}; window slots [('16:33', 'term', 'Blatná, železniční stanice')]
+[ok] 735 Leskovice: autobusové nádraží -> železniční stanice (core_to Třebohostice)
+      afternoon trips {'term': 3}; window slots [('15:33', 'term', 'Blatná, železniční stanice')]
+[ok] 761: železniční stanice -> škola (core_to Sedlice, náměstí)
+      afternoon trips {'path': 2}; window slots [('12:13', 'path', 'Sedlice, náměstí'), ('14:35', 'path', 'Sedlice, náměstí'), ('17:05', 'path', 'Sedlice, náměstí')]
+[ok] 958: železniční stanice -> železniční stanice (core_to Svéradice)
+      afternoon trips {'term': 2}; window slots [('12:03', 'empty', ''), ('15:02', 'term', 'Horažďovice, železniční stanice'), ('17:05', 'term', 'Horažďovice, železniční stanice')]
+[beyond] 959: Palackého -> Mladý Smolivec (core_to Předmíř)
+      afternoon trips {'term': 2, 'beyond': 1, 'path': 1}; window slots [('13:45', 'term', 'Mladý Smolivec'), ('15:40', 'path', 'Předmíř'), ('17:20', 'term', 'Mladý Smolivec'), ('19:00', 'term', 'Mladý Smolivec')]
+      ends off the path: {'beyond: Mladý Smolivec, Radošice': 1}
+[ok] 753: autobusové nádraží -> Cehnice (core_to Bavorov, náměstí)
+      afternoon trips {'term': 2}; window slots [('12:30', 'empty', ''), ('14:30', 'term', 'Cehnice'), ('16:25', 'term', 'Cehnice')]
+[ok] 753: Cehnice -> autobusové nádraží (core_to Bavorov, náměstí)
+      afternoon trips {'term': 3}; window slots [('13:25', 'term', 'Vodňany, autobusové nádraží'), ('15:25', 'term', 'Vodňany, autobusové nádraží'), ('17:20', 'term', 'Vodňany, autobusové nádraží')]
+[ok] 753 Radějovice: autobusové nádraží -> Cehnice (core_to Bavorov, náměstí)
+      afternoon trips {'path': 2}; window slots [('13:15', 'path', 'Bavorov, náměstí'), ('15:25', 'path', 'Bavorov, náměstí'), ('18:20', 'term', 'Cehnice')]
+[ok] 753 Radějovice: Cehnice -> autobusové nádraží (core_to Bavorov, náměstí)
+      afternoon trips {'path': 1}; window slots [('12:25', 'empty', ''), ('14:25', 'empty', ''), ('16:50', 'path', 'Bavorov, náměstí')]
+[ok] 758: náměstí -> železniční stanice (core_to Truskovice)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('13:30', 'path', 'Vodňany, autobusové nádraží'), ('15:25', 'path', 'Vodňany, autobusové nádraží'), ('17:25', 'term', 'Číčenice, železniční stanice'), ('18:35', 'path', 'Truskovice')]

@@ -10303,6 +10303,213 @@
      "note": "177 is a Solaris Urbino 18 III, line 12 gets 112 instead of 115; white vehicles and adverts named; newer sightings"
     }
    ]
+  },
+  {
+   "file": "Tábor (city).html",
+   "name": "Tábor (city)",
+   "slug": "tabor-city",
+   "status": "active",
+   "modes": [
+    "bus"
+   ],
+   "region": "Jihočeský kraj",
+   "kind": "kraj",
+   "planId": "tabor",
+   "summary": "The town buses of Tábor, Sezimovo Ústí and Planá nad Lužnicí: 22 Simutrans lines on plain intervals at their real frequency, 29 vehicles, 25 of them seen on their line.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 -X utf8 tabor/scripts/run.py --audits; SIMU_REPO=<clean clone> python3 -I registers/JHC/roster.py (all nine pages); SIMU_REPO=<clean clone> python3 -X utf8 registers/JHC/pages.py tabor (from pipeline/; --draft builds into $JHC_DRAFTS)",
+   "vehicleDay": "live map of the kraj, 28 and 29 Dec 2026 (registers/JHC/live)",
+   "networkDate": "CIS JŘ export of 25 Dec 2026, Tue 12 Jan 2027",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 28 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks and two last readers. Buses are handed out over the whole kraj in one run (registers/JHC/roster.py), so none is on two pages. It keeps its own built marks (register in kraj/sheets/tabor.json).",
+   "publishes": [
+    {
+     "at": "2026-12-29T14:49:00.000Z",
+     "version": 1,
+     "note": "first version: the town buses of Tábor, Sezimovo Ústí and Planá nad Lužnicí"
+    }
+   ]
+  },
+  {
+   "file": "Českobudějovicko.html",
+   "name": "Českobudějovicko",
+   "slug": "ceskobudejovicko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Jihočeský kraj",
+   "kind": "kraj",
+   "planId": "ceskobudejovicko",
+   "summary": "The regional buses, coaches and trains round České Budějovice, Týn nad Vltavou, Trhové Sviny and Nové Hrady: 62 Simutrans lines on plain intervals at their real frequency, 105 vehicles, 98 of them seen on their line.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 -X utf8 ceskobudejovicko/scripts/run.py --audits; SIMU_REPO=<clean clone> python3 -I registers/JHC/roster.py (all nine pages); SIMU_REPO=<clean clone> python3 -X utf8 registers/JHC/pages.py ceskobudejovicko (from pipeline/; --draft builds into $JHC_DRAFTS)",
+   "vehicleDay": "live map of the kraj, 28 and 29 Dec 2026 (registers/JHC/live)",
+   "networkDate": "CIS JŘ export of 25 Dec 2026, Tue 12 Jan 2027 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 28 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks and two last readers. Buses are handed out over the whole kraj in one run (registers/JHC/roster.py), so none is on two pages. Trains: local-rail/jr27_jhc.py and the seven parts beside it. It keeps its own built marks (register in kraj/sheets/ceskobudejovicko.json).",
+   "publishes": [
+    {
+     "at": "2026-12-29T14:49:00.000Z",
+     "version": 1,
+     "note": "first version: regional buses, coaches and trains"
+    }
+   ]
+  },
+  {
+   "file": "Českokrumlovsko.html",
+   "name": "Českokrumlovsko",
+   "slug": "ceskokrumlovsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Jihočeský kraj",
+   "kind": "kraj",
+   "planId": "krumlovsko",
+   "summary": "The town buses of Český Krumlov and Kaplice, the regional buses, the coaches and the trains of Českokrumlovsko and Kaplicko: 32 Simutrans lines on plain intervals at their real frequency, 47 vehicles, 41 of them seen on their line.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 -X utf8 krumlovsko/scripts/run.py --audits; SIMU_REPO=<clean clone> python3 -I registers/JHC/roster.py (all nine pages); SIMU_REPO=<clean clone> python3 -X utf8 registers/JHC/pages.py krumlovsko (from pipeline/; --draft builds into $JHC_DRAFTS)",
+   "vehicleDay": "live map of the kraj, 28 and 29 Dec 2026 (registers/JHC/live)",
+   "networkDate": "CIS JŘ export of 25 Dec 2026, Tue 12 Jan 2027 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 28 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks and two last readers. Buses are handed out over the whole kraj in one run (registers/JHC/roster.py), so none is on two pages. Trains: local-rail/jr27_jhc.py and the seven parts beside it. It keeps its own built marks (register in kraj/sheets/krumlovsko.json).",
+   "publishes": [
+    {
+     "at": "2026-12-29T14:49:00.000Z",
+     "version": 1,
+     "note": "first version: town and regional buses, coach and trains"
+    }
+   ]
+  },
+  {
+   "file": "Jindřichohradecko.html",
+   "name": "Jindřichohradecko",
+   "slug": "jindrichohradecko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Jihočeský kraj",
+   "kind": "kraj",
+   "planId": "jindrichohradecko",
+   "summary": "The town buses of Jindřichův Hradec, the regional buses, the coaches and the trains of Jindřichohradecko, Třeboňsko and Dačicko: 59 Simutrans lines on plain intervals at their real frequency, 79 vehicles, 75 of them seen on their line.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 -X utf8 jindrichohradecko/scripts/run.py --audits; SIMU_REPO=<clean clone> python3 -I registers/JHC/roster.py (all nine pages); SIMU_REPO=<clean clone> python3 -X utf8 registers/JHC/pages.py jindrichohradecko (from pipeline/; --draft builds into $JHC_DRAFTS)",
+   "vehicleDay": "live map of the kraj, 28 and 29 Dec 2026 (registers/JHC/live)",
+   "networkDate": "CIS JŘ export of 25 Dec 2026, Tue 12 Jan 2027 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 28 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks and two last readers. Buses are handed out over the whole kraj in one run (registers/JHC/roster.py), so none is on two pages. Trains: local-rail/jr27_jhc.py and the seven parts beside it. It keeps its own built marks (register in kraj/sheets/jindrichohradecko.json).",
+   "publishes": [
+    {
+     "at": "2026-12-29T14:49:00.000Z",
+     "version": 1,
+     "note": "first version: town and regional buses, coach and trains"
+    }
+   ]
+  },
+  {
+   "file": "Písecko.html",
+   "name": "Písecko",
+   "slug": "pisecko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Jihočeský kraj",
+   "kind": "kraj",
+   "planId": "pisecko",
+   "summary": "The town buses of Písek and Milevsko, the regional buses and the trains round both towns: 50 Simutrans lines on plain intervals at their real frequency, 57 vehicles, 45 of them seen on their line.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 -X utf8 pisecko/scripts/run.py --audits; SIMU_REPO=<clean clone> python3 -I registers/JHC/roster.py (all nine pages); SIMU_REPO=<clean clone> python3 -X utf8 registers/JHC/pages.py pisecko (from pipeline/; --draft builds into $JHC_DRAFTS)",
+   "vehicleDay": "live map of the kraj, 28 and 29 Dec 2026 (registers/JHC/live)",
+   "networkDate": "CIS JŘ export of 25 Dec 2026, Tue 12 Jan 2027 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 28 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks and two last readers. Buses are handed out over the whole kraj in one run (registers/JHC/roster.py), so none is on two pages. Trains: local-rail/jr27_jhc.py and the seven parts beside it. It keeps its own built marks (register in kraj/sheets/pisecko.json).",
+   "publishes": [
+    {
+     "at": "2026-12-29T14:49:00.000Z",
+     "version": 1,
+     "note": "first version: town and regional buses and trains"
+    }
+   ]
+  },
+  {
+   "file": "Prachaticko.html",
+   "name": "Prachaticko",
+   "slug": "prachaticko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Jihočeský kraj",
+   "kind": "kraj",
+   "planId": "prachaticko",
+   "summary": "The town buses of Prachatice and Vimperk, the regional buses, the coaches and the trains of Prachaticko and Vimpersko: 41 Simutrans lines on plain intervals at their real frequency, 53 vehicles, 40 of them seen on their line.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 -X utf8 prachaticko/scripts/run.py --audits; SIMU_REPO=<clean clone> python3 -I registers/JHC/roster.py (all nine pages); SIMU_REPO=<clean clone> python3 -X utf8 registers/JHC/pages.py prachaticko (from pipeline/; --draft builds into $JHC_DRAFTS)",
+   "vehicleDay": "live map of the kraj, 28 and 29 Dec 2026 (registers/JHC/live)",
+   "networkDate": "CIS JŘ export of 25 Dec 2026, Tue 12 Jan 2027 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 28 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks and two last readers. Buses are handed out over the whole kraj in one run (registers/JHC/roster.py), so none is on two pages. Trains: local-rail/jr27_jhc.py and the seven parts beside it. It keeps its own built marks (register in kraj/sheets/prachaticko.json).",
+   "publishes": [
+    {
+     "at": "2026-12-29T14:49:00.000Z",
+     "version": 1,
+     "note": "first version: town and regional buses, coaches and trains"
+    }
+   ]
+  },
+  {
+   "file": "Strakonicko.html",
+   "name": "Strakonicko",
+   "slug": "strakonicko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Jihočeský kraj",
+   "kind": "kraj",
+   "planId": "strakonicko",
+   "summary": "The town buses of Strakonice, the regional buses and the trains of Strakonicko, Blatensko and Vodňansko: 44 Simutrans lines on plain intervals at their real frequency, 52 vehicles, 47 of them seen on their line.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 -X utf8 strakonicko/scripts/run.py --audits; SIMU_REPO=<clean clone> python3 -I registers/JHC/roster.py (all nine pages); SIMU_REPO=<clean clone> python3 -X utf8 registers/JHC/pages.py strakonicko (from pipeline/; --draft builds into $JHC_DRAFTS)",
+   "vehicleDay": "live map of the kraj, 28 and 29 Dec 2026 (registers/JHC/live)",
+   "networkDate": "CIS JŘ export of 25 Dec 2026, Tue 12 Jan 2027 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 28 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks and two last readers. Buses are handed out over the whole kraj in one run (registers/JHC/roster.py), so none is on two pages. Trains: local-rail/jr27_jhc.py and the seven parts beside it. It keeps its own built marks (register in kraj/sheets/strakonicko.json).",
+   "publishes": [
+    {
+     "at": "2026-12-29T14:49:00.000Z",
+     "version": 1,
+     "note": "first version: town and regional buses and trains"
+    }
+   ]
+  },
+  {
+   "file": "Táborsko.html",
+   "name": "Táborsko",
+   "slug": "taborsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Jihočeský kraj",
+   "kind": "kraj",
+   "planId": "taborsko",
+   "summary": "The regional buses and the trains of Táborsko, Soběslavsko and Bechyňsko: 40 Simutrans lines on plain intervals at their real frequency, 50 vehicles, 46 of them seen on their line.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 -X utf8 taborsko/scripts/run.py --audits; SIMU_REPO=<clean clone> python3 -I registers/JHC/roster.py (all nine pages); SIMU_REPO=<clean clone> python3 -X utf8 registers/JHC/pages.py taborsko (from pipeline/; --draft builds into $JHC_DRAFTS)",
+   "vehicleDay": "live map of the kraj, 28 and 29 Dec 2026 (registers/JHC/live)",
+   "networkDate": "CIS JŘ export of 25 Dec 2026, Tue 12 Jan 2027 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 28 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks and two last readers. Buses are handed out over the whole kraj in one run (registers/JHC/roster.py), so none is on two pages. Trains: local-rail/jr27_jhc.py and the seven parts beside it. It keeps its own built marks (register in kraj/sheets/taborsko.json).",
+   "publishes": [
+    {
+     "at": "2026-12-29T14:49:00.000Z",
+     "version": 1,
+     "note": "first version: regional buses and trains"
+    }
+   ]
   }
  ]
 }

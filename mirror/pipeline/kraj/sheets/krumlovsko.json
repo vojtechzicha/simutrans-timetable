@@ -1,0 +1,272 @@
+{
+ "slug": "krumlovsko",
+ "page_title": "Českokrumlovsko",
+ "output": "Českokrumlovsko.html",
+ "title": "Českokrumlovsko",
+ "eyebrow": "Jihočeský kraj · buses: timetable of Tuesday 12 Jan 2027, vehicles seen on 28 and 29 Dec 2026 · trains: 11–15 Jan 2027",
+ "lede": "The town buses of Český Krumlov and Kaplice, the regional buses, the coaches and the trains of Českokrumlovsko and Kaplicko.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. S:20 is 20 past an even hour, L:20 past an odd one, :20 past every hour. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> a green frame is a real bus recorded on the line. A dashed one is chosen: no recorded bus was left for it, so it is a free one of the operator, of the same garage where possible."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@krumlovsko",
+     "l-335075",
+     {}
+    ],
+    [
+     "@krumlovsko",
+     "l-335076",
+     {}
+    ],
+    [
+     "@krumlovsko",
+     "l-336550",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@krumlovsko",
+     "l-500",
+     {}
+    ],
+    [
+     "@krumlovsko",
+     "l-503",
+     {}
+    ],
+    [
+     "@krumlovsko",
+     "l-504",
+     {}
+    ],
+    [
+     "@krumlovsko",
+     "l-510",
+     {
+      "label": "510 + 551"
+     }
+    ],
+    [
+     "@krumlovsko",
+     "l-512",
+     {}
+    ],
+    [
+     "@krumlovsko",
+     "l-515",
+     {}
+    ],
+    [
+     "@krumlovsko",
+     "l-516",
+     {}
+    ],
+    [
+     "@krumlovsko",
+     "l-518",
+     {}
+    ],
+    [
+     "@krumlovsko",
+     "l-519",
+     {}
+    ],
+    [
+     "@krumlovsko",
+     "l-520",
+     {}
+    ],
+    [
+     "@krumlovsko",
+     "l-522",
+     {}
+    ],
+    [
+     "@krumlovsko",
+     "l-525",
+     {}
+    ],
+    [
+     "@krumlovsko",
+     "l-530",
+     {}
+    ],
+    [
+     "@krumlovsko",
+     "l-535",
+     {}
+    ],
+    [
+     "@krumlovsko",
+     "l-540",
+     {}
+    ],
+    [
+     "@krumlovsko",
+     "l-542",
+     {}
+    ],
+    [
+     "@krumlovsko",
+     "l-546",
+     {}
+    ],
+    [
+     "@krumlovsko",
+     "l-548",
+     {}
+    ],
+    [
+     "@krumlovsko",
+     "l-549",
+     {}
+    ],
+    [
+     "@krumlovsko",
+     "l-551"
+    ],
+    [
+     "@krumlovsko",
+     "l-553",
+     {}
+    ],
+    [
+     "@krumlovsko",
+     "l-554"
+    ],
+    [
+     "@krumlovsko",
+     "l-555",
+     {
+      "label": "555 + 554"
+     }
+    ],
+    [
+     "@krumlovsko",
+     "l-557",
+     {}
+    ],
+    [
+     "@krumlovsko",
+     "l-559",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "coach",
+   "label": "Coaches",
+   "title": "Coaches",
+   "mode": "coach",
+   "cards": [
+    [
+     "%coaches",
+     "c-133440",
+     {
+      "data": "jihocesky_coaches"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "@krumlovsko_rail",
+     "js4",
+     {}
+    ],
+    [
+     "@krumlovsko_rail",
+     "js4k",
+     {}
+    ],
+    [
+     "@krumlovsko_rail",
+     "js3",
+     {}
+    ],
+    [
+     "@krumlovsko_rail",
+     "js3h",
+     {}
+    ],
+    [
+     "@krumlovsko_rail",
+     "js3r",
+     {}
+    ],
+    [
+     "@krumlovsko_rail",
+     "js3s",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> your save of 28 Dec has one old line of this page without any time or coach, 111001 Praha – Český Krumlov, with entries only at Praha, Na Knížecí and Písek. Use it for 133440: rename it and enter the other stops.</p><p class=\"sub\"><b>Train lines to delete or leave:</b></p><ul class=\"sub\" style=\"padding-left:20px\"><li>Sp225/1 [S3] České Budějovice - Jindřichův Hradec is empty: use it for S3 when the track reaches České Budějovice.</li></ul>"
+  },
+  {
+   "id": "trains-check",
+   "nav": "Trains to check",
+   "html": "<h2 id=\"trains-check\">Trains to check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>S3 and S3 Horní Dvořiště:</b> the join at Rybník happens once a day in reality, here every 2 h. The other way: no coupling, S3 Rybník runs on to Horní Dvořiště with 2 trains (Rybník L:08, Horní Dvořiště S:40), and S3 Horní Dvořiště goes. That saves one train.</li><li><b>S3 and S23:</b> in reality the units of S3 also run S23 (Táborsko) during their wait at Jindřichův Hradec. The other way: one line Lipno nad Vltavou – České Budějovice – Jindřichův Hradec – Veselí nad Lužnicí – Tábor – Chotoviny and back, with 5 trains instead of 6. S3 then leaves Jindřichův Hradec at L:50, as the real 15:50, 7 min after it comes in as S23; every other time stays. The round takes 10 h, with about 90 entries.</li><li><b>S4:</b> every train runs to Nové Údolí; in reality the 18:11 and in winter the 16:11 turn off to Volary at Černý Kříž. The other way: two lines every 4 h, one to each end.</li></ul>"
+  },
+  {
+   "id": "works",
+   "nav": "Works in 2027",
+   "html": "<h2 id=\"works\">Railway works in 2027</h2><p class=\"sub\">S4: Boršov nad Vltavou – Křemže 15 September – 1 October, Křemže – Zlatá Koruna and Český Krumlov – Kájov until 14 October. S3: Velešín – Horní Dvořiště 12 – 29 October (also Ex7 Linz), Rybník – Lipno nad Vltavou 12 October – 10 November, Veselí nad Lužnicí – Jindřichův Hradec 30 June – 16 November, Nemanice – Veselí nad Lužnicí 3 – 20 April. Buses run instead; the cards show the annual timetable.</p>"
+  },
+  {
+   "id": "stations",
+   "nav": "Stations and stops",
+   "html": "<h2 id=\"stations\">Stations and stops</h2><p class=\"sub\"><b>Railway stations.</b> Every name starts with VZ-StationsJHC- where nothing else is said. A platform has a covered object and an open one (name + -Open): the roof over a part, the open one for the rest.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Český Krumlov:</b> Building-CeskyKrumlov, and Building-CeskyKrumlov-SignalBox beside it; platforms VZ-Stations-Platform-Ribbed-Open</li><li><b>Horní Dvořiště:</b> building in a row: Building-HorniDvoriste-Block, -Link, -Block, -Mansard (the last towards České Budějovice); platforms VZ-Stations-Platform-Console-Open</li></ul><p class=\"sub\"><b>Ordinary railway stations.</b> Every name starts with VZ-Stations- where nothing else is said. A house is one tile and turns towards the platform beside it. Where only a platform is named, the station has no house. The pictures are of 2017 to 2026.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Bujanov:</b> House-OneStorey-White; Platform-Console-Open</li><li><b>Chlumec u Českých Budějovic:</b> Platform-Console-Masonry</li><li><b>Domoradice:</b> Platform-Ribbed-Boards</li><li><b>Herbertov:</b> Platform-Console-Sheet</li><li><b>Hodňov:</b> Platform-Ribbed-Boards</li><li><b>Holkov:</b> House-TwoStorey-Grey; Low-Platform-Slabs</li><li><b>Holubov:</b> House-HighMiddle-Yellow; Platform-Ribbed-Open</li><li><b>Horní Planá:</b> House-Veranda-Yellow; Platform-Ribbed-Boards</li><li><b>Horní Planá zastávka:</b> Platform-Ribbed-Boards</li><li><b>Hořice na Šumavě:</b> House-TwoStorey-Ochre; Platform-Ribbed-Open</li><li><b>Hradce:</b> Platform-Console-Boards</li><li><b>Kamenný Újezd u Českých Budějovic:</b> House-TwoVillas-Cream; Platform-Console-Open</li><li><b>Kaplice:</b> VZ-StationsJHC-Building-Kaplice; Platform-Console-Open</li><li><b>Kájov:</b> House-Block-Grey; Platform-Ribbed-Open</li><li><b>Křemže:</b> House-Block-Grey; Platform-Ribbed-Open</li><li><b>Lipno nad Vltavou:</b> VZ-StationsJHC-Building-Lipno; Platform-Low-Open</li><li><b>Loučovice:</b> House-OneStorey-Cream; Low-Platform-Gravel</li><li><b>Loučovice zastávka:</b> Platform-Console-Boards</li><li><b>Mezipotočí:</b> Platform-Ribbed-Boards</li><li><b>Omlenice:</b> House-TwoVillas-Cream; Low-Platform-Paving</li><li><b>Ovesná:</b> Platform-Console-Boards</li><li><b>Pernek-Hory:</b> House-Halt-Cream; Platform-Ribbed-Open</li><li><b>Plešovice:</b> Platform-Ribbed-Boards</li><li><b>Polečnice:</b> House-HighMiddle-Ochre; Low-Platform-Gravel</li><li><b>Polná na Šumavě:</b> House-HighMiddle-Ochre; Platform-Ribbed-Open</li><li><b>Přísečná:</b> Platform-Low-Open</li><li><b>Pšenice:</b> Platform-Console-ConcreteHood</li><li><b>Rožmberk nad Vltavou:</b> House-OneStorey-Yellow; Low-Platform-Gravel</li><li><b>Rybník:</b> House-TwoVillas-Yellow; Platform-Console-Open</li><li><b>Summerau:</b> House-TwinGables-Cream; Platform-Ribbed-LongCanopy</li><li><b>Těchoraz:</b> House-OneStorey-Grey; Platform-Console-Open</li><li><b>Třísov:</b> Platform-Ribbed-Boards</li><li><b>Velešín:</b> House-TwoVillas-Cream; Low-Platform-Slabs</li><li><b>Velešín město:</b> Platform-Console-ConcreteHood</li><li><b>Vyšší Brod klášter:</b> House-OneStorey-Yellow; Low-Platform-Gravel</li><li><b>Výheň:</b> Platform-Console-Sheet</li><li><b>Zlatá Koruna:</b> House-HighMiddle-Cream; Platform-Ribbed-Open</li><li><b>Černá v Pošumaví:</b> House-TwoStorey-Ochre; Platform-Ribbed-Open</li><li><b>Černý Dub:</b> House-HighMiddle-Yellow; Platform-Console-Boards</li><li><b>Čertova Stěna:</b> House-OneStorey-Yellow; Platform-Console-Open</li><li><b>Žlábek:</b> Platform-Ribbed-Boards</li></ul><p class=\"sub\"><b>Bus stations.</b> Every name starts with VZ-StationsJHC- and ends with -L for the far side of the road (north or west) or -P for the near side.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Český Krumlov:</b> Bus-CeskyKrumlov (white sails); the second kerb VZ-StationsPLK-Stop-PMDP-CityLight</li><li><b>Kaplice:</b> Bus-Kaplice</li></ul><p class=\"sub\"><b>Ordinary stops.</b> Every name starts with VZ-StationsJHC- and ends with -L for the far side of the road (north or west), -P for the near side, or -BS: the shelter on the far side and a sign on the other. The places are those seen on pictures of 2021 to 2026; elsewhere take the sign alone (about two stops in five) or the shelters named first.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Sign only:</b> Stop-JHC-Sign-Verge (post in the grass), Stop-JHC-Sign-Paving (on a pavement)</li><li><b>Timber cabin or shed:</b> Stop-JHC-Timber: Mříčí; Lipno nad Vltavou, Království lesa</li><li><b>Dark board hut with a flat roof:</b> Stop-JHC-Leaning: Zubčice; Větřní, Dobrné</li><li><b>Masonry hut with a tiled roof:</b> Stop-JHC-Tiled: Srnín; Račov</li><li><b>Masonry hut with a roof rising to the road:</b> Stop-JHC-Masonry: Koloredov</li><li><b>Light grey glass shelter with a blue line:</b> Stop-JHC-Glass: Kaplice, Na vyhlídce</li></ul>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">10 entries. Most are lines simplified to a plain interval: few rows, at least as many buses 12:00–20:00 as the real line has (the exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost.</p><details class=\"sub\"><summary>The 10 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>510:</b> The real round of 551 at 12:37 from Malonty is typed at 13:17, and the 13:05 from Malonty to Kaplice at 12:42 and 13:43. The other way: a line of its own Kaplice 12:20 – Malonty – the round as 551 – Kaplice, every 480, 1 bus more.</p><p class=\"sub\"><b>518:</b> The real 12:20 from Loučovice leaves at 12:50 and is at Tovární točna at 13:59 instead of 13:32. The other way: a line of its own for it, every 480, 1 bus more.</p><p class=\"sub\"><b>530:</b> Every bus runs to and from Větřní, točna. The bus stands 45 minutes there. The other way: every bus only to the stop Větřní, five minutes shorter each way, 2 buses instead of 3; then the buses leave there eight minutes later than the real ones, and točna has only 516 and 518.</p><p class=\"sub\"><b>535:</b> Every bus runs to Horní Planá, eight each way from 12:00 to 20:00; really six run there and four back. The other way: every second bus only to Český Krumlov, 3 buses too; then four run each way beyond Český Krumlov, two fewer than really towards Horní Planá.</p><p class=\"sub\"><b>540:</b> Boršov, průmyslová zóna has no direct bus from Kaplice; the real 12:30 is there at 13:14. Here a bus from Velešín is there at 12:54. The other way: every bus from Kaplice by the zone, two minutes longer, 2 buses too; then the bus has only a minute at each end.</p><p class=\"sub\"><b>546:</b> The real 12:02 from Rychnov to Kaplice is 45 minutes from a departure. The other way: every 120, 1 bus too; then that bus is typed, but the 19:02 from Rychnov is an hour from a departure.</p><p class=\"sub\"><b>549:</b> Typed every 60, eight buses each way; really five run out and four back, the last one out at 16:45. The other way: the real minutes, every 480 with five times each way, 1 bus too; then the last bus back has no real one.</p><p class=\"sub\"><b>557:</b> Typed by the regular timetable, and 555 too. Until 23 April 2027 a detour timetable is valid at Lipno nad Vltavou: the 13:45 and the 15:45 from Frymburk and the 16:07 round leave five minutes later. The afternoon buses of 555 are the same in both. The other way: the detour timetable until then, 1 bus too.</p><p class=\"sub\"><b>MHD Český Krumlov 75:</b> The real 13:45 from the bus station to Tovární točna has no departure of its own. The other way: every hourly bus on to Tovární točna; one bus is enough for that, with two minutes at each end, and a second one is needed only while the line for the shifts stays. Then U Supermarketu is served only towards the town.</p><p class=\"sub\"><b>MHD Český Krumlov 76:</b> Typed every 60. The real 14:27 from the bus station is 27 minutes from a departure and the 14:49 back 29. The other way: the real minutes, every 480 with seven times each way, 1 bus too.</p><p class=\"sub\">These typed departures of the every-480 lines (12:00–20:00) have no real bus over the whole road of their row within 3 minutes; a shorter real bus, or one on another road, may leave then:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>520</b> from Český Krumlov, autobusové nádraží: no real bus within 3 minutes of 19:50.</li><li><b>522</b> from Český Krumlov, autobusové nádraží: no real bus within 3 minutes of 16:56.</li><li><b>522 Borová</b> from Nová Ves [CK]: no real bus within 3 minutes of 15:15.</li><li><b>525 Holubov</b> from Holubov: no real bus within 3 minutes of 15:23.</li><li><b>542</b> from Soběnov: no real bus within 3 minutes of 15:28.</li><li><b>546</b> from Dolní Dvořiště, Tichá: no real bus within 3 minutes of 17:10, 19:10.</li><li><b>548</b> from Kaplice, autobusové nádraží: no real bus within 3 minutes of 19:40.</li><li><b>548</b> from Loučovice: no real bus within 3 minutes of 12:42, 19:10.</li></ul></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>A stop with a bus only in the morning:</b> Kaplice, Školní (542, 7:42).</li><li><b>A line that runs only at weekends:</b> 162 Trhové Sviny – Velešín – Český Krumlov runs only on Saturdays, Sundays and holidays.</li><li><b>Lines of other pages:</b> 560, 605 and 608, which stop at Křemže, Brloh, Nová Ves, Ktiš, Želnava and Nová Pec, are on Prachaticko; 115, 116, 160, 163, 168, 169, 175 and 561, which stop at Včelná, Velešín, Besednice, Soběnov, Kaplice, Benešov nad Černou, Pohorská Ves and Křemže, are on Českobudějovicko.</li><li><b>S3:</b> Vyšší Brod klášter 5:06 – Lipno nad Vltavou and Lipno nad Vltavou 22:01 – Vyšší Brod klášter.</li><li><b>Ex7 Praha 9:20 – Český Krumlov</b> (11:49) and back at 14:08: one train a day. The Ex7 lines are on Českobudějovicko.</li><li><b>On other pages:</b> S23 and S2 on Táborsko; R11 on Strakonicko; S7 Číčenice – Volary – Nové Údolí on Strakonicko; S8 to Volary on Prachaticko; Ex7 Linz on Českobudějovicko.</li><li><b>Lines that run only on some days:</b> 320190 České Budějovice – Lipno nad Vltavou on Saturdays, 330811 Lipno nad Vltavou – České Budějovice – Praha on Fridays, 340395 Třeboň – Kaplice – Lipno nad Vltavou on Saturdays.</li><li><b>Coaches nobody has recorded:</b> the FlixBus 133420 Praha – České Budějovice – Český Krumlov, 330803 Dolní Vltavice – Český Krumlov – Praha – Bedřichov and 000457 Český Krumlov – Stebnyk are in the timetable, but no coach of them is on record.</li><li><b>Coach 000039:</b> Český Krumlov – Praha – Lvov – Charkov is in the timetable; whether it runs is not known.</li><li><b>Coaches on other pages:</b> 000435 Český Krumlov – Zlín is on Zlínsko, 332004 Kaplice – Brno on Českobudějovicko.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "krumlovsko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "krumlovsko"
+  }
+ ],
+ "register": "ceskokrumlovsko"
+}

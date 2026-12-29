@@ -1,0 +1,297 @@
+{
+ "slug": "strakonicko",
+ "page_title": "Strakonicko",
+ "output": "Strakonicko.html",
+ "title": "Strakonicko",
+ "eyebrow": "Jihočeský kraj · buses: timetable of Tuesday 12 Jan 2027, vehicles seen on 28 and 29 Dec 2026 · trains: 11–15 Jan 2027",
+ "lede": "The town buses of Strakonice, the regional buses and the trains of Strakonicko, Blatensko and Vodňansko.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. S:20 is 20 past an even hour, L:20 past an odd one, :20 past every hour. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> a green frame is a real bus recorded on the line. A dashed one is chosen: no recorded bus was left for it, so it is a free one of the operator, of the same garage where possible."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@strakonicko",
+     "l-385081",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-385082",
+     {
+      "label": "MHD Strakonice 82 + 85"
+     }
+    ],
+    [
+     "@strakonicko",
+     "l-385083",
+     {
+      "label": "MHD Strakonice 83 + 84"
+     }
+    ],
+    [
+     "@strakonicko",
+     "l-385084"
+    ],
+    [
+     "@strakonicko",
+     "l-385085"
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@strakonicko",
+     "l-705",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-706",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-707",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-709",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-710",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-715",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-719",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-723",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-725",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-727",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-728",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-729",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-731",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-732",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-735",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-737",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-740",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-742",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-745",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-747",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-749",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-750",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-752",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-753",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-758",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-761",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-766",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-768",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-954",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-955",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-958",
+     {}
+    ],
+    [
+     "@strakonicko",
+     "l-959",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "@strakonicko_rail",
+     "js7",
+     {}
+    ],
+    [
+     "@strakonicko_rail",
+     "js60",
+     {}
+    ],
+    [
+     "@strakonicko_rail",
+     "js60b",
+     {}
+    ],
+    [
+     "@strakonicko_rail",
+     "jr31",
+     {}
+    ],
+    [
+     "@strakonicko_rail",
+     "jp1s",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> none of the bus lines of this page is in your save of 28 Dec.</p><p class=\"sub\"><b>Train lines to delete or leave:</b></p><ul class=\"sub\" style=\"padding-left:20px\"><li>Os200/2 [S60] Beroun - Strakonice is empty. The card writes the way to Strakonice into Os200/1, which has the trains: delete it.</li><li>Os203 Blatná - Strakonice is empty: use it for S60 Blatná.</li><li>Sp191 Plzeň hl.n. - Strakonice is empty: delete it.</li><li>R11/1 [R11] Brno hl.n. - Plzeň hl.n. is empty: use it for R11 + R31.</li></ul>"
+  },
+  {
+   "id": "trains-check",
+   "nav": "Trains to check",
+   "html": "<h2 id=\"trains-check\">Trains to check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>R11 + R31:</b> one line of 7 trains for the real through train. The other way: R11 Brno – České Budějovice (5 trains) and R31 České Budějovice – Plzeň (2 trains), as the R11 card on Jihlavsko has it; the same number of trains, but everyone changes at České Budějovice.</li><li><b>R11 + R31:</b> Veselí nad Lužnicí – Počátky-Žirovnice is closed 30 June – 16 November 2027, Počátky-Žirovnice – Horní Cerekev 30 June – 8 August and Horní Cerekev – Kostelec u Jihlavy 21 April – 16 November. No timetable for that time is published; the card shows the annual one.</li><li><b>S7:</b> one line for Nové Údolí and Prachatice, 4 trains. The other way: two lines, one to each end, with 3 and 2 trains.</li><li><b>P1J Strakonice:</b> two trains each way in 8 h. The other way: once in 8 h, the real 17:51 and 15:59, also one train.</li></ul>"
+  },
+  {
+   "id": "works",
+   "nav": "Works in 2027",
+   "html": "<h2 id=\"works\">Railway works in 2027</h2><p class=\"sub\">S7: Vodňany – Strunkovice nad Blanicí 20 April – 31 May, Bavorov – Prachatice until 21 May, Chroboly – Zbytiny until 3 May. S60: Blatná – Sedlice 6 May – 2 June, Sedlice – Strakonice 6 May – 14 June, Příbram – Březnice in stages 24 August – 11 December. R11 + R31: Kostelec u Jihlavy – Horní Cerekev 21 April – 16 November, Počátky-Žirovnice – Horní Cerekev 30 June – 8 August, Veselí nad Lužnicí – Počátky-Žirovnice 30 June – 16 November, Nemanice – Veselí nad Lužnicí 3 – 20 April, Nemanice – Strakonice 10 March – 4 April, Strakonice – Horažďovice předměstí 29 May – 11 June (also P1J Strakonice), Nepomuk – Plzeň-Koterov 6 – 24 August. Buses run instead; the cards show the annual timetable.</p>"
+  },
+  {
+   "id": "stations",
+   "nav": "Stations and stops",
+   "html": "<h2 id=\"stations\">Stations and stops</h2><p class=\"sub\"><b>Railway stations.</b> Every name starts with VZ-StationsJHC- where nothing else is said. A platform has a covered object and an open one (name + -Open): the roof over a part, the open one for the rest.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Strakonice:</b> building in a row: Building-Strakonice-Left, -Right, -Terminal (the roof of the bus terminal touches the house); platforms VZ-Stations-Platform-Ribbed-RoofBlue and VZ-Stations-Platform-Ribbed-Open</li></ul><p class=\"sub\"><b>Ordinary railway stations.</b> Every name starts with VZ-Stations- where nothing else is said. A house is one tile and turns towards the platform beside it. Where only a platform is named, the station has no house. The pictures are of 2017 to 2026.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Bavorov:</b> House-OneStorey-Yellow; Low-Platform-Paving</li><li><b>Bezdědovice:</b> Platform-Low-Sheet</li><li><b>Blanice:</b> Platform-Low-SteelHutRed</li><li><b>Blatná:</b> House-HighGable-Lemon; Low-Platform-Slabs, UzkeNastupiste-sudop</li><li><b>Bělčice:</b> House-Halt-Cream; Platform-Ribbed-Open</li><li><b>Březnice:</b> VZ-StationsSTC-Building-Breznice; Low-Platform-Slabs, UzkeNastupiste-sudop</li><li><b>Dolní Poříčí:</b> House-HaltBoards-YellowRed; Platform-Console-Open</li><li><b>Domanice:</b> Platform-Low-Boards</li><li><b>Hudčice:</b> Platform-Low-DarkHut</li><li><b>Katovice:</b> House-MiddleGable-Boarded; Low-Platform-Slabs</li><li><b>Mačkov:</b> House-OneStorey-Yellow; Platform-Low-Open</li><li><b>Pracejovice:</b> Platform-Console-Sheet</li><li><b>Pražák:</b> Platform-Low-DarkHut</li><li><b>Radomyšl:</b> House-Halt-Cream; Platform-Ribbed-Open</li><li><b>Radomyšl zastávka:</b> Platform-Low-Masonry</li><li><b>Rojice:</b> Platform-Low-SteelHutRed</li><li><b>Sedlice:</b> House-OneStorey-Yellow; Low-Platform-Asphalt</li><li><b>Sedlice město:</b> Platform-Low-GlassBlue</li><li><b>Skříněřov:</b> Platform-Low-DarkHut</li><li><b>Slavětín u Březnice:</b> Platform-Low-Boards</li><li><b>Střelské Hoštice:</b> House-HaltBoards-CreamRed; Platform-Low-Open</li><li><b>Svinětice:</b> Platform-Low-Boards</li><li><b>Velká Turná:</b> Platform-Low-ConcreteHood</li><li><b>Vodňany:</b> House-TwoStorey-Ochre; Low-Platform-Slabs</li><li><b>Závišín:</b> Platform-Ribbed-DarkBox; Platform-Ribbed-Open</li><li><b>Řepice:</b> House-OneStorey-Yellow; Platform-Low-Open</li></ul><p class=\"sub\"><b>Bus stations.</b> Every name starts with VZ-StationsJHC- and ends with -L for the far side of the road (north or west) or -P for the near side.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Strakonice:</b> Bus-Strakonice: stands on both kerbs and the roof over the lane, without -L and -P; lanes side by side make the terminal</li></ul><p class=\"sub\"><b>Ordinary stops.</b> Every name starts with VZ-StationsJHC- and ends with -L for the far side of the road (north or west), -P for the near side, or -BS: the shelter on the far side and a sign on the other. The places are those seen on pictures of 2021 to 2026; elsewhere take the sign alone (about two stops in five) or the shelters named first.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Sign only:</b> Stop-JHC-Sign-Verge (post in the grass), Stop-JHC-Sign-Paving (on a pavement)</li><li><b>Timber cabin or shed:</b> Stop-JHC-Timber: Kladruby; Radošovice, Tupesy; Kožlí</li><li><b>Masonry hut with a roof rising to the road:</b> Stop-JHC-Masonry: Skočice</li><li><b>Masonry hut with an open porch:</b> Stop-JHC-Porch: Záboří; Libějovické Svobodné Hory</li><li><b>Light grey glass shelter with a blue line:</b> Stop-JHC-Glass: Blatná, železniční stanice; Sedlice; Radošovice</li></ul>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">16 entries. Most are lines simplified to a plain interval: few rows, at least as many buses 12:00–20:00 as the real line has (the exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost.</p><details class=\"sub\"><summary>The 16 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>705:</b> No bus goes by the turn-off to Křtětice, really three do from 12:00 to 20:00. The other way: two lines every 120, one of them by the turn-off, 2 buses too; then the school in Vodňany and the stop Krašlovice, PT have only every second bus.</p><p class=\"sub\"><b>715:</b> The real 12:55 from Volyně leaves at 13:10. The other way: the real minutes, every 480, 2 buses instead of 1.</p><p class=\"sub\"><b>725:</b> Typed every 120 on each road. The real 12:00 from Strakonice by Drážov is 30 minutes from a departure and the 12:58 from Vacov is 22. The 19:15 from Strakonice and the 18:10 from Vacov also go by Drážov, here by Přečín; for Drážov, Zálesí and Vrbice the nearest bus is 45 and 50 minutes away. The other way: the real minutes, every 480, 3 buses instead of 2.</p><p class=\"sub\"><b>727:</b> Typed every 90. The real 14:35 from Strakonice is 25 minutes from a departure and the 17:25 is 35; the 13:45 from Sousedovice is 28 and the 16:50 is 33. The other way: the real minutes, every 480, one line to Němčice and one to Sousedovice, 2 buses instead of 1.</p><p class=\"sub\"><b>735:</b> Typed every 120 on each road. The real 12:00 from Blatná to Záboří is 33 minutes from a departure and the 15:40 to Strakonice is 13. The real 14:40 from Blatná goes by Leskovice (15:21) and Klínovice (15:29); here the buses come to Leskovice at 14:08 and 16:08. The other way: every bus by Mečichov and a line of its own by Leskovice at the real minutes, 4 buses instead of 2.</p><p class=\"sub\"><b>740:</b> The real 16:40 from Strakonice goes by Osek (16:59) and Velká Turná (17:04); here the 16:45 goes by Rojice, and Velká Turná has a bus at 16:07 and 18:07. At Osek 742 also stops. The other way: every bus out by Osek, 3 buses too; then Láz has only the 12:55 from Strakonice, really also the 14:35.</p><p class=\"sub\"><b>747:</b> Typed every 60. The real 13:40 from Strakonice is 20 minutes from a departure; from Mladějovice the 17:45 is 30, the 13:00 and the 14:30 are 15. The other way: the real minutes, every 480 with six times each way, 2 buses too.</p><p class=\"sub\"><b>749:</b> Typed by the regular timetable, and 747 too. Until 30 April 2027 the road at Modlešovice is closed: only the 6:55 from Strakonice and one bus back run on 749, without Modlešovice, and six buses of 747 a day go by Sedlíkovice. The other way: the closure timetable until then, 1 bus too; then Modlešovice has only the town lines 82 and 85.</p><p class=\"sub\"><b>750:</b> Typed every 60 with 3 buses, as many as really run; each bus waits 23 minutes at České Budějovice and 45 at Vodňany. The other way: from České Budějovice at :16 instead of :35, 2 buses.</p><p class=\"sub\"><b>750, road works:</b> Typed by the regular timetable. Until 31 May 2027, perhaps longer, the real buses leave out Dasný, Čejkovice and Češnovice because of the works on the main road; their times are the same. The other way: the closure timetable, 3 buses too.</p><p class=\"sub\"><b>753:</b> The real 13:36 from Bavorov to Vodňany is 24 minutes from a departure of 753 and the 15:41 is 19; 752 leaves Bavorov at 13:47 and 15:47. The other way: the 13:15 and the 15:25 from Vodňany turn at Bavorov at the real minutes and the 18:20 gets a line of its own, 3 buses instead of 2.</p><p class=\"sub\"><b>955:</b> Typed every 60. The real 18:30 from Strakonice to Horažďovice is 20 minutes from a departure. The other way: the real minutes, every 480 with eight times each way, 2 buses too.</p><p class=\"sub\"><b>958:</b> The real 12:40 from Svéradice leaves at 12:57. The other way: a line of its own from Blatná to Svéradice at the real minutes, 2 buses instead of 1.</p><p class=\"sub\"><b>959:</b> The real 16:15 from Předmíř leaves at 16:30. The other way: a line of its own from Blatná to Předmíř at the real minutes, 3 buses instead of 2.</p><p class=\"sub\"><b>MHD Strakonice 81:</b> Typed every 120 on each road. The real 12:25 and 13:35 from the bus station are 15 and 20 minutes from a departure, the 12:55 from Starý Dražejov is 17, the 14:12 from Sídliště is 13 and the 16:00 from there by Mírová, a bus of 82, is 25. The other way: the real minutes, every 480, 2 buses instead of 1.</p><p class=\"sub\"><b>MHD Strakonice 82:</b> Typed every 240 on each road. The real 12:40 from Modlešovice is 15 minutes from a departure, the 15:40 from the bus station by the hospital and the 18:40 to Modlešovice is 20. The 13:20 to Podsrp, hájenka and the 13:35 back are left out; 749 is at hájenka at 13:16 and at Podsrp on its way back at 13:46. The other way: line 82 every 120 and line 85 at its real minutes, 2 buses instead of 1.</p><p class=\"sub\">These typed departures of the every-480 lines (12:00–20:00) have no real bus over the whole road of their row within 3 minutes; a shorter real bus, or one on another road, may leave then:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>709</b> from Strakonice, autobusové nádraží: no real bus within 3 minutes of 19:40.</li><li><b>709</b> from Předslavice: no real bus within 3 minutes of 13:40.</li><li><b>719</b> from Čestice: no real bus within 3 minutes of 18:45.</li><li><b>728</b> from Strakonice, autobusové nádraží: no real bus within 3 minutes of 17:59, 20:00.</li><li><b>728</b> from Hoslovice, Hodějov: no real bus within 3 minutes of 17:17, 19:00.</li><li><b>729</b> from Strakonice, autobusové nádraží: no real bus within 3 minutes of 12:52, 16:46.</li><li><b>729</b> from Mnichov [ST]: no real bus within 3 minutes of 17:39.</li><li><b>954</b> from Strakonice, autobusové nádraží: no real bus within 3 minutes of 19:45.</li><li><b>954</b> from Soběšice: no real bus within 3 minutes of 19:30.</li><li><b>954 Katovice</b> from Katovice, škola: no real bus within 3 minutes of 13:27.</li><li><b>731</b> from Zvotoky: no real bus within 3 minutes of 19:30.</li><li><b>732</b> from Strašice: no real bus within 3 minutes of 19:30.</li><li><b>955 Sedlo</b> from Střelské Hoštice, Sedlo: no real bus within 3 minutes of 17:40.</li><li><b>761</b> from Sedlice, škola: no real bus within 3 minutes of 18:05.</li><li><b>761 Mirotice</b> from Sedlice, náměstí to Mirotice: no real bus within 3 minutes of 14:00.</li><li><b>761 Mirotice</b> from Mirotice: no real bus within 3 minutes of 14:23.</li><li><b>958</b> from Blatná, železniční stanice: no real bus within 3 minutes of 12:03.</li><li><b>958</b> from Horažďovice, železniční stanice: no real bus within 3 minutes of 12:47.</li><li><b>959</b> from Mladý Smolivec: no real bus within 3 minutes of 12:18, 16:23.</li><li><b>959 Radošice</b> from Blatná, Palackého: no real bus within 3 minutes of 19:58.</li><li><b>707</b> from Cehnice: no real bus within 3 minutes of 19:33.</li><li><b>753</b> from Vodňany, autobusové nádraží: no real bus within 3 minutes of 12:30.</li><li><b>753 Radějovice</b> from Cehnice: no real bus within 3 minutes of 12:25, 14:25.</li><li><b>758</b> from Číčenice, železniční stanice: no real bus within 3 minutes of 14:50, 16:03.</li><li><b>MHD Strakonice 83 + 84</b> from Strakonice, autobusové nádraží to Katovice, U Trčků: no real bus within 3 minutes of 12:35.</li><li><b>MHD Strakonice 83 + 84</b> from Katovice, U Trčků: no real bus within 3 minutes of 13:00.</li><li><b>MHD Strakonice 83 + 84</b> from Strakonice, autobusové nádraží: no real bus within 3 minutes of 16:02, 18:00.</li></ul></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Vodňany, Křtětice, rozcestí</b> (705): The turn-off on the main road between Krašlovice and Vodňany. Every bus of 705 goes by the school in Vodňany, and the village of Křtětice has 871 (Písecko).</li><li><b>Stops with a bus only in the morning:</b> Strakonice, Virtova ulice (81, 7:05), Sedlice, Nádražní (761, 6:05, 6:06 and 7:05) and Horažďovice, Blatenská and u školy (955, 7:30 and 7:35); u školy has lines of Klatovsko. A morning bus of 735 from Blatná (6:28) goes by Čečelovice, Slivonice and Komušín, where 956 (Klatovsko) runs in the afternoon.</li><li><b>Lines of other pages:</b> 407, 416, 428, 472, 477 and 496 are on Příbramsko: 407 stops at Vodňany and Bavorov, 416 at Blatná and Kadov, 428 at Strakonice and Volyně, the others at Uzenice, Bezdědovice, Bělčice and Hornosín. 446 with Tchořovice, and 441 and 460 at Mladý Smolivec, are on Plzeň-jih; 934 at Slatina, Svéradice and Velký Bor, 935 at Velký Bor, 938 at Kalenice, Kejnice and Frymburk, 950 and 956 with Hlupín and Čečelovice, and 977 at Soběšice are on Klatovsko. Of the pages of this kraj, 805, 807, 808, 810, 815, 871, 875 and 899 are on Písecko, 625 and 757 on Prachaticko, 151, 754 and 755 on Českobudějovicko.</li><li><b>S7:</b> Volary 5:55, 6:55 and 13:46 – Stožec, back at 6:20 (to Číčenice), 7:21 and 14:04, and Nové Údolí 7:53 – Volary. The trains to Vodňany and back run in the game to and from Prachatice.</li><li><b>Strakonice – Horažďovice předměstí:</b> the morning trains (Strakonice 5:45 to Plzeň and 7:40 to Horažďovice; Horažďovice předměstí 4:33, 7:08 and 7:58 to Strakonice).</li><li><b>R11:</b> Brno hl. n. 19:44 – Jihlava and Jihlava 5:39 – České Budějovice.</li><li><b>P12 Blatná – Nepomuk:</b> on Plzeň-jih, with the stations Tchořovice, Lnáře and Hradiště u Blatné.</li><li><b>On other pages:</b> S1 Strakonice – České Budějovice on Českobudějovicko; S9 Sp Strakonice – Tábor on Písecko; S8 on Prachaticko; the part of S60 you have, Beroun – Blatná, on Trains: PID.</li><li><b>Lines that run only on some days:</b> 360901 Písek – Strakonice – Zadov on Wednesdays, Fridays and Saturdays, 390280 Tábor – Strakonice – Kvilda on Saturdays, the coach 380900 Strakonice – Tábor – Brno on Fridays and Sundays.</li><li><b>Coaches on other pages:</b> to Praha 143441, 370702, 372002 and 372005 are on Prachaticko, 143440 Sušice – Strakonice – Praha on Klatovsko; 370708 through Vodňany is on Prachaticko too.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "strakonicko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "strakonicko"
+  }
+ ],
+ "register": "strakonicko"
+}

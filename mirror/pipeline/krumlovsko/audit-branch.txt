@@ -1,0 +1,35 @@
+======== krumlovsko 17 legs read at a midpoint
+[ok] 500: autobusové nádraží -> Plešivec, sídliště (core_to Český Krumlov, autobusové nádraží)
+      afternoon trips {'term': 6, 'path': 4}; window slots [('15:55', 'term', 'Český Krumlov, Plešivec, sídliště'), ('16:25', 'path', 'Český Krumlov, autobusové nádraží'), ('16:55', 'term', 'Český Krumlov, Plešivec, sídliště'), ('17:25', 'path', 'Český Krumlov, autobusové nádraží')]
+[ok] 500: Plešivec, sídliště -> autobusové nádraží (knot Český Krumlov, autobusové nádraží)
+      afternoon trips {'path': 4, 'term': 6}; window slots [('15:55', 'term', 'Český Krumlov, Plešivec, sídliště'), ('16:25', 'path', 'Český Krumlov, autobusové nádraží'), ('16:55', 'term', 'Český Krumlov, Plešivec, sídliště'), ('17:25', 'path', 'Český Krumlov, autobusové nádraží')]
+[ok] 530: autobusové nádraží -> točna (core_to Větřní)
+      afternoon trips {'path': 3, 'term': 2}; window slots [('15:39', 'path', 'Větřní'), ('16:39', 'term', 'Větřní, točna')]
+[ok] 530: točna -> autobusové nádraží (knot Větřní)
+      afternoon trips {'path': 3, 'term': 2}; window slots [('16:23', 'term', 'Větřní, točna'), ('17:23', 'path', 'Větřní')]
+[ok] 535: autobusové nádraží -> Horní Planá (core_to Český Krumlov, autobusové nádraží)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('16:05', 'empty', ''), ('17:05', 'empty', '')]
+[ok] 504: Chvalšinská -> autobusové nádraží (knot Český Krumlov, autobusové nádraží)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:38', 'path', 'Český Krumlov, autobusové nádraží')]
+[ok] 504: autobusové nádraží -> Chvalšinská (core_to Český Krumlov, autobusové nádraží)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:10', 'path', 'Český Krumlov, autobusové nádraží')]
+[ok] 510 + 551: autobusové nádraží -> Malonty (core_to Kaplice, autobusové nádraží)
+      afternoon trips {'term': 2}; window slots [('14:23', 'term', 'Malonty')]
+[ok] 510 + 551: autobusové nádraží -> Malonty (core_to Kaplice, autobusové nádraží)
+      afternoon trips {'term': 3}; window slots [('13:23', 'term', 'Malonty')]
+[ok] 512: Chvalšinská -> Práčov (knot Český Krumlov, autobusové nádraží)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:45', 'path', 'Český Krumlov, autobusové nádraží')]
+[ok] 512: Práčov -> Chvalšinská (core_to Český Krumlov, autobusové nádraží)
+      afternoon trips {'path': 3}; window slots [('17:10', 'path', 'Český Krumlov, autobusové nádraží')]
+[ok] 518: Tovární točna -> Loučovice (knot Český Krumlov, autobusové nádraží)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:30', 'path', 'Český Krumlov, autobusové nádraží')]
+[ok] 518: Loučovice -> Tovární točna (core_to Český Krumlov, autobusové nádraží)
+      afternoon trips {'path': 2}; window slots [('16:50', 'path', 'Český Krumlov, autobusové nádraží')]
+[ok] 555 + 554: Dolní Drkolná -> náměstí (core_to Vyšší Brod, škola)
+      afternoon trips {'path': 2}; window slots [('16:45', 'path', 'Vyšší Brod, škola')]
+[ok] 559: Dolní Vltavice -> Nová Pec (core_to Horní Planá)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:45', 'term', 'Nová Pec')]
+[ok] 542: autobusové nádraží -> Soběnov (core_to Besednice)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('13:00', 'term', 'Soběnov'), ('14:25', 'path', 'Besednice'), ('16:25', 'path', 'Kaplice, autobusové nádraží')]
+[ok] 546: autobusové nádraží -> Tichá (core_to Dolní Dvořiště, Rychnov nad Malší)
+      afternoon trips {'term': 2}; window slots [('12:45', 'term', 'Dolní Dvořiště, Tichá'), ('14:57', 'term', 'Dolní Dvořiště, Tichá'), ('16:35', 'term', 'Dolní Dvořiště, Tichá'), ('18:35', 'path', 'Dolní Dvořiště, Rychnov nad Malší')]

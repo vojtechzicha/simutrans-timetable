@@ -1,0 +1,133 @@
+{
+ "slug": "tabor",
+ "page_title": "Tábor (city)",
+ "output": "Tábor (city).html",
+ "title": "Tábor (city)",
+ "eyebrow": "Jihočeský kraj · buses: timetable of Tuesday 12 Jan 2027, vehicles seen on 28 and 29 Dec 2026",
+ "lede": "The town buses of Tábor, Sezimovo Ústí and Planá nad Lužnicí.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Buses:</b> a green frame is a real bus recorded on the line. A dashed one is chosen: no recorded bus was left for it, so it is a free one of the operator, of the same garage where possible."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@tabor",
+     "l-395040",
+     {}
+    ],
+    [
+     "@tabor",
+     "l-395041",
+     {}
+    ],
+    [
+     "@tabor",
+     "l-395042",
+     {}
+    ],
+    [
+     "@tabor",
+     "l-395043",
+     {}
+    ],
+    [
+     "@tabor",
+     "l-395044",
+     {}
+    ],
+    [
+     "@tabor",
+     "l-395045",
+     {}
+    ],
+    [
+     "@tabor",
+     "l-395046",
+     {}
+    ],
+    [
+     "@tabor",
+     "l-395047",
+     {}
+    ],
+    [
+     "@tabor",
+     "l-395050",
+     {}
+    ],
+    [
+     "@tabor",
+     "l-395051",
+     {}
+    ],
+    [
+     "@tabor",
+     "l-395052",
+     {}
+    ],
+    [
+     "@tabor",
+     "l-395053",
+     {}
+    ],
+    [
+     "@tabor",
+     "l-395054",
+     {}
+    ],
+    [
+     "@tabor",
+     "l-395056",
+     {}
+    ],
+    [
+     "@tabor",
+     "l-395057",
+     {}
+    ],
+    [
+     "@tabor",
+     "l-395058",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> your save of 28 Dec has ten old town lines without any time: 301010, 301011, 301011S, 301012 (1 bus), 301013, 301014, 301016, 301017, 301020 and 301021, with 301020L. When the lines of this page run, delete them. Their stops stay.</p>"
+  },
+  {
+   "id": "stations",
+   "nav": "Stations and stops",
+   "html": "<h2 id=\"stations\">Stations and stops</h2><p class=\"sub\"><b>Bus stations.</b> Every name starts with VZ-StationsJHC- and ends with -L for the far side of the road (north or west) or -P for the near side.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Tábor:</b> stands Bus-Tabor; hall in a row: Building-TaborBus-Wing, -Hall, -Wing</li></ul><p class=\"sub\"><b>Ordinary stops.</b> Every name starts with VZ-StationsJHC- and ends with -L for the far side of the road (north or west), -P for the near side, or -BS: the shelter on the far side and a sign on the other. The places are those seen on pictures of 2021 to 2026; elsewhere take the sign alone (about two stops in five) or the shelters named first.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Shelter of the town:</b> Stop-JHC-Glass</li><li><b>Stop without a shelter:</b> Stop-JHC-Sign-Paving</li></ul>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">10 entries. Most are lines simplified to a plain interval: few rows, at least as many buses 12:00–20:00 as the real line has (the exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost.</p><details class=\"sub\"><summary>The 10 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>40:</b> Every 10 minutes all day, as really from 15:00 to 17:00. Before 14:00 and after 17:00 the real one runs every 15. The other way: every 15, 3 buses instead of 4. In the busiest hours the line then has four an hour, really six.</p><p class=\"sub\"><b>41, 44 and 47:</b> Each every 30 minutes on fixed minutes. The real ones leave at uneven minutes, up to 15 from these; between Klokoty and Kovosvit another of the three then leaves within 5 minutes. The other way: the real minutes do not fit one row: from 12:00 to 20:00 there are 16 departures of 41 from Klokoty and 12 of 47, and a row holds eight.</p><p class=\"sub\"><b>43:</b> Every hour on fixed minutes. The real 15:05 from Klokoty is 30 minutes from a departure, the 14:00 to Strkov 25, the 13:15 20, the 17:20 15; back, the 14:42 from Strkov is 25 minutes from one, the 16:00 from Planá, náměstí 22, the 14:02 20, the 18:05 17 and the 19:35 15. The other way: all buses only to Planá, náměstí: one line every 60 with two rows, also 2 buses. Of the town lines Strkov then has only 45, once an hour; the regional 225 stops there too.</p><p class=\"sub\"><b>44:</b> To Masokombinát once an hour all day, really only around the shift change. From 14:00 to 16:00 nine real buses of all lines leave Masokombinát for Tábor, seven here; the 14:07 is 18 minutes from the nearest one, a bus of 43. The other way: all buses only to Kovosvit: one line every 30 with two rows, also 2 buses. Masokombinát then has 10 buses out and 18 back from 12:00 to 20:00, really about 15 each way.</p><p class=\"sub\"><b>45:</b> Twice an hour on fixed minutes, 16 buses each way from 12:00 to 20:00, really 10. To Strkov the real 14:48 from the bus station is 25 minutes from a departure, the 13:05 18 and the 17:10 13; back, the 15:14 is 22 minutes from one, the 13:31 21, the 14:10 18 (43 leaves at 14:17) and the 17:36 16. The other way: the real minutes, every 480 with four times each way to Planá, náměstí and six to Strkov: 3 buses instead of 2.</p><p class=\"sub\"><b>46:</b> Every hour. The real one leaves every 60 to 85 minutes: 13:05, 14:30 and 18:05 from Klokoty and 13:35, 15:00 and 18:35 from II Průmyslová are 16 to 19 minutes from a departure. The other way: the real minutes, every 480 with five times each way, also 1 bus.</p><p class=\"sub\"><b>50:</b> To Košín every two hours, four each way from 12:00 to 20:00, really two. The real 14:28 from Stoklasná Lhota is 20 minutes from a departure, the 18:20 from Náchod 15 and the 12:35 from Stoklasná Lhota 13. The other way: every bus to Košín: every 60 with two rows, also 1 bus. Košín then has eight each way.</p><p class=\"sub\"><b>51:</b> Twice an hour all day, 16 each way from 12:00 to 20:00, really eight, most of them from 14:00 to 17:00. The real 14:05 from Náchod is 15 minutes from a departure. The other way: only 51 Radimovice, once an hour between Čekanice and Náchod, 1 bus fewer. From 14:00 to 17:00 there are then half as many as really.</p><p class=\"sub\"><b>53:</b> Radimovice u Želče has a bus twice an hour, 16 each way from 12:00 to 20:00, really nine. The real 12:10 from Zárybničná Lhota to Dražičky is 20 minutes from a departure, others up to 16. The other way: the short buses turn at Větrovy: two plain lines, Zárybničná Lhota – Dražičky with 2 buses and Zárybničná Lhota – Větrovy with 1, also 3 together, but back at other minutes (Dražičky :43, Větrovy :25). Radimovice then has eight each way.</p><p class=\"sub\"><b>56:</b> Every hour, eight each way from 12:00 to 20:00, really six. The real 17:09 and 19:09 from the bus station and the 17:30 and 19:30 from Čelkovice are about 30 minutes from a departure, the 13:39 from Čelkovice 22 and the 13:10 from Maredova 20. The other way: every 90, also 1 bus: closer to the real number, further from the hourly buses of the afternoon.</p><p class=\"sub\">These typed departures of the every-480 lines (12:00–20:00) have no real bus over the whole road of their row within 3 minutes; a shorter real bus, or one on another road, may leave then:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>42</b> from Planá nad Lužnicí, Masokombinát točna: no real bus within 3 minutes of 13:47.</li><li><b>52</b> from Tábor, autobusové nádraží: no real bus within 3 minutes of 13:45.</li><li><b>52</b> from Tábor, Měšice, točna: no real bus within 3 minutes of 13:54.</li><li><b>58</b> from Tábor, autobusové nádraží: no real bus within 3 minutes of 17:32, 18:47, 19:52.</li><li><b>58</b> from Tábor, Žižkovo náměstí: no real bus within 3 minutes of 17:41, 18:56.</li></ul></details>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "tabor"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "tabor"
+  }
+ ],
+ "register": "tabor-city"
+}

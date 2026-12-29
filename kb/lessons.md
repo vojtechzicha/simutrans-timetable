@@ -1184,3 +1184,12 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   has 32. The owner was asked for an extra line that nobody needed.
 - **Repeat an objection in its own words before designing around it** (29 Dec 2026, 210). The owner objected to long trains on both branches; I wrote down "no circuit over two branches", made it a rule and gave up real minutes for it. The unit
   plans read the same evening showed that the real units run exactly that circuit. Three pages and the rule went back the next morning. A design that moves away from reality needs the comparison with the real trains in the same message.
+
+## 29 Dec — Jihočeský buses: whole fleets instead of made-up ones
+- **An operator's whole list gives real buses for the empty places.** The live map of two days left 34 places with an "extra" bus. With every bus of the operator known, type, paint and garage, 33 of them got a real free bus of the same garage. Read the lists before inventing a bus.
+- **The paint column is not always a paint.** Where nobody wrote one, the register shows the owner, the former owner or the former plate in the same place. "Paint not known" with the nearest object is right; a guess from the owner's name is not.
+- **The map can name a bus by its old plate.** Three city buses and one regional bus had been given new plates; the list shows the former one, or the gap in the row of plates does.
+- **A label tested by a folder name is always true.** `'register' in path` matched the folder `registers/`, so every type counted as read from the register. Test for the file's own name.
+- **The commonest type of an operator can live in one garage.** The new VDV buses of Jihlava became the "usual bus" of České Budějovice as soon as the lists were in. Garages of another kraj lend no bus and count for nothing.
+- **Search the save by parts of a stop's name, not by the page's name.** Nine of twelve stop names of the coaches were not in the save, so "nothing is built" proved nothing; a search for "Krumlov" and "Tábor" found two old empty lines at once.
+- **A paint is proved by a picture, not by a list.** The list calls every bus "busem"; whether the lettering is small at the rear or big between the axles only photographs showed (`registers/JHC/2026-12-28/lettering.md`). The object drawn from memory was wrong.

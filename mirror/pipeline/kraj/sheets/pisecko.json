@@ -1,0 +1,304 @@
+{
+ "slug": "pisecko",
+ "page_title": "Písecko",
+ "output": "Písecko.html",
+ "title": "Písecko",
+ "eyebrow": "Jihočeský kraj · buses: timetable of Tuesday 12 Jan 2027, vehicles seen on 28 and 29 Dec 2026 · trains: 11–15 Jan 2027",
+ "lede": "The town buses of Písek and Milevsko, the regional buses and the trains round both towns.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. S:20 is 20 past an even hour, L:20 past an odd one, :20 past every hour. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> a green frame is a real bus recorded on the line. A dashed one is chosen: no recorded bus was left for it, so it is a free one of the operator, of the same garage where possible."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@pisecko",
+     "l-365090",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-365091",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-365092",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-365093",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-365094",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-365095",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-365096",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-366850",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@pisecko",
+     "l-805",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-807",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-808",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-810",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-813",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-815",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-816",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-817",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-818",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-820",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-825",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-828",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-840",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-841",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-842",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-844",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-845",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-851",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-853",
+     {
+      "label": "853 + 856"
+     }
+    ],
+    [
+     "@pisecko",
+     "l-854",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-856"
+    ],
+    [
+     "@pisecko",
+     "l-858",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-865",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-866",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-868",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-871",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-874",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-875",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-876"
+    ],
+    [
+     "@pisecko",
+     "l-878",
+     {}
+    ],
+    [
+     "@pisecko",
+     "l-899",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "trains-long-distance",
+     "r26"
+    ],
+    [
+     "@pisecko_rail",
+     "js9",
+     {}
+    ],
+    [
+     "@pisecko_rail",
+     "js9s",
+     {}
+    ],
+    [
+     "@pisecko_rail",
+     "js66",
+     {}
+    ],
+    [
+     "@pisecko_rail",
+     "jr26",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> your save of 28 Dec has four old lines round Milevsko without any time: 300836 Kovářov – Hrazany (1 bus), 300850 Milevsko – Mirovice (1 bus), 300852 Milevsko – Klučenice / Milešov (1 bus) and 300853 Milevsko – Chrást (1 bus). Delete 300836 when 851 runs and 300850 when 845 runs; 300852 and 300853 when 451 and 438 (Příbramsko) run.</p><p class=\"sub\"><b>Trains with something to type</b> (entry numbers are those of your save of 28 Dec, before any change):</p><ul class=\"sub\" style=\"padding-left:20px\"><li id=\"chg-t-js9\"><b>S9 (built part):</b> No train of it runs in your save; the track and the eight stations are there. Your empty line Os201/1 [S9] Tábor - Písek can carry it: remove its five entries at Písek first. To type, in order: Tábor (track 1 at 2785,3018, Terminal, every 120, offset 71, Leave up to 30) – Nasavrky (track 1) – Balkova Lhota (track 1) – Meziříčí (track 1) – Padařov (track 1) – Božejovice (track 1, every 120, offset 92, Leave up to 30) – Sepekov (track 1) – Milevsko (track 2, Terminal, every 120, offset 4, Leave up to 30) – Sepekov (track 1) – Božejovice (track 2, every 120, offset 18, Leave up to 30) – Padařov (track 1) – Meziříčí (track 1) – Balkova Lhota (track 2) – Nasavrky (track 1); then from the start. Trains: one new.</li><li id=\"chg-t-js9s\"><b>S9 Sp (built part):</b> In your save: Sp201 [S9] Tábor - Strakonice (0 trains). To type (in this order, from the last entry to the first, so that the numbers stay right): remove entries 14–17 (Padařov, Meziříčí, Balkova Lhota, Nasavrky); entry 13, Božejovice (towards Tábor): set every 120, offset 91; entry 11, Milevsko (towards Tábor): set every 120, offset 79, stop type Regular → Terminal; remove entries 9–10 (Milevsko, waypoint); entry 7, Božejovice (towards Milevsko): set every 120, offset 18; remove entries 2–6 (waypoint, Nasavrky, Balkova Lhota, Meziříčí, Padařov); entry 1, Tábor (towards Milevsko): set every 120, offset 3, stop type Regular → Terminal, track 2 → 1 at 2785,3018, minimum load 100 → 0; Leave up to 30 min on every timed entry (automatic today); trains 0 → 1.</li></ul><p class=\"sub\"><b>Train lines to delete or leave:</b></p><ul class=\"sub\" style=\"padding-left:20px\"><li>Sp201 [S9] Tábor - Strakonice is empty: it is for S9 Sp, today as far as Milevsko.</li><li>Os201/1 [S9] Tábor - Písek is empty: it is for S9, today as far as Milevsko.</li></ul>"
+  },
+  {
+   "id": "trains-check",
+   "nav": "Trains to check",
+   "html": "<h2 id=\"trains-check\">Trains to check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>S66 and R26:</b> the bridge at Čimelice is replaced 24 August – 20 November 2027, with buses instead of trains Čimelice – Mirovice. No timetable for that time is published; the cards show the annual one.</li></ul>"
+  },
+  {
+   "id": "works",
+   "nav": "Works in 2027",
+   "html": "<h2 id=\"works\">Railway works in 2027</h2><p class=\"sub\">Čimelice – Mirovice (S66, R26) 24 August – 20 November; Příbram – Březnice (R26) in stages 24 August – 11 December; Březnice – Písek (S66, R26) on single days in April and October; Milevsko – Vlastec (S9) 4 – 17 October; Nemanice – Strakonice (R26, S9 Sp) 10 March – 4 April. Buses run instead; the cards show the annual timetable.</p>"
+  },
+  {
+   "id": "stations",
+   "nav": "Stations and stops",
+   "html": "<h2 id=\"stations\">Stations and stops</h2><p class=\"sub\"><b>Railway stations.</b> Every name starts with VZ-StationsJHC- where nothing else is said. A platform has a covered object and an open one (name + -Open): the roof over a part, the open one for the rest.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Písek:</b> building in a row: Building-Pisek-Left, -Right; platforms VZ-Stations-Low-House-Tiles, VZ-Stations-Low-House-Tiles-BlackCanopy, VZ-Stations-Low-Platform-Gravel, VZ-Stations-UzkeNastupiste-deska</li><li><b>Protivín:</b> building in a row: Building-Protivin-Left, -Middle, -Right; platforms VZ-Stations-Low-Platform-Slabs</li></ul><p class=\"sub\"><b>Ordinary railway stations.</b> Every name starts with VZ-Stations- where nothing else is said. A house is one tile and turns towards the platform beside it. Where only a platform is named, the station has no house. The pictures are of 2017 to 2026.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Balkova Lhota:</b> House-MiddleGable-Yellow; Low-Platform-Gravel, UzkeNastupiste-sudop</li><li><b>Božejovice:</b> VZ-StationsJHC-Building-Bozejovice; Low-Platform-Slabs, UzkeNastupiste-sudop</li><li><b>Branice:</b> House-MiddleGable-BoardedGrey; Low-Platform-Slabs</li><li><b>Dobrá Voda u Březnice:</b> Platform-Console-Boards</li><li><b>Dolní Ostrovec:</b> House-Halt-Cream; Platform-Low-Open</li><li><b>Heřmaň:</b> Platform-Low-Masonry</li><li><b>Heřmaň obec:</b> Platform-Low-SteelHutRed</li><li><b>Horní Nerestce:</b> House-HaltBoards-YellowRed; Platform-Low-Open</li><li><b>Jetětice:</b> Platform-Console-PrecastLight</li><li><b>Líšnice:</b> Platform-Low-ConcreteHood</li><li><b>Meziříčí:</b> Platform-Low-SteelHutGrey</li><li><b>Milevsko:</b> House-HighGable-Pale; Low-House-Tiles, Low-House-Tiles-GreyCanopy, UzkeNastupiste-deska</li><li><b>Mirovice:</b> House-BrickTrim-Ochre; Low-House-Paving, Low-House-Paving-GreyCanopy, UzkeNastupiste-dlazba</li><li><b>Modlešovice:</b> Platform-Low-Sheet</li><li><b>Myslín:</b> Platform-Low-ConcreteHood</li><li><b>Nasavrky:</b> House-Halt-Ochre; Platform-Low-Open</li><li><b>Padařov:</b> VZ-StationsJHC-Building-Padarov; Platform-Ribbed-Open</li><li><b>Putim:</b> VZ-StationsJHC-Building-Putim; Low-Platform-Gravel</li><li><b>Písek jih:</b> Platform-Console-SteelBlue</li><li><b>Písek město:</b> House-Halt-Ochre; Low-Platform-Gravel</li><li><b>Písek zastávka:</b> House-Halt-White; Platform-Low-Open</li><li><b>Písek-Dobešice:</b> Platform-Console-GlassBlue</li><li><b>Ražice:</b> House-TwinGables-Cream; Low-Platform-Slabs</li><li><b>Sepekov:</b> VZ-StationsJHC-Building-Sepekov; Platform-Ribbed-Open</li><li><b>Skály:</b> Platform-Low-ConcreteHood</li><li><b>Smetanova Lhota:</b> Platform-Low-Masonry</li><li><b>Stehlovice:</b> House-HaltBoards-OchreBrown; Platform-Low-Open</li><li><b>Sudoměř u Písku:</b> Platform-Low-SteelHutRed</li><li><b>Vlastec:</b> House-MiddleGable-Grey; Low-Platform-Gravel</li><li><b>Vrcovice:</b> VZ-StationsJHC-Building-Padarov; Platform-Ribbed-Open</li><li><b>Vráž u Písku:</b> House-BrickTrim-Cream; Low-Platform-Gravel</li><li><b>Záhoří:</b> VZ-StationsJHC-Building-Zahori; Low-Platform-Gravel</li><li><b>Čejetice:</b> House-Block-Ochre; Low-Platform-Slabs</li><li><b>Červená nad Vltavou:</b> House-MiddleGable-Boarded; Low-Platform-Slabs</li><li><b>Čimelice:</b> House-BrickTrim-OchreGable; Low-Platform-Gravel, UzkeNastupiste-sudop</li><li><b>Čížová:</b> House-BrickTrim-Ochre; Low-Platform-Gravel</li></ul><p class=\"sub\"><b>Bus stations.</b> Every name starts with VZ-StationsJHC- and ends with -L for the far side of the road (north or west) or -P for the near side.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Písek:</b> Bus-Pisek; house Building-PisekBus</li></ul><p class=\"sub\"><b>Ordinary stops.</b> Every name starts with VZ-StationsJHC- and ends with -L for the far side of the road (north or west), -P for the near side, or -BS: the shelter on the far side and a sign on the other. The places are those seen on pictures of 2021 to 2026; elsewhere take the sign alone (about two stops in five) or the shelters named first.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Sign only:</b> Stop-JHC-Sign-Verge (post in the grass), Stop-JHC-Sign-Paving (on a pavement)</li><li><b>Timber cabin or shed:</b> Stop-JHC-Timber: Milevsko, Dmýštice; Dolní Záhoří</li><li><b>Light grey glass shelter with a blue line:</b> Stop-JHC-Glass: Písek, town stops; Předotice, Třebkov</li><li><b>Curved roof on a steel frame:</b> Stop-JHC-Curved: Milevsko, town stops</li><li><b>Shingle roof with a green name plate:</b> Stop-JHC-NamePlate: Zvíkovské Podhradí; Branice</li></ul>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">19 entries. Most are lines simplified to a plain interval: few rows, at least as many buses 12:00–20:00 as the real line has (the exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost.</p><details class=\"sub\"><summary>The 19 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>805:</b> Typed once an hour. The real 13:42 and 15:42 from Písek and the 14:15 and 18:15 from Vodňany are 30 minutes from a departure, the 15:20 and the 19:10 are 25, the 16:30 is 18, and the 13:12 and the 17:12 are 11. For Maletice, Žďár and Myšenec the 16:30 from Písek is 31 minutes from a bus on that road and the 15:20 from Vodňany 35. The other way: Vodňany at :15 instead of :45, 2 buses too; then the 899 from České Budějovice follows 2 minutes behind.</p><p class=\"sub\"><b>810:</b> Typed every 80 and every 120. The real 14:05 and 18:05 from Písek are 30 minutes from a departure and the 12:50 is 20; the 13:40 and the 15:00 from Strakonice are 21, the 17:00 is 19 and the 16:30 is 16. For the villages it is more: by Oldřichov and Velké Nepodřice the 14:05 and the 18:05 are 55 minutes from a bus on that road and the 13:40 back is 34, and by Malé Nepodřice the 12:50 is 35. The other way: once an hour on the two roads in turn, 2 buses instead of 3; then eight departures each way stand for nine real ones from Písek.</p><p class=\"sub\"><b>816:</b> Typed every 90. The real 17:25 from Písek is 40 minutes from a departure and the 14:15 is 30, the 15:43 from Mirovice is 42 and the 14:30 is 25. The other way: the real minutes, every 480, 3 buses instead of 2.</p><p class=\"sub\"><b>820:</b> Typed once an hour and without the shift detour. The real 14:00 from Písek and the 12:40 from Milevsko go round by Dobešice, SNOP; they are typed as the 14:05 and the 12:22. The 18:40 from Písek is 25 minutes from a departure and the 16:20 is 15. The other way: a line of its own for the 14:00 and the 12:40 by SNOP, every 480, 1 bus more.</p><p class=\"sub\"><b>825:</b> Typed every 80 and without the shift detour. The real 14:15 from Písek and the 12:35 from Týn go round by Dobešice, SNOP; they are typed as the 14:00 and the 12:35. The 18:25 from Písek and the 14:50 from Týn are 25 minutes from a departure, the 15:40 and the 15:35 are 20, the 16:25, the 16:50 and the 17:40 are 15. The short 14:20 from Albrechtice to Týn is 20. The other way: a line of its own for the 14:15 and the 12:35 by SNOP, every 480, 1 bus more.</p><p class=\"sub\"><b>828:</b> The real 19:05 from Albrechtice is 35 minutes from a departure. The other way: a line of its own for it, every 480, 1 bus more.</p><p class=\"sub\"><b>808:</b> Typed once an hour. The real 16:40 from Písek is 30 minutes from a departure, the 16:08 from Štěkeň is 28, the 14:55 is 15 and the 18:53 is 13. The other way: the real minutes, every 480, 2 buses instead of 1.</p><p class=\"sub\"><b>815:</b> The real 17:30 from Blatná leaves here at 17:00 and 18:00. The other way: the five real minutes from Blatná, every 480, 2 buses too; then Písek has five departures for seven real ones.</p><p class=\"sub\"><b>853:</b> Typed every 90, six and five departures for four and three real ones. The real 13:25 and 17:15 from Milevsko are 25 minutes from a departure. The other way: every 120, 1 bus too; then the 12:25 from Milevsko and the 15:55 from Chyšky are about 45 minutes from a departure.</p><p class=\"sub\"><b>858:</b> The real 14:30 from Milevsko to Božetice and the 14:50 back have no departure of their own. From Milevsko buses leave at 13:15, 13:55 and 15:15; the 13:55 does not call at ZVVZ and Sepekov, so for them it is 45 minutes to the 15:15. From Božetice they leave at 14:28 and 15:04. The 12:35 from Nadějkov is 21 minutes from a departure, the 14:00 and the 16:00 are 14. The other way: a line of its own for the 14:30 and the 14:50, every 480, 1 bus more.</p><p class=\"sub\"><b>865:</b> Typed every 90. The real 15:48 from Bernartice is 32 minutes from a departure, the 15:20 from Bechyně is 20 and the 12:55 is 15. The other way: the real minutes, every 480 with four times each way, 1 bus too.</p><p class=\"sub\"><b>868:</b> The real 17:00 from Bernartice to Zběšičky leaves at 17:11, and its 17:08 back is 29 minutes from a departure. The other way: both roads every 120, 1 bus too; then the other real buses are up to 8 minutes from a departure and the 17:00 is 50.</p><p class=\"sub\"><b>875:</b> Typed with 876 on one bus every 120. The real 14:51 round of 876 is 41 minutes from a departure, the 17:50 is 20 and the 13:55 is 15; the 16:20 of 875 from Mirovice is 18. The other way: without the run-on, 876 every 90 and 875 every 80, 2 buses too; then no round is more than 20 minutes from a departure, and people change at Mirovice.</p><p class=\"sub\"><b>899:</b> The real 15:20 from České Budějovice has no departure of its own, and the morning bus at 7:15 from Písek neither. 750 leaves České Budějovice for Vodňany at 15:35, and 805 leaves Vodňany for Písek at 16:45; 750 does not stop at Libějovice, Černěves, rozcestí, where the 15:20 calls at 16:09. The other way: all four real minutes, every 480, 3 buses instead of 1.</p><p class=\"sub\"><b>899, road works:</b> Typed by the regular timetable. Until 31 May 2027 the road I/20 is closed at Dasný and Češnovice, and the real buses from České Budějovice do not stop at Dasný, Čejkovice, rozcestí and Češnovice; the times are the same. The other way: without these three stops until then, 1 bus too.</p><p class=\"sub\"><b>MHD Písek 93:</b> Typed every 90. The real 15:45 from Hradiště is 30 minutes from a departure, the 16:16 from Dobešice is 33 and the 15:15 is 28. The other way: the real minutes, every 480, 2 buses instead of 1.</p><p class=\"sub\"><b>MHD Písek 95:</b> Typed every 80. The real 16:52 from Smrkovice is 23 minutes from a departure and the 14:47 is 12; the 14:15 from Dobešice is 20, the 16:18 is 17 and the 18:11 is 16. The other way: the real minutes, every 480, 2 buses instead of 1.</p><p class=\"sub\"><b>MHD Písek 96:</b> Typed every 90. The real 14:36 from Hradiště is 31 minutes from a departure, the 18:23 is 16 and the 12:18 is 11; the 15:08 from Nezamyslova is 43 and the 13:59 is 26. The other way: the real minutes, every 480 with four times each way, 1 bus too; then it leaves Hradiště 2 minutes behind 92 and 94 at 13:27.</p><p class=\"sub\"><b>MHD Milevsko 850:</b> Typed once an hour. The real buses of the afternoon run between 13:15 and 17:39. The 16:36 round by Poliklinika is 30 minutes from a departure and the 13:53 is 13; the 15:07 from Nádraží ČD is 28, the 17:10 is 25 and the 14:23 is 12. The other way: every 40, 1 bus too; then twelve departures each way for eight real ones.</p><p class=\"sub\">These typed departures of the every-480 lines (12:00–20:00) have no real bus over the whole road of their row within 3 minutes; a shorter real bus, or one on another road, may leave then:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>871 Milenovice</b> from Protivín, železniční stanice: no real bus within 3 minutes of 13:46.</li><li><b>807 Bavorov</b> from Písek, autobusové nádraží: no real bus within 3 minutes of 19:30.</li><li><b>807 Bavorov</b> from Bavorov, náměstí: no real bus within 3 minutes of 17:45.</li><li><b>828 SNOP</b> from Písek, autobusové nádraží: no real bus within 3 minutes of 15:47.</li><li><b>817</b> from Písek, autobusové nádraží to Kostelec nad Vltavou, U rybníka: no real bus within 3 minutes of 17:30.</li><li><b>817 Zlivice</b> from Kostelec nad Vltavou, U rybníka: no real bus within 3 minutes of 17:00.</li><li><b>818 Vojníkov</b> from Písek, autobusové nádraží: no real bus within 3 minutes of 14:35.</li><li><b>825 Újezd</b> from Albrechtice nad Vltavou: no real bus within 3 minutes of 15:13.</li><li><b>825 Újezd</b> from Týn nad Vltavou, autobusové nádraží: no real bus within 3 minutes of 17:15.</li><li><b>845</b> from Mirovice, náměstí: no real bus within 3 minutes of 18:35.</li><li><b>851</b> from Kovářov: no real bus within 3 minutes of 15:55, 18:05.</li><li><b>858 Staňkův dvůr</b> from Milevsko, autobusové stanoviště: no real bus within 3 minutes of 13:55.</li><li><b>858 Staňkův dvůr</b> from Nadějkov: no real bus within 3 minutes of 14:50.</li><li><b>868</b> from Bernartice [PI], náměstí to Rataje [TA]: no real bus within 3 minutes of 16:52.</li><li><b>868</b> from Rataje [TA]: no real bus within 3 minutes of 17:01.</li><li><b>868</b> from Bernartice [PI], náměstí to Stádlec, náměstí: no real bus within 3 minutes of 17:11.</li><li><b>868</b> from Stádlec, náměstí: no real bus within 3 minutes of 17:38.</li><li><b>875</b> from Blatná, Sádlov: no real bus within 3 minutes of 15:55.</li><li><b>878</b> from Kožlí u Orlíka: no real bus within 3 minutes of 13:47.</li></ul></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Milevsko, Nádražní</b> (366850): The 14:23 and the 15:35 of 850 from Nádraží ČD and an early bus from ZVVZ (5:50) call there on the short way to the bus station. Here every bus of 850 goes back by U věžáku and Stadion, as the other five of the afternoon do.</li><li><b>Stops with a bus only in the morning:</b> Písek, Zeyerova (813 and 815, 7:36 and 7:40), Písek, Obchodní (95, 8:45, 10:58 and 11:34), Čimelice, za Pramenem (816, 7:24) and Milevsko, Klášterní (850, 8:08 and 10:00, only on Tuesdays and Fridays).</li><li><b>Lines of other pages:</b> 360, 407, 416, 420, 428, 438, 450, 451, 471, 478 and 495 are on Příbramsko, 408 on Benešovsko, 215 and 250 on Táborsko, 745, 750 and 761 on Strakonicko, and 153 on Českobudějovicko.</li><li><b>S9:</b> Milevsko 4:21 – Tábor, Tábor 22:44 – Milevsko, Písek město 4:37 – Strakonice, Strakonice 6:18 and 22:40 – Písek město, Strakonice 21:20 – Tábor, Tábor 20:11 – Strakonice, Písek 22:39 – Protivín and Písek město 23:15 – Protivín.</li><li><b>S66:</b> Březnice 3:52 and 4:31 – Písek, Písek 4:45 and 6:15 – Březnice, and Protivín 23:41 – Písek.</li><li><b>S9 beyond Písek:</b> the 18:11 from Tábor runs on to Protivín (19:54), one train a day; S6, S66 and S9 Sp serve the stations after Písek.</li><li><b>Březnice – Rožmitál pod Třemšínem:</b> trains only at weekends and on holidays.</li><li><b>On other pages:</b> S6 Písek – České Budějovice on Českobudějovicko; S1 and R31 at Protivín on Českobudějovicko and Strakonicko; S60 at Březnice on Strakonicko.</li><li><b>Lines that run only on some days:</b> 360901 Písek – Strakonice – Zadov on Wednesdays, Fridays and Saturdays, 390280 Tábor – Písek – Kvilda on Saturdays, the coach 380900 Strakonice – Písek – Brno on Fridays and Sundays.</li><li><b>Coaches on other pages:</b> 133440 Praha – Písek – Český Krumlov is on Českokrumlovsko, 370708 Prachatice – Písek – Praha on Prachaticko.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "pisecko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "pisecko"
+  }
+ ],
+ "register": "pisecko"
+}

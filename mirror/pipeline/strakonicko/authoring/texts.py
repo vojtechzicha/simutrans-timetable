@@ -1,0 +1,138 @@
+"""The texts of the page, read by set_lines.py: TEXT {line: (note, [why of each Simutrans line])}, CHECKS, EXC, UNMOD, STATE.
+Short, plain English; every number is checked against data/derived/schedule.json and the trips of Tue 12 Jan 2027."""
+TEXT = {
+'715': ('Strakonice – Strunkovice nad Volyňkou – Volyně once an hour, on the real minutes. The real 13:35 from Strakonice goes through the village of Radošovice (13:42); here every bus stops at the turn-off half a kilometre away, and 709 serves the village.',
+  ['Every 60, 1 bus: Strakonice :35 – Volyně, 18 minutes; Volyně :10 back, 18 minutes.']),
+'710': ('Strakonice – Volyně – Čkyně – Vimperk every two hours, at most 10 minutes from the real buses. Every bus out goes into the village of Malenice, 6 minutes longer than the straight road: it has no other line, and really only the 5:35 from Strakonice goes there. The 19:10 from Vimperk has no real bus.',
+  ['Every 120, 1 bus: Strakonice :15 in even hours – Volyně – Malenice – Vimperk, 50 minutes; Vimperk :10 in odd hours – Volyně – Strakonice, 47 minutes.']),
+'709': ('Strakonice – Hoštice – Volyně – Litochovice – Předslavice, three buses each way at the real minutes. The 19:40 from Strakonice is the real 11:40. The real 14:04 from Volyně to Strakonice starts here at Předslavice at 13:40.',
+  ['Every 480, 2 buses: Strakonice 14:40, 16:40 and 19:40 – Volyně 30 minutes later – Předslavice, 55 minutes; Předslavice 12:40, 13:40 and 15:40 – Volyně 24 minutes later – Strakonice, 55 minutes.']),
+'725': ('Strakonice – Čestice – Dřešín once an hour, and on to Vacov by two roads in turn: by Chvalšovice and Přečín, or by Drážov, Zálesí and Vrbice. Simplified: from 12:00 to 20:00 really seven buses run to Vacov and six back, four each way by Drážov.',
+  ['Every 120, 1 bus: Strakonice :15 in odd hours – Čestice – Přečín – Vacov, 37 minutes; Vacov :20 in even hours back, 37 minutes.',
+   'Every 120, 1 bus: Strakonice :30 in even hours – Čestice – Drážov – Vacov, 48 minutes; Vacov :20 in odd hours back, 46 minutes. The bus turns in 2 minutes at Vacov, as the real one does for the 17:20.']),
+'719': ('Volyně – Vacovice – Čestice, four buses out and three back at the real minutes. The 18:45 from Čestice is the real 10:45.',
+  ['Every 480, 1 bus: Volyně 12:10, 14:15, 16:02 and 17:35 – Vacovice – Čestice, 34 minutes; Čestice 13:00, 14:55, 16:55 and 18:45 back, 34 minutes.']),
+'723': ('Čestice – Hoslovice – Nová Ves, Lhota pod Kůstrým every 160 minutes, at most 10 minutes from the real buses. The 18:15 from Lhota has no real bus.',
+  ['Every 160, 1 bus: Čestice 12:25, 15:05 and 17:45 – Hoslovice – Lhota, 25 minutes; Lhota 12:55, 15:35 and 18:15 back, 23 minutes.']),
+'727': ('Strakonice – Sousedovice – Němčice every 90 minutes with one bus. Simplified: from 12:00 to 20:00 really five buses leave Strakonice and four come back; the 13:30 and the 16:35 turn at Sousedovice, here every bus runs on to Němčice.',
+  ['Every 90, 1 bus: Strakonice 12:00, 13:30, 15:00, 16:30, 18:00 and 19:30 – Sousedovice 11 minutes later – Němčice, 31 minutes; Němčice 12:55, 14:25, 15:55, 17:25 and 18:55 back, 33 minutes. The bus turns in 2 minutes at Strakonice.']),
+'728': ('Strakonice – Drachkov – Katovice, Liboč – Kraselov – Hoslovice, Hodějov, four buses out and three back, at most 9 minutes from the real ones. Every bus out goes round by the school in Katovice, as the real 12:00 and 14:45 do. '
+  'The real 12:52 from Hodějov also calls there at 13:17; here it stops at Katovice, Liboč. The 19:00 from Hodějov has no real bus.',
+  ['Every 480, 1 bus: Strakonice 12:00, 14:45, 16:25 and 17:59 – Katovice, škola 26 minutes later – Kraselov – Hodějov, 50 minutes; Hodějov 12:52, 15:40, 17:17 and 19:00 straight back, 40 minutes. The bus turns in 2 minutes at both ends.']),
+'729': ('Strakonice – Katovice – Krty – Mnichov, three buses each way. Simplified: every bus runs from and to Strakonice. Really only the 14:35 starts there; the other two start at Katovice at 13:06 and 17:02, where these buses pass at the same time, and in the afternoon the buses back end at Katovice. '
+  'The 17:39 from Mnichov is the real 9:39.',
+  ['Every 480, 1 bus: Strakonice 12:52, 14:35 and 16:46 – Katovice, škola 14 minutes later – Mnichov, 24 minutes; Mnichov 13:17, 15:11 and 17:39 back, 25 minutes. The bus turns in a minute at Mnichov, as the real one does.']),
+'954': ('Strakonice – Katovice – Volenice – Soběšice at the real minutes, and one bus from Volenice to the school in Katovice and back. At Volenice 731 and 732 wait for it. The 19:45 from Strakonice is the real 11:45, and the 19:30 from Soběšice has no real bus.',
+  ['Every 480, 2 buses: Strakonice 13:50, 14:45, 16:40, 18:30 and 19:45 – Volenice about half an hour later – Soběšice, 53 minutes; Soběšice 12:45, 14:51, 15:51, 17:35 and 19:30 – Volenice 21 minutes later – Strakonice, 48 minutes.',
+   'Every 480, 1 bus: Volenice 12:51 – Katovice, škola, 14 minutes; Katovice, škola 13:27 – Katovice 13:30, where the real bus starts – Volenice, 18 minutes.']),
+'731': ('Volenice – Zvotoky, five buses out and four back at the real minutes. They wait for 954 at Volenice, as the real ones do. The 19:30 from Zvotoky has no real bus.',
+  ['Every 480, 1 bus: Volenice 12:18, 14:25, 15:27, 17:10 and 19:00 – Zvotoky, 13 minutes; Zvotoky 12:32, 14:55, 15:50, 17:35 and 19:30 back, 16 minutes. The bus turns in a minute at Zvotoky, as the real one does.']),
+'732': ('Volenice – Krejnice – Strašice, five buses out and four back at the real minutes. They wait for 954 at Volenice, as the real ones do. The 19:30 from Strašice has no real bus.',
+  ['Every 480, 1 bus: Volenice 12:18, 14:25, 15:25, 17:10 and 19:00 – Strašice, 18 minutes; Strašice 12:43, 14:50, 15:50, 17:30 and 19:30 back, 20 minutes.']),
+'955': ('Strakonice – Katovice – Střelské Hoštice – Horažďovice once an hour, on the real minutes from Horažďovice, and three buses by the station of Střelské Hoštice to Sedlo at the real minutes. '
+  'Simplified: from 12:00 to 20:00 really six buses run to Horažďovice and eight back. The 17:40 from Sedlo is the real 9:40.',
+  ['Every 60, 2 buses: Strakonice :10 – Střelské Hoštice – Horažďovice, 40 minutes; Horažďovice :20 back, 32 minutes.',
+   'Every 480, 1 bus: Strakonice 12:40, 14:45 and 16:45 – Střelské Hoštice – Sedlo, 26 minutes; Sedlo 13:07, 15:45 and 17:40 back, 29 minutes. The bus turns in a minute at Sedlo, as the real one does.']),
+'735': ('Strakonice – Chrášťovice – Třebohostice – Mečichov – Záboří – Blatná once an hour, on the real minutes from Strakonice. Every second bus out goes by Radomyšl and Leskovice, every second one back by Leskovice and Klínovice. '
+  'Simplified: from 12:00 to 20:00 really seven buses run to Blatná, five back to Strakonice and two only to Záboří. The two real buses out by Leskovice (13:33 and 15:31) take the road by Třebohostické Chalupy instead of Mečichov; 737 stops there.',
+  ['Every 120, 1 bus: Strakonice :33 in even hours – Třebohostice – Mečichov – Blatná, 52 minutes; Blatná :27 in odd hours – Mečichov – Leskovice – Klínovice – Strakonice, 64 minutes. The bus turns in 2 minutes at both ends.',
+   'Every 120, 1 bus: Strakonice :33 in odd hours – Radomyšl – Leskovice – Třebohostice – Mečichov – Blatná, 57 minutes; Blatná :33 in even hours – Mečichov – Strakonice, 53 minutes. The bus turns in 3 minutes at Blatná.']),
+'737': ('Strakonice – Třebohostice – Doubravice – Mačkov – Blatná once an hour, on the real minutes. Simplified: from 12:00 to 20:00 really five buses run to Blatná and four back; the 13:45, 17:45 and 19:45 from Strakonice and the 12:40, 16:40, 18:40 and 19:40 from Blatná have no real bus.',
+  ['Every 60, 2 buses: Strakonice :45 – Třebohostice – Blatná, 48 minutes; Blatná :40 back, 48 minutes.']),
+'740': ('Strakonice – Radomyšl – Sedlice – Blatná once an hour, on the minutes of most real buses. Every second bus out goes by Osek and Velká Turná, every second one by Řepice, Láz and Rojice; all buses back go by Velká Turná and Osek. A third bus runs for the shifts at Blatná, Sádlov at the real minutes. '
+  'Simplified: from 12:00 to 20:00 really five buses run out and four back, the shift bus among them. Towards Strakonice Láz has a bus only in the morning (4:33, 6:50 and 7:18); Rojice also has 472, to Strakonice at 13:50 and from there at 14:43.',
+  ['Every 120, 1 bus: Strakonice :45 in odd hours – Osek – Velká Turná – Blatná, 45 minutes; Blatná :45 in even hours back, 45 minutes.',
+   'Every 120, 1 bus: Strakonice :45 in even hours – Řepice – Rojice – Blatná, 45 minutes; Blatná :45 in odd hours – Velká Turná – Osek – Strakonice, 45 minutes.',
+   'Every 480, 1 bus: Strakonice 12:55 – Rojice – Blatná – Sádlov, 43 minutes; Sádlov 14:15 – Velká Turná – Osek – Řepice – Strakonice, 55 minutes.']),
+'742': ('Strakonice – Řepice – Rovná – Osek – Radomyšl every 160 minutes, at most 10 minutes from the real buses. The 18:20 from Radomyšl has no real bus.',
+  ['Every 160, 1 bus: Strakonice 12:10, 14:50 and 17:30 – Rovná – Osek – Radomyšl, 39 minutes; Radomyšl 13:00, 15:40 and 18:20 back, 39 minutes.']),
+'761': ('Blatná – Škvořetice – Lom – Sedlice, three buses each way at the real minutes, and a bus from Sedlice by Strážovice to Mirotice and back. Strážovice otherwise has only 416 (Příbramsko); really the bus to Mirotice runs at 6:00 and comes back at 6:23, so every eight hours it comes round at 14:00 and 14:23. '
+  'Every bus from Blatná runs on from the square of Sedlice to the school, 2 minutes. The 18:05 from Sedlice has no real bus.',
+  ['Every 480, 1 bus: Blatná 12:13, 14:35 and 17:05 – Lom – Sedlice, škola, 40 minutes; Sedlice, škola 13:05, 15:20 and 18:05 back, 39 minutes.',
+   'Every 480, 1 bus on three timed rows: Sedlice, náměstí 12:05 – Lom – Blatná, 37 minutes; then empty to Sedlice, 20 minutes; Sedlice, náměstí 14:00 – Strážovice – Mirotice, 19 minutes; Mirotice 14:23 back, 27 minutes.']),
+'766': ('Blatná – Chobot – Uzenice – Uzeničky, two buses each way at the real minutes.',
+  ['Every 480, 1 bus: Blatná 14:25 and 16:15 – Uzeničky, 26 minutes; Uzeničky 14:55 and 16:45 back, 26 minutes.']),
+'768': ('Blatná – Buzice, three buses each way. The real 14:30 and 16:30 from Buzice leave in the minute they come in; here they leave 2 minutes later.',
+  ['Every 480, 1 bus: Blatná 13:15, 14:20 and 16:20 – Buzice, 10 minutes; Buzice 13:30, 14:32 and 16:32 back, 10 minutes.']),
+'958': ('Blatná – Kadov – Svéradice – Horažďovice, three buses each way, two of them at the real minutes. Simplified: the first real bus leaves Blatná at 12:08 and turns at Svéradice; here it leaves at 12:03 and runs on to Horažďovice.',
+  ['Every 480, 1 bus: Blatná 12:03, 15:02 and 17:05 – Kadov – Svéradice – Horažďovice, 42 minutes; Horažďovice 12:47, 15:50 and 18:10 back, 45 minutes. The bus turns in 2 minutes at Horažďovice.']),
+'959': ('Blatná – Lnáře – Předmíř – Mladý Smolivec at the real minutes, and two buses each way on to Starý Smolivec and Radošice. The real 15:40 from Blatná turns at Předmíř (16:15 back); here it runs on to Mladý Smolivec. '
+  'The 12:18 from Mladý Smolivec is the real 20:18 and the 19:58 from Blatná the real 11:58.',
+  ['Every 480, 1 bus: Blatná, Palackého 13:45, 15:40, 17:20 and 19:00 – Předmíř – Mladý Smolivec, 41 minutes; Mladý Smolivec 12:18, 14:30, 16:23 and 18:18 back, 37 minutes.',
+   'Every 480, 1 bus: Blatná, Palackého 15:10 and 19:58 – Mladý Smolivec – Radošice, 51 minutes; Radošice 12:51 and 16:25 back, 45 minutes.']),
+'747': ('Strakonice – Slaník – Štěkeň – Čejetice, Mladějovice once an hour. Simplified: from 12:00 to 20:00 really five buses leave Strakonice and six come back, at uneven minutes. Every bus out goes by Sudoměř, really four of six (one starts at Štěkeň, 12:31); towards Strakonice Sudoměř has a bus only in the morning (7:34). '
+  'At Štěkeň 808 (Písecko) comes in from Písek at :32 and leaves for Písek at :40. The changes from and to Mladějovice hold; the bus from Strakonice comes at :41, a minute late for Písek, and the bus to Strakonice leaves at :29, 3 minutes before the one from Písek is in. Really these buses wait for each other. Between Strakonice and Písek 810 runs.',
+  ['Every 60, 2 buses: Strakonice :20 – Štěkeň :41 – Sudoměř – Mladějovice, 40 minutes; Mladějovice :15 – Štěkeň :29 – Strakonice, 35 minutes.']),
+'745': ('Strakonice – Štěkeň – Kestřany – Písek, one bus each way for the shifts at the real minutes. Really it runs every eight hours too, out at 4:55 and 12:55, back at 14:05 and 22:05.',
+  ['Every 480, 1 bus: Strakonice 12:55 – Štěkeň – Písek, 56 minutes; Písek 14:05 back, 56 minutes.']),
+'749': ('Strakonice – Podsrp – Modlešovice – Sedlíkovice – Štěkeň, three buses each way at the real minutes.',
+  ['Every 480, 1 bus: Strakonice 13:10, 15:48 and 16:50 – Modlešovice – Štěkeň, 16 minutes; Štěkeň 13:35, 16:10 and 17:10 back, 16 minutes.']),
+'705': ('Strakonice – Cehnice – Skočice – Krašlovice – Vodňany – Číčenice once an hour, at most 10 minutes from the real buses. Simplified: from 12:00 to 20:00 really six buses run out and eight back. '
+  'Every bus goes by the school in Vodňany, so the turn-off to Křtětice has none; really the 16:39 from Strakonice (17:09) and the 16:35 and the 17:40 from Číčenice (16:55 and 17:53) stop there. The village of Křtětice has 871 (Písecko). In Vodňany the bus from Číčenice comes at :45, just too late for 805 (Písecko) to Písek; really the 14:35 and the 16:35 reach it. The change from 805 to Strakonice holds.',
+  ['Every 60, 2 buses: Strakonice :35 – Vodňany, škola – Číčenice, 42 minutes; Číčenice :40 back, 43 minutes.']),
+'706': ('Strakonice – Miloňovice – Paračov – Čepřovice – Bavorov, two buses each way at the real minutes. After noon three real buses reach Bavorov and two come back; the first of the three, the 11:19 from Strakonice, is left out, because it needs a second bus. Čepřovice has 709 at 12:26; from Jiřetice to Bavorov the first bus from Strakonice comes from 15:39 on, really from 12:03.',
+  ['Every 480, 1 bus: Strakonice 14:55 and 18:20 – Paračov – Bavorov, 56 minutes; Bavorov 12:15 and 16:15 back, 55 minutes.']),
+'707': ('Strakonice – Miloňovice – Paračov – Cehnice, three buses out and two back at the real minutes. All buses back go by Skály and Kváskovice, as the real 13:10 and 15:08 do. The 19:33 from Cehnice stands for the real 11:45.',
+  ['Every 480, 1 bus: Strakonice 12:20, 14:20 and 16:20 – Paračov – Cehnice, 24 minutes; Cehnice 13:10, 15:08 and 19:33 – Skály – Paračov – Strakonice, 42 minutes.']),
+'750': ('Vodňany – Malovice – Sedlec – České Budějovice once an hour, on the real minutes from Vodňany; from České Budějovice at :35, the real buses at :35 or :40. Every bus back goes by Hlavatce and Lékařova Lhota, really four of seven; towards České Budějovice they have a bus only in the morning.',
+  ['Every 60, 3 buses: Vodňany :20 – Malovice – České Budějovice, 52 minutes; České Budějovice :35 – Hlavatce – Malovice – Vodňany, 60 minutes.']),
+'752': ('Vodňany – Bavorov – Strunkovice nad Blanicí – Prachatice, three buses each way at the real minutes. All buses back go through the village of Žernovice, really not the 18:00; from Vodňany it has a bus only in the morning.',
+  ['Every 480, 1 bus: Vodňany 12:15, 14:35 and 17:15 – Bavorov – Prachatice, 40 minutes; Prachatice 13:20, 15:20 and 18:00 – Žernovice – Bavorov – Vodňany, 39 minutes.']),
+'753': ('Vodňany – Bavorov – Bílsko – Cehnice, six buses each way with two buses. One bus goes out by Drahonice and back by Paračov, Radějovice and Čichtice, the other one out by Čichtice, Radějovice and Paračov and back by Drahonice. '
+  'Simplified: the real 13:15 and 15:25 from Vodňany end at Bavorov, here they run on to Cehnice; the real 16:50 from Cehnice ends at Bavorov, here it runs on to Vodňany. The 12:30 from Vodňany really starts at Bavorov at 12:45, and the 12:25 and the 14:25 from Cehnice have no real bus on this road.',
+  ['Every 480, 1 bus: Vodňany 12:30, 14:30 and 16:25 – Bavorov – Bílsko – Budyně – Drahonice – Cehnice, 49 minutes; Cehnice 13:25, 15:25 and 17:20 – Paračov – Radějovice – Bavorov – Čichtice – Vodňany, 57 minutes. The bus turns in 3 minutes at Vodňany for the 16:25, as the real one does.',
+   'Every 480, 1 bus: Vodňany 13:15, 15:25 and 18:20 – Čichtice – Bavorov – Radějovice – Paračov – Cehnice, 55 minutes; Cehnice 12:25, 14:25 and 16:50 – Drahonice – Bavorov – Vodňany, 46 minutes.']),
+'758': ('Číčenice – Vodňany – Chelčice – Truskovice – Netolice, four buses each way, at most 8 minutes from the real ones. The 15:25 and the 17:25 from Netolice leave 3 minutes after 660 from České Budějovice comes in, as really. Simplified: every bus runs from and to the railway station of Číčenice, really two of the four out and one of the four back. '
+  'Every bus back goes by Hradiště and Holečkov, as the real 13:30 and 15:25 do, so the stop Krtely, U Kalců has buses only towards Netolice; Krtely itself has them both ways. The 18:35 from Netolice really ends at Truskovice. The 16:03 from Číčenice is at Netolice at 16:32, really at 16:25; so the change to 663 for Lhenice at 16:27 does not hold.',
+  ['Every 480, 1 bus: Číčenice 12:50, 14:50, 16:03 and 18:03 – Vodňany 5 minutes later – Netolice, 29 minutes; Netolice 13:30, 15:25, 17:25 and 18:35 – Holečkov – Vodňany – Číčenice, 36 minutes. The bus turns in 2 minutes at Číčenice for the 16:03 and the 18:03 and in 3 at Netolice for the 18:35.']),
+'385081': ('Bus station – sídliště Mír – Sídliště – Starý Dražejov with one bus, by two roads in turn: by Husova and Radomyšlská, or by Mírová and Máchova. The bus that comes in by Radomyšlská runs a round from the bus station by Šumavská and Podsrp-prodejna, as the real 15:12 does. '
+  'Together with 82 and 85 a bus leaves the bus station for Starý Dražejov every 35 to 45 minutes. The road by Mírová is really served by 81 and 82; the 13:55 from the bus station ends at Sídliště.',
+  ['Every 120, 1 bus on four rows: bus station :40 in even hours – Husova – Radomyšlská – Starý Dražejov, 28 minutes; Starý Dražejov :12 in odd hours – Radomyšlská – bus station – Podsrp-prodejna – bus station, 33 minutes; '
+   'bus station :55 in odd hours – Mírová – Starý Dražejov, 22 minutes; Starý Dražejov :20 in even hours – Mírová – bus station, 17 minutes. The bus turns in 3 minutes at Starý Dražejov and at the bus station.']),
+'385082': ('Starý Dražejov – bus station – Podsrp – Hajská – Modlešovice, one bus that runs as 82 by Radomyšlská and Husova and as 85 by the hospital, Raisova and sídliště 1. máje in turn. '
+  'Simplified: every bus to Modlešovice goes by Hajská, as the real 14:00 and 15:55 do, and so do the 12:55 and the 16:55 back, really only the 12:40, which ends at the bus station.',
+  ['Every 240, 1 bus on four rows: Starý Dražejov 15:55 and 19:55 as 82 – bus station 16:23 – Modlešovice, 48 minutes; Modlešovice 12:55 and 16:55 as 82 – bus station 17:15 – Starý Dražejov, 45 minutes; '
+   'Starý Dražejov 13:50 and 17:50 as 85 – hospital – Modlešovice, 48 minutes; Modlešovice 15:05 and 19:05 as 85 – hospital – Starý Dražejov, 45 minutes.']),
+'385083': ('Bus station – Nový Dražejov – Střela – Katovice, three buses each way at the real minutes, and between them the same bus runs the round of 84 by Radomyšlská, Raisova and sídliště 1. máje. The real 12:35 and 13:00 turn at the stop Katovice, here at U Trčků like the others. '
+  'The rounds at 16:02 and 18:00 are the real ones of 8:02 and 10:00.',
+  ['Every 480, 1 bus on three rows: bus station 12:35, 14:45 and 16:35 – Katovice, U Trčků, 20 minutes; U Trčků 13:00, 15:20 and 17:00 back, 20 minutes; bus station 14:20, 16:02 and 18:00 as 84 – Raisova – bus station, 22 minutes. The bus turns in 3 minutes at the bus station for the 14:45, as the timetable has it.']),
+'385084': ('Round from the bus station by Radomyšlská, Raisova, sídliště 1. máje and Lidická. It is on card 83: the same bus runs both lines. In the afternoon there is one real round, at 14:20.', []),
+'385085': ('Starý Dražejov – hospital – Raisova – bus station – Modlešovice. It is on card 82: the same bus runs both lines.', []),
+}
+CHECKS = [
+ ['705', 'No bus goes by the turn-off to Křtětice, really three do from 12:00 to 20:00.',
+  'two lines every 120, one of them by the turn-off, 2 buses too; then the school in Vodňany and the stop Krašlovice, PT have only every second bus.'],
+ ['715', 'The real 12:55 from Volyně leaves at 13:10.', 'the real minutes, every 480, 2 buses instead of 1.'],
+ ['725', 'Typed every 120 on each road. The real 12:00 from Strakonice by Drážov is 30 minutes from a departure and the 12:58 from Vacov is 22. The 19:15 from Strakonice and the 18:10 from Vacov also go by Drážov, here by Přečín; for Drážov, Zálesí and Vrbice the nearest bus is 45 and 50 minutes away.',
+  'the real minutes, every 480, 3 buses instead of 2.'],
+ ['727', 'Typed every 90. The real 14:35 from Strakonice is 25 minutes from a departure and the 17:25 is 35; the 13:45 from Sousedovice is 28 and the 16:50 is 33.',
+  'the real minutes, every 480, one line to Němčice and one to Sousedovice, 2 buses instead of 1.'],
+ ['735', 'Typed every 120 on each road. The real 12:00 from Blatná to Záboří is 33 minutes from a departure and the 15:40 to Strakonice is 13. The real 14:40 from Blatná goes by Leskovice (15:21) and Klínovice (15:29); here the buses come to Leskovice at 14:08 and 16:08.',
+  'every bus by Mečichov and a line of its own by Leskovice at the real minutes, 4 buses instead of 2.'],
+ ['740', 'The real 16:40 from Strakonice goes by Osek (16:59) and Velká Turná (17:04); here the 16:45 goes by Rojice, and Velká Turná has a bus at 16:07 and 18:07. At Osek 742 also stops.',
+  'every bus out by Osek, 3 buses too; then Láz has only the 12:55 from Strakonice, really also the 14:35.'],
+ ['747', 'Typed every 60. The real 13:40 from Strakonice is 20 minutes from a departure; from Mladějovice the 17:45 is 30, the 13:00 and the 14:30 are 15.',
+  'the real minutes, every 480 with six times each way, 2 buses too.'],
+ ['749', 'Typed by the regular timetable, and 747 too. Until 30 April 2027 the road at Modlešovice is closed: only the 6:55 from Strakonice and one bus back run on 749, without Modlešovice, and six buses of 747 a day go by Sedlíkovice.',
+  'the closure timetable until then, 1 bus too; then Modlešovice has only the town lines 82 and 85.'],
+ ['750', 'Typed every 60 with 3 buses, as many as really run; each bus waits 23 minutes at České Budějovice and 45 at Vodňany.',
+  'from České Budějovice at :16 instead of :35, 2 buses.'],
+ ['750, road works', 'Typed by the regular timetable. Until 31 May 2027, perhaps longer, the real buses leave out Dasný, Čejkovice and Češnovice because of the works on the main road; their times are the same.',
+  'the closure timetable, 3 buses too.'],
+ ['753', 'The real 13:36 from Bavorov to Vodňany is 24 minutes from a departure of 753 and the 15:41 is 19; 752 leaves Bavorov at 13:47 and 15:47.',
+  'the 13:15 and the 15:25 from Vodňany turn at Bavorov at the real minutes and the 18:20 gets a line of its own, 3 buses instead of 2.'],
+ ['955', 'Typed every 60. The real 18:30 from Strakonice to Horažďovice is 20 minutes from a departure.',
+  'the real minutes, every 480 with eight times each way, 2 buses too.'],
+ ['958', 'The real 12:40 from Svéradice leaves at 12:57.', 'a line of its own from Blatná to Svéradice at the real minutes, 2 buses instead of 1.'],
+ ['959', 'The real 16:15 from Předmíř leaves at 16:30.', 'a line of its own from Blatná to Předmíř at the real minutes, 3 buses instead of 2.'],
+ ['385081', 'Typed every 120 on each road. The real 12:25 and 13:35 from the bus station are 15 and 20 minutes from a departure, the 12:55 from Starý Dražejov is 17, the 14:12 from Sídliště is 13 and the 16:00 from there by Mírová, a bus of 82, is 25.',
+  'the real minutes, every 480, 2 buses instead of 1.'],
+ ['385082', 'Typed every 240 on each road. The real 12:40 from Modlešovice is 15 minutes from a departure, the 15:40 from the bus station by the hospital and the 18:40 to Modlešovice is 20. The 13:20 to Podsrp, hájenka and the 13:35 back are left out; 749 is at hájenka at 13:16 and at Podsrp on its way back at 13:46.',
+  'line 82 every 120 and line 85 at its real minutes, 2 buses instead of 1.'],
+]
+EXC = {'Vodňany, Křtětice, rozcestí 0.5': 'The turn-off on the main road between Krašlovice and Vodňany. Every bus of 705 goes by the school in Vodňany, and the village of Křtětice has 871 (Písecko).'}
+UNMOD = {}
+STATE = [['in', 'Timetable of January 2027', 'Every line is typed by the timetable of Tuesday 12 January 2027.'],
+         ['out', 'Stops with a bus only in the morning', 'Strakonice, Virtova ulice (81, 7:05), Sedlice, Nádražní (761, 6:05, 6:06 and 7:05) and Horažďovice, Blatenská and u školy (955, 7:30 and 7:35); u školy has lines of Klatovsko. A morning bus of 735 from Blatná (6:28) goes by Čečelovice, Slivonice and Komušín, where 956 (Klatovsko) runs in the afternoon.'],
+         ['out', 'Lines of other pages', '407, 416, 428, 472, 477 and 496 are on Příbramsko: 407 stops at Vodňany and Bavorov, 416 at Blatná and Kadov, 428 at Strakonice and Volyně, the others at Uzenice, Bezdědovice, Bělčice and Hornosín. 446 with Tchořovice, and 441 and 460 at Mladý Smolivec, are on Plzeň-jih; 934 at Slatina, Svéradice and Velký Bor, 935 at Velký Bor, 938 at Kalenice, Kejnice and Frymburk, 950 and 956 with Hlupín and Čečelovice, and 977 at Soběšice are on Klatovsko. '
+          'Of the pages of this kraj, 805, 807, 808, 810, 815, 871, 875 and 899 are on Písecko, 625 and 757 on Prachaticko, 151, 754 and 755 on Českobudějovicko.']]

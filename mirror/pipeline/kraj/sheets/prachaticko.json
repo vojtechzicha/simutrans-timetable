@@ -1,0 +1,328 @@
+{
+ "slug": "prachaticko",
+ "page_title": "Prachaticko",
+ "output": "Prachaticko.html",
+ "title": "Prachaticko",
+ "eyebrow": "Jihočeský kraj · buses: timetable of Tuesday 12 Jan 2027, vehicles seen on 28 and 29 Dec 2026 · trains: 11–15 Jan 2027",
+ "lede": "The town buses of Prachatice and Vimperk, the regional buses, the coaches and the trains of Prachaticko and Vimpersko.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. S:20 is 20 past an even hour, L:20 past an odd one, :20 past every hour. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> a green frame is a real bus recorded on the line. A dashed one is chosen: no recorded bus was left for it, so it is a free one of the operator, of the same garage where possible."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@prachaticko",
+     "l-375650",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-376610"
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@prachaticko",
+     "l-560",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-600",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-605",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-607",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-608",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-609",
+     {
+      "label": "609 + MHD Prachatice 610"
+     }
+    ],
+    [
+     "@prachaticko",
+     "l-613",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-620",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-625",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-628",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-630",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-632",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-635",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-636",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-640",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-641",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-645",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-647",
+     {
+      "label": "647 + 635 Lipka"
+     }
+    ],
+    [
+     "@prachaticko",
+     "l-648",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-651",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-652",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-655",
+     {
+      "label": "655 + 645"
+     }
+    ],
+    [
+     "@prachaticko",
+     "l-656",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-657",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-658",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-659",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-663",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-664"
+    ],
+    [
+     "@prachaticko",
+     "l-667",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-668",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-671",
+     {
+      "label": "671 + 674"
+     }
+    ],
+    [
+     "@prachaticko",
+     "l-673",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-674"
+    ],
+    [
+     "@prachaticko",
+     "l-757",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-949",
+     {}
+    ],
+    [
+     "@prachaticko",
+     "l-953",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "coach",
+   "label": "Coaches",
+   "title": "Coaches",
+   "mode": "coach",
+   "cards": [
+    [
+     "%coaches",
+     "c-143441",
+     {
+      "data": "jihocesky_coaches"
+     }
+    ],
+    [
+     "%coaches",
+     "c-370702",
+     {
+      "data": "jihocesky_coaches"
+     }
+    ],
+    [
+     "%coaches",
+     "c-372002",
+     {
+      "data": "jihocesky_coaches"
+     }
+    ],
+    [
+     "%coaches",
+     "c-370708",
+     {
+      "data": "jihocesky_coaches"
+     }
+    ],
+    [
+     "%coaches",
+     "c-372005",
+     {
+      "data": "jihocesky_coaches"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "@prachaticko_rail",
+     "js8",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> none of the bus lines of this page is in your save of 28 Dec.</p>"
+  },
+  {
+   "id": "trains-check",
+   "nav": "Trains to check",
+   "html": "<h2 id=\"trains-check\">Trains to check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>S8, Volary – Lenora:</b> two real short trains in the afternoon, four in the game. The other way: leave them out; then Soumarský Most and Lenora have four trains each way instead of eight, really six, with the same 3 trains.</li></ul>"
+  },
+  {
+   "id": "works",
+   "nav": "Works in 2027",
+   "html": "<h2 id=\"works\">Railway works in 2027</h2><p class=\"sub\">Volyně – Vimperk (S8) 30 March – 19 April. Buses run instead; the card shows the annual timetable.</p>"
+  },
+  {
+   "id": "stations",
+   "nav": "Stations and stops",
+   "html": "<h2 id=\"stations\">Stations and stops</h2><p class=\"sub\"><b>Ordinary railway stations.</b> Every name starts with VZ-Stations- where nothing else is said. A house is one tile and turns towards the platform beside it. Where only a platform is named, the station has no house. The pictures are of 2017 to 2026.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Bohumilice v Čechách:</b> House-OneStorey-Yellow; Low-Platform-Gravel</li><li><b>Bohumilice v Čechách zastávka:</b> Platform-Low-DarkHut</li><li><b>Chroboly:</b> House-OneStorey-Yellow; Low-Platform-Slabs</li><li><b>Dobrá na Šumavě:</b> Platform-Low-Boards</li><li><b>Horní Vltavice:</b> Platform-Low-GableHut</li><li><b>Hoštice u Volyně:</b> Platform-Low-ConcreteHoodGreen</li><li><b>Husinec:</b> House-OneStorey-Yellow; Platform-Low-Open</li><li><b>Kubova Huť:</b> VZ-StationsJHC-Building-KubovaHut; Platform-Low-Open</li><li><b>Lenora:</b> House-HighGable-Timber; Low-Platform-Gravel</li><li><b>Lenora zastávka:</b> Platform-Console-Boards</li><li><b>Lipka:</b> VZ-StationsJHC-Building-Lipka; Low-Platform-Paving</li><li><b>Lčovice:</b> House-OneStorey-Yellow; Platform-Console-Boards</li><li><b>Malenice nad Volyňkou:</b> House-OneStorey-Yellow; Platform-Low-Open</li><li><b>Nišovice:</b> Platform-Low-SteelHutRed</li><li><b>Nová Pec:</b> House-Block-Ochre; Platform-Ribbed-Boards</li><li><b>Nové Údolí:</b> VZ-StationsJHC-Rail-NoveUdoli; VZ-StationsJHC-Rail-NoveUdoli-Open</li><li><b>Ovesné u Prachatic:</b> Platform-Low-DarkHut</li><li><b>Prachatice:</b> House-HighGable-Cream; Low-Platform-Slabs</li><li><b>Prachatice lázně:</b> Platform-Low-Boards</li><li><b>Pěkná:</b> Platform-Ribbed-Boards</li><li><b>Přední Zborovice:</b> Platform-Ribbed-ConcreteHood</li><li><b>Radošovice:</b> House-LongHut-Yellow; Platform-Console-Boards</li><li><b>Rohanov:</b> Platform-Low-DarkHut</li><li><b>Soumarský Most:</b> Platform-Low-Boards</li><li><b>Spálenec:</b> Platform-Low-DarkHut</li><li><b>Stožec:</b> Platform-Ribbed-Boards</li><li><b>Strunkovice nad Blanicí:</b> House-OneStorey-Yellow; Low-Platform-Paving</li><li><b>Strunkovice nad Volyňkou obec:</b> Platform-Console-Boards</li><li><b>Vimperk:</b> VZ-StationsJHC-Building-Vimperk; Low-Platform-Gravel</li><li><b>Vimperk zastávka:</b> Platform-Low-Boards</li><li><b>Volary:</b> House-HighGable-Cream; VZ-StationsJHC-Building-Volary-Wing; Low-Platform-Slabs</li><li><b>Volyně:</b> House-HighGable-Ochre; Low-Platform-Slabs</li><li><b>Zbytiny:</b> House-OneStorey-Yellow; Platform-Console-Open</li><li><b>Zátoň:</b> House-OneStorey-Yellow; Platform-Low-GableHut</li><li><b>Zátoň-Boubín:</b> House-OneStorey-Yellow; Platform-Low-GableHut</li><li><b>Černý Kříž:</b> House-HighGable-Timber; Low-Platform-Gravel</li><li><b>Čkyně:</b> House-OneStorey-Yellow; Low-Platform-Gravel</li></ul><p class=\"sub\"><b>Ordinary stops.</b> Every name starts with VZ-StationsJHC- and ends with -L for the far side of the road (north or west), -P for the near side, or -BS: the shelter on the far side and a sign on the other. The places are those seen on pictures of 2021 to 2026; elsewhere take the sign alone (about two stops in five) or the shelters named first.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Sign only:</b> Stop-JHC-Sign-Verge (post in the grass), Stop-JHC-Sign-Paving (on a pavement)</li><li><b>Timber cabin or shed:</b> Stop-JHC-Timber: Strážný; Lužice; Nicov</li><li><b>Masonry hut with a roof rising to the road:</b> Stop-JHC-Masonry: Rudné doly</li><li><b>Masonry hut with a tiled roof:</b> Stop-JHC-Tiled: Brusná; Frantoly</li><li><b>Light grey glass shelter with a blue line:</b> Stop-JHC-Glass: Prachatice, town stops</li><li><b>Open plastered box:</b> Stop-JHC-Plastered: Pěčnov</li><li><b>Curved roof on a steel frame:</b> Stop-JHC-Curved: Malovice, Rabín</li></ul>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">12 entries. Most are lines simplified to a plain interval: few rows, at least as many buses 12:00–20:00 as the real line has (the exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost.</p><details class=\"sub\"><summary>The 12 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>630, road works:</b> Typed by the regular timetable, and so are 620, 628, 663, 664, 667 and 757. Until 30 April 2027 the real buses go round the closed Gregorova street in Netolice and leave out Petrův Dvůr (628, 630, 667) or Rudné doly (663, 664, 757), and until 31 May 2027 the old road by Dasný and Češnovice is closed. More works in Netolice are expected in 2027, on Mírové náměstí and in Václavská street, without a date. The other way: the detour timetables until then; between Netolice and Lhenice 663, 664 and 757 take 9 to 13 minutes longer.</p><p class=\"sub\"><b>630:</b> The fast bus is typed every 120. The real fast 14:05 from České Budějovice has only the 14:10, which stops everywhere and takes 6 minutes longer to Prachatice. The other way: the fast bus every 60, 3 buses instead of 2; then eight run each way for three real ones from České Budějovice and one from Prachatice.</p><p class=\"sub\"><b>625:</b> Typed every 60. Five of the six real buses leave Volyně at :55, 13 minutes before the typed :08. The other way: Volyně at :55, 3 buses instead of 2.</p><p class=\"sub\"><b>613:</b> Typed every 80. The real 14:50 from Lažiště to Prachatice is 29 minutes from a departure and the 15:30 is 11, the 16:11 from Řepešín is 14 and the 15:37 from Prachatice is 13. The other way: the real minutes, every 480 on two lines, 2 buses instead of 1.</p><p class=\"sub\"><b>628:</b> The real 17:35 from Prachatice is typed at 17:54. The other way: 17:35, 2 buses instead of 1.</p><p class=\"sub\"><b>600:</b> Typed every 60. The real 15:35 from Prachatice to Lhenice is 25 minutes from a departure and the 14:05 from Lhenice to Prachatice is 20. The other way: a line of its own for these two, every 480, 1 bus more.</p><p class=\"sub\"><b>605:</b> Typed every 120. The real 16:20 from Lhenice is 21 minutes from a departure, the 14:38 from Lhenice to Tisovka is 39 and the 14:58 from Tisovka to Lhenice is 25. The other way: the real minutes, every 480 on two lines, 3 buses instead of 1.</p><p class=\"sub\"><b>560:</b> Typed every 120 to each end. The real 18:40 from České Budějovice to Brloh is 30 minutes from a departure. The other way: the real minutes, every 480 on two lines, 4 buses instead of 3.</p><p class=\"sub\"><b>636:</b> Typed every 120 to each end. The real 17:50 from Zadov, Churáňov hotel is 32 minutes from a departure, the 15:55 from Zdíkov to Vimperk is 14 and the 15:48 from Stachy is 13. The other way: the real minutes, every 480, 3 buses instead of 2.</p><p class=\"sub\"><b>640:</b> Typed every 60. The real 18:05 from Vimperk is 30 minutes from a departure. The other way: a line of its own for it, every 480, 1 bus more.</p><p class=\"sub\"><b>648:</b> Typed every 80. The real 14:50 from Vimperk is 20 minutes from a departure, the 15:24 from Čkyně is 19 and the 14:05 from Záhoří to Vimperk is 31. The other way: the real minutes, every 480 on two lines, 2 buses instead of 1.</p><p class=\"sub\"><b>651:</b> The real 12:20 from Javorník to Vacov is typed at 12:49. The other way: a line of its own for the round Vacov 12:00 – Javorník 12:20, every 480, 1 bus more.</p><p class=\"sub\">These typed departures of the every-480 lines (12:00–20:00) have no real bus over the whole road of their row within 3 minutes; a shorter real bus, or one on another road, may leave then:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>628</b> from Prachatice, autobusové nádraží: no real bus within 3 minutes of 17:54, 19:35.</li><li><b>628</b> from Netolice, náměstí: no real bus within 3 minutes of 17:15, 18:50.</li><li><b>655 + 645</b> from Vacov, autobusová stanice: no real bus within 3 minutes of 16:05.</li><li><b>655 + 645</b> from Čkyně, autobusové nádraží to Vacov, autobusová stanice: no real bus within 3 minutes of 16:50.</li><li><b>657</b> from Vlachovo Březí: no real bus within 3 minutes of 20:00.</li><li><b>658</b> from Vlachovo Březí: no real bus within 3 minutes of 18:17.</li><li><b>658</b> from Šumavské Hoštice: no real bus within 3 minutes of 18:39.</li><li><b>659</b> from Strunkovice nad Blanicí: no real bus within 3 minutes of 17:16.</li><li><b>632</b> from Lažiště: no real bus within 3 minutes of 12:40.</li><li><b>632</b> from Šumavské Hoštice: no real bus within 3 minutes of 12:55.</li><li><b>632</b> from Buk, Včelná pod Boubínem: no real bus within 3 minutes of 13:10.</li><li><b>667</b> from Malovice, Malovičky: no real bus within 3 minutes of 14:00.</li><li><b>667</b> from Strunkovice nad Blanicí: no real bus within 3 minutes of 14:38.</li><li><b>641</b> from Zdíkov, Putkov: no real bus within 3 minutes of 15:44.</li><li><b>647 + 635 Lipka</b> from Vimperk, autobusové nádraží to Vimperk, Lipka: no real bus within 3 minutes of 15:07.</li><li><b>647 + 635 Lipka</b> from Vimperk, Lipka: no real bus within 3 minutes of 15:19.</li><li><b>651</b> from Vacov, autobusová stanice: no real bus within 3 minutes of 14:16, 20:00.</li><li><b>651</b> from Zdíkov, autobusová stanice: no real bus within 3 minutes of 12:33, 16:05, 17:37.</li><li><b>652</b> from Zdíkov, autobusová stanice: no real bus within 3 minutes of 12:32.</li><li><b>949</b> from Vimperk, autobusové nádraží: no real bus within 3 minutes of 19:35.</li><li><b>949</b> from Horská Kvilda, u hotelu: no real bus within 3 minutes of 18:05.</li><li><b>608 Volary</b> from Volary, autobusové nádraží: no real bus within 3 minutes of 20:00.</li><li><b>608 Nová Pec</b> from Prachatice, autobusové nádraží: no real bus within 3 minutes of 19:54.</li><li><b>607</b> from Křišťanov, Arnoštov: no real bus within 3 minutes of 17:22.</li></ul></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Stops with a bus only in the morning:</b> Prachatice, Rožmberská and Prachatice, železniční stanice (town line 610, 5:28 and 5:36), Těšovice, Běleč, náves (628, 5:06 and 7:27), where 628 stops at Běleč after noon, and Nicov (652, 6:26), where 975 stops after noon.</li><li><b>Lines of other pages:</b> 975 is on Klatovsko, 407 (Prachatice, Strunkovice nad Blanicí) and 428 (Vimperk, Čkyně) on Příbramsko, 120, 124, 126, 561, 660 and 755 on Českobudějovicko, 899 on Písecko, 520, 522, 525 and 559 on Českokrumlovsko, 706, 709, 710, 715, 725, 750, 752 and 758 on Strakonicko.</li><li><b>S8:</b> Vimperk 3:47 and 4:20 – Strakonice, Strakonice 6:18 and 22:30 – Vimperk.</li><li><b>On other pages:</b> S7 Číčenice – Prachatice – Volary – Nové Údolí on Strakonicko, S4 České Budějovice – Volary / Nové Údolí on Českokrumlovsko.</li><li><b>Lines that run only on some days:</b> 320695 České Budějovice – Prachatice – Zadov and 390280 Tábor – Vimperk – Kvilda on Saturdays, 360901 Písek – Vimperk – Zadov on Wednesdays, Fridays and Saturdays, the coaches 372004 Strážný – Prachatice – Praha on Sundays and 372009 Kvilda – Vimperk – Praha on Saturdays and Sundays.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "prachaticko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "prachaticko"
+  }
+ ],
+ "register": "prachaticko"
+}
