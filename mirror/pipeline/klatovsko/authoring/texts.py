@@ -191,5 +191,5 @@ STATE = [['in', 'Timetables valid from 13 December 2026', 'The day is Tuesday 12
          ['in', 'Ski bus 435201', 'It runs from 19 December 2026 to 14 March 2027. No other line on this page counts on it.'],
          ['out', 'MHD Klatovy 4', 'It ended on 30 June 2026; the town runs only lines 1 and 2. Its stops are on these two lines, except nábřeží kpt. Nálepky and Koldinova, which have 822 and 853, and Plánická u Netrvalů, which has 921 and 942.'],
          ['out', 'Summer and holiday lines', 'Domažlice – Klatovy – Prášily – Srní – Kvilda (400981), Železná Ruda – Prášily – Modrava – Kvilda (430979), Horská Kvilda – Kvilda – Bučina (430980), Sušice – Kašperské Hory – Srní – Modrava – Kvilda (431974) and Plzeň – Klatovy – Modrava (440423) have no trip in winter.'],
-         ['out', 'Lines of other pages', '821 (Domažlice – Klatovy) is on Domažlicko; 432, 434, 435, 448 and 462 are on Plzeň-jih; 416 (Sušice – Praha) is on Příbramsko. 370949, 370953, 380735, 380954, 380955 and 380958 belong to Jihočeský kraj, which has no page yet.']]
+         ['out', 'Lines of other pages', '821 (Domažlice – Klatovy) is on Domažlicko; 432, 434, 435, 448 and 462 are on Plzeň-jih; 416 (Sušice – Praha) is on Příbramsko; 949 and 953 are on Prachaticko; 735, 954, 955 and 958 on Strakonicko.']]
 TEXT = {L: (NOTE[L], [why(s) for s in x['sim']]) for L, x in LINES.items()}

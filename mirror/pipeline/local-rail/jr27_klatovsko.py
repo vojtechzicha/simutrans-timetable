@@ -115,7 +115,7 @@ NOT_MODELLED = [
     '<b>P11:</b> the short trains Horažďovice předměstí 14:55 and 18:15 – Sušice, the shuttles Horažďovice předměstí – Horažďovice (16:54 and 18:54, back 17:01 and 19:01, 3 min each way), the early trains from Sušice and to Strakonice, and the late 21:16 to Sušice.',
     '<b>P24:</b> Klatovy 13:40 – Nýrsko and back at 14:00, Zelená Lhota 4:47 – Klatovy, and Plzeň hl. n. 21:10 – Klatovy – Nýrsko.',
     '<b>On other pages:</b> P2 Klatovy, the only train by day at Točník, Dehtín and Červené Poříčí, on Plzeň-sever · Rokycansko; P23 Klatovy – Domažlice on Domažlicko; P1J at Horažďovice předměstí on Plzeň-jih; the built part of R16, up to Rokycany, on Trains: long distance.',
-    '<b>R31 Plzeň – Horažďovice předměstí – České Budějovice</b> and the trains Horažďovice předměstí – Strakonice: belong to the Jihočeský kraj, which has no page yet.',
+    '<b>R31 Plzeň – Horažďovice předměstí – České Budějovice</b> (card R11 + R31) and the trains Horažďovice předměstí – Strakonice (card P1J Strakonice) are on Strakonicko.',
 ]
 SHARED = {
     A_R16: ['Praha – Plzeň – Klatovy every hour: from Praha hl. n. at :04, from Klatovy at S:28 and L:30. One train in four of the even hours runs through to Železná Ruda.', 'P2 and P2 Hořovice (Plzeň-sever · Rokycansko) use the same track Rokycany – Přeštice.'],

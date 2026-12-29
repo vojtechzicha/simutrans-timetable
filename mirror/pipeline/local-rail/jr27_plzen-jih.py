@@ -131,9 +131,9 @@ LEFT_OUT = {
 }
 NOT_MODELLED = [
     '<b>P1J:</b> the early Nepomuk 4:51 – Pňovany, Pňovany 6:07 – Nezvěstice and Nezvěstice 7:10 – Kozolupy; the late Plzeň hl. n. 20:14 – Kozolupy, Kozolupy 20:50 – Nepomuk and Plzeň-Jižní Předměstí 22:42 – Horažďovice předměstí.',
-    '<b>Sp Plzeň hl. n. 14:58 – Nepomuk – Horažďovice předměstí – Strakonice</b> (16:16), one train a day: the unit of the P2 Sp Rokycany 13:42 – Plzeň goes on as this train. Back in the morning (Strakonice 5:45), and Horažďovice předměstí 8:08 – Plzeň. The Os Strakonice 17:51 – Horažďovice předměstí and Horažďovice předměstí 4:33 – Strakonice belong to it. The stations towards Strakonice lie in the Jihočeský kraj, which has no page yet.',
+    '<b>Sp Plzeň hl. n. 14:58 – Nepomuk – Horažďovice předměstí – Strakonice</b> (16:16), one train a day: the unit of the P2 Sp Rokycany 13:42 – Plzeň goes on as this train. Back in the morning (Strakonice 5:45), and Horažďovice předměstí 8:08 – Plzeň. The Os Strakonice 17:51 – Horažďovice předměstí and Horažďovice předměstí 4:33 – Strakonice belong to it. The stations towards Strakonice have a train of their own every 4 hours, P1J Strakonice on Strakonicko.',
     '<b>P3:</b> the early trains until 7:30, the 21:20 and 22:47 from Plzeň hl. n., and Domažlice město 8:21 – Domažlice. Beyond Nýřany the 16:50 to Stod has no line of its own; P3 follows it at 17:20.',
-    '<b>R31 Plzeň – Nepomuk – Horažďovice předměstí – České Budějovice</b> (every 2 h, Plzeň hl. n. S:04, back in at L:55): belongs to the Jihočeský kraj, which has no page yet.',
+    '<b>R31 Plzeň – Nepomuk – Horažďovice předměstí – České Budějovice</b> (every 2 h, Plzeň hl. n. S:04, back in at L:55) is on Strakonicko, one line with R11 to Brno.',
     '<b>On other pages:</b> Ex36 on Domažlicko; P31 Nýřany – Heřmanova Huť and P2 on Plzeň-sever · Rokycansko; P11 Klatovy – Horažďovice předměstí on Klatovsko; P32 Staňkov – Poběžovice on Domažlicko; P13 + P22, which shares Kozolupy – Plzeň, on Tachovsko.',
 ]
 SHARED = {
