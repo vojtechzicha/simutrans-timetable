@@ -10275,7 +10275,7 @@
    "region": "Jihočeský kraj",
    "kind": "kraj",
    "planId": "ceske-budejovice",
-   "summary": "The trolleybuses and town buses of České Budějovice: 28 Simutrans lines on plain intervals at their real frequency, 95 vehicles, 93 of them seen on their line.",
+   "summary": "The trolleybuses and town buses of České Budějovice: 28 Simutrans lines on plain intervals at their real frequency, 95 vehicles, 94 of them seen on their line.",
    "pipeline": "pipeline/kraj",
    "build": "python3 -X utf8 ceske-budejovice/scripts/run.py --audits; SIMU_REPO=<clean clone> python3 -I registers/JHC/roster.py (all nine pages); SIMU_REPO=<clean clone> python3 -X utf8 registers/JHC/pages.py ceske-budejovice (from pipeline/; --draft builds into $JHC_DRAFTS)",
    "vehicleDay": "register of 15 Dec 2026 and live map of the kraj from 28 Dec 2026",
@@ -10296,6 +10296,11 @@
      "at": "2026-12-28T13:57:00.000Z",
      "version": 3,
      "note": "the city's own stop posts and shelters; newer sightings of the same vehicles"
+    },
+    {
+     "at": "2026-12-29T13:35:00.000Z",
+     "version": 4,
+     "note": "177 is a Solaris Urbino 18 III, line 12 gets 112 instead of 115; white vehicles and adverts named; newer sightings"
     }
    ]
   }
