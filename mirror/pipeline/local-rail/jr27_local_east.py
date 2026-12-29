@@ -5,7 +5,7 @@ From build_012_014_235.py (5 and 8 Oct 2026); the designs are its LINES, with th
 - 014: the Uhlířské Janovice leg is Os 22223 (15:33) instead of Os 22225, which moved to 17:31 and crosses an earlier
   train; 22223 runs the 2026 minutes (Ratboř :59 – :02 crossing).
 - 210: two circuits through Praha hl. n., as the real units run (vagonweb 2027, read 28 and 29 Dec 2026: 9012 -> 19015, 9014 -> 19019, 9016 -> 19021, 9018 -> 19023;
-  19016 -> 9017, 19018 -> 9019, 19020 -> 9021), every train one 847, because each goes on both branches. Three lines with shifted minutes (28 Dec) were a misreading and lived one night.
+  19016 -> 9017, 19018 -> 9019, 19020 -> 9021), one 847 each on the Čisovice circuit; the two trains of the Dobříš circuit have two (owner, 29 Dec 2026: second units on all Dobříš and some Čerčany trains). Three lines with shifted minutes (28 Dec) were a misreading and lived one night.
 - 210 Čerčany + Čisovice: the Čerčany leg is Os 9015 (Praha 15:55) instead of Os 9017, which in JR2027 waits only
   18 min at Týnec (:15 – :33); every other Čerčany train keeps Týnec :15 – :53 and Čerčany :09. The Čisovice and
   Dobříš trains leave Praha hl. n. at :25 (were :15 with a wait at Praha-Vršovice to :30), so the Vršovice starts of
@@ -75,15 +75,16 @@ NOTES = {
               'Its own line: the shuttles have their own unit.',
               'Vehicles: ČD 814 RegioNova.'],
     'l210c': ['A circuit through Praha hl. n., as the real trains run: in from Čerčany at :04, out to Čisovice at :25; in from Čisovice at :34, out to Čerčany at :55. Both Praha hl. n. entries are stop type terminal.',
-              'Every train is one 847, because each goes on both branches.',
+              'Every train is one 847, because each also goes to Čisovice.',
               'Every 240 with Also at: three hours in four; the fourth belongs to 210 Čerčany + Dobříš.',
               'Single track to Čerčany: the train to Čerčany waits 38 min at Týnec nad Sázavou, the train to Praha 12 min at Jílové u Prahy.',
               'Waits: 1 h 16 min at Čisovice, 8 min at Čerčany (real minutes).',
               'Vehicles: ČD 847 RegioFox, one unit each.'],
     'l210d': ['The same circuit as 210 Čerčany + Čisovice in the fourth hour: Praha hl. n. :25 to Dobříš, back in at :34, out to Čerčany at :55.',
+              'Both trains have two 847s, so every Dobříš train is long, and one Čerčany train in four: from Praha hl. n. at 13:55, 17:55 and 21:55, from Čerčany at 16:17 and 20:17. The units stay together, nothing couples.',
               'One train on the Dobříš branch.',
               'Until you do the Dobříš buses the train turns at Mníšek pod Brdy: there every 240, offset 210 (16:30), and no time at Dobříš.',
-              'Vehicles: ČD 847 RegioFox, one unit each.'],
+              'Vehicles: ČD 847 RegioFox, two units each.'],
     'l212': ['Every 2 h from Čerčany at L:16 to Zruč nad Sázavou; 212 Sázava runs the other hours, so Čerčany – Sázava has a train every hour.',
              'Single track: the train to Čerčany waits 6 min at Ledečko and 4 min at Samechov for the trains going out.',
              'Vehicles: ČD 814 RegioNova, some trains two units.'],

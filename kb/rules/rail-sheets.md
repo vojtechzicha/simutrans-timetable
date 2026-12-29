@@ -54,8 +54,11 @@ local lines: `mirror/pipeline/local-rail/README.md` (one section per sheet).
 - Offer the realistic variant (sidings, empty runs) but expect the owner may prefer the simpler line once both are shown
   (210 at Praha hl. n.). Decide one-off workings yourself ("model what happens in reasonable matters").
 - **A circuit over two branches is fine when the real units run it, but all its trains have one length** (owner, 28 and 29 Dec 2026, 210), because each train goes on every branch. The long train leaves the circuit; the branches and the real
-  minutes stay. Read first which train each unit goes on as (vagonweb, "previous / next"): S8 in :04 goes on as S88 out :25, S88 in :34 as S8 out :55, all single 847s. No depot run and no 50-minute stand at Praha hl. n. either.
+  minutes stay. Read first which train each unit goes on as (vagonweb, "previous / next"): S8 in :04 goes on as S88 out :25, S88 in :34 as S8 out :55. No depot run and no 50-minute stand at Praha hl. n. either.
   **Never pay for vehicles with minutes:** three separate lines with shifted slots lived one night and were turned down (S8 back from Čerčany 20 min later, up to 25 min of waiting at other stations).
+- **A second unit on one branch: first look for the circuit that always goes there** (owner, 29 Dec 2026, 210: long trains to Dobříš and on some Čerčany trains, never to Čisovice). The two trains of the Dobříš circuit have two 847s, those of the
+  Čisovice circuit one: every Dobříš train and one Čerčany train in four are long, without coupling. Search the second units' own rounds before drawing a coupling: one unit covered Dobříš only, two gave the same trains as the circuit, a wait for
+  the next train at Dobříš cost a unit and gave nothing. `HOLD` in `razeni.py` keeps the two long trains off the řazení lists.
 - Hourly line on single track: trains = the sum of the sections between crossing stations, each rounded up to 60 min for out + back; more waiting at the end costs nothing, one section over 60 costs a train.
   Check with `check_track.py` (made-up trains need the new minutes in `raw` too) and look in the export whether the crossing station has a loop with signals both ways.
 - **Trains with two units: follow each unit to its next train** (owner, 29 Dec 2026), and say on the card or under "Trains not modelled" where the second one parts and what it does next.
