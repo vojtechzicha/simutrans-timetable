@@ -12,7 +12,7 @@ bad = 0
 def fail(*a):
     global bad; bad += 1; print('  FAIL', *a)
 for name in sys.argv[1:]:
-    sp = json.load(open(f'sheets/{name}.json', encoding='utf-8')); page = open(b.os.path.join(b.ROOT, sp['output']), encoding='utf-8').read(); C = cards(page); n = v = 0
+    sp = json.load(open(f'sheets/{name}.json', encoding='utf-8')); page = open(b.cards_page(name), encoding='utf-8').read(); C = cards(page); n = v = 0
     for g in sp['groups']:
         for c in g['cards']:
             slug, cid = c[:2]
@@ -33,8 +33,7 @@ for name in sys.argv[1:]:
                 for li in p['notes']:
                     if b.text_of(li).split('Vehicles: ')[-1] not in b.text_of(new): fail(slug, cid, 'note lost', b.text_of(li)[:60])
             elif g['mode'] == 'tram' or g.get('city_bus'):
-                ids_ = [cid] + [x[0] for x in (c[2].get('branches', []) if len(c) > 2 else [])]      # the line's card and the branch cards joined to it
-                old = ''.join(s.article(x) for x in ids_); new = C[cid]
+                old = s.article(cid); new = C[cid]
                 ov = set(re.findall(r'data-v="([^"]+)"', old)); nv = set(re.findall(r'data-v="([^"]+)"', new))
                 if ov - nv: fail(slug, cid, 'vehicles lost', ov - nv)
                 v += len(nv)
@@ -42,7 +41,7 @@ for name in sys.argv[1:]:
                     st = b.rows_of(re.search(r'<table class="st">[\s\S]*?</table>', old).group(0)); ix = {b.text_of(x): i for i, x in enumerate(st[0])}
                     o = [(b.text_of(r[ix['Departure every']]), b.text_of(r[ix['Offset']]), b.text_of(r[ix['Also at']])) for r in st[1:]]
                 else:
-                    o = [(b.text_of(r[1]), b.text_of(r[2]), b.text_of(r[3])) for i_ in ids_ for x in b.city_bus_schedules(s).get(i_, []) for r in x['rows']]
+                    o = [(b.text_of(r[1]), b.text_of(r[2]), b.text_of(r[3])) for x in b.city_bus_schedules(s).get(cid, []) for r in x['rows']]
                     if not o: fail(slug, cid, 'no schedule found')
                 got = [tuple(b.text_of(x) for x in re.findall(r'<td[^>]*>([\s\S]*?)</td>', tr))[1:4] for t in re.findall(r'<table class="st2">[\s\S]*?</table>', new) for tr in re.findall(r'<tr>([\s\S]*?)</tr>', t)[1:]]
                 if got != o: fail(slug, cid, 'values', o, got)
@@ -53,6 +52,7 @@ for name in sys.argv[1:]:
             else:
                 a = re.sub(r'<!--chg-->[\s\S]*?<!--/chg-->', '', C[cid])
                 if b.thash(a) != s.lines[cid]['hash']: fail(slug, cid, 'bus card text differs')
+    final = open(b.os.path.join(b.ROOT, sp['output']), encoding='utf-8').read(); page = final      # joined cards: build.join_cards proves their values, stop lists and vehicles
     ids = re.findall(r'\sid="([^"]+)"', page); dup = {x for x in ids if ids.count(x) > 1}
     page = re.sub(r'<script[\s\S]*?</script>', '', page)
     links = {x for x in re.findall(r'href="#([^"]+)"', page)} - set(ids)

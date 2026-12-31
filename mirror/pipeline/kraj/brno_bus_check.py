@@ -13,7 +13,7 @@ T = json.load(open(os.path.join(BB, 'data', 'derived', D, 'timetable.json'), enc
 F = json.load(open(os.path.join(BB, 'data', 'derived', D, 'fleet.json'), encoding='utf-8'))
 ST = json.load(open(os.path.join(b.HERE, 'data', 'brno-bus_stops.json'), encoding='utf-8'))
 sp = json.load(open(os.path.join(b.HERE, 'sheets', 'brno-bus.json'), encoding='utf-8'))
-page = open(os.path.join(b.ROOT, sp['output']), encoding='utf-8').read()
+page = open(b.cards_page('brno-bus'), encoding='utf-8').read()
 bad = []; note = []
 def fail(*a): bad.append(' '.join(str(x) for x in a)); print('  FAIL', *a)
 Z = zipfile.ZipFile(os.path.join(BB, 'data', 'raw', 'gtfs', S['gtfs_date'], 'gtfs.zip'))

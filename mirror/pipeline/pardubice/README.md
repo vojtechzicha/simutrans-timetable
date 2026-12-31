@@ -166,4 +166,4 @@ The page shows the vehicles of Tue 15 Dec 2026, the day of its timetable (moved 
 6. Run the commands above. Read the output of `04_fleet.py` (`run.py` prints it): `battery issues []`, no line short, and the `excluded` rows. A 902 or 906 there means the line
    runs. `pin_units` holds 406 and 409 on line 3; if they ran elsewhere that day, it does nothing.
 
-**Names of branch lines (31 Dec 2026):** 1D, 2P, 30Oh ... are names inside this pipeline only. The page Pardubice shows one card per DPMP line with the branches in it ("1 Dražkovice"); the labels are in `../kraj/sheets/pardubice.json` (`branches`).
+**Names of branch lines (31 Dec 2026):** 1D, 2P, 30Oh ... are names inside this pipeline only. The page Pardubice shows one card per DPMP line with the branches in it ("1 Dražkovice"); the labels are in `../kraj/sheets/pardubice.json` (`join`).

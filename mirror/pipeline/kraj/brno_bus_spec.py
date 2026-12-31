@@ -55,6 +55,21 @@ for g in cards.values():
     for cid, opt in g:
         if cid in NOTE: opt['notes'] = [E(NOTE[cid])]
 
+# one card per real line, under its real number (owner, 31 Dec 2026); a bus that runs through two lines keeps its own card with both numbers (58+78)
+JOIN = [dict(id='line-' + i, label=l, cards=c) for i, l, c in (
+    ('33', '33', [['line-33B', '33']]),
+    ('41', '41', [['line-41M', '41 Ivanovice'], ['line-41V', '41 Vranov']]),
+    ('48', '48', [['line-48', '48'], ['line-48M', '48 Mohyla míru']]),
+    ('49', '49', [['line-49M', '49 Modřice'], ['line-49P', '49 Přízřenice'], ['line-49D', '49 Dvůr v lese']]),
+    ('57', '57', [['line-57U', '57 Útěchov'], ['line-57V', '57 Vranov']]), ('57-66', '57+66', [['line-57L', '57+66']]),
+    ('58-78', '58+78', [['line-78N', '58+78']]), ('58-55', '58+55', [['line-58Z', '58+55']]), ('78', '78', [['line-78M', '78']]),
+    ('68', '68', [['line-68', '68'], ['line-68M', '68 Myslivna']]),
+    ('72', '72', [['line-72L', '72 Lesná'], ['line-72S', '72 Slatina']]),
+    ('77', '77', [['line-77S', '77 Slatinka'], ['line-77L', '77 Letiště'], ['line-77A', '77 Areál Slatina']]))]
+next(x for x in JOIN if x['id'] == 'line-58-55')['alias'] = {'58Z': '58+55'}      # the texts call the card 58Z
+COJOIN = [dict(id='c-721308', label='308', title='Brno – Ostrava / Frýdek-Místek / Olomouc', cards=[['c-721308-ostrava', '308 Ostrava'], ['c-721308-frydek', '308 Frýdek-Místek'], ['c-721308-olomouc', '308 Olomouc']]),
+          dict(id='c-800802', label='802', title='Brno – Valašské Klobouky', cards=[['c-800802-zlin', '802 Zlín'], ['c-800802-ub', '802 Uherský Brod']])]
+
 sec = []
 # ---- to check
 tc = [
@@ -174,15 +189,15 @@ spec = dict(
           'with their end in Brno. Timetable of Tuesday 15 Dec 2026; city buses as logged in the afternoon of Friday 25 Sep 2026, coaches as recorded in 2026. '
           'Each card lists its stops in the order to build them.'),
     stats=[[str(len(T['schedule']) + len(CO)), 'Simutrans lines'], [str(nbus), 'buses'], [str(nco), 'coaches'], [str(ndes + nch), 'designed or chosen']],
-    groups=[dict(id='bus', label='City buses', title='City buses', mode='bus', cards=[['%brno-bus', c, o] for c, o in cards['bus']]),
+    groups=[dict(id='bus', label='City buses', title='City buses', mode='bus', cards=[['%brno-bus', c, o] for c, o in cards['bus']], join=JOIN),
             dict(id='reg', label='Regional lines (DPMB)', title='Regional lines run by DPMB', mode='town', cards=[['%brno-bus', c, o] for c, o in cards['reg']],
                  sub='211, the Bílovice nad Svitavou town line; 302 and 303, which DPMB runs with ČSAD Tišnov, are designed on Brno-venkov.')]
-           + ([dict(id='coach', label='Coaches', title='Coaches', mode='coach', cards=[['%brno-bus', c, o] for c, o in cards['coach']],
+           + ([dict(id='coach', label='Coaches', title='Coaches', mode='coach', cards=[['%brno-bus', c, o] for c, o in cards['coach']], join=COJOIN,
                     sub='Long-distance coaches with their end here, typed between their first and last stop in Czechia. The game repeats a line all day, so slots before the first and after the last real coach are normal.')] if cards['coach'] else []),
     sections=sec,
     how=['<b>Typing the values.</b> Offsets count from 01:00. Where the bus turns (a loop or terminus), each value is the real minute − 1, with the real minute under it; '
          'a stop the bus passes keeps the real minute, as does a stop where a through bus waits before it runs on as another number (73+610 at Sokolnice). '
-         'Every 0 = no timetable: the bus heads on at once (an empty run back, the far end of 63, or a stop where a through bus runs straight on as another number). Leave up to stays automatic. Each branch is its own Simutrans line.',
+         'Every 0 = no timetable: the bus heads on at once (an empty run back, the far end of 63, or a stop where a through bus runs straight on as another number). Leave up to stays automatic. A line with branches is one card: each branch is its own Simutrans line, named after its end, and shows the real line number.',
          '<b>Buses:</b> number · garage, type and length, pak core. <b>Designed:</b> a real bus free on the vehicle day, for a line with no record. Dimmed = not needed.',
          '<b>Coaches:</b> plate · operator, type, length, paint, pak object' + ''.join(f' ("{k}" = {t})' for k, t in (('drawn, not installed yet', 'it comes with the next pak install'), ('to draw', 'no object yet')) if any(v['paktext'].startswith(k) for _, v in CB)) + '. <b>Chosen, not recorded:</b> no real coach is known for that place.',
          '<b>Line badges:</b> pale = not built, full = built, orange frame = changed since you built it.'])

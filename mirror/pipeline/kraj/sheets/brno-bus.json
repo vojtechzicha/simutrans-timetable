@@ -399,6 +399,167 @@
       "from": "line-84"
      }
     ]
+   ],
+   "join": [
+    {
+     "id": "line-33",
+     "label": "33",
+     "cards": [
+      [
+       "line-33B",
+       "33"
+      ]
+     ]
+    },
+    {
+     "id": "line-41",
+     "label": "41",
+     "cards": [
+      [
+       "line-41M",
+       "41 Ivanovice"
+      ],
+      [
+       "line-41V",
+       "41 Vranov"
+      ]
+     ]
+    },
+    {
+     "id": "line-48",
+     "label": "48",
+     "cards": [
+      [
+       "line-48",
+       "48"
+      ],
+      [
+       "line-48M",
+       "48 Mohyla míru"
+      ]
+     ]
+    },
+    {
+     "id": "line-49",
+     "label": "49",
+     "cards": [
+      [
+       "line-49M",
+       "49 Modřice"
+      ],
+      [
+       "line-49P",
+       "49 Přízřenice"
+      ],
+      [
+       "line-49D",
+       "49 Dvůr v lese"
+      ]
+     ]
+    },
+    {
+     "id": "line-57",
+     "label": "57",
+     "cards": [
+      [
+       "line-57U",
+       "57 Útěchov"
+      ],
+      [
+       "line-57V",
+       "57 Vranov"
+      ]
+     ]
+    },
+    {
+     "id": "line-57-66",
+     "label": "57+66",
+     "cards": [
+      [
+       "line-57L",
+       "57+66"
+      ]
+     ]
+    },
+    {
+     "id": "line-58-78",
+     "label": "58+78",
+     "cards": [
+      [
+       "line-78N",
+       "58+78"
+      ]
+     ]
+    },
+    {
+     "id": "line-58-55",
+     "label": "58+55",
+     "cards": [
+      [
+       "line-58Z",
+       "58+55"
+      ]
+     ],
+     "alias": {
+      "58Z": "58+55"
+     }
+    },
+    {
+     "id": "line-78",
+     "label": "78",
+     "cards": [
+      [
+       "line-78M",
+       "78"
+      ]
+     ]
+    },
+    {
+     "id": "line-68",
+     "label": "68",
+     "cards": [
+      [
+       "line-68",
+       "68"
+      ],
+      [
+       "line-68M",
+       "68 Myslivna"
+      ]
+     ]
+    },
+    {
+     "id": "line-72",
+     "label": "72",
+     "cards": [
+      [
+       "line-72L",
+       "72 Lesná"
+      ],
+      [
+       "line-72S",
+       "72 Slatina"
+      ]
+     ]
+    },
+    {
+     "id": "line-77",
+     "label": "77",
+     "cards": [
+      [
+       "line-77S",
+       "77 Slatinka"
+      ],
+      [
+       "line-77L",
+       "77 Letiště"
+      ],
+      [
+       "line-77A",
+       "77 Areál Slatina"
+      ]
+     ]
+    }
    ]
   },
   {
@@ -573,6 +734,42 @@
      }
     ]
    ],
+   "join": [
+    {
+     "id": "c-721308",
+     "label": "308",
+     "title": "Brno – Ostrava / Frýdek-Místek / Olomouc",
+     "cards": [
+      [
+       "c-721308-ostrava",
+       "308 Ostrava"
+      ],
+      [
+       "c-721308-frydek",
+       "308 Frýdek-Místek"
+      ],
+      [
+       "c-721308-olomouc",
+       "308 Olomouc"
+      ]
+     ]
+    },
+    {
+     "id": "c-800802",
+     "label": "802",
+     "title": "Brno – Valašské Klobouky",
+     "cards": [
+      [
+       "c-800802-zlin",
+       "802 Zlín"
+      ],
+      [
+       "c-800802-ub",
+       "802 Uherský Brod"
+      ]
+     ]
+    }
+   ],
    "sub": "Long-distance coaches with their end here, typed between their first and last stop in Czechia. The game repeats a line all day, so slots before the first and after the last real coach are normal."
   }
  ],
@@ -610,7 +807,7 @@
   }
  ],
  "how": [
-  "<b>Typing the values.</b> Offsets count from 01:00. Where the bus turns (a loop or terminus), each value is the real minute − 1, with the real minute under it; a stop the bus passes keeps the real minute, as does a stop where a through bus waits before it runs on as another number (73+610 at Sokolnice). Every 0 = no timetable: the bus heads on at once (an empty run back, the far end of 63, or a stop where a through bus runs straight on as another number). Leave up to stays automatic. Each branch is its own Simutrans line.",
+  "<b>Typing the values.</b> Offsets count from 01:00. Where the bus turns (a loop or terminus), each value is the real minute − 1, with the real minute under it; a stop the bus passes keeps the real minute, as does a stop where a through bus waits before it runs on as another number (73+610 at Sokolnice). Every 0 = no timetable: the bus heads on at once (an empty run back, the far end of 63, or a stop where a through bus runs straight on as another number). Leave up to stays automatic. A line with branches is one card: each branch is its own Simutrans line, named after its end, and shows the real line number.",
   "<b>Buses:</b> number · garage, type and length, pak core. <b>Designed:</b> a real bus free on the vehicle day, for a line with no record. Dimmed = not needed.",
   "<b>Coaches:</b> plate · operator, type, length, paint, pak object. <b>Chosen, not recorded:</b> no real coach is known for that place.",
   "<b>Line badges:</b> pale = not built, full = built, orange frame = changed since you built it."

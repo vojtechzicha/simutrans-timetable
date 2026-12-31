@@ -9,7 +9,7 @@ import collections, csv, datetime, glob, html, io, json, math, os, re, statistic
 HERE = os.path.dirname(os.path.abspath(__file__)); PIPE = os.path.dirname(HERE); ROOT = os.path.dirname(PIPE); V = '-v' in sys.argv; bad = 0; DAY = datetime.date(2027, 1, 12)
 LEFT = {'10', '24', '29'}; # stretches with fewer typed departures than real ones, and why that is right
 KNOWN = {('11', 'Droždínská zatáčka > Samotišky'): 'the ZOO line goes by Droždín, dol. konec there', ('14', ''): 'short trips Panelárna – Hlavní nádraží until 14:35, before the peak; from 15:00 none is missing'}
-PAGE = open(os.path.join(ROOT, 'Olomouc.html'), encoding='utf-8').read(); hm = lambda m: f'{m // 60}:{m % 60:02d}'
+PAGE = open(os.path.join(HERE, 'data', 'olomouc_cards.html'), encoding='utf-8').read(); hm = lambda m: f'{m // 60}:{m % 60:02d}'
 def fail(*a):
     global bad; bad += 1; print('  FAIL', *a)
 tx = lambda h: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h))).strip()

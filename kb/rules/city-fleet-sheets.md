@@ -174,7 +174,9 @@ is built from, check that its timetable is still the one in force (the Olomouc b
   they save ≥ 1 bus). Check the card at 390 px: an extra counter box in the header squeezed the route text.
 - **One card per real line, under its real number; a branch never gets a card or an invented number of its own** (owner, 31 Dec 2026, Pardubice
   "1D": "Is that real?" … "Why is it not a branch of 1? Like we do literally everywhere else?"). A branch is named after its end ("1 Dražkovice") inside
-  the line's card. Where the source sheet has separate cards, `kraj/build.py` joins them: card option `branches`: [[source card id, label], …].
+  the line's card. Coaches too (308 to Ostrava, Frýdek-Místek and Olomouc). The number is the one on the bus:
+  a real number with a letter stays (11R in Hradec Králové, E50, x75). A bus that runs through two lines keeps its own card, named by both real numbers (58+78, 75+78). Where the
+  source sheet has separate cards, `kraj/build.py` joins them: group key `join` (`kraj/README.md`). Joining changes no typed value, so a built line has nothing to type.
 - **Prague bus cards 100–108 are no longer frozen** (owner, 2 Dec 2026: "100-108 are not frozen - you know have the change
   detection rule which superseded"). The 30 Oct freeze ("Never change lines 100-108") is replaced by the built-line register:
   they are rebuilt like every card (state `frozen_cards: false`), and a change to a built one goes on the change list.

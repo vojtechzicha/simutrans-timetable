@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build as b
 PIPE = b.PIPE
 load = lambda *p: json.load(open(os.path.join(PIPE, *p), encoding='utf-8'))
-SP = load('kraj', 'sheets', 'brno-koleje.json'); PAGE = open(os.path.join(b.ROOT, SP['output']), encoding='utf-8').read()
+SP = load('kraj', 'sheets', 'brno-koleje.json'); PAGE = open(b.cards_page('brno-koleje'), encoding='utf-8').read()
 STOPS = load('kraj', 'data', 'brno-koleje_stops.json')
 bad = 0
 def fail(*a):

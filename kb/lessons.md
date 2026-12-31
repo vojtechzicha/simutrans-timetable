@@ -1197,3 +1197,5 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 ## 31 Dec — Pardubice: branches as cards of their own
 - **A page carried over from an old sheet keeps the old sheet's faults.** The Pardubice cards were made on 29 Sep, a month before the rule "say how many Simutrans lines a card is". The kraj page of December took them over one by one, so 14 branches
   stood there as lines of their own with invented numbers (1D, 2P, 30Oh), and all value checks passed. When an old sheet becomes a page, check its form against today's rules too, not only its values.
+- **"Not recorded" is not "not built".** `pnpm built` said "Pardubice: not recorded, treat every line as built", and I told the owner that nothing there was built. Read the state word against the table in `rules/in-game.md` before saying it.
+- **Search by what the card shows, not by one id pattern.** A scan for ids like `line-11L` missed "58N+78N" and the coaches 308 and 802. List the badge of every card on every page, then test each number against the timetable's own line names.

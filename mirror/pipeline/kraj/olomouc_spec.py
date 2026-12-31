@@ -109,7 +109,9 @@ spec = dict(page_title='Olomouc', output='Olomouc.html', title='Olomouc', eyebro
     lede=f'The trams and city buses of Olomouc in the afternoon peak, and the bus to the Olympia shopping centre. Timetable of Tuesday 15 Dec 2026; it is the same in January 2027. {vdays} Each card lists its stops in the order to build them.',
     stats=[[str(sum(need.values())), 'trams'], [str(nb), 'buses'], [str(nsim), 'Simutrans lines']],
     groups=[dict(id='tram', label='Trams', title='Trams', mode='tram', cards=C('olomouc-tram-peak-fleet', ['l1', 'l2', 'l3-5', 'l4', 'l6', 'l7'])),
-            dict(id='bus', label='Buses', title='Buses', mode='bus', city_bus=True, cards=C('olomouc-bus-peak-fleet', ['line-' + s['id'] for s in BT['schedule']]))],
+            dict(id='bus', label='Buses', title='Buses', mode='bus', city_bus=True, cards=C('olomouc-bus-peak-fleet', ['line-' + s['id'] for s in BT['schedule']]),
+                 join=[dict(id='line-11', label='11', cards=[['line-11R+Z', '11 Radíkov + ZOO'], ['line-11L', '11 Lošov']])])]      # one card per real line (owner, 31 Dec 2026)
+   ,
     sections=[dict(id='chg', nav='In the game', place='top', html=game), dict(id='tocheck', nav='To check', place='top', html=tocheck), dict(id='leftout', nav='Left out', place=None, html=leftout)]
         + [dict(**{'from': f}, id=i, nav=n, new_id=k, h2=n) for f, i, n, k in (('olomouc-bus-peak-fleet', 'pak', 'Pak objects: buses', 'pak-bus'), ('olomouc-tram-peak-fleet', 'pak', 'Pak objects: trams', 'pak-tram'),
            ('olomouc-bus-peak-fleet', 'depots', 'Depot: buses', 'dep-bus'), ('olomouc-tram-peak-fleet', 'depots', 'Depot: trams', 'dep-tram'), ('olomouc-bus-peak-fleet', 'notcounted', 'Not counted', 'nc-bus'))]

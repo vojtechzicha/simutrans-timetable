@@ -92,7 +92,7 @@ NET = ('<h2 id="network">Timetable</h2>' + ul([
     'runs as before.',
     'Trolleybuses are sized from the typed minutes with at least 2 min at each terminus (the game’s minimum turn), except where the vehicle '
     'blocks show the same trolleybus going on (30S at Sadová).',
-    'The one-way 33 trips Hlavní nádraží → Slatina, sídliště 14:54–17:55 (:14, :34, :54) are run by bus: on the Brno buses page (33B). '
+    'The one-way 33 trips Hlavní nádraží → Slatina, sídliště 14:54–17:55 (:14, :34, :54) are run by bus: on the Brno buses page (33). '
     'The 14:34 is a one-way trolleybus trip, off the pattern.']))
 THRU = ('<h2 id="through">Vehicles that run on as another line</h2>' + ul([
     f'<b>25 + 26</b> (Štefánikova čtvrť, Kamenný vrch, Nemocnice Bohunice): one line, {N["n2526"]} trolleybuses. Passengers change (no through '
@@ -140,7 +140,9 @@ spec = {
     'how': HOW,
     'groups': [
         {'id': 'tram', 'label': 'Trams', 'title': 'Trams', 'mode': 'tram', 'cards': tram_cards()},
-        {'id': 'trol', 'label': 'Trolleybuses', 'title': 'Trolleybuses', 'mode': 'trolley', 'cards': trol_cards()},
+        {'id': 'trol', 'label': 'Trolleybuses', 'title': 'Trolleybuses', 'mode': 'trolley', 'cards': trol_cards(),
+         'join': [{'id': 'line-30', 'label': '30', 'cards': [['line-30K', '30 Klarisky'], ['line-30S', '30 Sadová']], 'alias': {'33B': '33'}},      # one card per real line (owner, 31 Dec 2026)
+                  {'id': 'line-37', 'label': '37', 'cards': [['line-37N', '37 Nemocnice Bohunice'], ['line-37J', '37 Jírovcova']]}]},
     ],
     'sections': [
         {'id': 'chg', 'nav': 'In the game', 'place': 'top', 'html': CHG},
