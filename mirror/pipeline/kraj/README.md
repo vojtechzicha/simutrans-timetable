@@ -79,3 +79,5 @@ the PID look; `check.py <name>` proves that every typed value and vehicle of the
   sources, for the check scripts. A retired source sheet (repo catalog status `retired`) is indexed from its working-folder file; `KRAJ_LIVE=1` does
   that for every source (before a sync, when the working folder is ahead of the repo). Publish: repo `pnpm sync -- --only "<pages>"`, then
   `node tools/carry-kraj-marks.mjs` once when a page takes over its marks.
+
+- **Branch cards** (31 Dec 2026): `[sheet, card, {"branches": [[source card id, label], ...]}]` joins the source sheet's branch cards to the card of their line (`city_branch_card`), and `branch_names` writes the label for the source's own name everywhere on the page. `check.py` compares the joined card with all its source cards. Used by `sheets/pardubice.json`.

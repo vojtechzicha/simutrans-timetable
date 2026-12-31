@@ -273,6 +273,36 @@ def city_bus_card(s, cid, data, mode='bus', scheds=None, stops=None):
     body += f'<p class="brsub">{"Trolleybuses" if mode == "trolley" else "Buses"} on {E(lb)}</p><ul class="vs">{used}</ul>' + (f'<details class="nn"><summary>{ns} more, not needed</summary><ul class="vs">{spare}</ul></details>' if spare else '')
     return article(cid, mode, lb, title, '', n, f'{unit} needed', body, data)
 
+def city_branch_card(s, cid, branches, data, mode, scheds, stops):
+    """One card per real line (kb/rules/city-fleet-sheets.md, "Splits, branches, pools"): the source sheet's cards of the line and of its branches
+    (opt.branches: [[source card id, label], ...]) joined. Up front "N Simutrans lines" with each line's label, ends and count; then each line's
+    schedule, stops and vehicles in its own block; the not needed vehicles once at the bottom. Pardubice, 31 Dec 2026."""
+    P = []
+    for c, lab in [[cid, None]] + branches:
+        h = city_bus_card(s, c, '', mode, scheds, stops); a = h.index('</header>') + 9
+        i = h.index('<div class="sched">', a); j = h.index('<p class="brsub">', i); k = h.find('<details class="nn">', j)
+        P.append(dict(lab=lab or text_of(inner('a', h, 'badge')), title=inner('h3', h), n=int(text_of(inner('b', inner('div', h, 'cnt')))), notes=re.findall(r'<p class="lnote">[\s\S]*?</p>', h[a:i]),
+                      sched=h[i:j], veh=h[j:h.index('</ul>', j) + 5], spare=re.findall(r'<li class="v spare">[\s\S]*?</li>', h[k:]) if k >= 0 else []))
+    one, many = ('trolleybus', 'trolleybuses') if mode == 'trolley' else ('bus', 'buses')
+    split = [x for x in P[0]['notes'] if '<b>split:</b>' in x]; own = lambda p: [x for x in p['notes'] if '<b>split:</b>' not in x]
+    body = own(P[0])[0].replace('(this line)', f'({E(P[0]["lab"])})') + f'<p class="lnote"><b>{len(P)} Simutrans lines:</b>' + ''.join(f'<br><b>{E(p["lab"])}</b> · {p["title"]} · {p["n"]} {one if p["n"] == 1 else many}' for p in P) + '</p>' + ''.join(split)
+    for q, p in enumerate(P):
+        body += p['sched'].replace('</h4>', '</h4>' + ''.join(x for x in own(p)[0 if q else 1:] if not q or x not in own(P[0])), 1) + p['veh']
+    sp_ = [x for p in P for x in p['spare']]
+    if sp_: body += f'<details class="nn"><summary>{len(sp_)} more, not needed</summary><ul class="vs">{"".join(sp_)}</ul></details>'
+    return article(cid, mode, P[0]['lab'], ' / '.join(p['title'] for p in P), '', sum(p['n'] for p in P), many + ' needed', body, data)
+
+def branch_names(page, sp):
+    """the source sheet's own names of branch lines (1D) are no real line numbers: the page says "1 Dražkovice" and links to the line's card"""
+    for g in sp['groups']:
+        for c in g['cards']:
+            for b_, lab in (c[2].get('branches', []) if len(c) > 2 else []):
+                old = b_.removeprefix('line-'); page = page.replace(f'href="#{b_}"', f'href="#{c[1]}"')
+                # text only, never in a tag; "Urbanway 12M", "Citelis 12M", "LE City 12M" are vehicle types
+                page = re.sub(r'(<(?:script|style)\b[\s\S]*?</(?:script|style)>|<[^>]*>)|(?<![\w-])(?<!way )(?<!Citelis )(?<!City )' + re.escape(old) + r'(?![\w-])', lambda m: m.group(1) or E(lab), page)
+                if 'id="brl"' not in page: page = page.replace('<header class="top">', '<style id="brl">.lhead .badge,.batcard .badge{white-space:nowrap;max-width:none;height:auto}</style>\n<header class="top">', 1)      # a branch label is longer than a number
+    return page
+
 # ---------------------------------------------------------------------------- the page
 CSS = """<style>
 .badge.m-tram,.card.m-tram .badge{background:#7a2e8e}.badge.m-rail,.card.m-rail .badge{background:#1f4e8c}.badge.m-town,.card.m-town .badge{background:#1f6f5c}
@@ -386,7 +416,7 @@ def build(name):
                 h = rail_card(slug, cid, data, full); out_id = f't-{cid}'
             elif g['mode'] in ('tram',) : h = city_tram_card(s.article(cid), cid, data, stops=stops_); out_id = cid
             elif opt.get('city_bus') or g.get('city_bus'):
-                sc = _SCHED.setdefault(slug, city_bus_schedules(s)); h = city_bus_card(s, cid, data, g['mode'], sc, stops_)
+                sc = _SCHED.setdefault(slug, city_bus_schedules(s)); h = city_branch_card(s, cid, opt['branches'], data, g['mode'], sc, stops_) if opt.get('branches') else city_bus_card(s, cid, data, g['mode'], sc, stops_)
             else: h = bus_card(s.article(cid), g['mode'], data)
             ch = _CHG.setdefault(slug, change_items(slug)).get(cid)
             if ch and '<!--lineno-->' in h:      # the Line number block says it already
@@ -442,6 +472,7 @@ def build(name):
 {OLD_JS}
 """
     page = page.replace('</head>', '')
+    page = branch_names(page, sp)
     if sp.get('register') or name in OWN_REGISTER: page = own_register(page, dict(sp, register=sp.get('register') or site_slug(sp['output'])))
     out = os.path.join(ROOT, sp['output']); open(out, 'w', encoding='utf-8').write(page)
     print(name, '->', sp['output'], total, 'cards', {g['id']: len(g['cards']) for g in sp['groups']}, len(page))

@@ -1193,3 +1193,7 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **The commonest type of an operator can live in one garage.** The new VDV buses of Jihlava became the "usual bus" of České Budějovice as soon as the lists were in. Garages of another kraj lend no bus and count for nothing.
 - **Search the save by parts of a stop's name, not by the page's name.** Nine of twelve stop names of the coaches were not in the save, so "nothing is built" proved nothing; a search for "Krumlov" and "Tábor" found two old empty lines at once.
 - **A paint is proved by a picture, not by a list.** The list calls every bus "busem"; whether the lettering is small at the rear or big between the axles only photographs showed (`registers/JHC/2026-12-28/lettering.md`). The object drawn from memory was wrong.
+
+## 31 Dec — Pardubice: branches as cards of their own
+- **A page carried over from an old sheet keeps the old sheet's faults.** The Pardubice cards were made on 29 Sep, a month before the rule "say how many Simutrans lines a card is". The kraj page of December took them over one by one, so 14 branches
+  stood there as lines of their own with invented numbers (1D, 2P, 30Oh), and all value checks passed. When an old sheet becomes a page, check its form against today's rules too, not only its values.

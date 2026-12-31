@@ -33,7 +33,8 @@ for name in sys.argv[1:]:
                 for li in p['notes']:
                     if b.text_of(li).split('Vehicles: ')[-1] not in b.text_of(new): fail(slug, cid, 'note lost', b.text_of(li)[:60])
             elif g['mode'] == 'tram' or g.get('city_bus'):
-                old = s.article(cid); new = C[cid]
+                ids_ = [cid] + [x[0] for x in (c[2].get('branches', []) if len(c) > 2 else [])]      # the line's card and the branch cards joined to it
+                old = ''.join(s.article(x) for x in ids_); new = C[cid]
                 ov = set(re.findall(r'data-v="([^"]+)"', old)); nv = set(re.findall(r'data-v="([^"]+)"', new))
                 if ov - nv: fail(slug, cid, 'vehicles lost', ov - nv)
                 v += len(nv)
@@ -41,7 +42,7 @@ for name in sys.argv[1:]:
                     st = b.rows_of(re.search(r'<table class="st">[\s\S]*?</table>', old).group(0)); ix = {b.text_of(x): i for i, x in enumerate(st[0])}
                     o = [(b.text_of(r[ix['Departure every']]), b.text_of(r[ix['Offset']]), b.text_of(r[ix['Also at']])) for r in st[1:]]
                 else:
-                    o = [(b.text_of(r[1]), b.text_of(r[2]), b.text_of(r[3])) for x in b.city_bus_schedules(s).get(cid, []) for r in x['rows']]
+                    o = [(b.text_of(r[1]), b.text_of(r[2]), b.text_of(r[3])) for i_ in ids_ for x in b.city_bus_schedules(s).get(i_, []) for r in x['rows']]
                     if not o: fail(slug, cid, 'no schedule found')
                 got = [tuple(b.text_of(x) for x in re.findall(r'<td[^>]*>([\s\S]*?)</td>', tr))[1:4] for t in re.findall(r'<table class="st2">[\s\S]*?</table>', new) for tr in re.findall(r'<tr>([\s\S]*?)</tr>', t)[1:]]
                 if got != o: fail(slug, cid, 'values', o, got)

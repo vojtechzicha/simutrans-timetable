@@ -15,27 +15,39 @@
    "cards": [
     [
      "pardubice-mhd-peak-sheet",
-     "line-1"
+     "line-1",
+     {
+      "branches": [
+       [
+        "line-1D",
+        "1 Dražkovice"
+       ]
+      ]
+     }
     ],
     [
      "pardubice-mhd-peak-sheet",
-     "line-1D"
+     "line-2",
+     {
+      "branches": [
+       [
+        "line-2P",
+        "2 Pardubičky"
+       ]
+      ]
+     }
     ],
     [
      "pardubice-mhd-peak-sheet",
-     "line-2"
-    ],
-    [
-     "pardubice-mhd-peak-sheet",
-     "line-2P"
-    ],
-    [
-     "pardubice-mhd-peak-sheet",
-     "line-3"
-    ],
-    [
-     "pardubice-mhd-peak-sheet",
-     "line-3U"
+     "line-3",
+     {
+      "branches": [
+       [
+        "line-3U",
+        "3 U Mlýnů"
+       ]
+      ]
+     }
     ],
     [
      "pardubice-mhd-peak-sheet",
@@ -67,11 +79,15 @@
     ],
     [
      "pardubice-mhd-peak-sheet",
-     "line-18"
-    ],
-    [
-     "pardubice-mhd-peak-sheet",
-     "line-18Z"
+     "line-18",
+     {
+      "branches": [
+       [
+        "line-18Z",
+        "18 Živanice"
+       ]
+      ]
+     }
     ],
     [
      "pardubice-mhd-peak-sheet",
@@ -83,15 +99,19 @@
     ],
     [
      "pardubice-mhd-peak-sheet",
-     "line-30"
-    ],
-    [
-     "pardubice-mhd-peak-sheet",
-     "line-30C"
-    ],
-    [
-     "pardubice-mhd-peak-sheet",
-     "line-30Oh"
+     "line-30",
+     {
+      "branches": [
+       [
+        "line-30C",
+        "30 Cihelna"
+       ],
+       [
+        "line-30Oh",
+        "30 Ohrazenice"
+       ]
+      ]
+     }
     ]
    ]
   },
@@ -104,19 +124,27 @@
    "cards": [
     [
      "pardubice-mhd-peak-sheet",
-     "line-6"
+     "line-6",
+     {
+      "branches": [
+       [
+        "line-6H",
+        "6 Hlavní nádraží"
+       ]
+      ]
+     }
     ],
     [
      "pardubice-mhd-peak-sheet",
-     "line-6H"
-    ],
-    [
-     "pardubice-mhd-peak-sheet",
-     "line-8"
-    ],
-    [
-     "pardubice-mhd-peak-sheet",
-     "line-8S"
+     "line-8",
+     {
+      "branches": [
+       [
+        "line-8S",
+        "8 Svítkov"
+       ]
+      ]
+     }
     ],
     [
      "pardubice-mhd-peak-sheet",
@@ -124,31 +152,43 @@
     ],
     [
      "pardubice-mhd-peak-sheet",
-     "line-9"
+     "line-9",
+     {
+      "branches": [
+       [
+        "line-9S",
+        "9 Spojil"
+       ]
+      ]
+     }
     ],
     [
      "pardubice-mhd-peak-sheet",
-     "line-9S"
+     "line-10",
+     {
+      "branches": [
+       [
+        "line-10N",
+        "10 Nemošice"
+       ]
+      ]
+     }
     ],
     [
      "pardubice-mhd-peak-sheet",
-     "line-10"
-    ],
-    [
-     "pardubice-mhd-peak-sheet",
-     "line-10N"
-    ],
-    [
-     "pardubice-mhd-peak-sheet",
-     "line-12"
-    ],
-    [
-     "pardubice-mhd-peak-sheet",
-     "line-12M"
-    ],
-    [
-     "pardubice-mhd-peak-sheet",
-     "line-12U"
+     "line-12",
+     {
+      "branches": [
+       [
+        "line-12M",
+        "12 Mnětice"
+       ],
+       [
+        "line-12U",
+        "12 Úhřetice"
+       ]
+      ]
+     }
     ],
     [
      "pardubice-mhd-peak-sheet",
@@ -172,11 +212,15 @@
     ],
     [
      "pardubice-mhd-peak-sheet",
-     "line-23"
-    ],
-    [
-     "pardubice-mhd-peak-sheet",
-     "line-23R"
+     "line-23",
+     {
+      "branches": [
+       [
+        "line-23R",
+        "23 express"
+       ]
+      ]
+     }
     ],
     [
      "pardubice-mhd-peak-sheet",
@@ -188,11 +232,15 @@
     ],
     [
      "pardubice-mhd-peak-sheet",
-     "line-28"
-    ],
-    [
-     "pardubice-mhd-peak-sheet",
-     "line-28V"
+     "line-28",
+     {
+      "branches": [
+       [
+        "line-28V",
+        "28 Veská"
+       ]
+      ]
+     }
     ],
     [
      "pardubice-mhd-peak-sheet",
@@ -246,7 +294,7 @@
   }
  ],
  "how": [
-  "<b>Typing the values.</b> Offsets count from 01:00. Every DPMP terminus is a loop or turning point, so each value is typed 1 min early; the time under it is when the vehicle leaves. Leave up to stays automatic. Each branch is its own Simutrans line.",
+  "<b>Typing the values.</b> Offsets count from 01:00. Every DPMP terminus is a loop or turning point, so each value is typed 1 min early; the time under it is when the vehicle leaves. Leave up to stays automatic. A line with branches is one card: each branch is its own Simutrans line, named after its end (1 Dražkovice), and shows the real line number.",
   "<b>Battery:</b> only trolleybuses with a traction battery run the line. <b>Other day:</b> a vehicle that ran the line on a day in June or September 2026, where too few were recorded on 15 Dec. <b>Exact / approximate:</b> how the typed minutes meet the real departures.",
   "<b>Line badges:</b> pale = not built, full = built, orange frame = changed since you built it."
  ],
