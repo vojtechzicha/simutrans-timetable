@@ -36,8 +36,7 @@ notes = {
     'l41': ['At Výškovice, Klášterského everyone gets off and the bus goes to Hrabůvka, Poliklinika empty. The real buses make that run as 27, which has its own buses here.'],
     'l27': ['27C, Hrabová, statek → Proskovice: typed for :38, the real trips leave at :35. The bus from Proskovice comes in at :35, so :38 gives it time to turn; '
             'leaving at :35 would take a third bus.'],
-    'l83': ['From 13 Dec 83 runs on Mon (13:32 and 19:09 from Dubina, 15:40 and 21:00 from Mošnov), Tue, Thu, Fri and Sun (12:57 and 14:40) and Sat (9:04 and 9:19, 10:55 and 11:25), '
-            'not on Wed. It stays every 120, as in the game: its 13:02 from Dubina stands for the 12:57 and its 14:41 from Mošnov for the 14:40; the other departures have no real bus.'],
+    'l83': ['From 4 January 2027 83 runs only on Monday (13:32 and 19:09 from Dubina, 15:40 and 21:00 from Mošnov) and Saturday (9:04 and 9:19, 10:55 and 11:25). It stays every 120, as in the game.'],
 }
 groups = [dict(id='bus', label='Buses', title='City buses (DPO)', mode='bus', cards=[['%ostrava-bus', i, ({'notes': notes[i]} if i in notes else {})] for i in ids]),
           dict(id='coach', label='Coach', title='Coach', mode='coach', cards=[['%ostrava-bus', 'l273', {}]])]
@@ -77,7 +76,8 @@ ap = [('26', 'Dubina and Proskovice every 30: the trips are 10 to 50 min apart.'
              'up to 17 min off.'),
       ('78', 'from Hrabová every 20 is exact until 15:43; then the trips leave at 16:13 and 17:13.'),
       ('79', 'every 120; the trips leave Svinov at 13:00 and 17:40 and Dubí at 13:06 and 17:46.'),
-      ('83', 'every 120, with one or two real trips a day each way and none on Wed. The other way: every 480 with the 12:57 from Dubina (Offset 236) and the 14:40 from Mošnov (Offset 339).'),
+      ('83', 'every 120, with two real trips each way on Monday and on Saturday and none on other days. The other way: every 480 with the 13:32 from Dubina (Offset 271) and the 15:40 from Mošnov (Offset 399).'),
+      ('58', 'from 4 January the buses leave Plesná at :06, :26 and :46 and Martinov at :16, :36 and :56, one or two minutes earlier than the game. Left as built.'),
       ('96', 'every 60 both ways, up to 5 min off.')]
 li = lambda xs: '<ul class="sub" style="padding-left:20px">' + ''.join(f'<li><b><a href="#l{L}">{L}</a>:</b> {E(t)}</li>' for L, t in xs) + '</ul>'
 # stops where no trip of that direction calls, and the small differences: two tables

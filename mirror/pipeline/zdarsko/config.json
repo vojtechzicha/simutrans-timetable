@@ -277,19 +277,14 @@
    "845006": "the file ends 31 Dec 2026; the timetable of 2027 (out on 22 Dec) has the same times",
    "845007": "the file ends 31 Dec 2026; the timetable of 2027 (out on 22 Dec) has the same times",
    "845008": "the file ends 31 Dec 2026; the timetable of 2027 (out on 22 Dec) has the same times",
-   "845009": "the file ends 31 Dec 2026; the timetable of 2027 (out on 22 Dec) has the same times",
-   "845101": "ends 31 Dec 2026, no newer timetable out",
-   "845102": "ends 31 Dec 2026, no newer timetable out",
-   "845103": "ends 31 Dec 2026, no newer timetable out",
-   "845104": "ends 31 Dec 2026, no newer timetable out",
-   "845105": "ends 31 Dec 2026, no newer timetable out"
+   "845009": "the file ends 31 Dec 2026; the timetable of 2027 (out on 22 Dec) has the same times"
   },
   "zip": "../cr-plan/data/raw/jdf/2026-12-22/JDF_bus.zip",
-  "prefer_inner": {
-   "845104": "2664.zip",
-   "845105": "1209.zip"
-  },
-  "prefer_inner_why": "845105: the closure version of 1 Sep - 31 Dec 2026 (one round, 17:18) has run for four months, so it is modelled as it runs; the regular one of 1 Jan 2026 has 12:50 and 17:05. 845104: the closure version of 1 Oct - 31 Dec 2026, one morning trip in both (6:23, regular 6:34).",
+  "extra_zips": [
+   "data/raw/2027-01-12/jdf_later.zip"
+  ],
+  "prefer_inner": {},
+  "prefer_inner_why": "",
   "export_label": "CIS JŘ bus export of 22 Dec 2026",
   "operator_ic": "NONE",
   "why": "Scope: scope.json. Line number = the last three digits of the licence; the town lines and the coach keep the whole licence.",
@@ -4436,18 +4431,13 @@
  },
  "unmodelled": {
   "845104": "One morning trip, 6:23 from the hospital by Petrovice to the centre; its stops are on 136 and 130.",
-  "845105": "One round, 17:18 from the Dopravní terminál by Sporten to Pohledec and back; 135 takes the same road every hour, out at 17:08 and back from Pohledec at 17:45."
+  "845105": "One round, 17:10 from the Dopravní terminál by Sporten to Pohledec and back; 135 takes the same road every hour, out at 17:08 and back from Pohledec at 17:45."
  },
  "coverage_exceptions": {
   "Radostín nad Oslavou, škola": "Two real buses of 117 each way go by the school; here 104 of the Velkomeziříčsko · Bystřicko page serves it every two hours. The other stops in Radostín are on 117.",
   "Jimramov, Trhonice, odbočka": "A turn-off on the short road of the real 15:05 and 18:03 of 135. Trhonice itself is on 133 of the Velkomeziříčsko · Bystřicko page."
  },
  "owner_checks": [
-  [
-   "MHD Nové Město",
-   "The town timetable of January 2027 was not out yet on 22 December. Typed is the one valid until 31 December 2026. Line 5 has had its timetable for road works since 1 September, with one round (17:18); before the works it had two, 12:50 and 17:05.",
-   "look at the January timetable when it is out."
-  ],
   [
    "130",
    "As many buses as really to Bystřice, 11 each way. Left out are the short trips Žďár – Nové Město 13:52 and 14:30, 12 minutes or less from a bus here, and the 13:58 back and the 16:35 Bystřice – Nové Město, 30 minutes from one. The 19:45 from Žďár is 20 minutes from a bus here. The 19:45 really goes by Veselíčko and Slavkovice, the road of 136.",
@@ -4520,8 +4510,8 @@
   ],
   [
    "845102",
-   "Typed every hour. The real 14:00 and 17:00 are 30 minutes from a bus here, the 17:50 20 and the 12:40 10; the evening trip from the centre to MEDIN (18:55) and back (18:58) is about 17. No real round leaves near 16:30 or 19:30.",
-   "the real minutes, every 480 with eight times (the 17:50 at 17:53), the same 1 bus."
+   "Typed every hour. The real 14:00, 17:00 and 18:00 are 30 minutes from a bus here, the 12:40 and the 17:40 10; the evening trip from the centre to MEDIN (18:55) and back (18:58) is about 17. No real round leaves near 16:30 or 19:30.",
+   "the real minutes, every 480 with eight times (the 18:00 at 18:03), the same 1 bus."
   ]
  ],
  "network_state": [
@@ -4534,6 +4524,11 @@
    "in",
    "MHD Žďár nad Sázavou",
    "The town timetable of 2027 has the same times as that of 2026."
+  ],
+  [
+   "in",
+   "MHD Nové Město na Moravě",
+   "The town timetable valid from 1 January 2027."
   ],
   [
    "out",

@@ -1,11 +1,10 @@
 # Method check, Žďársko, 22 Dec 2026
 
-Timetable: CIS JŘ export of 22 Dec 2026, service day Tue 12 Jan 2027; the town lines 845001-845009 and 845101-845105 as on Tue 15 Dec 2026. Real trips: every trip that leaves its first stop 12:00-20:00. Typed: the slots in the same eight hours.
+Timetable: CIS JŘ export of 22 Dec 2026, service day Tue 12 Jan 2027; the town lines 845001-845009 as on Tue 15 Dec 2026, 845101-845105 from the export of 30 Dec 2026 (timetable from 1 January 2027). Real trips: every trip that leaves its first stop 12:00-20:00. Typed: the slots in the same eight hours.
 "Typed as" is the slot nearest to the trip on the road they share (minutes later +, earlier -). The draft of 12 Dec is in `_snapshots/vys-2026-12-22/zdarsko`, its method check is `method-check-2026-12-12.md`; it was used for stop names only.
 Counts below are real out / real back, short trips on the same road counted in. An interval where 4 or more run (one or both ways), the real minutes every 480 where 3 or fewer do. Bus counts of the other form: the real trips chained at the same stop, repeated every 480.
 
-Town versions: 845101-845103 the files valid from 13 Dec 2026 (no closure mark). 845104 and 845105 have a closure version (from 1 Oct and 1 Sep 2026) and a regular one of 1 Jan 2026; the closure versions run on 15 Dec and are read. 845105's has run for four months, so it counts as a long closure.
-It matters only for the rounds to Pohledec (17:18, or 12:50 and 17:05); both lie on 135, so line 5 is not typed either way. Žďár 845001-845009: the timetable of 2027 came out on 22 Dec and has the same times (`registers/VYS/2026-12-22/works_2027.md`, 3.1). 845101 trip 25 carries a date of 2006 in the export (6:23, reads as running); no effect in the afternoon.
+Town versions: 845101-845105 have one file each valid from 1 January 2027. Against December: 845102 17:30 -> 17:40 and 17:50 -> 18:00, 845105 17:18 -> 17:10, 845101 without the 6:23. Line 5 lies on 135, so it is not typed. Žďár 845001-845009: the timetable of 2027 came out on 22 Dec and has the same times (`registers/VYS/2026-12-22/works_2027.md`, 3.1).
 
 ## Totals
 
@@ -137,7 +136,7 @@ Slots no real trip of the line is nearest to: 117 Velké Meziříčí, AN 17:32,
 
 Žďár – Jámy 7 / 6, Radešínská Svratka 6 / 5, Dolní Bobrová 5 / 5, Mirošov 2 / 3. Every 120 gives 4 / 4 on 1 bus; every 96 would fit 5 but only without Olešinky (53 minutes back). The other trips are one real bus: Moravec 12:30 – Žďár 13:19 – Jámy – Žďár – Dolní Bobrová 14:37 (turns 3, 4 and 8 minutes, all real), four rows; its last row runs on to Moravec for the next round. With the joined line: Jámy 7 / 7, Radešínská Svratka 6 / 6, Dolní Bobrová 5 / 6. Mirošov :28 instead of :26 gives 3 minutes to turn (real 1).
 
-Buses 1 → 2. **119** every 120, 1 bus: Žďár, AN 12:42 14:42 16:42 18:42 → Mirošov (43 min); Mirošov 13:28 15:28 17:28 19:28 → Žďár, AN (53 min). **119 Moravec** every 480, 1 bus: Moravec 12:30 → Žďár, AN (49 min); Žďár, AN 13:22 → Jámy (14 min); Jámy 13:40 → Žďár, AN (14 min); Žďár, AN 14:02 → Moravec (42 min).
+Buses 1 → 2. **119** every 120, 1 bus: Žďár, AN 12:42 14:42 16:42 18:42 → Mirošov [ZR] (43 min); Mirošov [ZR] 13:28 15:28 17:28 19:28 → Žďár, AN (53 min). **119 Moravec** every 480, 1 bus: Moravec 12:30 → Žďár, AN (49 min); Žďár, AN 13:22 → Jámy (14 min); Jámy 13:40 → Žďár, AN (14 min); Žďár, AN 14:02 → Moravec (42 min).
 
 | Real trip | Typed as |
 |---|---|
@@ -145,19 +144,19 @@ Buses 1 → 2. **119** every 120, 1 bus: Žďár, AN 12:42 14:42 16:42 18:42 →
 | 12:30 Moravec → Žďár, AN 13:19 | 119 Moravec: Moravec 12:30, +0 |
 | 12:42 Žďár, AN → Bobrová, Dolní Bobrová 13:19 | 119: Žďár, AN 12:42, +0 |
 | 13:22 Žďár, AN → Jámy 13:36 | 119 Moravec: Žďár, AN 13:22, +0 |
-| 13:32 Bobrová, Dolní Bobrová → Žďár, AN 14:19 | 119: Mirošov 13:28, +2 |
+| 13:32 Bobrová, Dolní Bobrová → Žďár, AN 14:19 | 119: Mirošov [ZR] 13:28, +2 |
 | 13:40 Jámy → Žďár, AN 13:54 | 119 Moravec: Jámy 13:40, +0 |
 | 14:02 Žďár, AN → Bobrová, Dolní Bobrová 14:37 | 119 Moravec: Žďár, AN 14:02, +0 |
 | 14:12 Bobrová, Dolní Bobrová → Žďár, AN 14:49 | 139 + 119 + 118: Bobrová, Dolní Bobrová 14:12, +0 |
-| 14:42 Žďár, AN → Mirošov 15:25 | 119: Žďár, AN 14:42, +0 |
-| 15:26 Mirošov → Žďár, AN 16:19 | 119: Mirošov 15:28, +2 |
+| 14:42 Žďár, AN → Mirošov [ZR] 15:25 | 119: Žďár, AN 14:42, +0 |
+| 15:26 Mirošov [ZR] → Žďár, AN 16:19 | 119: Mirošov [ZR] 15:28, +2 |
 | 15:42 Žďár, AN → Radešínská Svratka 16:09 | 139 + 119 + 118: Žďár, AN 15:42, +0 |
 | 16:35 Bobrová, Dolní Bobrová → Moravec 16:41 | left off |
-| 16:42 Žďár, AN → Mirošov 17:25 | 119: Žďár, AN 16:42, +0 |
-| 17:36 Mirošov → Žďár, AN 18:19 | 119: Mirošov 17:28, -8 |
+| 16:42 Žďár, AN → Mirošov [ZR] 17:25 | 119: Žďár, AN 16:42, +0 |
+| 17:36 Mirošov [ZR] → Žďár, AN 18:19 | 119: Mirošov [ZR] 17:28, -8 |
 | 18:42 Žďár, AN → Bobrová, Dolní Bobrová 19:19 | 119: Žďár, AN 18:42, +0 |
 
-Slots no real trip of the line is nearest to: 119 Mirošov 19:28.
+Slots no real trip of the line is nearest to: 119 Mirošov [ZR] 19:28.
 
 ### 139 – 842139
 
@@ -321,27 +320,27 @@ Slots no real trip of the line is nearest to: 144 Fryšava, u Peňázů 18:32, 1
 
 Krásné 3 out and one to Daňkovice, 3 back: every 120, exact but 5 minutes on the 12:21. 59 + 59 minutes do not fit into 120 with turns, so 2 buses. Lhotka 4 / 4: every 120 with 1 bus (18 + 16 minutes), offset by an hour, so Žďár – Vysoké has a bus every hour. Sněžné 12:09 to Spělkov: a school trip, 81 minutes from the next slot, so it has its own two rows; the way back is the real 7:15.
 
-Buses 3 → 4. **143 Krásné** every 120, 2 buses: Žďár, AN 12:43 14:43 16:43 18:43 → Krásné (59 min); Krásné 12:19 14:19 16:19 18:19 → Žďár, AN (59 min). **143 Lhotka** every 120, 1 bus: Žďár, AN 13:43 15:43 17:43 19:43 → Lhotka (okres Žďár) (18 min); Lhotka (okres Žďár) 12:02 14:02 16:02 18:02 → Žďár, AN (16 min). **143 Sněžné** every 480, 1 bus: Sněžné, hotel Záložna 12:09 → Spělkov (10 min); Spělkov 15:15 → Sněžné, hotel Záložna (15 min).
+Buses 3 → 4. **143 Krásné** every 120, 2 buses: Žďár, AN 12:43 14:43 16:43 18:43 → Krásné (59 min); Krásné 12:19 14:19 16:19 18:19 → Žďár, AN (59 min). **143 Lhotka** every 120, 1 bus: Žďár, AN 13:43 15:43 17:43 19:43 → Lhotka [ZR] (18 min); Lhotka [ZR] 12:02 14:02 16:02 18:02 → Žďár, AN (16 min). **143 Sněžné** every 480, 1 bus: Sněžné, hotel Záložna 12:09 → Spělkov (10 min); Spělkov 15:15 → Sněžné, hotel Záložna (15 min).
 
 | Real trip | Typed as |
 |---|---|
-| 12:02 Lhotka (okres Žďár) → Žďár, AN 12:18 | 143 Lhotka: Lhotka (okres Žďár) 12:02, +0 |
+| 12:02 Lhotka [ZR] → Žďár, AN 12:18 | 143 Lhotka: Lhotka [ZR] 12:02, +0 |
 | 12:09 Sněžné, hotel Záložna → Spělkov 12:19 | 143 Sněžné: Sněžné, hotel Záložna 12:09, +0 |
 | 12:21 Spělkov → Žďár, AN 13:18 | 143 Krásné: Krásné 12:19, -5 |
 | 12:43 Žďár, AN → Krásné 13:52 | 143 Krásné: Žďár, AN 12:43, +0 |
-| 13:43 Žďár, AN → Lhotka (okres Žďár) 14:01 | 143 Lhotka: Žďár, AN 13:43, +0 |
-| 14:02 Lhotka (okres Žďár) → Žďár, AN 14:18 | 143 Lhotka: Lhotka (okres Žďár) 14:02, +0 |
+| 13:43 Žďár, AN → Lhotka [ZR] 14:01 | 143 Lhotka: Žďár, AN 13:43, +0 |
+| 14:02 Lhotka [ZR] → Žďár, AN 14:18 | 143 Lhotka: Lhotka [ZR] 14:02, +0 |
 | 14:19 Krásné → Žďár, AN 15:18 | 143 Krásné: Krásné 14:19, +0 |
 | 14:43 Žďár, AN → Krásné 15:42 | 143 Krásné: Žďár, AN 14:43, +0 |
-| 14:58 Žďár, AN → Lhotka (okres Žďár) 15:14 | 143 Krásné: Žďár, AN 14:43, -15, ends on the way |
-| 15:17 Lhotka (okres Žďár) → Žďár, AN 15:33 | 143 Krásné: Krásné 14:19, -14 |
-| 15:43 Žďár, AN → Lhotka (okres Žďár) 16:01 | 143 Lhotka: Žďár, AN 15:43, +0 |
-| 16:02 Lhotka (okres Žďár) → Žďár, AN 16:18 | 143 Lhotka: Lhotka (okres Žďár) 16:02, +0 |
+| 14:58 Žďár, AN → Lhotka [ZR] 15:14 | 143 Krásné: Žďár, AN 14:43, -15, ends on the way |
+| 15:17 Lhotka [ZR] → Žďár, AN 15:33 | 143 Krásné: Krásné 14:19, -14 |
+| 15:43 Žďár, AN → Lhotka [ZR] 16:01 | 143 Lhotka: Žďár, AN 15:43, +0 |
+| 16:02 Lhotka [ZR] → Žďár, AN 16:18 | 143 Lhotka: Lhotka [ZR] 16:02, +0 |
 | 16:19 Krásné → Žďár, AN 17:18 | 143 Krásné: Krásné 16:19, +0 |
 | 16:43 Žďár, AN → Krásné 17:42 | 143 Krásné: Žďár, AN 16:43, +0 |
 | 18:43 Žďár, AN → Daňkovice 19:34 | 143 Krásné: Žďár, AN 18:43, +0 |
 
-Slots no real trip of the line is nearest to: 143 Krásné Krásné 18:19, 143 Lhotka Lhotka (okres Žďár) 18:02, 143 Lhotka Žďár, AN 17:43, 143 Lhotka Žďár, AN 19:43, 143 Sněžné Spělkov 15:15.
+Slots no real trip of the line is nearest to: 143 Krásné Krásné 18:19, 143 Lhotka Lhotka [ZR] 18:02, 143 Lhotka Žďár, AN 17:43, 143 Lhotka Žďár, AN 19:43, 143 Sněžné Spělkov 15:15.
 
 ### 150 – 842150
 
@@ -364,7 +363,7 @@ Buses 2 → 2. **150** every 60, 2 buses: Žďár, AN 12:42 13:42 14:42 15:42 16
 | 16:42 Žďár, AN → Svratka, AS 17:23 | 150: Žďár, AN 16:42, +0 |
 | 17:35 Svratka, AS → Žďár, AN 18:17 | 150: Svratka, AS 17:35, +0 |
 | 17:42 Žďár, AN → Svratka, AS 18:23 | 150: Žďár, AN 17:42, +0 |
-| 17:55 Svratka, AS → Herálec (okres Žďár) 18:05 | 150: Svratka, AS 17:35, -20 |
+| 17:55 Svratka, AS → Herálec [ZR] 18:05 | 150: Svratka, AS 17:35, -20 |
 | 18:42 Žďár, AN → Svratka, AS 19:23 | 150: Žďár, AN 18:42, +0 |
 
 Slots no real trip of the line is nearest to: 150 Svratka, AS 18:35, 150 Svratka, AS 19:35, 150 Žďár, AN 19:42.
@@ -475,7 +474,7 @@ Buses 1 → 1. **155** every 120, 1 bus: Žďár, AN 12:41 14:41 16:41 18:41 →
 |---|---|
 | 12:31 Měřín, nám. → Žďár, AN 13:21 | 155: Žďár, AN 12:41, -2, ends on the way |
 | 14:41 Žďár, AN → Měřín, nám. 15:27 | 155: Žďár, AN 14:41, +0 |
-| 15:41 Žďár, AN → Pavlov (okres Žďár), I 16:13 | 155: Žďár, AN 14:41, -60 |
+| 15:41 Žďár, AN → Pavlov, I 16:13 | 155: Žďár, AN 14:41, -60 |
 | 15:51 Měřín, nám. → Žďár, AN 16:38 | 155: Měřín, nám. 15:51, +0 |
 | 16:41 Žďár, AN → Měřín, nám. 17:31 | 155: Žďár, AN 16:41, +0 |
 | 17:51 Měřín, nám. → Žďár, AN 18:38 | 155: Měřín, nám. 17:51, +0 |
@@ -726,7 +725,7 @@ Buses 1 → 1. **MHD Nové Město 1** every 480, 1 bus: Nové Město, Dopravní 
 
 ### MHD Nové Město 2 – 845102
 
-8 rounds and a trip to MEDIN and back: every 60 at :30, the minute of four of them. The road of the 15:30, which has every stop but Německého and Blažíčkova (on line 1).
+8 rounds and a trip to MEDIN and back: every 60 at :30, the minute of three of them (four until December). The road of the 15:30, which has every stop but Německého and Blažíčkova (on line 1).
 
 Buses 0 → 1. **MHD Nové Město 2** every 60, 1 bus: Nové Město, Dopravní terminál 12:30 13:30 14:30 15:30 16:30 17:30 18:30 19:30 → Nové Město, Dopravní terminál (21 min).
 
@@ -738,8 +737,8 @@ Buses 0 → 1. **MHD Nové Město 2** every 60, 1 bus: Nové Město, Dopravní t
 | 14:30 Nové Město, Dopravní terminál → Nové Město, Dopravní terminál 14:44 | MHD Nové Město 2: Nové Město, Dopravní terminál 14:30, +0 |
 | 15:30 Nové Město, Dopravní terminál → Nové Město, Dopravní terminál 15:51 | MHD Nové Město 2: Nové Město, Dopravní terminál 15:30, +0 |
 | 17:00 Nové Město, Dopravní terminál → Nové Město, Dopravní terminál 17:17 | MHD Nové Město 2: Nové Město, Dopravní terminál 16:30, -30 |
-| 17:30 Nové Město, Dopravní terminál → Nové Město, Dopravní terminál 17:47 | MHD Nové Město 2: Nové Město, Dopravní terminál 17:30, +0 |
-| 17:50 Nové Město, Dopravní terminál → Nové Město, Dopravní terminál 18:10 | MHD Nové Město 2: Nové Město, Dopravní terminál 17:30, -20 |
+| 17:40 Nové Město, Dopravní terminál → Nové Město, Dopravní terminál 17:56 | MHD Nové Město 2: Nové Město, Dopravní terminál 17:30, -10 |
+| 18:00 Nové Město, Dopravní terminál → Nové Město, Dopravní terminál 18:20 | MHD Nové Město 2: Nové Město, Dopravní terminál 17:30, -30 |
 | 18:48 Nové Město, centrum → Nové Město, MEDIN 18:55 | left off |
 | 18:58 Nové Město, MEDIN → Nové Město, centrum 19:04 | MHD Nové Město 2: Nové Město, Dopravní terminál 18:30, -20 |
 

@@ -303,3 +303,17 @@ modelled, or why not (the receiving trip is a slot of a periodic line, a garage 
   Two buses still leave together once in 8 hours: Letňany 9:30 / 17:30, Nový Bor 14:25, Varnsdorf 13:45 (400 Rumburk with another 400; named on the card).
   Buses: 1090, 1088, 1085 (400) and 1087 (short line), from the live map of 15 Dec, pinned in `data/pins_2026-12-28.json`.
 
+
+## The timetable of January 2027 (31 Dec 2026)
+PID's feed of 31 Dec (`data/raw/gtfs/2026-12-31/`, feed to 13 Jan) holds the full timetable of Tue 12 Jan 2027. All lines were tested against it, slot by slot; only the lines that changed for good read
+their trips from it (`config.january`); every other line keeps its trips of 15 Dec, which are the same on 12 January.
+- **Order after a new `02_gtfs.py`:** `02c_drafts.py`, `02d_trip_patches.py`, then `python3 -X utf8 data/_january_2027.py`, then per oblast run_oblast --final, 05b, 06. `data/_design_2027_01_12.py` wrote the designs, the change
+  lists and the buses that moved between Simutrans lines (once; it stops when it has run). `oblasti/praha-zapad/hand_424.py` runs between 05b and 06: the save's "100424 Kolín-ždánice" is not PID 424.
+- **After any `04_vehicles.py`** put back the buses of `data/pins_2027-01-12.json` (424, 445, 631 + 638, 631 Želkovice, 638, 662); `04c_pins.py` does not read that file yet.
+- **Run the oblasti one after another with --final:** in parallel one reads another's half-written schedule.json.
+- **05b_game.py melnicko** reads a halt that is spelt differently now and changes the built card 413: keep its game.json, or give 413 a change list entry.
+- **Which version counts:** the national export marks each timetable (`Grafikony: PD: T… / V… / P…`: permanent, works, holidays). Final timetables of the Brandýs lines against the drafts of 10 Dec: 367, 378, 379, 666, 667 and
+  670 are the same, 346, 353 and 669 differ in a few morning trips; 377 (Kostelec 3 min), 343 Zeleneč (5 min) and 655 (works at Záluží to December 2028, as run) moved; 321, 375 only off the typed slots; 302 runs its works timetable until further notice, the draft's regular road stays.
+- **Not taken (works that end):** 480 and 482 (to 28 July 2027), 487 (16:53 → 17:03, to 30 Nov 2027), 450 (Počepice, to 18 Jan), 324, 300, 590, 616, 617, 627, 650 and X624 (road II/118 at Slaný, Kvíc closed from 11 Jan).
+- **631 + 638** (Berounsko): the buses run on at Všeradice (vehicle blocks of 12 Jan). One line every 180 with two departures, 3 buses; 631 Želkovice every 180, 1 bus (it was 638 Liteň's 9794).
+- **MHD Kladno** (`pipeline/kladensko`) reads the national export of 30 Dec on 12 Jan 2027: 601 Rakovnická 16:18 and 17:15.

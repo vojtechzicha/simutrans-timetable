@@ -11,9 +11,9 @@ jr27_notes/blanensko.md.
 JR2027, Mon–Fri 11–15 Jan 2027. okres_inventory() stops the build when a workday train that stops anywhere in okres Blansko is on no
 card of this part and not in BUILT / ELSEWHERE / NOT_HERE.
 
-In the owner's save (not on any sheet, so treated as built; change lists against the save of 2 Dec 2026): Os260/1 (S2 Holubice, 3
-trains), Os260/2 (S2 Sokolnice, 4), Os260/3 (S2 Rájec, 2 × JMK 550), Sp260/1 (Sp Letovice, 2). Os260/1 becomes the S2 circuit, Os260/2
-goes (its 4 trains move to Os260/1, plus 1 JMK 530). Sp260/2 (Česká Třebová – Letovice) is Svitavsko's built card 260 Sp (Trains PID
+In the owner's save (not on any sheet, so treated as built; change lists against the save of 28 Dec 2026): Os260/1 (S2 Holubice, no train
+since some day after 2 Dec, times unchanged), Os260/2 (S2 Sokolnice, 4), Os260/3 (S2 Rájec, one 2 × JMK 550 and one JMK 530; a third departure since
+then), Sp260/1 (Sp Letovice, 2). Os260/1 becomes the S2 circuit, Os260/2 goes (its 4 trains move to Os260/1, plus 4 JMK 530). Sp260/2 (Česká Třebová – Letovice) is Svitavsko's built card 260 Sp (Trains PID
 l260sp) and stays as it is.
 
 Coupling (fork-schedule.md "Coupling"): the JMK 550 runs once in the afternoon, S2 every hour. The engine makes every train of the line
@@ -128,7 +128,7 @@ LINES = [
             'Approximate: the slots Brno 13:17 and Rájec 13:11, 14:11 have no real train (the real afternoon trains run Brno 14:13 – 18:13, Rájec 15:11 – 18:11).',
             'The extra Brno 16:49 is on S2 JMK 550. The extra pair Brno 14:49 → Rájec 15:27, Rájec 15:36 → Brno 16:10 (another JMK 550, once a day, from and to S3 trains) has no slot. In the morning the trains run on to or come from Skalice nad Svitavou and Sokolnice-Telnice (listed).',
             'Turns: 22 min at Rájec-Jestřebí, 27 – 31 min at Brno hl. n.',
-            'Vehicles: JMK 530, four-car set (530 + 533 + 532 + 531; vagonweb 2027).', LEAVE[120],
+            'Vehicles: JMK 530, one four-car set each (530 + 533 + 532 + 531; vagonweb 2027).', LEAVE[120],
         ],
     },
     {
@@ -160,17 +160,25 @@ LINES = [
     },
 ]
 
-S2_MOVES = (
-    'Keep Os260/1 as this line. (1) Holubice (track 1) offset 53 → 54; Brno hl. n. towards Skalice offset 30 → 29. '
-    '(2) Skalice nad Svitavou (entry 18, after Doubravice): track 2 → 3, stop type all off → Terminal, set every 60, offset 40. '
-    '(3) After it insert, in this order: Doubravice nad Svitavou, Rájec-Jestřebí, Dolní Lhota, Blansko město, Blansko, Adamov zastávka, Adamov, '
-    'Babice nad Svitavou, Bílovice nad Svitavou, Brno-Židenice, Brno hl. n. (every 60, offset 35), the waypoint 4561,3369 as in Os260/2, Brno-Chrlice, '
-    'Sokolnice-Telnice (track 1 as in Os260/2, Terminal, every 60, offset 40), Brno-Chrlice, Brno hl. n. (every 60, offset 59), Brno-Židenice, Bílovice nad Svitavou, '
-    'Babice nad Svitavou, Adamov, Adamov zastávka, Blansko, Blansko město, Dolní Lhota, Rájec-Jestřebí, Doubravice nad Svitavou, '
-    'Skalice nad Svitavou (track 2, every 60, offset 51), Svitávka, Zboněk, Letovice zastávka. These are Os260/2\'s stops, plus Babice both ways. '
-    '(4) Letovice (the old entry 19, after the inserted ones): track 3 → 2, stop type only load → Terminal, offset 57 stays; set Couple with S2 JMK 550, wait up to 1 min. '
-    'Everything else of Os260/1 stays (Letovice → Skalice offset 13, Brno hl. n. towards Holubice offset 6). '
-    '(5) Delete Os260/2 [S2] Letovice – Sokolnice-Telnice and move its 4 trains to Os260/1; add 1 JMK 530 set (530 + 533 + 532 + 531): 8 trains (3 + 4 + 1).')
+S2_LEAD = ('Os260/1 still has its old times but no train: its three were taken off after 2 December, so no S2 runs to Holubice now. Os260/2 runs with four. The card is one line for both. '
+           'Build it on Os260/1, which is free to change, while Os260/2 runs on. ')
+S2_MOVES = (  # by the game's entry numbers of Os260/1, save of 28 Dec 2026; tried with registers/JMK/2026-12-28/try_changes_s2.py
+    'entry 20, Letovice (towards Holubice): track 3 → 2, stop type Only load → Terminal, set Couple with S2 JMK 550, wait up to 1 min (offset 57 stays; make the line S2 JMK 550 first); '
+    'after entry 19 (Skalice nad Svitavou) add: Doubravice nad Svitavou – Rájec-Jestřebí – Dolní Lhota – Blansko město – Blansko – Adamov zastávka – Adamov – Babice nad Svitavou – Bílovice nad Svitavou – '
+    'Brno-Židenice – Brno hl. n. (every 60, offset 35) – waypoint 4561,3369 – Brno-Chrlice – Sokolnice-Telnice (track 1, Terminal, every 60, offset 40) – Brno-Chrlice – Brno hl. n. (every 60, offset 59) – '
+    'Brno-Židenice – Bílovice nad Svitavou – Babice nad Svitavou – Adamov – Adamov zastávka – Blansko – Blansko město – Dolní Lhota – Rájec-Jestřebí – Doubravice nad Svitavou – '
+    'Skalice nad Svitavou (track 2, every 60, offset 51) – Svitávka – Zboněk – Letovice zastávka; '
+    'entry 19, Skalice nad Svitavou (towards Sokolnice-Telnice): track 2 → 3, stop type All off → Terminal, set every 60, offset 40; '
+    'entry 8, Brno hl. n. (towards Skalice nad Svitavou): offset 30 → 29; entry 1, Holubice (towards Skalice nad Svitavou): offset 53 → 54; '
+    'trains 0 → 8: the four of Os260/2, which is then empty and can go, and four JMK 530 sets (530 + 533 + 532 + 531), new or the three you took off. '
+    'The stops that come in have the tracks of Os260/2; Babice nad Svitavou, which it lacks, has track 1 towards Brno and 2 towards Letovice. Everything else of Os260/1 stays, your Leave up to too.')
+RAJEC_LEAD = ('It differs from the card: you have three departures every 2 h each way, Brno hl. n. L:19, S:20 and S:40, Rájec-Jestřebí L:08, L:53 and S:53. L:19 and L:08 came in after 2 December. The card has two each way. '
+              'A round takes about 1 h 30 min, so your two trains cannot make all three. If you want three, keep your times; the line then needs a third train. For the two of the card, ')
+RAJEC_MOVES = (
+    'entry 15, Brno-Židenice (towards Brno hl. n.): set every 120, offset 42, also at 102; '
+    'entry 9, Rájec-Jestřebí (towards Brno hl. n.): offset 53 → 11, also at 8, 113 → 71; '
+    'entry 2, Brno hl. n. (towards Rájec-Jestřebí): offset 80 → 17, also at 19, 100 → 73; '
+    'entry 1, your sidings (8 min before Brno hl. n.): offset 72 → 9, also at 12, 92 → 65.')
 L550_NEW = (
     'New line (not in the save). Its stops in order: Letovice (track 2 with S2, only load) and the S2 stops to Holubice (track 1, Terminal) and back to '
     'Brno hl. n. (all off); towards Holubice the waypoint 4561,3369 comes right after Brno hl. n. and before Brno-Chrlice, as on S2. Then '
@@ -178,13 +186,14 @@ L550_NEW = (
     'Blansko město, Rájec-Jestřebí (track 5, all off), and again. No "Couple with" on this line. 1 train: one 550 + 551 unit from Os260/3 (S2 Rájec).')
 
 # the save of 2 Dec 2026 (rail_lines.tsv, rail_line_entries.tsv). state: full / part / none. save_lines: the save lines the card stands
-# for. keep: the owner's depot entries, kept, with the gap to the departure the save has. manual: the change list written by hand
+# for. keep: the owner's depot entries, kept, with the gap to the departure the save has. manual: the change list written by hand,
+# lead: what the save has in its place, said before it; both against the save of 28 Dec 2026
 # (save_check compares only timed values, station sets and train counts: not stop types, stop order or couplings)
 STATE = {
-    'l2h': {'state': 'full', 'save_lines': [1559, 673], 'manual': S2_MOVES},
+    'l2h': {'state': 'full', 'save_lines': [1559, 673], 'lead': S2_LEAD, 'how': ' on Os260/1 (in this order, from the last entry to the first, so that the numbers stay right)', 'manual': S2_MOVES},
     'l2x': {'state': 'none', 'manual': L550_NEW},
-    'l2r': {'state': 'full', 'save_lines': [1523], 'keep': {SID: (BH, 8)},
-            'extra': 'Vehicles (your save of 6 Dec: one 550 + 551 + 550 + 551 set and one 530 + 533 + 532 + 531 set): the 550 set out, split into its two 550 + 551 units (one for S2 JMK 550, one for S3 JMK 550 on Brno-venkov); one more 530 + 533 + 532 + 531 set in. The real afternoon shuttles are JMK 530.'},
+    'l2r': {'state': 'full', 'save_lines': [1523], 'lead': RAJEC_LEAD, 'manual': RAJEC_MOVES,
+            'extra': 'Vehicles: the 550 + 551 + 550 + 551 set out, split into its two units (one for S2 JMK 550, one for S3 JMK 550 on Brno-venkov); one more 530 + 533 + 532 + 531 set in.'},
     'l2sp': {'state': 'full', 'save_lines': [1560], 'keep': {SID: (BH, 9)}},
     'l21': {'state': 'none', 'build': True,   # no save line calls at Boskovice
             'extra': 'In the save: Os262/2 [S21] Skalice n/S – Boskovice is an empty placeholder (no stops, no trains): use it for this line. '
@@ -247,7 +256,8 @@ def save_notes(defs):
         txt = ''
         if st.get('manual'):
             names = ' and '.join(f"{BT.SAVE_LINES[str(l)]['name']} ({BT.SAVE_LINES[str(l)]['convoy_count']} trains)" for l in st.get('save_lines', []))
-            txt = (f'In the save as {names}. ' if names else '') + 'To type: ' + st['manual']
+            lead = st.get('lead', '')
+            txt = (f'In the save as {names}. ' if names else '') + lead + ('to type' if lead.endswith(', ') else 'To type') + st.get('how', '') + ': ' + st['manual']
         elif st.get('save_lines'):
             card = BT.cards(base.page([x], shared={L['area']: ['-']}, not_modelled=['-']))[L['id']]
             keep = st.get('keep', {})

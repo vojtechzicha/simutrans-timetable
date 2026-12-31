@@ -166,8 +166,13 @@ def main():
         rd3 = lambda n, z3=z3: csv.DictReader(io.TextIOWrapper(z3.open(n), encoding='utf-8-sig'))
         r3 = {r['route_short_name']: r['route_id'] for r in rd3('routes.txt') if r['route_type'] == '3' and r['route_short_name'] in GX['lines']}
         by3 = feed_trips(rd3, GX['service_date'], set(r3.values()))
+        r_gone = {r['route_short_name']: r['route_id'] for r in rd3('routes.txt') if r['route_type'] == '3' and r['route_short_name'] in GX.get('gone', {})}
+        by_gone = feed_trips(rd3, GX['service_date'], set(r_gone.values())) if r_gone else {}
         for rid in list(lic):
             L = routes[rid]['route_short_name']
+            if L in GX.get('gone', {}) and routes[rid]['route_type'] == '3':     # left the network (214 from 4 Jan 2027): no card; the game check says what to delete
+                if by_gone.get(r_gone.get(L)): raise SystemExit(f'gtfs_lines_later: {L} is listed as gone but runs on {GX["service_date"]}')
+                del lic[rid]; continue
             if L not in GX['lines'] or routes[rid]['route_type'] != '3': continue
             if not by3.get(r3.get(L)): raise SystemExit(f'gtfs_lines_later: {L} has no trips on {GX["service_date"]} in export {GX["raw"]}')
             by_route[rid] = by3[r3[L]]; line_sd[L] = GX['service_date']

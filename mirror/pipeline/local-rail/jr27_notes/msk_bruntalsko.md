@@ -27,3 +27,4 @@ Shared part `jr27_msk.py`; how to build and the checks: msk_frydecko-tesinsko.md
 - Border: Mikulovice – Jeseník (Šumpersko · Jesenicko expects S15 here), Moravský Beroun – Olomouc (Olomoucko).
 - S15 to build needs two tracks at Město Albrechtice (S15 Jindřichov × S15 Jeseník at 14:42) and at Jindřichov (one stands 14:57 – 16:32).
 - Works: not checked.
+- **28 Dec 2026, formations of 2027 (vagonweb):** S10 (3464, 3465, 3468, 3472, 3473, 3476) runs 690.0, two units; S19 one 814. The older words about the 843 sets on S10 and the double 814 on S19 are replaced.

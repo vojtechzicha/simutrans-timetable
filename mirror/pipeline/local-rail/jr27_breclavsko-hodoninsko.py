@@ -120,16 +120,20 @@ LINES = [
             'Waits: 13 min at Hulín going out, 12 min coming back; 7 and 5 min at Staré Město u Uherského Hradiště.',
             'Turns: 10 min at Břeclav, 12 min at Přerov.',
             'Přerov is in Olomoucký kraj, Hulín to Huštěnovice in Zlínský kraj.',
-            'Vehicles: ČD 640 RegioPanter, three cars (640 + 642 + 641; vagonweb 2026, 2027 not yet published).', LEAVE[60],
+            'Vehicles: ČD 640 RegioPanter, one unit of three cars (640 + 642 + 641; vagonweb 2027).', LEAVE[60],
         ],
     },
     {
+        # an hour's round of one unit in reality too: Břeclav 12:33, 13:36, 14:35, Šakvice 13:03, 14:08, 15:03; in the odd hours it lets RJ pass at Podivín (owner's rule of 19 Dec 2026: real frequency)
         'id': 'l51', 'name': 'S51', 'area': A_5, 'svc': ['6051', None], 'inv_svcs': {'6051', None}, 'every': 120,
         'rep_out': '14618', 'rep_in': '14619', 'min_turn': 5,  # Šakvice: in :54, out :03
-        'wait_points': {},
+        'slots': {BR: ['13:36', '14:33'], 'Podivín': ['13:48', '14:43'], SA: ['14:08', '15:03']}, 'vehicles': 1,
+        'slot_stay': {BR: 'terminus; the one train takes both departures', 'Podivín': 'L:48 after RJ has passed, arrives :45, 3 min; S:43, 1 min', SA: 'terminus; the one train takes both departures'},
+        'wait_points': {('out', 'Podivín'): 'RJ passes'},
         'notes': [
-            'Every 2 h from Břeclav at S:33 and from Šakvice at L:03. The real Břeclav 13:36 and Šakvice 14:08 have no slot.',
-            'Turns: 9 min at Šakvice, 1 h 09 min at Břeclav.',
+            'A train every hour: from Břeclav at S:33 and L:36, from Šakvice at L:03 and S:08. Type them as Offset and Also at. In reality it runs so from about 12:30 to 15:00, later every 2 h.',
+            'In the odd hours RJ to Praha passes it at Podivín, so it needs track 4 there and a time.',
+            'One train runs them all. Turns: 9 min at Šakvice, 12 and 4 min at Břeclav. The table below is the S:33 train; the L:36 train comes in at Šakvice at :59 and at Břeclav at :29.',
             'Vehicles: JMK 550, one unit (550 + 551; vagonweb 2027).', LEAVE[120],
         ],
     },
@@ -175,6 +179,7 @@ LINES = [
         'notes': [
             'ÖBB trains every hour from Břeclav at :29 and from Hohenau at :15. The real trains come from and go on to Wien and Wiener Neustadt; in the game the line ends at Hohenau.',
             'Turns: 1 h at Břeclav (in :29, out on the next :29: the real train leaving at the same minute is another one), 32 min at Hohenau.',
+            'First start: put both trains in at Břeclav.',
             'Bernhardsthal, Rabensburg and Hohenau (Austria) are on the track to Wien and not in the game: build them.',
             'The real Břeclav 15:01 and 17:01 and Hohenau 14:45 and 16:45 have no slot.',
             'Vehicles: ÖBB double-deck Cityjet set: control car 86-33, four 26-33 cars, 1116 at the rear (vagonweb 2026).', LEAVE[60],
@@ -188,7 +193,10 @@ STATE = {
     'l8': {'state': 'none', 'build': True},     # no save line calls at Valtice, Mikulov, Hrušovany nad Jevišovkou, Znojmo
     'l9': {'state': 'full', 'save_lines': [1148],
            'extra': 'Os330/2 [S9] Břeclav – Hodonín is an empty placeholder (no timetable, no trains; the Hodonín short trains are listed): delete it.'},
-    'l51': {'state': 'full', 'save_lines': [1889]},
+    'l51': {'state': 'full',  # typed by entry number (tried with registers/JMK/2026-12-28/try_changes.py): save_check knows no track and no "Also at" that is new
+            'extra': 'In the save as Os252/1 [S51] Břeclav - Šakvice (0 trains). To type: entry 1, Břeclav (towards Šakvice): every 120, offset 33 → every 120, offset 36, also at 93; '
+                     'entry 3, Podivín (towards Šakvice): set every 120, offset 48, also at 103, track 2 → 4; entry 6, Šakvice (towards Břeclav): every 120, offset 3 → every 120, offset 3, also at 68; '
+                     'Leave up to 30 min on every timed entry (now automatic); trains 0 → 1: one new 550.'},
     'l52': {'state': 'none', 'build': True},    # Zaječí only (S51, S3, R13 lines)
     'l61': {'state': 'full', 'save_lines': [1906]},
     'l91m': {'state': 'part', 'build': True},   # Hodonín – Veselí nad Moravou on Os343/1; Velká nad Veličkou, Myjava: no save line
@@ -216,7 +224,7 @@ def build_line(L, by_num, workday):
             offs = sorted({base.offset(m, L['every']) for m in mins})
             e['off'], e['also'] = offs[0], offs[1:]
             e['real'] = ', '.join(L['slots'][e['stop']]) + ', then every 2 h'
-            e['stay'] = 'terminus; the one train takes these four departures in turn'
+            e['stay'] = L.get('slot_stay', {}).get(e['stop'], 'terminus; the one train takes these four departures in turn')
     x['vehicles'] = L['vehicles']
     x['L'] = dict(L, also=x['entries'][0]['also'])
     return x
@@ -393,7 +401,7 @@ NOT_MODELLED = [
 SHARED = {
     A_8: ['S8 runs every hour Břeclav – Valtice – Mikulov – Hrušovany nad Jevišovkou – Znojmo; at Znojmo S81 and S82 start (Znojemsko).'],
     A_9: ['S9 every hour Přerov – Hulín – Otrokovice – Staré Město – Hodonín – Břeclav. Staré Město – Břeclav is shared with R13, Ex4 and LE.'],
-    A_5: ['From Břeclav S51 every 2 h to Šakvice; at Zaječí S52 runs every hour to Kobylí na Moravě. Brno – Šakvice – Hustopeče and Břeclav – Šakvice – Brno are S3 (Brno-venkov).'],
+    A_5: ['From Břeclav S51 every hour to Šakvice; at Zaječí S52 runs every hour to Kobylí na Moravě. Brno – Šakvice – Hustopeče and Břeclav – Šakvice – Brno are S3 (Brno-venkov).'],
     A_61: ['Bzenec is on the Brno – Veselí line (S6, S6 Sp, Vyškovsko), Moravský Písek on the Přerov – Břeclav line (S9).'],
     A_91: ['From Hodonín every hour at :17: S91 Myjava in even hours, S91 Velká in odd hours. Both reverse at Veselí nad Moravou.'],
     A_13: ['From Brno hl. n.: R13 Staré Město at L:36, R13 to Olomouc (Olomoucko) at S:36.'],

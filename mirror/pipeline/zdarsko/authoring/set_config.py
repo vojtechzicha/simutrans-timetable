@@ -8,7 +8,6 @@ lic = {x['lic'][0]: x for x in sc['lines']}
 zdar = sorted(l for l, x in lic.items() if x['kind'] != 'mhd' and x['operator'].startswith('ZDAR') and not x.get('partner'))
 part = {l: x['partner'] for l, x in lic.items() if x.get('partner')}
 mzr = sorted(l for l in lic if l.startswith('8450')); mnm = sorted(l for l in lic if l.startswith('8451'))
-PIN = {'845104': '2664.zip', '845105': '1209.zip'}                # the version read where two are valid (reasons below)
 c.update(
  title='Žďársko', output_html='Zdarsko.html', snapshot='2027-01-12', vehicle_day='2027-01-12',
  vehicle_day_label_en='Tuesday 12 Jan 2027', network_state_label='13 Dec 2026',
@@ -29,9 +28,10 @@ c.update(
   ['Jihlavská, HETTICH', 'Jihlavská HETTICH'], ['Jihlavská, ZDAR', 'Jihlavská ZDAR'], ['Strojírenská, u Hajčmanů', 'Strojírenská u Hajčmanů'],
   ['Strojírenská, ŽĎAS', 'Strojírenská ŽĎAS'], ['Žďár nad Sázavou, TOKOZ', 'Žďár nad Sázavou, Tokoz'], ['Bezručova, stadion', 'Bezručova stadion'], ['Bezručova, u pily', 'Bezručova u pily']],
  stop_name_fixed={},
- jdf=dict(shared_names='codes', ended={'845001': 'the file ends 31 Dec 2026; the timetable of 2027 (out on 22 Dec) has the same times', '845002': 'the file ends 31 Dec 2026; the timetable of 2027 (out on 22 Dec) has the same times', '845003': 'the file ends 31 Dec 2026; the timetable of 2027 (out on 22 Dec) has the same times', '845004': 'the file ends 31 Dec 2026; the timetable of 2027 (out on 22 Dec) has the same times', '845005': 'the file ends 31 Dec 2026; the timetable of 2027 (out on 22 Dec) has the same times', '845006': 'the file ends 31 Dec 2026; the timetable of 2027 (out on 22 Dec) has the same times', '845007': 'the file ends 31 Dec 2026; the timetable of 2027 (out on 22 Dec) has the same times', '845008': 'the file ends 31 Dec 2026; the timetable of 2027 (out on 22 Dec) has the same times', '845009': 'the file ends 31 Dec 2026; the timetable of 2027 (out on 22 Dec) has the same times', '845101': 'ends 31 Dec 2026, no newer timetable out', '845102': 'ends 31 Dec 2026, no newer timetable out', '845103': 'ends 31 Dec 2026, no newer timetable out', '845104': 'ends 31 Dec 2026, no newer timetable out', '845105': 'ends 31 Dec 2026, no newer timetable out'}, zip='../cr-plan/data/raw/jdf/2026-12-22/JDF_bus.zip',
-  prefer_inner={'845104': PIN['845104'], '845105': PIN['845105']},
-  prefer_inner_why='845105: the closure version of 1 Sep - 31 Dec 2026 (one round, 17:18) has run for four months, so it is modelled as it runs; the regular one of 1 Jan 2026 has 12:50 and 17:05. 845104: the closure version of 1 Oct - 31 Dec 2026, one morning trip in both (6:23, regular 6:34).', export_label='CIS JŘ bus export of 22 Dec 2026', operator_ic='NONE',
+ jdf=dict(shared_names='codes', ended={'845001': 'the file ends 31 Dec 2026; the timetable of 2027 (out on 22 Dec) has the same times', '845002': 'the file ends 31 Dec 2026; the timetable of 2027 (out on 22 Dec) has the same times', '845003': 'the file ends 31 Dec 2026; the timetable of 2027 (out on 22 Dec) has the same times', '845004': 'the file ends 31 Dec 2026; the timetable of 2027 (out on 22 Dec) has the same times', '845005': 'the file ends 31 Dec 2026; the timetable of 2027 (out on 22 Dec) has the same times', '845006': 'the file ends 31 Dec 2026; the timetable of 2027 (out on 22 Dec) has the same times', '845007': 'the file ends 31 Dec 2026; the timetable of 2027 (out on 22 Dec) has the same times', '845008': 'the file ends 31 Dec 2026; the timetable of 2027 (out on 22 Dec) has the same times', '845009': 'the file ends 31 Dec 2026; the timetable of 2027 (out on 22 Dec) has the same times'}, zip='../cr-plan/data/raw/jdf/2026-12-22/JDF_bus.zip',
+  # Nové Město 845101-845105: the timetable of 2027, out after 22 Dec; data/raw/2027-01-12/jdf_later.zip keeps these five files of the export of 30 Dec
+  extra_zips=['data/raw/2027-01-12/jdf_later.zip'], prefer_inner={}, prefer_inner_why='',
+  export_label='CIS JŘ bus export of 22 Dec 2026', operator_ic='NONE',
   why='Scope: scope.json. Line number = the last three digits of the licence; the town lines and the coach keep the whole licence.',
   line_numbers={**{l: l for l in mzr + mnm}, '843168': '843168'},
   extra_lics={**{l: 'zdar' for l in zdar}, **{l: 'mhdzr' for l in mzr}, **{l: 'mhdnm' for l in mnm}, '843168': 'coach',

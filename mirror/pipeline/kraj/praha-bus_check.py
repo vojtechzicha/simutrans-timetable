@@ -25,7 +25,7 @@ sp = json.load(open(os.path.join(HERE, 'sheets', 'praha-bus.json'), encoding='ut
 RAW = open(os.path.join(b.ROOT, sp['output']), encoding='utf-8').read()
 page = b.as_source(RAW)     # the page keeps its own register (18 Dec 2026): read each card's source as data-src / data-hash
 # cards of lines that ended with the Žižkov – Ohrada tram closure (18 Dec 2026): gone from the page; X9 is on the change list
-ENDED = {'lX9', 'lX95', 'lX98'}
+ENDED = {'lX9', 'lX95', 'lX98', 'l214'}      # 214: gone from 4 January 2027, on the change list
 S = b.src(SLUG); STOPS = json.load(open(os.path.join(HERE, 'data', 'praha-bus_stops.json'), encoding='utf-8'))
 bad = []; nrows = nveh = nstop = 0
 def fail(*a): bad.append(a); print('  FAIL', *a)
@@ -159,7 +159,16 @@ c161 = b.change_items(SLUG).get('l161', '')
 if '1 bus: 3942' not in c161 or 'Correction' not in c161 or '1 bus: 4534' in c161: fail('l161', 'change list: 312K bus')
 # In the game: the published change list whole, plus an entry and an open box for each built card with a change only this page shows (104, 318)
 src_ig = S.h2('changes'); ig = page[page.find('<h2 id="changes">'):page.find('<h2', page.find('<h2 id="changes">') + 5)]
+# entries the owner entered (state ingame `entered`, 31 Dec 2026) are off the page's list: only while the card is built with its present hash
+PBS = json.load(open(os.path.join(os.path.dirname(HERE), 'praha-bus', 'states', '2026-12-13.json'), encoding='utf-8'))['ingame']['lines']
+DONE = {x['id'] for x in PBS if x.get('entered')}
+_reg = json.loads(re.search(r'id="gamereg">([\s\S]*?)</script>', page).group(1).replace('\\u003c', '<')).get('praha-buses', {}).get('lines', {})
+for i_ in sorted(DONE - ENDED):
+    if i_ not in C: continue
+    if f'id="chg-{i_}"' in ig: fail(i_, 'entered entry still on the change list')
+    if (_reg.get(i_) or {}).get('hash') != re.search(r'data-hash="([^"]+)"', C[i_][0]).group(1) and b.thash(C[i_][1]) != (_reg.get(i_) or {}).get('hash'): fail(i_, 'entry marked entered, but the card is not built as it is now')
 for li in re.findall(r'<li id="chg-[^"]+">[\s\S]*?</ul></li>', src_ig):
+    if any(f'id="chg-{e}"' in li[:40] for e in DONE): continue
     if li not in ig and not any(f'id="chg-{e}"' in li[:40] for e in ENDED): fail('In the game: entry of the published list lost', li[:60])
 for cid, box in SEC.get('pin', {}).items():
     if f'<li id="chg-{cid}">' not in ig or box not in ig: fail(cid, 'In the game entry missing')

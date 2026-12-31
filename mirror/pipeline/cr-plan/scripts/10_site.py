@@ -9,7 +9,8 @@ KN = {'PHA': 'Praha', 'STC': 'Středočeský', 'JHC': 'Jihočeský', 'PLK': 'Plz
 # train cards shown on another page than the plan says (Vysočina, 28 Dec 2026): 225 stands on Jihlavsko, S31 of Brno-venkov also on Žďársko; the coupled 210 lines (29 Dec 2026) on Benešovsko; MOVE (card, from, to), ALSO {sheet: cards}
 for card, a, b in [(['trains-pid', 'l225'], 'havlickobrodsko', 'jihlavsko')]:
     q = [c for c in P['S'][a]['cards'] if c[:2] == card]; P['S'][a]['cards'] = [c for c in P['S'][a]['cards'] if c[:2] != card]; P['S'][b]['cards'] += [c for c in q if c[:2] not in [d[:2] for d in P['S'][b]['cards']]]
-for b, cs in {'zdarsko': [['brnensko', 't-l31', 'S31', False]], 'benesovsko': [['trains-pid', 'l210e', '210 Čerčany + Čisovice, coupled', False], ['trains-pid', 'l210u', '210 2nd unit', False]]}.items(): P['S'][b]['cards'] += [c for c in cs if c[:2] not in [d[:2] for d in P['S'][b]['cards']]]
+P['S']['praha-bus']['cards'] = [c for c in P['S']['praha-bus']['cards'] if c[1] != 'l214']      # January 2027: 214 gone, 424 on Praha-západ
+for b, cs in {'praha-zapad': [['pid-praha-zapad', 'l-424', '424', False]], 'zdarsko': [['brnensko', 't-l31', 'S31', False]], 'benesovsko': [['trains-pid', 'l210e', '210 Čerčany + Čisovice, coupled', False], ['trains-pid', 'l210u', '210 2nd unit', False]]}.items(): P['S'][b]['cards'] += [c for c in cs if c[:2] not in [d[:2] for d in P['S'][b]['cards']]]
 out = []
 for k, n in KN.items():
     sh = [dict(id=i, name=s['name'], lines=len(s['lines']), trains=len(s['trains']), cards=[[c[0], c[1]] for c in s['cards']])

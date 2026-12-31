@@ -1,13 +1,14 @@
 # Step 4 audit, ODIS regional sheets
 
-Timed legs: 58; ok 42, EMPTY 16, MORE 0, FEWER 0; failing legs FIXABLE 16, IRREGULAR 0. (-) = window slot without a real departure within 3 min.
+Timed legs: 56; ok 39, EMPTY 17, MORE 0, FEWER 0; failing legs FIXABLE 17, IRREGULAR 0. (-) = window slot without a real departure within 3 min.
 
-## zlin: 58 timed legs, 42 ok, 16 EMPTY, 0 MORE, 0 FEWER (0 auto, 58 hand); failing: 16 FIXABLE, 0 IRREGULAR
+## zlin: 56 timed legs, 39 ok, 17 EMPTY, 0 MORE, 0 FEWER (0 auto, 56 hand); failing: 17 FIXABLE, 0 IRREGULAR
 
 | Line | Simutrans line | Every | Entry | Class | Fit | Window slots | Real in window | Passing candidate |
 |---|---|---|---|---|---|---|---|---|
+| 010 | 10 | 36 | Zlín, Malenovice, Centro → Centro | EMPTY | hand | 14:05 14:41 15:17 15:53(-) | 14:05 14:42 15:16 | FIXABLE: every 480 6:05 6:42 7:16 (3 exact over the day) |
 | 013 | 13 | 60 | Zlín, poliklinika → Lesní Čtvrť | EMPTY | hand | 13:47(-) 14:47 | 13:53 14:47 15:18 | FIXABLE: every 480 5:53 6:47 7:18 (3 exact over the day) |
-| 013 | 13 | 60 | Zlín, Lesní Čtvrť → Antonínova | EMPTY | hand | 14:10 15:10(-) | 13:40 14:10 15:05 | FIXABLE: every 480 5:40 6:10 7:05 (3 exact over the day) |
+| 013 | 13 | 60 | Zlín, Lesní Čtvrť → Antonínova | EMPTY | hand | 14:10 15:10(-) | 13:37 14:10 15:05 | FIXABLE: every 480 5:37 6:10 7:05 (3 exact over the day) |
 | 001 | 1 | 60 | Zlín, Univerzitní park → nová zastávka | EMPTY | hand | 14:57 15:57(-) | 14:57 | FIXABLE: every 80 0:17 (1 exact over the day) |
 | 001 | 1 | 60 | Zlín, Příluky, točna → Sportovní hala | EMPTY | hand | 14:28(-) 15:28 | 14:16 15:28 | FIXABLE: every 120 0:16 1:28 (2 exact over the day) |
 | 011 | 11 Na Gruntech | 60 | Zlín, Univerzitní park → Na Gruntech | EMPTY | hand | 14:09(-) 14:33 15:09 15:33 | 14:33 15:09 15:32 | FIXABLE: every 96 0:09 0:45 1:08 (6 exact over the day) |

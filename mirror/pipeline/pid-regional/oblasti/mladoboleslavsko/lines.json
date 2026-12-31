@@ -1484,7 +1484,7 @@
     "Mšeno",
     "Mšeno, škola"
    ],
-   "note": "Mladá Boleslav – Krnsko – Strenice – Skalsko – Mšeno, every 2 hours from Mšeno at :08 even hours (exact all day), from Mladá Boleslav 12:45, 13:45, 14:40, 17:45. Modelled at its anchor 14:10. The way back runs the 6:06 trip’s loop through Mšeno, škola and Stránka (Tajná, Ostrý, rozcestí); Stránka, Ostrý, rozcestí has no other line (the 14:40 runs the same loop at the end of its trip). Off the pattern: Mladá Boleslav 12:45, 14:40.",
+   "note": "Mladá Boleslav – Krnsko – Strenice – Skalsko – Mšeno, every 2 hours from Mšeno at :10 even hours (exact all day), from Mladá Boleslav 12:45, 13:45, 14:40, 17:45. Modelled at its anchor 14:10. The way back runs the 6:20 trip’s loop through Mšeno, škola and Stránka (Tajná, Ostrý, rozcestí); Stránka, Ostrý, rozcestí has no other line (the 14:40 runs the same loop at the end of its trip). Off the pattern: Mladá Boleslav 12:45, 14:40.",
    "sim": [
     {
      "name": "728",
@@ -1501,14 +1501,14 @@
        "fr": "Mšeno",
        "to": "Mladá Boleslav, autobusové stanoviště",
        "at": [
-        "14:08"
+        "14:10"
        ],
        "stops_via": [
         "Stránka, Tajná"
        ]
       }
      ],
-     "why": "Mladá Boleslav :45 odd hours → Mšeno (62 min); Mšeno :08 even hours → Mladá Boleslav through Mšeno, škola and Stránka, the 6:06 trip’s path (81 min; the afternoon trips run direct in 66 min)."
+     "why": "Mladá Boleslav :45 odd hours → Vrátno → Mšeno (58 min); Mšeno :10 even hours → Mladá Boleslav through Mšeno, škola and Stránka, the 6:20 trip’s path (65 min; the afternoon trips run direct in 62 min)."
     }
    ]
   },
@@ -3487,6 +3487,14 @@
      "One stop more on the way back: Libáň, Křešice, after entry 58 (Libáň, Psinice, transformátor), before Kopidlno, Ledkov. No time there.",
      "The real 13:40 from Mladá Boleslav stops there (14:32); until now the line stopped there only towards Mladá Boleslav.",
      "Times, offsets and buses stay."
+    ]
+   },
+   {
+    "card": "728",
+    "label": "728",
+    "lines": [
+     "Mšeno → Mladá Boleslav: Every 120 stays, Offset 67 → 69 (real 12:10, 14:10, 16:10)",
+     "Mladá Boleslav, all stops (your save has Vrátno, dolní část already) and the buses stay"
     ]
    }
   ]

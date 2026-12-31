@@ -5,7 +5,7 @@
 
 Which feed and day each line was read from is the state's own rule (praha-bus/scripts/02_gtfs_lines.py, not run here, only copied):
   base: PID GTFS export of 29 Sep 2026, Wed 30 Sep;  state.gtfs_lines_from lines and the X lines / IKEA / AE / BB1 / BB2 ("x_lines"):
-  export of 2 Nov 2026, Wed 4 Nov;  state.gtfs_lines_later: export of 2 Dec 2026, Tue 15 Dec (and 378 from the 4 Jan 2027 drafts);
+  export of 2 Nov 2026, Wed 4 Nov;  state.gtfs_lines_later: export of 2 Dec 2026, Tue 15 Dec (and 378 from the 4 Jan 2027 drafts), export of 31 Dec 2026, Tue 12 Jan 2027;
   BusAir: its JDF line file (state.jdf_lines). A line in several lists takes the last one, as the pipeline applies them in order.
 Companion lines of a card (state.regional: through 174 -> 301 / 352, 186 -> 396; pooled 111 + 329, 161 + 312, 195 + 158, BB1 + BB2,
 236 + 235, 364 + 366; through_block 318 + 448) are read the same way and joined as the pipeline joins them (through: the regional trip

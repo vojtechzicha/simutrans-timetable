@@ -4,8 +4,8 @@ The record of the design in `authoring/set_lines.py`. Timetable: PMDP’s own fe
 
 ## Totals
 
-38 cards with a schedule (33 and 40 share one), 46 Simutrans lines, 100 rows with a timetable, 126 typed values, 6 lines every 480 (12 Letkov, 17, 22 Jasmínová, 23, 56, 58).
-Vehicles: 42 trams, 66 trolleybuses, 75 buses, 183 in all.
+39 cards with a schedule (33 and 40 share one), 47 Simutrans lines, 102 rows with a timetable, 128 typed values, 6 lines every 480 (12 Letkov, 17, 22 Jasmínová, 23, 56, 58).
+Vehicles: 42 trams, 66 trolleybuses, 76 buses, 184 in all.
 
 On the road at once from 14:00 to 17:00, without the waits at the ends: up to 38 trams, up to 62 trolleybuses, up to 59 buses.
 
@@ -65,8 +65,8 @@ On the road at once from 14:00 to 17:00, without the waits at the ends: up to 38
 |  |  | Bolevec → Bory | :17 :47 | 16 | 36 |  | 2 / 4 (14:20–16:20) |
 | 26 | 60 | Bory → Lhota | :20 :40 | 19, 39 | 16 | 2 | 3 / 4 (15:00–17:00) |
 |  |  | Lhota → Bory | :04 :44 | 3, 43 | 16 |  | 4 / 4 (15:00–17:00) |
-| 26 Nová Ves | 60 | Bory → Nová Ves | :00 | 59 | 17 | 1 | 2 / 2 (15:00–17:00) |
-|  |  | Nová Ves → Bory | :23 | 22 | 13 |  | 2 / 2 (15:00–17:00) |
+| 26 Nová Ves | 60 | Bory → Nová Ves [PJ] | :00 | 59 | 17 | 1 | 2 / 2 (15:00–17:00) |
+|  |  | Nová Ves [PJ] → Bory | :23 | 22 | 13 |  | 2 / 2 (15:00–17:00) |
 | 27 | 30 | Mrakodrap → Sídliště Košutka | :01 :31 | 0 | 16 | 2 | 4 / 4 (15:00–17:00) |
 |  |  | Sídliště Košutka → Mrakodrap | :12 :42 | 11 | 16 |  | 4 / 4 (15:00–17:00) |
 | 28 | 30 | CAN Husova → Papírna Bukovec | :03 :33 | 2 | 30 | 5 | 4 / 4 (15:00–17:00) |
@@ -104,6 +104,8 @@ On the road at once from 14:00 to 17:00, without the waits at the ends: up to 38
 |  |  | Křimice → Vinice | :10 :30 :50 | 9 | 25 |  | 7 / 6 (15:10–17:10) |
 | 42 | 20 | Bory → Lhota | :10 :30 :50 | 9 | 16 | 2 | 6 / 6 (14:50–16:50) |
 |  |  | Lhota → Bory | :12 :32 :52 | 11 | 16 |  | 6 / 6 (14:50–16:50) |
+| 43 | 60 | Zátiší → Zadní Skvrňany | :15 | 14 | 11 | 1 | 3 / 3 (12:00–15:00) |
+|  |  | Zadní Skvrňany → Zátiší | :40 | 39 | 11 |  | 3 / 3 (12:00–15:00) |
 | 51 | 60 | Slovany → Starý Plzenec, Vilová čtvrť | :45 | 44 | 27 | 1 | 1 / 2 (15:00–17:00) |
 |  |  | Starý Plzenec, Vilová čtvrť → Slovany | :14 | 13 | 19 |  | 2 / 2 (15:00–17:00) |
 | 56 | 480 | Vinice → Město Touškov, centrum | 17:18 19:20 12:48 14:03 | 17, 139, 227, 302 | 35 | 1 | 4 / 4 (12:00–20:00) |
@@ -188,6 +190,8 @@ Trips that start or end short of a row’s end are in the next table, not in thi
 |  | Rondel → Zoologická zahrada | 65 / 96 | 54 / 72 | 20 / 24 |
 | 42 | Bory → U Darebáka | 10 / 24 | 10 / 18 | 5 / 6 |
 |  | Lhota → Náves Lhota | 10 / 24 | 10 / 18 | 5 / 6 |
+| 43 | Zátiší → Hřbitov Zátiší | 3 / 8 | 2 / 6 | 0 / 2 |
+|  | Zadní Skvrňany → Lábkova | 3 / 8 | 2 / 6 | 0 / 2 |
 | 51 | Slovany → Vozovna Slovany | 8 / 8 | 6 / 6 | 2 / 2 |
 |  | Starý Plzenec, Vilová čtvrť → Starý Plzenec, Nad tratí | 7 / 8 | 6 / 6 | 2 / 2 |
 | 56 | Divadlo J. K. Tyla → CAN Husova | 4 / 4 | 3 / 3 | 0 / 0 |
@@ -203,9 +207,9 @@ Trips that start or end short of a row’s end are in the next table, not in thi
 
 | Hours | Pairs of stops | Mean wait, min | Departures | Pairs that wait 3 min or more longer |
 |---|---|---|---|---|
-| 15:00–17:00 | 659 | 9.0 / 7.2 | 10781 / 11639 | Hokejová hala → Zadní Skvrňany 28 → 60; U Práce → Náměstí Republiky 46 → 60; U Nové Hospody → Nová Hospoda rondel 13 → 17; Malvíny → U Panasoniku 11 → 14 |
-| 14:00–16:00 | 667 | 8.5 / 7.7 | 11446 / 11764 | Nad Úhlavou → Podhájí 41 → 60; Podhájí → Kruhová 40 → 60; Hodonínská → Ke Kovářce 33 → 60; Bory → Goldscheiderova 23 → 30; Goldscheiderova → Bory 23 → 30; Ke Karlovu → Goldscheiderova 23 → 30; Škoda VIII. brána → Ke Karlovu 23 → 30; Goldscheiderova → Ke Karlovu 24 → 30; Ke Karlovu → Škoda VIII. brána 24 → 30; Koterov → Barvínková 7 → 11; NC Borská pole → Malvíny 9 → 13; Malvíny → U Panasoniku 11 → 14; Starý Plzenec, Vilová čtvrť → Starý Plzenec, Nad tratí 26 → 30 |
-| 13:00–18:00 | 707 | 12.7 / 10.7 | 26196 / 29320 | Božkov → K Bukové 51 → 60; K Bukové → Letkov, V Podlesí 51 → 60; Třemošná, u pošty → Třemošná, Pod Luhovou 51 → 60; Třemošná, sídliště → Třemošná, u pošty 54 → 60; Zruč-Senec, V koutě → U Kondrů 50 → 60; Letkov, V Podlesí → K Bukové 49 → 60; K Bukové → Božkov 49 → 60; Nad Úhlavou → Podhájí 48 → 60; Podhájí → Kruhová 48 → 60; U Kondrů → Zruč-Senec, V koutě 55 → 60; Třemošná, Pod Luhovou → Třemošná, u pošty 54 → 60; Hokejová hala → Zadní Skvrňany 38 → 60; Hodonínská → Ke Kovářce 41 → 60; U Luny → Bory 49 → 60; Mrakodrap → Goethova 50 → 60; Třemošná, Pod Luhovou → Zruč-Senec, rozcestí 51 → 60; Náves Litice → U Prodejny 51 → 60; Třemošná, ves → Třemošná, sídliště 53 → 60; U Nové Hospody → Nová Hospoda rondel 13 → 17 |
+| 15:00–17:00 | 663 | 9.3 / 7.3 | 10781 / 11673 | Hokejová hala → Zadní Skvrňany 28 → 60; U Práce → Náměstí Republiky 46 → 60; U Nové Hospody → Nová Hospoda rondel 13 → 17; Malvíny → U Panasoniku 11 → 14 |
+| 14:00–16:00 | 671 | 8.7 / 7.9 | 11463 / 11798 | Nad Úhlavou → Podhájí 41 → 60; Podhájí → Kruhová 40 → 60; Hodonínská → Ke Kovářce 33 → 60; Bory → Goldscheiderova 23 → 30; Goldscheiderova → Bory 23 → 30; Ke Karlovu → Goldscheiderova 23 → 30; Škoda VIII. brána → Ke Karlovu 23 → 30; Goldscheiderova → Ke Karlovu 24 → 30; Ke Karlovu → Škoda VIII. brána 24 → 30; Koterov → Barvínková 7 → 11; NC Borská pole → Malvíny 9 → 13; Malvíny → U Panasoniku 11 → 14; Starý Plzenec, Vilová čtvrť → Starý Plzenec, Nad tratí 26 → 30 |
+| 13:00–18:00 | 711 | 12.9 / 10.8 | 26230 / 29405 | Božkov → K Bukové 51 → 60; K Bukové → Letkov, V Podlesí 51 → 60; Třemošná, u pošty → Třemošná, Pod Luhovou 51 → 60; Třemošná, sídliště → Třemošná, u pošty 54 → 60; Zruč-Senec, V koutě → U Kondrů 50 → 60; Letkov, V Podlesí → K Bukové 49 → 60; K Bukové → Božkov 49 → 60; Nad Úhlavou → Podhájí 48 → 60; Podhájí → Kruhová 48 → 60; U Kondrů → Zruč-Senec, V koutě 55 → 60; Třemošná, Pod Luhovou → Třemošná, u pošty 54 → 60; Hokejová hala → Zadní Skvrňany 38 → 60; Hodonínská → Ke Kovářce 41 → 60; U Luny → Bory 49 → 60; Mrakodrap → Goethova 50 → 60; Třemošná, Pod Luhovou → Zruč-Senec, rozcestí 51 → 60; Náves Litice → U Prodejny 51 → 60; Třemošná, ves → Třemošná, sídliště 53 → 60; U Nové Hospody → Nová Hospoda rondel 13 → 17 |
 
 The pairs that wait longer, with the reason: Hokejová hala → Zadní Skvrňany and Hodonínská → Ke Kovářce are the straight 24 and the 25 by Radčice (24 always by Radčice, 25 always straight here); U Práce → Náměstí Republiky and Mrakodrap → Goethova are depot runs; Nová Hospoda ↔ U Nové Hospody has 15 every 40 minutes and the four 17s for 2.6 uneven real trips an hour;
 Goldscheiderova and Škoda VIII. brána have three real 32s from 14:00 to 16:00 and one an hour later; Koterov → Barvínková is only the straight way (every second 22 goes by U Přivaděče); Malvíny has five uneven 22s in two hours against every 30; Letkov, Zruč-Senec, Podhájí and Třemošná: single trips at their real times, so the measure (60 at most) says nothing.
@@ -268,7 +272,7 @@ From the September reading of the overhead wire (OpenStreetMap, stops more than 
 
 ## Stop names
 
-The end of 56 is "Město Touškov, centrum" since 4 January 2027 (`registers/PLK/2026-12-22/works_2027.md`; the feed still has "Město Touškov"), as on the regional page. PMDP writes its stops without the town. Three names were mended in `authoring/set_config.py` ("Plzeň, Plzeňka", "Plzeň, Náměstí Generála Píky", "Plzeň, Náměstí Českých bratří"). Out of town the names equal those of the regional pages (Třemošná, Zruč-Senec, Starý Plzenec, Vochov, Kozolupy). "Plzeň, Orlík" and "Třemošná, Orlík" are two stops, 750 m apart. "CAN Husova", "CAN Tylova", "NC Černice" and "Areál FN" are the names on PMDP's signs; "Nová Ves" is the village by Lhota.
+The end of 56 is "Město Touškov, centrum" since 4 January 2027 (`registers/PLK/2026-12-22/works_2027.md`; the feed still has "Město Touškov"), as on the regional page. PMDP writes its stops without the town. Three names were mended in `authoring/set_config.py` ("Plzeň, Plzeňka", "Plzeň, Náměstí Generála Píky", "Plzeň, Náměstí Českých bratří"). Out of town the names equal those of the regional pages (Třemošná, Zruč-Senec, Starý Plzenec, Vochov, Kozolupy). "Plzeň, Orlík" and "Třemošná, Orlík" are two stops, 750 m apart. "CAN Husova", "CAN Tylova", "NC Černice" and "Areál FN" are the names on PMDP's signs; "Nová Ves [PJ]" is the village by Lhota.
 
 ## Works and changes of January 2027
 
@@ -281,7 +285,7 @@ From `registers/PLK/2026-12-22/works_2027.md`, part 2: the feed holds the change
 
 ## Checks
 
-- Step 4 (every slot of the model window against the real trips between the same ends within 3 minutes): 100 rows, 53 pass, 47 do not. Slots with no real trip within 3 minutes:
+- Step 4 (every slot of the model window against the real trips between the same ends within 3 minutes): 102 rows, 55 pass, 47 do not. Slots with no real trip within 3 minutes:
   - 4: Košutka → Univerzita MORE; Košutka → Bory FEWER.
   - 10: Tylova → Černice EMPTY 15:32 15:56 16:20 16:56; Černice → Tylova EMPTY 15:18 15:42 16:18 16:42.
   - 12: Nová Hospoda → Božkov MORE 14:15; Božkov → Nová Hospoda MORE 15:22.
@@ -312,7 +316,7 @@ From `registers/PLK/2026-12-22/works_2027.md`, part 2: the feed holds the change
   - 51: Slovany → Vilová čtvrť EMPTY 15:45; Starý Plzenec, Vilová čtvrť → Slovany EMPTY 16:14.
   - 56: Město Touškov, centrum → Vinice EMPTY 12:06 13:25.
 - `branch_check`: no row is read at a midpoint. `path_check`: total 0. `passing_check`: 20 lines EACH WAY and 4 ONE WAY (41, 33, 21, 30, 4, 22, 25, 38, 15, 16, 13, 12, 10, 1, 24, 26, 40, 14, 18, 29, 32, 42, 28, 51): trips outside the hours of the pattern, and the trips named on the cards.
-- Coverage: 303 stops served 13:00–19:00, all on a line here.
+- Coverage: 304 stops served 13:00–19:00, all on a line here.
 - Stops of the lines not modelled that no line here has: N2: Sladová, U Světovaru.
 - Turns: the shortest is 2 minutes (10 Tylova, 12 Božkov, 12 Letkov Nová Hospoda, 14 Pařížská, 20 Bílá Hora, 21 Litice, 22 Koterov (1), 24 Bolevec, 30 Bory, 31 Hradiště, 34 Okounová, 34 Orlík, 36 Sídliště Litice, 38 Červený Hrádek, 42 Bory, 49 Areál FN, 51 Starý Plzenec, Vilová čtvrť, 56 Město Touškov, centrum, 56 Vinice, NC Karlovarská Okounová (3)). Every interval divides 1440, at most 8 values a row, every typed value = (real − 61) mod the interval: checked for every row. Longest stop list of one Simutrans line: (90, '22').
 - Vehicles, running times and minutes written on the cards are those of the output, and every row has the stops and the running time of one real trip (checked by this script).

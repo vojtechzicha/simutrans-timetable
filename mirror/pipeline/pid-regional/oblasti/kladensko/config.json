@@ -1719,7 +1719,7 @@
     "Brandýsek",
     "Praha, Nádraží Veleslavín"
    ],
-   "note": "Slaný, železniční stanice – Slaný, autobusové nádraží – Knovíz – Pchery – Brandýsek – Stehelčeves – Praha, Nádraží Veleslavín. Hourly all day: Slaný :09 (14:39 extra), Nádraží Veleslavín :32, exact. The 13:09, 14:09 and 16:09 from Slaný run via Středokluky, Kněževes and Tuchoměřice (12 min longer); their stops are on 322, 414 and 429. Second Simutrans line 342 Knovíz: the afternoon shorts Nádraží Veleslavín :02 (15:02, 16:02, 17:02, 18:02) – Knovíz and back Knovíz :53 (15:53, 16:53); read at Knovíz the Slaný 14:39 passes at 14:51, so three trips go back at about :52 and four go out, and none returns at 17:53 or 18:53 because the buses stay at Knovíz (the first trip of the day, 4:53, starts there). Off the pattern: Slaný 14:39 (extra, 30 min off the :09).",
+   "note": "Slaný, železniční stanice – Slaný, autobusové nádraží – Knovíz – Pchery – Brandýsek – Stehelčeves – Praha, Nádraží Veleslavín. Hourly all day: Slaný :09 (14:39 extra), Nádraží Veleslavín :30, exact. The 13:09, 14:09 and 16:09 from Slaný run via Středokluky, Kněževes and Tuchoměřice (12 min longer); their stops are on 322, 414 and 429. Second Simutrans line 342 Knovíz: the afternoon shorts Nádraží Veleslavín :00 (15:00, 16:00, 17:00, 18:00) – Knovíz and back Knovíz :53 (15:53, 16:53); read at Knovíz the Slaný 14:39 passes at 14:51, so three trips go back at about :52 and four go out, and none returns at 17:53 or 18:53 because the buses stay at Knovíz (the first trip of the day, 4:53, starts there). Off the pattern: Slaný 14:39 (extra, 30 min off the :09).",
    "sim": [
     {
      "name": "342",
@@ -1736,11 +1736,11 @@
        "fr": "Praha, Nádraží Veleslavín",
        "to": "Slaný, železniční stanice",
        "at": [
-        32
+        30
        ]
       }
      ],
-     "why": "Slaný, železniční stanice :09 / Nádraží Veleslavín :32, every 60, direct via Stehelčeves and Buštěhrad, Bouchalka (57 min; the :09 trips via Středokluky take 69), 56 min back."
+     "why": "Slaný, železniční stanice :09 / Nádraží Veleslavín :30, every 60, direct via Stehelčeves and Buštěhrad, Bouchalka (57 min; the :09 trips via Středokluky take 69), 56 min back."
     },
     {
      "name": "342 Knovíz",
@@ -1750,7 +1750,7 @@
        "fr": "Praha, Nádraží Veleslavín",
        "to": "Knovíz",
        "at": [
-        2
+        0
        ],
        "notvia": [
         "Slaný, železniční stanice"
@@ -1767,7 +1767,7 @@
        ]
       }
      ],
-     "why": "Nádraží Veleslavín :02 → Knovíz :46 (44 min) via Letiště, Buštěhrad, Stehelčeves, Brandýsek, Pchery and Jemníky; Knovíz :53 → Nádraží Veleslavín :36 (43 min). `notvia` Slaný keeps the Slaný trips out of both legs (the 14:39 from Slaný passes Knovíz at 14:51 and stays on 342 as an extra). 2 buses."
+     "why": "Nádraží Veleslavín :00 → Knovíz :44 (44 min) via Letiště, Buštěhrad, Stehelčeves, Brandýsek, Pchery and Jemníky; Knovíz :53 → Nádraží Veleslavín :36 (43 min). The 14:39 from Slaný, which passes Knovíz at 14:51, is an extra on 342. 2 buses."
     }
    ]
   },
@@ -3503,6 +3503,7 @@
        "stand": "1",
        "note": "PID stand 1 · 10 m south-east",
        "lines": [
+        "631 + 638 ends here (as 638)",
         "637 ends here",
         "638 ends here",
         "641 ends here",
@@ -3518,8 +3519,8 @@
        "stand": "2",
        "note": "PID stand 2 · 10 m south-west",
        "lines": [
-        "631 ends here",
-        "631 → Všeradice :00"
+        "631 + 638 → Všeradice 13:00, 14:00, 16:00, 17:00",
+        "631 Želkovice → Želkovice 12:00, 15:00, 18:00"
        ]
       },
       {
@@ -3564,9 +3565,9 @@
         "630 → Unhošť",
         "631 ends here",
         "631 u lípy → Nižbor :28",
-        "631 → Nižbor :02",
         "633 → Beroun",
-        "861 → Beroun, autobusové nádraží 12:28, 13:16, 14:04, 14:52, 15:40, 16:28, 17:16, 18:04, 18:52, 19:40"
+        "861 → Beroun, autobusové nádraží 12:28, 13:16, 14:04, 14:52, 15:40, 16:28, 17:16, 18:04, 18:52, 19:40",
+        "631 + 638 and 631 Želkovice → Nižbor :02"
        ]
       }
      ]
@@ -3579,14 +3580,14 @@
        "note": "PID stand 5 · 15 m west",
        "lines": [
         "630 → Beroun",
-        "638 Liteň → Liteň 13:01, 15:01, 17:01, 19:01"
+        "631 + 638 → Všeradice, as 638 13:57, 14:57, 16:57, 17:57"
        ]
       },
       {
        "stand": "5b",
        "note": "",
        "lines": [
-        "631 ends here"
+        "631 u lípy ends here"
        ]
       }
      ]

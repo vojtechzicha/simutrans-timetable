@@ -10,11 +10,11 @@ sheets["brno-koleje"]) are all on a card or under Left out; the check proves it.
 import html, json, os
 HERE = os.path.dirname(os.path.abspath(__file__)); PIPE = os.path.dirname(HERE)
 TRAM, TROL = 'brno-tram-fleet-from-29-sep', 'brno-trolleybus-peak-fleet'
-TS = os.path.join('brno', 'data', 'derived', '2026-12-15', 'Brno trams 15 Dec.html')
+TS = os.path.join('brno', 'data', 'derived', '2027-01-12', 'Brno trams 12 Jan.html')
 BS = os.path.join('brno-trolleybus', 'data', 'derived', '2026-12-15', 'Brno trolleybuses 15 Dec.html')
 load = lambda *p: json.load(open(os.path.join(PIPE, *p), encoding='utf-8'))
-ST = load('brno', 'states', '2026-12-15.json'); SB = load('brno-trolleybus', 'states', '2026-12-15.json')
-FT = load('brno', 'data', 'derived', '2026-12-15', 'fleet.json'); FB = load('brno-trolleybus', 'data', 'derived', '2026-12-15', 'fleet.json')
+ST = load('brno', 'states', '2027-01-12.json'); SB = load('brno-trolleybus', 'states', '2026-12-15.json')
+FT = load('brno', 'data', 'derived', '2027-01-12', 'fleet.json'); FB = load('brno-trolleybus', 'data', 'derived', '2026-12-15', 'fleet.json')
 n_tram = sum(1 for l in FT['lines'].values() for u in l if not u.get('spare'))
 n_trol = sum(1 for l in FB['lines'].values() for u in l if not u.get('spare') and not u.get('bus'))
 N = json.load(open(os.path.join(PIPE, 'brno-trolleybus', 'scripts', 'new_state_2026_12_15_counts.json'), encoding='utf-8'))
@@ -38,11 +38,15 @@ NOTES = {
                    'Štefánikova čtvrť is several platforms of one name (Z3, Z5, Z4); where a trip calls at Z3 and then Z5, the list names it once.'],
     'line-32': ['Slovanské náměstí is two platforms of one name in a row (Z3 then Z4); the list names it once.'],
 }
+# built lines the timetable of January 2027 changes: old -> new against the save of 29 Dec 2026 (an All off entry at the typed value, the departure entry a minute later)
+JAN = {'1': ['Ečerova All off: Offset 0 → 4 (Every 5 stays)', 'Ečerova: Offset 1 → 0 (Every 5 stays)', 'Řečkovice and the 22 trams stay.'],
+       '12': ['Technologický park All off: Every 14 → 5, Offset 3, Also at 7, 12 → Offset 1', 'Technologický park: Every 14 → 5, Offset 4, Also at 8, 13 → Offset 2',
+              'Komárov All off: Every 14 → 5, Offset 3, Also at 8, 12 → Offset 1', 'Komárov: Every 14 → 5, Offset 4, Also at 9, 13 → Offset 2', 'Trams: 13 for 14. The line has none in the game now.']}
 def tram_cards():
     sims = {}
     for s in ST['sline_order']:
         l = next(x for x in ST['simutrans_lines'] if x['id'] == s)['entries'][0][0]; sims.setdefault(l, []).append(s)
-    return [['%brno-koleje', f'line-{l}', {'src': TRAM, 'state': TS, 'sims': sims[l], **({'notes': NOTES[f'line-{l}']} if f'line-{l}' in NOTES else {})}]
+    return [['%brno-koleje', f'line-{l}', {'src': TRAM, 'state': TS, 'sims': sims[l], **({'chg': JAN[l]} if l in JAN else {}), **({'notes': NOTES[f'line-{l}']} if f'line-{l}' in NOTES else {})}]
             for l in ST['line_order']]
 def trol_cards():
     """one card per source card (a second Simutrans line on a card would be listed in `home`: {line id: card line id})"""
@@ -64,29 +68,13 @@ def h2(rel, hid, new_id, title=None):
     s = re.sub(r'<h2 id="[^"]*">([\s\S]*?)</h2>', lambda x: f'<h2 id="{new_id}">{title or x.group(1)}</h2>', s, count=1)
     return s.replace('<article class="card depot"', '<article class="depot card"')     # depot lists are not line cards (check.py, tools/lines.mjs)
 
-def _shift():
-    """{card id: the 01:00 item} of the tram cards whose game line still counts its offsets from midnight (tram_count.py, owner 19 Dec 2026)"""
-    import importlib, sys
-    sys.path.insert(0, HERE); A = importlib.import_module('adapters.brno-koleje')
-    out = {}
-    for _, cid, opt in tram_cards():
-        sh = A.count_shift(opt['state'], opt['sims'])
-        if sh: out[cid] = sh
-    return out
-SHIFT = _shift()
-CHG = ('<h2 id="chg">In the game: changes for 15 Dec 2026</h2>'
-       '<p class="sub">Trams (all 11 lines built): the timetable from 13 Dec 2026 has the same afternoon trips on every line, so every tram card '
-       'is the card you built, with its stops now listed. '
-       + (f'{" and ".join(c.split("-")[1] for c in SHIFT)}: offsets to the 01:00 count, as on the card (your game, checked on 19 Dec 2026, '
-          'counts them from midnight). The other tram lines: <b>nothing to type</b>. ' if SHIFT else '<b>Nothing to type.</b> ')
-       + 'Trolleybuses: none built yet; build them from the cards.</p>'
-       + ('<ul class="chg">' + ''.join(f'<li id="chg-{c}"><a href="#{c}"><b>{c.split("-")[1]}</b></a><ul><li>{html.escape(t)}</li></ul></li>' for c, t in SHIFT.items()) + '</ul>' if SHIFT else ''))
+CHG = ('<h2 id="chg">In the game: changes for January 2027</h2>'
+       '<p class="sub">1 leaves Ečerova a minute earlier, and 12 runs every 5 minutes instead of the 5, 5 and 4 minutes in turn. The other nine tram lines: <b>nothing to type</b>. Compared with your save of 29 Dec 2026.</p>'
+       '<ul class="chg">' + ''.join(f'<li id="chg-line-{l}"><a href="#line-{l}"><b>{l}</b></a><ul>' + ''.join(f'<li>{html.escape(x)}</li>' for x in t) + '</ul></li>' for l, t in JAN.items()) + '</ul>')
 NET = ('<h2 id="network">Timetable</h2>' + ul([
-    'Weekday timetable from 13 Dec 2026, read from the IDS JMK timetable of 18 Dec (workday trips; the national timetable has DPMB’s lines '
-    'only to 12 Dec). Vehicles as DPMB ran them in the '
+    'Trams: the timetable of Tuesday 12 Jan 2027 (IDS JMK data of 30 Dec 2026). Trolleybuses: Tuesday 15 Dec 2026; their afternoon trips are the same in January. Vehicles as DPMB ran them in the '
     'afternoon of Fri 25 Sep 2026, the latest records.',
-    'Trams: the same afternoon trips as from 29 Sep on all 11 lines. Lines 4 and 9 are diverted until 23 Dec (Christmas markets); the cards '
-    'keep the regular route.',
+    'From January 12 runs every 5 minutes in the peak and 1 leaves Ečerova a minute earlier. The other tram lines keep their afternoon minutes.',
     'Trolleybus 30 is back on its route via Lísky and Podveská (diverted via Branka, Vozovna Komín and Hlavní 1 Sep – 12 Dec), '
     'leaving Černého 2 min later. 25 and 27 stop at Mutěnická towards Jírova (not on the September sheet). Every other trolleybus line '
     'runs as before.',
@@ -123,8 +111,8 @@ CHECK = ('<h2 id="tocheck">To check</h2>' + ul([
     f'have no trip, three slots are 2 min before the real trip; {N["n34"]} trolleybuses. The slower option is its exact 4-an-hour pattern '
     '(every 30 at :00 and :18 from Česká, :00 and :12 from Vychodilova, 16:18–18:00): 3 trolleybuses.']))
 HOW = ['<b>Typing the values.</b> Scheduling tab of the departure entry, calendar on. Offsets count from 01:00. Loops and turns around a block '
-       'are set 1 min early, with the real minute under each value; the tram stubs Mifkova and Nemocnice Bohunice keep the real minute. Line 12 '
-       'runs every 14, so its values are (real − 61) mod 14. Leave up to stays automatic. Depot runs are not modelled.',
+       'are set 1 min early, with the real minute under each value; the tram stubs Mifkova and Nemocnice Bohunice keep the real minute. '
+       'Leave up to stays automatic. Depot runs are not modelled.',
        '<b>Battery:</b> 21 and 30 run part of the way on battery (see Battery sections). <b>Not needed:</b> vehicles beyond the need, folded at the '
        'end of each card.',
        '<b>Line badges:</b> pale = not built, full = built, orange frame = changed since you built it.']
@@ -132,8 +120,8 @@ HOW = ['<b>Typing the values.</b> Scheduling tab of the departure entry, calenda
 spec = {
     'page_title': 'Brno: trams, trolleybuses', 'output': 'Brno trams and trolleybuses.html', 'title': 'Brno: trams, trolleybuses',
     'slug': 'brno-koleje',
-    'eyebrow': 'Jihomoravský kraj · city sheet · timetable of Tuesday 15 Dec 2026',
-    'lede': ('The trams and trolleybuses of Brno (DPMB) in the afternoon peak. Timetable of Tuesday 15 Dec 2026; vehicles as logged on Friday '
+    'eyebrow': 'Jihomoravský kraj · city sheet · timetable of Tuesday 12 Jan 2027',
+    'lede': ('The trams and trolleybuses of Brno (DPMB) in the afternoon peak. Timetable of Tuesday 12 Jan 2027; vehicles as logged on Friday '
              '25 Sep 2026, the latest records. Each card lists its stops in the order to build them.'),
     'stats': [[str(len(ST['line_order'])), 'tram lines'], [str(n_tram), 'trams'], [str(len(SB['simutrans_lines'])), 'trolleybus Simutrans lines'],
               [str(n_trol), 'trolleybuses' + (f' + {n_bus} bus' if n_bus else '')]],

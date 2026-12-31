@@ -9,9 +9,15 @@ Inventory, the save's state, through runs and checks: jr27_notes/vyskovsko.md.
 JR2027, Mon–Fri 11–15 Jan 2027. okres_inventory() stops the build when a workday train that stops anywhere in okres Vyškov is on no
 card of this part and not in BUILT / ELSEWHERE / NOT_HERE.
 
+Added 28 Dec 2026 (owner's rule of 19 Dec 2026: every line at its real frequency and to its real ends): S6 Nemotice (Brno hl. n. – Nemotice, back to
+Brno-Židenice, every hour) and S6 Kyjov (Kyjov – Veselí nad Moravou, every 2 h). They use the owner's empty lines Os340/2 and Os340/3.
+
 Design (checked against the planned 2027 unit rounds on vagonweb, 19 Dec 2026: both cards as they are; owner's decisions of 19 Dec 2026:
 no Staré Město hop on S6, Kyjov – Veselí named only):
 - S6 (Os): every 2 h, Brno hl. n. S:14, Uherské Hradiště L:35, 3 vehicles (save Os340/1: 4).
+- S6 Nemotice: every hour, Brno hl. n. :43, Nemotice :12, 3 vehicles. The trains end at Brno-Židenice as the real ones, wait there on track 1 (Brno hl. n. has up to 14
+  trains at once) and run empty to Brno hl. n. 5 min before the next departure.
+- S6 Kyjov: every 2 h, Kyjov L:04, Veselí nad Moravou S:25, 1 vehicle.
 - R56 (Sp): every 2 h, Brno hl. n. L:28, Staré Město u Uherského Hradiště S:27, 3 vehicles. The save has it as two lines every 240
   (Sp340/1 to Staré Město, Sp340/2 to Bojkovice, 2 trains each); JR2027 runs one Brno – Bojkovice train a day, so the two become one
   line every 120 (3 trains instead of 4).
@@ -31,6 +37,37 @@ base.FULL.update({'Skalice n. Svit.': 'Skalice nad Svitavou', 'Brno-Kr. Pole': '
                   'Vrbovce zastávka z': 'Vrbovce zastávka', 'St. Město u U.H.': 'Staré Město u Uherského Hradiště'})
 base.CATS.update({'50': 'EC', '63': 'IC', '69': 'Ex', '94': 'SC', '209': 'rj', '9003': 'LE', '9004': 'RJ', '70': 'EN'})
 
+_load = base.load
+
+
+def key_steps(txt):
+    """the long lists of the S6 cards: one step a line (28 Dec 2026), the other cards stay as the owner knows them"""
+    return 'Trains of S6, S6 Sp and S6 Nemotice' in txt or 'Os340/2 [S6] Brno hl.n. - Nemotice (0 trains)' in txt
+
+
+def steps(txt):
+    """a list to type cut into lines: every entry to type, then every step with the trains"""
+    head, _, rest = txt.partition(' Trains of S6, S6 Sp and S6 Nemotice'); a, sep, b = head.partition('stay right): ')
+    out = [a + sep.rstrip()] + [x[0].upper() + x[1:].rstrip('.') + '.' for x in b.split('; ')] if sep else [head]
+    return out + (['Trains of S6, S6 Sp and S6 Nemotice' + rest.split(' (1) ')[0]] + ['(' + x.strip() for x in ('1) ' + rest.split(' (1) ')[1]).split(' (')] if ' (1) ' in rest else [])
+
+
+def load():
+    """plus the legs of S6 Nemotice: Os 4148 also at Šlapanice zastávka (the later trains stop there instead of at Šlapanice), and the empty run Brno-Židenice – Brno hl. n."""
+    by, wd = _load()
+    t = by['4148']
+    l = next(l for l in t['raw'] if l['name'] == 'Šlapanice zastávka')
+    k = next(i for i, s in enumerate(t['stops']) if s['name'] == 'Brno-Slatina')
+    halt = {'name': 'Šlapanice zastávka', 'arr': l['dep'], 'dep': l['dep'], 'req': True}
+    by['4148+'] = dict(t, num='4148+', stops=t['stops'][:k] + [halt] + t['stops'][k:])
+    by['empty ZI-BH'] = {'num': 'empty Brno-Židenice – Brno hl. n.', 'svc': None, 'all5': True, 'depot': True, 'raw': [],
+                         'stops': [{'name': 'Brno-Židenice', 'arr': None, 'dep': 994.0, 'req': False}, {'name': 'Brno hl. n.', 'arr': 998.0, 'dep': None, 'req': False}]}
+    return by, wd
+
+
+base.load = load
+
+ZI, NE = 'Brno-Židenice', 'Nemotice'
 BH, SL, SV, KY, VE, MI, UH, SM = ('Brno hl. n.', 'Brno-Slatina', 'Slavkov u Brna', 'Kyjov', 'Veselí nad Moravou', 'Veselí nad Moravou-Milokošť',
                                   'Uherské Hradiště', 'Staré Město u Uherského Hradiště')
 A_6 = 'Brno – Kyjov – Veselí nad Moravou – Uherské Hradiště'
@@ -50,7 +87,7 @@ LINES = [
             'The real Brno 16:14 runs on from Uherské Hradiště to Staré Město (18:46); the line ends at Uherské Hradiště like the other trains.',
             'Approximate: the Uherské Hradiště 19:35 slot has no real train (the last S6 leaves at 17:35; the Sp at 20:36 is listed).',
             'In the Uherské Hradiště stand the real unit runs to Staré Město and back twice in the afternoon (S5 14:51 / 15:05 and 16:50 / 17:03, Uherskohradišťsko): not modelled.',
-            'Vehicles: ČD 842 or 843 with two trailers (vagonweb 2027).', LEAVE[120],
+            'Vehicles: ČD 843 + Bdtn757 + ABfbrdtn795; on some days 842 + Bfbrdtn794 (vagonweb 2027).', LEAVE[120],
         ],
     },
     {
@@ -63,23 +100,60 @@ LINES = [
             'Turns: 1 h 01 min at Staré Město, 55 min at Brno hl. n.',
             'The real Brno 17:28 runs on to Bojkovice (once a day): in the game it ends at Staré Město like the others. The Staré Město – Bojkovice trains are S5 and Sp5 (Uherskohradišťsko).',
             'The real units also run S41 and S6 trains out of Brno between these trips (once each); the line keeps its own three trains and the 55 min at Brno.',
-            'Vehicles: ČD 842 with two trailers (vagonweb 2027).', LEAVE[120],
+            'Vehicles: ČD 842 + Bdtn757 + Bdtn756, or 750.7 + Bdmtee263 + Bdmtee275 + 2× Bdmtee263 (vagonweb 2027).', LEAVE[120],
+        ],
+    },
+    {
+        # the real peak: seven trains out of Brno between 12:49 and 18:43, one an hour, four back; every stop of theirs had only S6 every 2 h
+        'id': 'l6n', 'name': 'S6 Nemotice', 'area': A_6, 'svc': '6006', 'inv_svcs': {'none: S6 has the inventory of service 6006'}, 'every': 60, 'real_cat': 'Os', 'B': NE,
+        'legs': ['4147', '4148+', 'empty ZI-BH'], 'turns': [10, 10, 3], 'circuit': True, 'terminal': [NE, ZI],
+        'extra_real': {'out': ['4151', '4153', '4157']},  # 15:41: Os 4151 Mon – Thu, Os 4171 Fri; 16:41 on to Kyjov; 18:43 as far as Nesovice
+        'wait_points': {('out', ZI): 'the train turns round here'},
+        'notes': [
+            'Every hour from Brno hl. n. at :43 and from Nemotice at :12, between the trains of S6 and S6 Sp. It runs by way of Brno-Židenice, not Brno-Černovice.',
+            'It turns round at Brno-Židenice, and the way back ends there, as in reality. There it waits on track 1 and then runs empty to Brno hl. n., which has no track free for so long.',
+            'Turns: 23 min at Nemotice, 27 min at Brno-Židenice, 5 min at Brno hl. n.',
+            'The real 16:41 from Brno runs on to Kyjov, the 18:43 ends at Nesovice; on Fridays the 15:41 is Os 4171. The real trains back leave Nemotice from 14:12 to 17:09 only.',
+            'The real trains from 14:43 to 17:41 pass Ponětovice, back all of them do. Back they stop at Šlapanice or at Šlapanice zastávka; here at both.',
+            'Vehicles: ČD 842 with two trailers.', LEAVE[60],
+        ],
+    },
+    {
+        'id': 'l6k', 'name': 'S6 Kyjov', 'area': A_6, 'svc': ['6006', '6091'], 'inv_svcs': {'none: S6 has the inventory of service 6006'}, 'every': 120, 'real_cat': 'Os',
+        'rep_out': '4175', 'rep_in': '4180', 'terminal': [KY, VE],
+        'extra_real': {'out': ['4173', '4181'], 'in': ['4174']},  # to and from Strážnice, once a day; 19:04 Monday to Thursday
+        'wait_points': {},
+        'notes': [
+            'Every 2 h from Kyjov at L:04 and from Veselí nad Moravou at S:25, all stops, between the trains of S6 and S6 Sp.',
+            'Turns: 54 min at Veselí nad Moravou, 13 min at Kyjov.',
+            'The real minutes change from train to train: Veselí 12:25, 14:32, 15:26, 16:34 and 18:25, Kyjov 13:04, 15:04, 16:04, 17:07 and 19:04 (Monday to Thursday). The 13:04 runs on to Strážnice and the 14:32 comes from there, once a day.',
+            'Vehicles: ČD 810, one car (vagonweb 2027).', LEAVE[120],
         ],
     },
 ]
 
 # the save of 2 Dec 2026 (rail_lines.tsv, rail_line_entries.tsv). state: full / part / none. save_lines: the save lines the card stands for;
 # keep: the owner's depot entries, kept, with the gap to the Brno hl. n. departure the save has
+# the sets of the three lines, on every one of their cards: S6 gets the 843s its "Řazení changes" ask for, S6 Nemotice the 842s that S6 then frees; tried car by car with registers/JMK/2026-12-28/try_changes.py
+STEPS = ('Trains of S6, S6 Sp and S6 Nemotice, in this order: (1) Sp340/2: send its two trains to the depot, then delete the line, its sidings entry included. '
+         '(2) S6: in the same depot change the 842 of Os 4117, Os 4118 and Os 4119 for an 843 from those two trains, as the Řazení changes of S6 say; Os 4120 leaves the line. S6 has 3 trains. '
+         '(3) S6 Nemotice: Os 4120 as it is, and two sets of 842 + 2× Bdtn756 from the cars that are free now. It has 3 trains. '
+         '(4) S6 Sp: the last free 842 with two new Bdtn756. It has 3 trains. Two 843 are left over, nothing else is bought.')
 STATE = {
-    'l6': {'state': 'full', 'save_lines': [711], 'keep': {'Brno - odstavné nádraží': (BH, 9)},
-           'extra': 'Os340/2 [S6] Brno – Nemotice and Os340/3 [S6] Kyjov – Veselí are empty placeholders (no timetable, no trains; their short trains are listed): delete them.'},
+    'l6': {'state': 'full', 'save_lines': [711], 'keep': {'Brno - odstavné nádraží': (BH, 9)}, 'extra': STEPS},
     'l56': {'state': 'full', 'save_lines': [2355], 'keep': {'Brno - odstavné nádraží': (BH, 11)},
-            'extra': 'R56 is only its name in your save: in 2027 these trains are S6 too, so rename Sp340/1 [R56] to Sp340/1 [S6]. Sp340/2 [R56,Sp5] Brno – Bojkovice goes: its trains no longer run to Bojkovice in the afternoon. First send its two 843 sets to the depot (the game deletes a line only when it has no train), then delete it, its depot entry included. Vehicles: Sp340/1 runs a 750.7 with coaches, Sp340/2 an 843 set; keep Sp340/1\'s type and add one 750.7 with coaches (3 sets); Sp340/2\'s two 843 sets are spare. vagonweb 2027 plans a ČD 842 with two trailers: either type fits.'},
+            'extra': 'R56 is only its name in your save: in 2027 these trains are S6 too, so rename Sp340/1 [R56] to Sp340/1 [S6]. Sp340/2 [R56,Sp5] Brno – Bojkovice goes: its trains no longer run to Bojkovice in the afternoon. Your two trains stay: Sp 1767 is a 750.7 with coaches, Sp 1768 an 842 with two trailers, and the third is like Sp 1768. ' + STEPS},
+    # the owner's empty lines, typed by entry number (tried with registers/JMK/2026-12-28/try_changes.py)
+    'l6n': {'state': 'full', 'extra': 'In the save as Os340/2 [S6] Brno hl.n. - Nemotice (0 trains). To type (in this order, from the last entry to the first, so that the numbers stay right): '
+            'entry 30, Brno-Židenice (towards Brno hl. n.): set every 60, offset 34, stop type Regular → Terminal, minimum load 100 → 0; after entry 27 (Blažovice) add: Šlapanice (track 2); '
+            'remove entries 15–18 (Nemotice, Nemotice, waypoint, Nemotice); entry 14, Nemotice (towards Brno-Židenice): set every 60, offset 12, stop type Regular → Terminal, minimum load 100 → 0; '
+            'after entry 4 (Šlapanice zastávka) add: Šlapanice (track 1) – Ponětovice (track 2); entry 2, Brno-Židenice (towards Nemotice): set every 60, offset 50, minimum load 100 → 0; '
+            'entry 1, Brno hl. n. (towards Nemotice): set every 60, offset 43, track 6 → 4, minimum load 100 → 0; trains 0 → 3 (step 3). ' + STEPS},
+    'l6k': {'state': 'full', 'extra': 'In the save as Os340/3 [S6] Kyjov - Veselí n/M (0 trains). To type: entry 1, Kyjov (towards Veselí nad Moravou): set every 120, offset 4, '
+            'stop type Regular → Terminal, minimum load 100 → 0; entry 6, Veselí nad Moravou (towards Kyjov): set every 120, offset 85, stop type Regular → Terminal, track 2 → 1, minimum load 100 → 0; '
+            'Leave up to 30 min on every timed entry (now automatic); trains 0 → 1: one new 810.'},
 }
-SAVE_EMPTY = {  # save lines of this okres with no trains and no timetable, and no card: what to do
-    'Os340/2 [S6] Brno hl.n. - Nemotice (714)': 'no card (the Nemotice short trains are listed under Not modelled): leave it empty or delete it',
-    'Os340/3 [S6] Kyjov - Veselí n/M (1905)': 'no card (the Kyjov – Veselí short trains are listed under Not modelled): leave it empty or delete it',
-}
+SAVE_EMPTY = {}  # save lines of this okres with no trains and no timetable, and no card: none since 28 Dec 2026
 
 
 def missing_stations(x):
@@ -123,7 +197,8 @@ def save_notes(defs):
             if miss:
                 txt = (txt + ' Not in the game yet: no save line calls at ' + ', '.join(miss) + '. Build them.').strip()
         if txt:
-            L['notes'].insert(-2, txt)
+            for part in (steps(txt) if key_steps(txt) else [txt]):
+                L['notes'].insert(-2, part)
             st['change_list'] = txt
 
 
@@ -143,8 +218,8 @@ ELSEWHERE = {
         '3867 3868 3869 23812 23816 23821 23822 23825 23826 23829 23830 23834 23835 23839 23842 23845 23881',
 }
 NOT_HERE = {
-    'S6: short trains Brno – Nemotice / Nesovice / Šlapanice and back, and Brno – Kyjov (all their stops are on S6)':
-        '4140 4142 4144 4145 4146 4147 4148 4149 4150 4152 4153 4155 4157 4159 4104',
+    'S6: early trains Nesovice and Kyjov – Brno, and the last one Brno – Nesovice (S6 Nemotice has the others)':
+        '4104 4140 4142 4144 4159',
     'S6 and S6 Sp: early and late trains from and to Veselí nad Moravou, Uherské Hradiště and Bojkovice outside the 2-hour patterns':
         '4102 4103 4106 4108 4110 4125 1758 1760 1762 1777 1778',
     'S71 Vyškov – Nezamyslice, early and late (Os 3870, 3876, 3877)': '3870 3876 3877',
@@ -198,14 +273,14 @@ LISTED = both(
     (VE, 'Bzenec'),
 )
 NOT_MODELLED = [
-    '<b>S6:</b> the short trains Brno hl. n. – Nemotice (12:49, 13:43, 14:43, 17:41) and back Nemotice – Brno-Židenice (14:12, 15:12, 16:08, 17:09), Brno – Nesovice (18:43, 23:05), Brno – Kyjov (16:41), Brno – Šlapanice and the morning Nesovice, Kyjov and Šlapanice trains to Brno: all their stops are on S6.',
-    '<b>S6 Kyjov – Veselí nad Moravou:</b> the short trains Kyjov 15:04, 16:04, 17:07 and Veselí 12:25, 15:26, 16:34, 18:25 (a ČD 810 of their own at uneven times; all stops on S6), and the once-a-day Kyjov 13:04 – Strážnice and Strážnice 14:19 – Kyjov.',
+    '<b>S6:</b> the early trains Nesovice 3:52, 4:22, 5:52 and Kyjov 4:55 – Brno, the last train Brno 23:05 – Nesovice, and the morning trains Brno – Šlapanice and back.',
+    '<b>S6 Kyjov:</b> the way on from Veselí nad Moravou to Strážnice (Kyjov 13:04) and back (Strážnice 14:19), once a day.',
     '<b>S6 and S6 Sp:</b> the early and late trains to and from Veselí nad Moravou and Uherské Hradiště outside the 2-hour patterns, the Sp Uherské Hradiště 5:33 and 20:36 – Brno, and the once-a-day Sp Bojkovice město 5:50 – Brno and Brno 17:28 – Bojkovice (in the game it ends at Staré Město).',
     '<b>S71 / M2 Vyškov – Nezamyslice – Kojetín – Přerov:</b> every 2 h all afternoon (Vyškov L:03, Přerov L:52), through trains ordered by Olomoucký kraj (numbered S71 one way, M2 the other): on Přerovsko as M2 Vyškov; your Os290/1 [M2, S71] runs them. Three more early trains run Vyškov – Nezamyslice only.',
     '<b>R12 Brno – Vyškov – Olomouc – Šumperk:</b> in the save already (3 trains); on Zábřežsko · Mohelnicko.',
 ]
 SHARED = {
-    A_6: ['From Brno hl. n. every 2 h: S6 at S:14 to Uherské Hradiště, S6 Sp at L:28 to Staré Město. Back: S6 from Uherské Hradiště at L:35, S6 Sp from Staré Město at S:27.',
+    A_6: ['From Brno hl. n. every 2 h: S6 at S:14 to Uherské Hradiště, S6 Sp at L:28 to Staré Město; every hour S6 Nemotice at :43. Back: S6 from Uherské Hradiště at L:35, S6 Sp from Staré Město at S:27.',
           'Uherské Hradiště – Staré Město and Veselí nad Moravou are shared with the Uherskohradišťsko lines (S5, Sp5, S6 Uherské Hradiště) and Břeclavsko · Hodonínsko (S9, S91).'],
 }
 

@@ -1310,6 +1310,38 @@
     }
    ]
   },
+  "424": {
+   "core": [
+    "Praha, Bílá Hora",
+    "Praha, Sídliště Řepy",
+    "Chýně",
+    "Drahelčice"
+   ],
+   "note": "Praha, Bílá Hora – Řepy – Sobín – Hostivice, Břve – Chýně – Úhonice – Drahelčice. Every hour all day: Bílá Hora :08 (6:08–22:08), Drahelčice :04 (7:04–16:04; 1 or 2 min later in the evening).",
+   "sim": [
+    {
+     "name": "424",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Praha, Bílá Hora",
+       "to": "Drahelčice",
+       "at": [
+        8
+       ]
+      },
+      {
+       "fr": "Drahelčice",
+       "to": "Praha, Bílá Hora",
+       "at": [
+        4
+       ]
+      }
+     ],
+     "why": "Praha, Bílá Hora :08 → Sídliště Řepy, Sobín, Chýně, Úhonice → Drahelčice, 42 min; Drahelčice :04 back, 43 min. 2 buses."
+    }
+   ]
+  },
   "440": {
    "core": [
     "Štěchovice",
@@ -1403,7 +1435,7 @@
     "Březová-Oleško, Oleško",
     "Zvole"
    ],
-   "note": "Jílové u Prahy – Okrouhlo, Zahořany – Zvole – Vrané nad Vltavou, železniční stanice – Vrané – Březová-Oleško, Oleško, hourly: Jílové :48 or :45 (Zahořany :08), Oleško :10 (12:10–17:10); and an hourly shuttle Zahořany :38 → Vrané, Vrané :03 back, so Zahořany – Vrané is every 30. Two Simutrans lines: 445 and 445 Vrané. Jílové has two paths: 12:48, 16:48, 18:48 via Pražská and Za Humny (the game path), 14:45, 15:45 via učiliště, Kovo and Průmyslová, 3 minutes earlier.",
+   "note": "Jílové u Prahy – Kamenná Vrata – Okrouhlo, Zahořany – Zvole – Vrané nad Vltavou, železniční stanice – Vrané – Březová-Oleško, Oleško. Every hour the whole way: Jílové :58 (12:58–18:58), Oleško :10 (12:10–17:10); and an hourly short trip Jílové :28 → Vrané, Vrané :03 back, so Jílové – Vrané is every 30. Two Simutrans lines: 445 and 445 Vrané. Jílové 14:00, 14:30 and 15:00 leave 2 minutes later and run via učiliště, not by Pražská and Za Humny.",
    "sim": [
     {
      "name": "445",
@@ -1412,14 +1444,10 @@
       {
        "fr": "Jílové u Prahy, náměstí",
        "to": "Březová-Oleško, Oleško",
-       "knot": "Okrouhlo, Zahořany",
-       "knot_at": [
-        8
+       "at": [
+        58
        ],
        "core_to": "Vrané nad Vltavou, železniční stanice",
-       "via": [
-        "Jílové u Prahy, náměstí"
-       ],
        "stops_via": [
         "Jílové u Prahy, Pražská"
        ]
@@ -1427,42 +1455,39 @@
       {
        "fr": "Březová-Oleško, Oleško",
        "to": "Jílové u Prahy, náměstí",
-       "core_to": "Vrané nad Vltavou, železniční stanice",
        "at": [
         10
        ]
       }
      ],
-     "why": "Jílové :48 → Pražská, Za Humny, Okrouhlo, Zahořany, Zvole, Vrané, železniční stanice, Vrané, škola → Březová-Oleško, Oleško, 60 min (the path of the 16:48 trip; the 14:45 / 15:45 trips leave 3 minutes earlier via učiliště, Kovo, Průmyslová); Oleško :10 back, 57 min. 3 buses."
+     "why": "Jílové :58 → Pražská, Za Humny, Kamenná Vrata, Okrouhlo, Zahořany, Zvole, Vrané, železniční stanice (8 min there) → Březová-Oleško, Oleško, 50 min; Oleško :10 back, 46 min (10 min at Vrané, železniční stanice). 2 buses."
     },
     {
      "name": "445 Vrané",
      "every": 60,
      "legs": [
       {
-       "fr": "Okrouhlo, Zahořany",
+       "fr": "Jílové u Prahy, náměstí",
        "to": "Vrané nad Vltavou, železniční stanice",
-       "notvia": [
-        "Březová-Oleško, Oleško",
-        "Jílové u Prahy, náměstí"
-       ],
        "at": [
-        38
+        28
+       ],
+       "stops_via": [
+        "Jílové u Prahy, Pražská"
        ]
       },
       {
        "fr": "Vrané nad Vltavou, železniční stanice",
-       "to": "Okrouhlo, Zahořany",
-       "notvia": [
-        "Březová-Oleško, Oleško",
-        "Jílové u Prahy, náměstí"
-       ],
+       "to": "Jílové u Prahy, náměstí",
        "at": [
         3
+       ],
+       "notvia": [
+        "Březová-Oleško, Oleško"
        ]
       }
      ],
-     "why": "Okrouhlo, Zahořany :38 → Zvole → Vrané nad Vltavou, železniční stanice, 17 min; Vrané :03 back, 13 min. One bus."
+     "why": "Jílové :28 → Kamenná Vrata, Zahořany, Zvole → Vrané nad Vltavou, železniční stanice, 27 min; Vrané :03 back, 23 min. One bus."
     }
    ],
    "timed_stops": [
@@ -1474,23 +1499,17 @@
     "Zvole": {
      "Jílové u Prahy, náměstí": "A1",
      "Březová-Oleško, Oleško": "B",
-     "Vrané nad Vltavou, železniční stanice": "B",
-     "Okrouhlo, Zahořany": "A1"
+     "Vrané nad Vltavou, železniční stanice": "B"
     },
     "Vrané nad Vltavou, železniční stanice": {
      "arrive": "arrives at Vrané nad Vltavou, železniční stanice, stand B1",
      "Březová-Oleško, Oleško": "B1",
-     "Jílové u Prahy, náměstí": "B2",
-     "Okrouhlo, Zahořany": "B1"
+     "Jílové u Prahy, náměstí": "B2 (445 Vrané: B1)"
     }
    },
    "stands_new": {
     "Zvole": [
-     "Vrané nad Vltavou, železniční stanice",
-     "Okrouhlo, Zahořany"
-    ],
-    "Vrané nad Vltavou, železniční stanice": [
-     "Okrouhlo, Zahořany"
+     "Vrané nad Vltavou, železniční stanice"
     ]
    }
   },
@@ -2161,7 +2180,7 @@
     "Hostomice, náměstí"
    ],
    "anchor": "15:30",
-   "note": "Řevnice, nádraží – Svinaře – Skuhrov – Všeradice, zámek – Nesvačily – Podbrdy – Vižina – Osov – Velký Chlumec – Hostomice, náměstí (mostly okres Beroun). Hourly: Řevnice :05 (14:05–18:05), Hostomice :16 (13:16–16:16), both via Nesvačily, modelled at 15:30 where the line's own pattern runs. The last trip, Hostomice 17:25, runs by the direct road in 33 min, 9 min after its slot: off the pattern. Some 311 buses go on at Řevnice as 632; kept as two lines.",
+   "note": "Řevnice, nádraží – Svinaře – Skuhrov – Podbrdy – Všeradice, železniční zastávka – Všeradice – Nesvačily and back to Všeradice – Vižina – Osov – Velký Chlumec – Hostomice, náměstí (mostly okres Beroun). Hourly: Řevnice :05 (14:05–18:05), Hostomice :16 (13:16–16:16), both via Nesvačily, modelled at 15:30 where the line's own pattern runs. The last trip, Hostomice 17:25, does not go to Všeradice and takes 33 min, 9 min after its slot: off the pattern. Some 311 buses go on at Řevnice as 632; kept as two lines.",
    "sim": [
     {
      "name": "632",
@@ -2182,7 +2201,7 @@
        ]
       }
      ],
-     "why": "Řevnice :05 → Svinaře, Skuhrov, Všeradice, zámek, Nesvačily, Podbrdy, Vižina, Osov, Velký Chlumec → Hostomice, náměstí, 46 min; Hostomice :16 back the same way, 42 min. 2 buses (7 min at Řevnice, 25 at Hostomice)."
+     "why": "Řevnice :05 → Svinaře, Skuhrov, Podbrdy, Všeradice, Nesvačily, Vižina, Osov, Velký Chlumec → Hostomice, náměstí, 47 min; Hostomice :16 back the same way, 41 min. 2 buses (8 min at Řevnice, 24 at Hostomice)."
     }
    ]
   },
@@ -2650,6 +2669,27 @@
     "lines": [
      "Nothing to type: a spare-bus note changed (358 has no line of its own now)"
     ]
+   },
+   {
+    "card": "445",
+    "label": "445",
+    "lines": [
+     "445 (in your save 100445), Jílové u Prahy, náměstí → Březová-Oleško: Every 60 stays, Offset 47 → 57 (real :58)",
+     "445: Vrané nad Vltavou, železniční stanice (Offset 33 both ways), Oleško (Offset 9) and the stops stay",
+     "445 Vrané (100445O Okrouhlo-Vrané) now starts and ends at Jílové u Prahy, náměstí: there Every 60, Offset 27 (real :28)",
+     "445 Vrané: in before Okrouhlo, Zahořany: Jílové u Prahy, Pražská, Za Humny, Průmyslová, Kovo and Kamenná Vrata, and the same back after it; Okrouhlo, Zahořany loses its time (Every 60, Offset 37)",
+     "445 Vrané: Vrané nad Vltavou, železniční stanice (Offset 2, stand B1) stays",
+     "Buses: 445 needs 2 (3 in your save), 7401 out. 7402 and 7404 stay on 445, 7403 on 445 Vrané"
+    ]
+   },
+   {
+    "card": "632",
+    "label": "632",
+    "lines": [
+     "Řevnice → Hostomice, after Skuhrov, Drahlovice: Podbrdy; Všeradice, železniční zastávka; Všeradice; Nesvačily; Všeradice; Všeradice, železniční zastávka; then Vižina (in your save: Všeradice, zámek; Nesvačily; Všeradice, zámek; Podbrdy)",
+     "Hostomice → Řevnice, after Vižina: Všeradice, železniční zastávka; Všeradice; Nesvačily; Všeradice; Všeradice, železniční zastávka; Podbrdy; then Skuhrov, Drahlovice (in your save: Podbrdy; Všeradice, zámek; Nesvačily; Všeradice, zámek)",
+     "No value changes; the buses stay"
+    ]
    }
   ]
  },
@@ -2711,7 +2751,8 @@
         "338 + 437 ends here",
         "361 → Dobříš :12",
         "439 ends here",
-        "688 → Dobříš"
+        "688 → Dobříš",
+        "361 + 525 → Dobříš 15:47"
        ]
       },
       {
@@ -2741,8 +2782,9 @@
        "stand": "B2",
        "note": "",
        "lines": [
-        "361 + 525 → Nový Knín, Libčice 17:05, 19:15",
-        "525 → Nový Knín 13:05, 14:05, 15:05, 16:00, 18:10"
+        "361 + 525 → Nový Knín 15:05",
+        "361 + 525 → Nový Knín, Libčice 19:15",
+        "525 → Nový Knín 13:05, 16:05, 18:15"
        ]
       },
       {
@@ -2781,10 +2823,9 @@
        "stand": "B1",
        "note": "PID stand B · 10 m west",
        "lines": [
-        "445 ends here",
         "445 → Březová-Oleško :33",
-        "445 → Jílové u Prahy :33",
-        "445 Vrané → Okrouhlo :03"
+        "445 Vrané ends here",
+        "445 Vrané → Jílové u Prahy :03"
        ]
       },
       {
@@ -2813,7 +2854,7 @@
        "lines": [
         "333 → Březová-Oleško",
         "445 → Jílové u Prahy :40",
-        "445 Vrané → Okrouhlo :10"
+        "445 Vrané → Jílové u Prahy :10"
        ]
       },
       {

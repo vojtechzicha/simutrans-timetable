@@ -83,7 +83,7 @@ PLAN = {
 # ---------------------------------------------------------------- buses that run on as another line (bus-sheets.md "Through vehicles are modelled, always").
 # Evidence: kraj/data/<id>_through.json (kolinsko_through.py: PID timetable of Tue 15 Dec 2026, block_id; PID live poll of Tue 15 Dec 2026).
 # The page states what the buses do and which page types what. The joint Simutrans lines themselves are designed in the PID sheets' lines.json
-# (18 Dec 2026: 354 + 662 Kounice, 821 + 772, 662 + 822 Klášterní Skalice, 379 + 666, 740 + 781, 783 + Žehušice); the items say where. Switching turns that save
+# (18 Dec 2026: 354 + 662 Kounice, 821 + 772, 379 + 666, 740 + 781, 783 + Žehušice); the items say where. Switching turns that save
 # no bus are typed apart and named (18 Dec 2026, evening: 679 → 675 at Kolín, 303 ⇄ 344 at Černý Most, 335 → 444 at Kamenice, 687 ⇄ 773 at Uhlířské Janovice).
 # 18 Dec 2026 (east, PID-planned run-ons): every pair in PID's own vehicle blocks of 15 Dec has its own item with its verdict (one Simutrans line,
 # and where; or why it stays apart): 824 + 821 Vavřinec, 490 + 489, 494 + 685, 582 + 489, 670 + 669 Mečeříž, 669 + 670 Kostelní Hlavno,
@@ -155,9 +155,9 @@ H765 = lambda: (f'<b>765 ({PV}) → 435 ({KO})</b> at Říčany, Masarykovo nám
                  'a 435 bus that came in at 16:54 runs the 765 short Modletice 17:47 → Říčany in its wait and leaves as 435 at 18:06. Typed apart: the 18:06 is the :03 slot '
                  'of 435 every 60 (3 min late, from Masarykovo náměstí), so a joint line would run that trip twice; the short runs over 765\'s own stops and is listed on card 765.')
 H379 = lambda: (f'<b>379 and 666</b> at Brandýs nad Labem, autobusové stanoviště, {wr2(pr("379", "666"), pr("666", "379"))}: 379 → 666 {times(pr("379", "666"))}; 666 → 379 {times(pr("666", "379"))}. '
-        'On 15 Dec: 1249 (course 379/12), 8120 (321/61), 1240 (379/14), 1247 (379/11). In the drafts for 4 Jan 379 arrives :16 and 666 leaves :17 (14:17–19:17); 666 arrives :06 and '
+        'On 15 Dec: 1249 (course 379/12), 8120 (321/61), 1240 (379/14), 1247 (379/11). In the timetable of January 379 arrives :16 and 666 leaves :17 (14:17–19:17); 666 arrives :06 and '
         f'379 leaves :07 (15:07–19:07). One Simutrans line: 379 + 666 on card 666. Also 367 → 666 {times(pr("367", "666"))} ({busl([pr("367", "666")])}), back 666 → 367 {times(pr("666", "367"))}, '
-        'on 15 Dec only: in the drafts 367 no longer reaches the bus station.')
+        'on 15 Dec only: 367 no longer reaches the bus station.')
 def CASLAV():
     ps = [pa(a, b_, st) for a, b_, st in sorted({(p['a'], p['b'], p['stop']) for p in TH + TL if p['stop'].startswith('Čáslav') and (p['a'], p['b']) != ('749', '780')})]
     for p in ps: USED.add((p['a'], p['b'])); USED_L.add((p['a'], p['b']))
@@ -169,9 +169,8 @@ if sid in ('kolinsko', 'praha-vychod'): use(('354', '662'), ('662', '354')); THR
 if sid in ('kolinsko', 'kutnohorsko'): use(('821', '772'), ('772', '821'), ('824', '821')); THROUGH.append(H821)
 if sid == 'kolinsko':
     use(('662', '822'), ('679', '675'), ('675', '679')); use_l(('822', '662'))
-    THROUGH += ['<b>662 and 822 Klášterní Skalice</b> at Kouřim: the 662 buses stand an hour at Kouřim, and two of them run the Klášterní Skalice round in it. On 15 Dec 8591 came in '
-                'at 15:14, ran Kouřim 15:24 → Klášterní Skalice → Kouřim 15:34 and left as 662 at 16:14; 8584 came in at 17:14, ran the 17:24 round (back 17:34) and left at 18:14 (2 Nov: 8587 and 8591, '
-                'the same rounds). One Simutrans line: 662 Klášterní Skalice (card 662).',
+    THROUGH += ['<b>662 and 822 Klášterní Skalice</b> at Kouřim: the 662 buses stand an hour at Kouřim (8591 and 8584 ran an 822 trip in it on 15 Dec: in 15:14, out 15:24, back 15:34, on 16:14; in 17:14, out 17:24, back 17:34, on 18:14). '
+                'Typed apart: 822 runs through Kouřim from end to end.',
                 f'<b>675 and 679 ({PAGE["nymbursko"]})</b> at Kolín, nádraží, both ways, {wr2(pr("679", "675"), pr("675", "679"))}: 679 → 675 {times(pr("679", "675"))}; 675 → 679 {times(pr("675", "679"))}. '
                 'On 15 Dec: 8620 and 8622 (OAD Kolín, courses 702/31 and 702/34) and 1648 (ČSAD POLKOST, course 702/55 on both lines). The 679 buses run every even-hour Cerhenice trip of 675, '
                 f'everyone getting off at Kolín. One line would need 2 buses, as many as apart, so they are typed apart: 679 on card 679 ({PAGE["nymbursko"]}), '
@@ -231,7 +230,7 @@ if sid == 'praha-vychod':
     use(('343', '353'), ('765', '435'))
     THROUGH += [H379(),
                 f'<b>343 → 353</b> at Zeleneč {times(pr("343", "353"))} (PID\'s vehicle block of 15 Dec): the Klánovice-sever 13:55 went on as 353 to Horoušánky. '
-                'In the drafts for 4 Jan that trip is 343 itself (Zeleneč 14:06 → Mstětice → Horoušánky), so there is no change of line to type.',
+                'In January that trip is 343 itself (Zeleneč 14:06 → Mstětice → Horoušánky), so there is no change of line to type.',
                 H765(),
                 f'<b>303, 344 and 343</b>: one pool of buses on the 303 courses (303/1–8). At Praha, Černý Most 303 → 344 {times(pr("303", "344"))} and 344 → 303 {times(pr("344", "303"))}, '
                 f'{wr2(pr("303", "344"), pr("344", "303"))}; at Horoušany, u rybníka 343 → 344 {times(pr("343", "344"))} and 344 → 343 {times(pr("344", "343"))}. '
@@ -254,7 +253,7 @@ if sid == 'praha-vychod':
     use(('302', '378'), ('378', '302')); use_l(('378', '302'), ('302', '378'))
     THROUGH.append(f'<b>302 and 378 ({PAGE["praha-bus"]})</b> at Praha, Letňany: 302 → 378 after {wr(pr("302", "378"))}, {times(pr("302", "378"))} (courses 302/1–5: {busl([pr("302", "378")])}); '
                    f'the same buses come back as 302, 378 → 302 after {wr(pr("378", "302"))}, {times(pr("378", "302"))} ({busl([pr("378", "302")])}). '
-                   'Typed apart: card 302 runs on PID\'s drafts for 4 Jan, where the Veleň round closes on itself (Letňany :09 → Veleň :30, back :36 → Letňany :58), so the 15 Dec turns '
+                   'Typed apart: card 302 runs on the timetable of January, where the Veleň round closes on itself (Letňany :09 → Veleň :30, back :36 → Letňany :58), so the 15 Dec turns '
                    'do not carry over; 378 is on Praha buses.')
     NOTES = {   # l-335: its PID card says it (335 with the 444 Těptín trips, 18 Dec 2026)
              # l-391: its PID card says it (391 + 211 one line on Praha buses card 211, 18 Dec 2026)
@@ -270,13 +269,13 @@ if sid == 'praha-vychod':
              }
     use(('669', '670'), ('670', '669'), ('346', '367'), ('367', '346'), ('374', '371'), ('371', '374')); use_l(('367', '346'), ('346', '367'), ('371', '374'), ('354', '398'))
     THROUGH += [f'<b>346 and 367</b> at Praha, Černý Most: 346 → 367 after {wr(pa("346", "367"))}, {times(pa("346", "367"))} ({busl([pa("346", "367")])}, on 367 courses); 367 → 346 after {wr(pa("367", "346"))}, '
-                f'{times(pa("367", "346"))} ({busl([pa("367", "346")])}). Typed apart: both cards run on PID\'s drafts for 4 Jan, which give 346 a new route '
-                'to Benátky and keep 367 south of the Labe, at new minutes, so the 15 Dec turns do not carry over.',
+                f'{times(pa("367", "346"))} ({busl([pa("367", "346")])}). Typed apart: both cards run on the timetable of January, which gives 346 a new route '
+                'to Benátky and keeps 367 south of the Labe, at new minutes, so the 15 Dec turns do not carry over.',
                 f'<b>371 and 374</b> at Praha, Kobylisy: 374 → 371 after {wr(pr("374", "371"))}, {times(pr("374", "371"))}; 371 → 374 after {wr(pr("371", "374"))}, {times(pr("371", "374"))} '
                 f'({busl([pr("374", "371"), pr("371", "374")])}): at no repeating minute, typed apart.',
                 f'<b>354 → 398 ({PAGE["nymbursko"]})</b> at Praha, Černý Most, {wr(pr("354", "398"))}: {times(pr("354", "398"))} ({busl([pr("354", "398")])}); once back, 398 → 354 {times(pr("398", "354"))} ({busl([pr("398", "354")])}). '
                 'These are 398 buses running one 354 round to Mochov between their 398 trips (off 354\'s pattern, card 354): typed apart, 398 on Nymbursko.',
-                f'<b>669 and 670</b> (PID\'s vehicle blocks of 15 Dec; the drafts for 4 Jan keep these minutes): 669 → 670 at Kostelní Hlavno, u kostela {times(pr("669", "670"))}; '
+                f'<b>669 and 670</b> (PID\'s vehicle blocks of 15 Dec; January keeps these minutes): 669 → 670 at Kostelní Hlavno, u kostela {times(pr("669", "670"))}; '
                 f'670 → 669 at Mečeříž {times(pr("670", "669"))}. Two Simutrans lines every 480 on card 669, one per bus: 670 + 669 Mečeříž (Brandýs, nádraží 12:58 → '
                 'Mečeříž as 670, back 13:43 as 669, 669 14:35 → Kostelní Hlavno, back 15:07 as 670) and 669 + 670 Kostelní Hlavno (669 12:56 → Kostelní Hlavno, back 13:40 as 670).']
 # what is left: pairs seen twice or more get their own item, the rest one line (every pair of the data file is on the page; kolinsko_check.py)
@@ -342,9 +341,8 @@ trains = sum(int(b.rail_parts(tp.section(c[1]))['n']) for c in rail if c[0] == '
 LEDE = {
     'kolinsko': 'The buses and trains of okres Kolín: the Kolín town buses, the regional buses and the trains. Trains of the okres on other pages are named above the train cards.',
     'kutnohorsko': 'The buses and trains of okres Kutná Hora: the regional buses, with the Prague lines 381, 387 and 402 and 710 Chrudim – Čáslav, and the trains. Trains of the okres on other pages are named above the train cards.',
-    'praha-vychod': 'The buses and trains of okres Praha-východ: the Říčany town buses, the regional buses around Brandýs nad Labem, Úvaly, Říčany and Strančice, the Prague lines whose outer end is here, and the trains (trains of the okres on other pages are named above the train cards). '
-                    'The Brandýs lines 302, 321, 343, 346, 353, 367, 375, 379, 655, 666, 667, 669 and 670 run on PID\'s draft timetables for Monday 4 Jan 2027.',
-}[sid] + ' Buses: PID timetable of Tuesday 15 Dec 2026, buses as seen on the PID live map on Monday 2 Nov 2026. Trains: an ordinary workday of 11–15 Jan 2027.'
+    'praha-vychod': 'The buses and trains of okres Praha-východ: the Říčany town buses, the regional buses around Brandýs nad Labem, Úvaly, Říčany and Strančice, the Prague lines whose outer end is here, and the trains (trains of the okres on other pages are named above the train cards).',
+}[sid] + ' Buses: PID timetable of Tuesday 12 Jan 2027, buses as seen on the PID live map on Monday 2 Nov 2026. Trains: an ordinary workday of 11–15 Jan 2027.'
 
 def card_(c): return ['%kolinsko', c[1], {'from': SRC, 'edits': EDITS[c[1]]}] if c[1] in EDITS else c[:2]
 assert set(EDITS) <= {c[1] for c in town + bus}, set(EDITS) - {c[1] for c in town + bus}
@@ -381,7 +379,7 @@ sections.append(dict(id='trainsnm', nav='Trains not modelled', html='<h2 id="tra
 sections += [{'from': SRC, 'id': 'depots', 'nav': 'Operators'}, {'from': SRC, 'id': 'pak', 'nav': 'Pak128 objects'}]
 
 spec = dict(slug=sid, page_title=me['name'], output=f"{me['name']}.html", title=me['name'],
-            eyebrow=f'Středočeský kraj · okres {OKRES} · buses: timetable of Tuesday 15 Dec 2026 · trains: 11–15 Jan 2027',
+            eyebrow=f'Středočeský kraj · okres {OKRES} · buses: timetable of Tuesday 12 Jan 2027 · trains: 11–15 Jan 2027',
             lede=LEDE, stats=[[str(buses), 'buses needed'], [str(simlines), 'bus lines in Simutrans'], [str(trains), 'trains needed']],
             groups=groups, sections=sections,
             how=['<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7). Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real minute is shown under it. A timing point on the way has no −1: its value is the real time minus 60.',

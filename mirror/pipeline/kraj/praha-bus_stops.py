@@ -142,7 +142,7 @@ def entries(legs):
 if __name__ == '__main__':
     out = {}; rep = []
     for cid in b.src(SLUG).lines:
-        if cid in MERGED: continue
+        if cid in MERGED or b.src(SLUG).article(cid) is None: continue      # merged, or gone from the sheet before the repo index drops it (214)
         lab, groups, main = parse(cid)
         L = lab if lab in T else None
         assert L, (cid, lab)

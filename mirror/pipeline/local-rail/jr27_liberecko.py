@@ -1,7 +1,7 @@
 """Train cards of Liberecko · Frýdlantsko (28 Dec 2026): L7, L6, L62 (rides with L6 Liberec – Raspenava), L61. R14 Pardubice – Liberec stands on Trutnovsko, R14 Ústí – Liberec
 and L2 on Českolipsko, L1 on Jablonecko, L3 on Semilsko. Shared part: jr27_liberecky.py. Notes: jr27_notes/liberecko.md."""
 import jr27_liberecky as k
-from jr27_liberecky import AUTO, V840, V642
+from jr27_liberecky import AUTO, V8413, V642
 
 LB, HR, ZI, SF, CK, VD = 'Liberec', 'Hrádek nad Nisou', 'Zittau', 'Seifhennersdorf', 'Chrastava', 'Varnsdorf'
 FR, RA, MS, CE, NM, BP = 'Frýdlant v Čechách', 'Raspenava', 'Mníšek u Liberce', 'Černousy', 'Nové Město pod Smrkem', 'Bílý Potok pod Smrkem'
@@ -47,7 +47,7 @@ LINES = [
                   'Between 12:00 and 20:00 the 18:34 ends at Frýdlant v Čechách in reality, and there is no real train from Černousy at 18:33. The 12:26 and 13:26 from Černousy leave at :33 here.',
                   'Turns: 12 min at Černousy, 11 min at Liberec.',
                   'To build: Liberec – Raspenava – Frýdlant v Čechách – Černousy, with two tracks at Mníšek u Liberce (crossing with L61) and Frýdlant v Čechách, and three at Raspenava, where two L6 cross while the L62 cars part and join.',
-                  V840, AUTO],
+                  V8413, AUTO],
         'game': {'new': 'none of its track is built.'},
     },
     {
@@ -65,7 +65,7 @@ LINES = [
                   'The car turns round at Raspenava: the lines from Liberec and from Bílý Potok pod Smrkem come in on the same side.',
                   'Turns: 27 min at Bílý Potok pod Smrkem, 11 min at Liberec: 2 trains.',
                   'To build with L6: Raspenava – Bílý Potok pod Smrkem, one track all the way.',
-                  V840, AUTO],
+                  V8413, AUTO],
         'game': {'new': 'none of its track is built.'},
     },
     {
@@ -76,7 +76,7 @@ LINES = [
                   'Between 12:00 and 20:00 there is no real train from Liberec at 12:00 and 19:00 and none from Nové Město pod Smrkem at 12:02; the 18:02 and the 19:22 (here 19:02) end at Frýdlant v Čechách.',
                   'Turns: 8 min at Nové Město pod Smrkem, 3 min at Liberec: 2 trains.',
                   'To build with L6: Frýdlant v Čechách – Nové Město pod Smrkem, one track at Nové Město. Two L61 cross at Frýdlant v Čechách.',
-                  V840, AUTO],
+                  V8413, AUTO],
         'game': {'new': 'none of its track is built.'},
     },
 ]

@@ -267,6 +267,11 @@ line([BR, 'Špačková', LH],
  'Bus 42 Bory – Valcha, Špačková – Lhota, only in the afternoon and early morning: every 20 minutes from 14:10 to 15:50, then at 16:15, 16:45 and 17:20, back every 20 to 35 from 14:09 to 17:44. 26 runs in its gaps. The first two (13:42 and 14:07) start at U Luny. Here the buses leave Lhota 2 minutes earlier than really, so two buses are enough.',
  sim('42', 20, '16 minutes each way, 2 buses.', go(BR, LH, 10), go(LH, BR, 12)))
 
+begin('43', W=('12:00', '15:00')); ZT, ZS = 'Zátiší', 'Zadní Skvrňany'
+line([ZT, NH, 'Macháčkova', ZS],
+ 'Bus 43 Zátiší – Nová Hospoda – Macháčkova – Zadní Skvrňany once an hour. The real buses run from 7:25 to 14:51; here it runs all day. Prostřední has no other bus.',
+ sim('43', 60, 'Zátiší :15, Zadní Skvrňany :40, 11 minutes each way, 1 bus.', go(ZT, ZS, 15), go(ZS, ZT, 40)))
+
 begin('51'); VC = 'Starý Plzenec, Vilová čtvrť'
 line([SL, KT, 'Starý Plzenec, U Mlýna', 'Starý Plzenec, Sedlec, Školní', VC],
  'Bus 51 Slovany – Koterov – Starý Plzenec, Vilová čtvrť once an hour. Three of the six afternoon buses go round by Sedlec (13:45, 14:45 and 16:45); here all do. The bus back leaves at :14 after them, really at :06 after the others. The 12:00 from Koterov starts there, the 19:45 from Slovany ends there.',
@@ -311,7 +316,7 @@ c['network_state'] = [
  ['in', 'Letkov, Plzeňská street', 'Closed until about 30 June 2027. 12 to Letkov, V Podlesí is typed as it runs.'],
  ['in', 'Slovanská alej', 'Works from 4 January 2027 for about half a year. At Slovany towards Světovar 22, 29, 30 and 51 stop at another post; no line changes its road.'],
  ['in', 'Město Touškov, centrum', 'The end of 56 has had this name since 4 January 2027; before it was Město Touškov.'],
- ['out', '43 and 111', '43 (Zátiší – Zadní Skvrňany) and 111 (CAN – NC Studentská) ended on 31 December 2026.'],
+ ['out', '111', '111 (CAN – NC Studentská) ended on 31 December 2026.'],
  ['out', '50, N4, N5, N6, N11 and N12', 'Weekends and holidays only.']]
 json.dump(c, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('lines set:', len(LINES), 'Simutrans lines:', sum(len(x['sim']) for x in LINES.values()))

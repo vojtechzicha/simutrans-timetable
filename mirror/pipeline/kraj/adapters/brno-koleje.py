@@ -166,6 +166,6 @@ def card(cid, opt, spec, group):
         body += f'<details class="nn"><summary>{len(per["spare"])} more, not needed</summary><ul class="vs">{"".join(per["spare"])}</ul></details>'
     data = f'data-src="{E(slug)}#{E(cid)}" data-hash="{E(hs)}"'
     art = b.article(cid, group['mode'], lab, title, E(mix), n, f'{unit} needed', body, data)
-    sh = count_shift(rel, sims) if group['mode'] == 'tram' else None
-    if sh: art = art.replace('</header>', f'</header><!--chg--><div class="chgbox"><p>Changed since you built it. To type:</p><ul><li>{E(sh)}</li></ul></div><!--/chg-->', 1)
+    sh = opt.get('chg') or (count_shift(rel, sims) if group['mode'] == 'tram' else None)      # chg: what the January timetable changes in a built line
+    if sh: art = art.replace('</header>', f'</header><!--chg--><div class="chgbox"><p>Changed since you built it. To type:</p><ul>{"".join(f"<li>{E(x)}</li>" for x in ([sh] if isinstance(sh, str) else sh))}</ul></div><!--/chg-->', 1)
     return art

@@ -58,7 +58,7 @@ def page_rows(art):
     return out
 def state_rows(kind):
     if kind == 'tram':
-        S = load('brno', 'states', '2026-12-15.json'); TT = load('brno', 'data', 'derived', '2026-12-15', 'timetable.json')
+        S = load('brno', 'states', '2027-01-12.json'); TT = load('brno', 'data', 'derived', '2027-01-12', 'timetable.json')
         card = lambda sl: 'line-' + sl['entries'][0][0]
     else:
         S = load('brno-trolleybus', 'states', '2026-12-15.json'); TT = load('brno-trolleybus', 'data', 'derived', '2026-12-15', 'timetable.json')
@@ -90,13 +90,15 @@ for tr in re.findall(r'<tr[^>]*>([\s\S]*?)</tr>', t)[1:]:
     if len(cells) == 2: continue
     old.append((cur, b.text_of(re.search(r'<b>([\s\S]*?)</b>', cells[0][1]).group(1)), b.text_of(cells[1][1]), b.text_of(cells[2][1]).replace(' ', ''), b.text_of(cells[3][1])))
 new = [(g[0], g[1], g[2], g[3].replace(' ', ''), g[4]) for cid in want[TRAM] for g in page_rows(C[cid][1])]
+changed = {cid[5:] for cid in want[TRAM] if '<!--chg-->' in C[cid][1]}      # 1 and 12: the timetable of January 2027, on the change list
+old = [x for x in old if x[0] not in changed]; new = [x for x in new if x[0] not in changed]
 if old != new: fail('tram values differ from the published sheet', [x for x in zip(old, new) if x[0] != x[1]][:3])
 else: print(f'  built trams: {len(new)} entries, every value as on the published sheet (nothing to type)')
 
 # 3. vehicles
 seen = {}
-FT = load('brno', 'data', 'derived', '2026-12-15', 'fleet.json'); FB = load('brno-trolleybus', 'data', 'derived', '2026-12-15', 'fleet.json')
-TTT = load('brno', 'data', 'derived', '2026-12-15', 'timetable.json'); TTB = load('brno-trolleybus', 'data', 'derived', '2026-12-15', 'timetable.json')
+FT = load('brno', 'data', 'derived', '2027-01-12', 'fleet.json'); FB = load('brno-trolleybus', 'data', 'derived', '2026-12-15', 'fleet.json')
+TTT = load('brno', 'data', 'derived', '2027-01-12', 'timetable.json'); TTB = load('brno-trolleybus', 'data', 'derived', '2026-12-15', 'timetable.json')
 need_t = TTT['sline_need']; need_b = {x['id']: x['need']['vehicles'] for x in TTB['schedule']}
 n_veh = 0
 for cid, (tag, art) in C.items():
@@ -153,7 +155,7 @@ print(f'  {n_slots} typed slots inside their windows: each a real trip, but {n_a
 # 5. plan
 plan = load('cr-plan', 'data', 'derived', 'structure.json')['sheets']['brno-koleje']['lines']
 on = set()
-for S in (load('brno', 'states', '2026-12-15.json'), load('brno-trolleybus', 'states', '2026-12-15.json')):
+for S in (load('brno', 'states', '2027-01-12.json'), load('brno-trolleybus', 'states', '2026-12-15.json')):
     for sl in S['simutrans_lines']: on |= {e[0] for e in sl['entries']}
 left = b.text_of(re.search(r'<h2 id="leftout">[\s\S]*?</ul>', PAGE).group(0))
 for l in plan:

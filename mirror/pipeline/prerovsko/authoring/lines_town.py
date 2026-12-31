@@ -58,7 +58,7 @@ line(CUR, [VI, PS, PAN, 'Přerov, nemocnice', LO],
 
 # ======================================================================================================== MHD Hranice
 CUR = '926001'; KA, SP = 'Hranice, Kaufland', 'Hranice, sportovní areál'
-line(CUR, [KA, HAS, SP], 'Kaufland – bus station – Struhlovsko – sports ground every hour, on the real minutes; only the real 15:02 is 7 minutes later. The last real trips, 19:00 and 19:55, end at Struhlovsko and Motošín.',
+line(CUR, [KA, HAS, SP], 'Kaufland – bus station – Struhlovsko – sports ground every hour, on the real minutes; only the real 15:02 is 7 minutes later. The real 14:20 from the sports ground ends at Schäfer. The last real trips, 19:00 and 19:55, end at Struhlovsko and Motošín.',
  two('MHD Hranice 1', 60, 1, row(KA, SP, '12:55', 29), row(SP, KA, '12:21', 34), n2='the sports ground'))
 
 CUR = '926002'; ZB, LH = 'Teplice nad Bečvou, Zbrašov', 'Hranice, Lhotka, náves'
@@ -87,6 +87,6 @@ line(CUR, [HAS, DS, STU, SCH],
 
 CUR = '926008'; AL = 'Hranice, Albert hypermarket'
 line(CUR, [HAS, DS, AL],
- 'Bus station – pošta – the old people\'s home – Hřbitovní – hospital – Albert every two hours. The real line has two trips each way, 13:05 and 15:10, back 13:35 and 15:40; the other slots stand for line 7, '
- 'which joins the same stops with the home three times in the afternoon. In the afternoon it is the only bus of Partyzánská, Skalní and Sklený kopec.',
+ 'Bus station – pošta – the old people\'s home – Hřbitovní – hospital – Albert every two hours. The real line has two trips each way, 13:05 and 15:10, back 13:35 and 15:40, and the 13:40 to the home only; the other slots stand for line 7, '
+ 'which joins the same stops with the home four times in the afternoon. In the afternoon it is the only bus of Partyzánská, Skalní and Sklený kopec.',
  two('MHD Hranice 8', 120, 1, row(HAS, AL, '13:07', 9), row(AL, HAS, '13:37', 10), n2='Albert'))

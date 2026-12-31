@@ -38,10 +38,9 @@
     "Zásmuky, náměstí",
     "Toušice, Mlékovice",
     "Plaňany, náměstí",
-    "Plaňany, železniční stanice",
-    "Třebovle, Miškovice"
+    "Radim, ObÚ"
    ],
-   "note": "Bečváry, Červený Hrádek – Drahobudice – Zásmuky – Dolní Chvatliny – Polní Voděrady – Krychnov – Svojšice – Plaňany – Třebovle, Miškovice: a school-day line of single trips. Two afternoon rounds run the whole route: Bečváry 12:02 → Třebovle 13:30 (the only trip through Radim, ObÚ) → 13:32 → Zásmuky 14:22, and Bečváry 14:02 → Třebovle 15:24 → 15:25 → Bečváry 16:48. So two Simutrans lines: 460 every 240 on the 14:02 round, 460 Radim every 480 on the 12:02 trip. Listed (stops on these lines and 824): Zásmuky 14:45 → Dolní Chvatliny, Mančice; Zásmuky 15:10 → Bečváry; Bečváry 16:02 → Polní Voděrady, ObÚ; Plaňany 17:30 → Třebovle 17:38 → 17:39 → Plaňany; Bečváry 17:52 → Zásmuky.",
+   "note": "Bečváry, Červený Hrádek – Drahobudice – Zásmuky – Dolní Chvatliny – Polní Voděrady – Krychnov – Svojšice – Plaňany, náměstí, one trip on to Radim, ObÚ: a school-day line of single trips. Two afternoon rounds run the whole route: Bečváry 12:07 → Radim 13:20, back 13:28 → Zásmuky 14:14, and Bečváry 14:07 → Plaňany 15:16, back 15:18 → Bečváry 16:53. So two Simutrans lines: 460 every 240 on the 14:07 round, 460 Radim every 480 on the 12:07 trip. Listed (stops on these lines and 824): Zásmuky 12:30 and 15:15 → Bečváry; Zásmuky 14:50 → Dolní Chvatliny, Mančice; Bečváry 16:07 → Polní Voděrady, ObÚ; Bečváry 17:57 → Zásmuky.",
    "sim": [
     {
      "name": "460",
@@ -49,20 +48,26 @@
      "legs": [
       {
        "fr": "Bečváry, Červený Hrádek",
-       "to": "Třebovle, Miškovice",
+       "to": "Plaňany, náměstí",
        "at": [
-        "14:02"
+        "14:07"
+       ],
+       "notvia": [
+        "Radim, ObÚ"
        ]
       },
       {
-       "fr": "Třebovle, Miškovice",
+       "fr": "Plaňany, náměstí",
        "to": "Bečváry, Červený Hrádek",
        "at": [
-        "15:25"
+        "15:18"
+       ],
+       "notvia": [
+        "Radim, ObÚ"
        ]
       }
      ],
-     "why": "Bečváry, Červený Hrádek 14:02 → Zásmuky (14:30) → Plaňany (15:16) → Třebovle, Miškovice 15:24, 82 min, not via Radim; Třebovle 15:25 → Bečváry 16:48, 83 min, 1-minute turn as in the timetable. 1 bus."
+     "why": "Bečváry, Červený Hrádek 14:07 → Zásmuky (14:30) → Plaňany, náměstí 15:16, 69 min; Plaňany 15:18 → Bečváry 16:53, 95 min, 2-minute turn as in the timetable. 1 bus."
     },
     {
      "name": "460 Radim",
@@ -70,24 +75,52 @@
      "legs": [
       {
        "fr": "Bečváry, Červený Hrádek",
-       "to": "Třebovle, Miškovice",
-       "via": [
-        "Radim, ObÚ"
-       ],
+       "to": "Radim, ObÚ",
        "at": [
-        "12:02"
+        "12:07"
        ]
       },
       {
-       "fr": "Třebovle, Miškovice",
+       "fr": "Radim, ObÚ",
        "to": "Bečváry, Červený Hrádek",
        "core_to": "Zásmuky, náměstí",
        "at": [
-        "13:32"
+        "13:28"
+       ],
+       "rt": 70,
+       "stops": [
+        "Radim, ObÚ",
+        "Plaňany, náměstí",
+        "Žabonosy",
+        "Plaňany, Hradenín",
+        "Plaňany, Poboří",
+        "Svojšice, Bošice, rozcestí",
+        "Svojšice [KO]",
+        "Svojšice, Nová Ves III",
+        "Krychnov, náves",
+        "Libodřice",
+        "Polní Voděrady",
+        "Polní Voděrady, ObÚ",
+        "Dolní Chvatliny, Mančice",
+        "Dolní Chvatliny",
+        "Dolní Chvatliny, Horní Chvatliny",
+        "Toušice, Mlékovice",
+        "Zásmuky, inseminační stanice",
+        "Zásmuky, železniční stanice",
+        "Zásmuky, náměstí",
+        "Zásmuky, 5.května",
+        "Zásmuky, Sobočice",
+        "Bečváry, Horní Jelčany",
+        "Bečváry, Dolní Jelčany",
+        "Bečváry, Hatě",
+        "Drahobudice",
+        "Bečváry",
+        "Drahobudice, Bílkov",
+        "Bečváry, Červený Hrádek"
        ]
       }
      ],
-     "why": "Bečváry 12:02 → Třebovle 13:30 by the 12:02 trip's path through Radim, ObÚ (Plaňany, náměstí 13:16 → Radim → Plaňany, železniční stanice), 88 min; Třebovle 13:32 → Bečváry: the real 13:32 ends at Zásmuky 14:22 and the game bus runs on to Bečváry. Every 480, 1 bus: the only service of Radim, ObÚ."
+     "why": "Bečváry 12:07 → Plaňany, náměstí → Radim, ObÚ 13:20, 73 min; Radim 13:28 → Bečváry: the real one ends at Zásmuky 14:14 and the game bus runs on to Bečváry. Every 480, 1 bus: the only service of Radim, ObÚ."
     }
    ]
   },
@@ -447,78 +480,28 @@
     "Vitice, u školy",
     "Kouřim"
    ],
-   "note": "Čelákovice, Toušeňská – Mochov – Vyšehořovice – Vykáň – Černíky – Český Brod – Liblice – Kšely – Vitice – Třebovle – Kouřim. Hourly and exact: Čelákovice :53, Kouřim :14; the buses stand an hour at Kouřim (each leaves on the next hour's :14). In the odd hours that bus runs the 822 round to Klášterní Skalice in the meantime (Kouřim 15:24 and 17:24, back 15:34 and 17:34): two Simutrans lines every 120, 662 and 662 Klášterní Skalice, together 662 every 60. The Kounice – Mochov trips of 662 are run by the 354 buses from Praha, Černý Most: they are on card 354 of the Praha-východ page (Simutrans line 354). Listed (stops on 662 and 661): Český Brod → Čelákovice 12:43, 13:44; Čelákovice → Vykáň 15:23, 16:23.",
+   "note": "Čelákovice, Toušeňská – Mochov – Vyšehořovice – Vykáň – Černíky – Český Brod – Liblice – Kšely – Vitice – Třebovle – Kouřim. Hourly and exact: Čelákovice :53, Kouřim :14; the buses stand an hour at Kouřim (each leaves on the next hour’s :14). The Kounice – Mochov trips of 662 are run by the 354 buses from Praha, Černý Most: they are on card 354 of the Praha-východ page (Simutrans line 354). Listed (stops on 662 and 661): Český Brod → Čelákovice 12:43, 13:44; Čelákovice → Vykáň 15:23, 16:23.",
    "sim": [
     {
      "name": "662",
-     "every": 120,
+     "every": 60,
      "legs": [
       {
        "fr": "Čelákovice, Toušeňská",
        "to": "Kouřim",
        "at": [
-        "14:53"
+        53
        ]
       },
       {
        "fr": "Kouřim",
        "to": "Čelákovice, Toušeňská",
        "at": [
-        "15:14"
+        14
        ]
       }
      ],
-     "why": "Čelákovice, Toušeňská 14:53, 16:53 … → Mochov → Vykáň → Český Brod → Vitice → Kouřim (81 min); the bus stands an hour at Kouřim and leaves 17:14 → Čelákovice (79 min). With 662 Klášterní Skalice this is 662 every 60. 2 buses."
-    },
-    {
-     "name": "662 Klášterní Skalice",
-     "every": 120,
-     "legs": [
-      {
-       "fr": "Čelákovice, Toušeňská",
-       "to": "Kouřim",
-       "at": [
-        "13:53"
-       ]
-      },
-      {
-       "fr": "Kouřim",
-       "to": "Klášterní Skalice",
-       "at": [
-        "15:24"
-       ],
-       "lines": [
-        "822"
-       ],
-       "stops": [
-        "Kouřim",
-        "Klášterní Skalice"
-       ]
-      },
-      {
-       "fr": "Klášterní Skalice",
-       "to": "Kouřim",
-       "at": [
-        "15:30"
-       ],
-       "lines": [
-        "822"
-       ],
-       "stops": [
-        "Klášterní Skalice",
-        "Kouřim"
-       ]
-      },
-      {
-       "fr": "Kouřim",
-       "to": "Čelákovice, Toušeňská",
-       "at": [
-        "16:14"
-       ]
-      }
-     ],
-     "stop_list": true,
-     "why": "Čelákovice, Toušeňská 13:53, 15:53 … → Kouřim (81 min, in 15:14); in the hour it stands at Kouřim the bus runs as 822 to Klášterní Skalice and back (Kouřim 15:24 → 15:28, 15:30 → Kouřim 15:34) and leaves Kouřim 16:14 as 662 → Čelákovice (79 min). 2 buses."
+     "why": "Čelákovice, Toušeňská :53 → Mochov → Vykáň → Český Brod → Vitice → Kouřim, 81 min; the bus stands an hour at Kouřim and leaves at :14 → Čelákovice, 79 min. 4 buses."
     }
    ],
    "timed_stops": [
@@ -1189,7 +1172,7 @@
     "Český Brod, železniční stanice",
     "Klášterní Skalice"
    ],
-   "note": "Kolín – Křečhoř – Břežany I – Plaňany – Vrbčany – Kouřim – Oleška – Vitice – Kšely – Přistoupim – Český Brod, through Kouřim. In Kolín it runs via divadlo and poliklinika, no longer u Červených. Kolín leaves hourly at :19 to 15:19 (the 15:19 only to Kouřim), then at :24 (16:24, 17:24; 18:24 only to Kouřim); Český Brod at :30 (15:30–19:30; 18:30, 19:30 only to Kouřim). Modelled at 16:00, set by hand: the automatic 14:10 window has one Český Brod departure; there both ends run hourly. Off: Kolín 13:19, 14:19, 15:19 (5 min early), Kouřim 14:56 and Klášterní Skalice 13:54 → Kolín. The Kouřim – Klášterní Skalice shuttle (4 min, the only service of Klášterní Skalice) is run by the 662 bus that stands at Kouřim: on card 662 (Simutrans line 662 Klášterní Skalice).",
+   "note": "Kolín – Křečhoř – Břežany I – Plaňany – Vrbčany – Třebovle, Miškovice – Klášterní Skalice – Kouřim – Oleška – Vitice – Kšely – Přistoupim – Český Brod, through Kouřim. In Kolín it runs via divadlo and poliklinika. Kolín leaves hourly at :19 to 15:19 (the 15:19 only to Kouřim), then at :24 (16:24, 17:24; 18:24 only to Kouřim); Český Brod at :30 (15:30–19:30; 18:30, 19:30 only to Kouřim). Modelled at 16:00, set by hand: the automatic 14:10 window has one Český Brod departure; there both ends run hourly. Off: Kolín 13:19, 14:19, 15:19 (5 min early), Kouřim 14:02 and 15:02 → Kolín.",
    "sim": [
     {
      "name": "822",
@@ -1212,7 +1195,7 @@
        ]
       }
      ],
-     "why": "Kolín :24 → divadlo → Křečhoř → Plaňany (:05) → Kouřim (:24) → Vitice → Přistoupim → Český Brod :00, 96 min; Český Brod :30 → Přistoupim → Kouřim (:07) → Plaňany → poliklinika → Kolín :59, 89 min (the 16:30 takes 96). 4 buses (waits 30 at Český Brod, 25 at Kolín)."
+     "why": "Kolín :24 → divadlo → Křečhoř → Plaňany (:05) → Miškovice (:12) → Klášterní Skalice (:14) → Kouřim (:23) → Vitice → Přistoupim → Český Brod :00, 96 min; Český Brod :30 → Přistoupim → Kouřim (:07) → Klášterní Skalice (:16) → Plaňany → poliklinika → Kolín :59, 89 min (the 16:30 takes 96). 4 buses (waits 30 at Český Brod, 25 at Kolín)."
     }
    ],
    "anchor": "16:00"
@@ -1420,7 +1403,7 @@
     "Kolín, PZKO-TOYOTA",
     "Kolín, Retailpark Ovčáry"
    ],
-   "note": "MHD Kolín 4: V Kasárnách – Masarykova – Jateční – nádraží – Třídvorská – Vinice – Ovčáry – Retailpark Ovčáry. Hourly and exact: V Kasárnách :47, Retailpark Ovčáry :31 (back via PZKO-TOYOTA and PZKO - Thermo King). Off the pattern: Retailpark 13:38 and 14:35; V Kasárnách 19:47 → nádraží → 20:13 → V Kasárnách.",
+   "note": "MHD Kolín 4: V Kasárnách – Masarykova – Jateční – nádraží – Třídvorská – Vinice – Ovčáry – Retailpark Ovčáry. Hourly and exact: V Kasárnách :47, Retailpark Ovčáry :31 (back via PZKO-TOYOTA and PZKO - Thermo King). Off the pattern: Retailpark 13:38; V Kasárnách 19:47 → nádraží → 20:13 → V Kasárnách.",
    "sim": [
     {
      "name": "MHD Kolín 4",
@@ -1717,12 +1700,12 @@
    "Every 90 through to Veltruby, Na Návsi, the afternoon bus's own round: U Vodárny 13:45, 15:15, 16:45 and Veltruby 14:21, 15:51 exact, 1 bus (±0), Veltruby back on the town line; but the 17:21 from Veltruby has no real trip (the real 17:22 starts at Spálenka), so the 16:00 window has a slot with no trip."
   ]
  ],
- "notes": "PID Kolínsko (okres Kolín, licences 230xxx and MHD Kolín 235001–235009). Timetable: PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (school day, timetable from 13 Dec). Every terminus is treated as a loop (typed = real − 61 mod every). MHD Kolín is a small-town network, done with the same regional method. Seven lines run every 480 on their real rounds (889 Chotutice on its fixed evening round): 460 Radim (the only service of Radim, ObÚ), 660 Doubravčice (Štíhlice), 681 Petrovice (two rounds), MHD Kolín 5 (three rounds), MHD Kolín 6 and 7 (factory shifts at PZKO-TOYOTA), 889 Chotutice (Chotutice). Five lines turn a bus on arrival as the timetable does (889 Chotutice at Kouřim, 681 at Uhlířské Janovice, 698 at Semice, MHD Kolín 3 at Zimní stadion, MHD Kolín 6 at PZKO-TOYOTA): sized with no wait, the typed departure being the real minute − 1; that a bus arriving on the real minute still leaves within the entry's Leave up to (automatic) is an engine question to confirm once. Through-running seen in the 0–5 min chain test, kept as separate lines: 491 ↔ 660 and 660 ↔ 661 at Český Brod (660's :00 departures follow 491's :58 and 661's arrivals, 6 and 8 of 16; 491's :30 departures follow 660's :25 arrivals, 8 of 18), but on the 2 Nov live map 491 ran on 8546 and 8575 and 660 on 1582 and 1597, no shared bus; 535 → 534 at Kolín (:05 → :07, 3 of 8); 702 arrivals at Kolín :58 before 675 :03; 821 ↔ 824 at Ždánice, u Jánů (once); 487 ↔ 790, 795, 455 at Vlašim (3–4 of 9); 661 → 826 at Český Brod (3 of 4); MHD Kolín 4 → MHD Kolín 6 at Retailpark Ovčáry (4 of 4, morning). Buses that run on as another line regularly in the afternoon (PID vehicle blocks and the live map of 15 Dec 2026) are one Simutrans line: 821 + 772 at Horní Kruty (821 Vavřinec), 662 + the 822 Klášterní Skalice round at Kouřim (662 Klášterní Skalice); the 662 Kounice – Mochov trips run on the 354 buses (Praha-východ card 354) and the 675 Cerhenice trips run by 679 buses (one line would need as many buses as apart, so they are line 675 Cerhenice on card 675). Other OAD Kolín and POLKOST switches were seen once on 15 Dec (534 → 535, 487 → 821, 824 → 487, 681 → 706). PID Haló (owner, 2 Nov 2026: model a line where it is a place's only 13:00–19:00 service): 888 Českobrodsko and 889 Pečecko run only 20:12–0:42, so no stop of okres Kolín has Haló as its 13:00–19:00 service (stop_lines.json has no 888 / 889 entry). The stops only they serve are on-demand virtual stops (virtuální zastávka) in villages whose other stops are on modelled lines, plus Pečky, Hynkův mlýn (also on 675 at 6:21) and the village of Chotutice, which has no other bus at all: the owner's Haló decision decides it, so it gets 889 Chotutice from 889's fixed evening trips (every 480).",
+ "notes": "PID Kolínsko (okres Kolín, licences 230xxx and MHD Kolín 235001–235009). Timetable: PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (school day, timetable from 13 Dec). Every terminus is treated as a loop (typed = real − 61 mod every). MHD Kolín is a small-town network, done with the same regional method. Seven lines run every 480 on their real rounds (889 Chotutice on its fixed evening round): 460 Radim (the only service of Radim, ObÚ), 660 Doubravčice (Štíhlice), 681 Petrovice (two rounds), MHD Kolín 5 (three rounds), MHD Kolín 6 and 7 (factory shifts at PZKO-TOYOTA), 889 Chotutice (Chotutice). Five lines turn a bus on arrival as the timetable does (889 Chotutice at Kouřim, 681 at Uhlířské Janovice, 698 at Semice, MHD Kolín 3 at Zimní stadion, MHD Kolín 6 at PZKO-TOYOTA): sized with no wait, the typed departure being the real minute − 1; that a bus arriving on the real minute still leaves within the entry's Leave up to (automatic) is an engine question to confirm once. Through-running seen in the 0–5 min chain test, kept as separate lines: 491 ↔ 660 and 660 ↔ 661 at Český Brod (660's :00 departures follow 491's :58 and 661's arrivals, 6 and 8 of 16; 491's :30 departures follow 660's :25 arrivals, 8 of 18), but on the 2 Nov live map 491 ran on 8546 and 8575 and 660 on 1582 and 1597, no shared bus; 535 → 534 at Kolín (:05 → :07, 3 of 8); 702 arrivals at Kolín :58 before 675 :03; 821 ↔ 824 at Ždánice, u Jánů (once); 487 ↔ 790, 795, 455 at Vlašim (3–4 of 9); 661 → 826 at Český Brod (3 of 4); MHD Kolín 4 → MHD Kolín 6 at Retailpark Ovčáry (4 of 4, morning). Buses that run on as another line regularly in the afternoon (PID vehicle blocks and the live map of 15 Dec 2026) are one Simutrans line: 821 + 772 at Horní Kruty (821 Vavřinec); the 662 Kounice – Mochov trips run on the 354 buses (Praha-východ card 354) and the 675 Cerhenice trips run by 679 buses (one line would need as many buses as apart, so they are line 675 Cerhenice on card 675). Other OAD Kolín and POLKOST switches were seen once on 15 Dec (534 → 535, 487 → 821, 824 → 487, 681 → 706). PID Haló (owner, 2 Nov 2026: model a line where it is a place's only 13:00–19:00 service): 888 Českobrodsko and 889 Pečecko run only 20:12–0:42, so no stop of okres Kolín has Haló as its 13:00–19:00 service (stop_lines.json has no 888 / 889 entry). The stops only they serve are on-demand virtual stops (virtuální zastávka) in villages whose other stops are on modelled lines, plus Pečky, Hynkův mlýn (also on 675 at 6:21) and the village of Chotutice, which has no other bus at all: the owner's Haló decision decides it, so it gets 889 Chotutice from 889's fixed evening trips (every 480).",
  "artifact_url": "https://claude.ai/artifact/DwZ6PwMMR5qwPwcsd3FrcH",
  "sheet_intro": "Licences 230xxx and the Kolín town lines (MHD Kolín 1–9).",
  "sheet_good_to_know": [
   "Seven lines run every 480 on their real rounds, for places with no other bus: 460 Radim, 660 Doubravčice, 681 Petrovice, MHD Kolín 5, 6 and 7 (factory shifts at PZKO-TOYOTA) and 889 Chotutice.",
-  "Buses that run on as another line are one Simutrans line: 821 Vavřinec (821 + 772 at Horní Kruty), 662 Klášterní Skalice (662 + the 822 round at Kouřim). The Kounice – Mochov trips of 662 are on Praha-východ card 354; the Cerhenice trips of 675 are line 675 Cerhenice on card 675 (679 → 675 at Kolín named)."
+  "Buses that run on as another line are one Simutrans line: 821 Vavřinec (821 + 772 at Horní Kruty). The Kounice – Mochov trips of 662 are on Praha-východ card 354; the Cerhenice trips of 675 are line 675 Cerhenice on card 675 (679 → 675 at Kolín named)."
  ],
  "sheet_options": [],
  "stations": [
@@ -1812,8 +1795,7 @@
        "stand": "B1",
        "note": "PID stand B · 15 m north",
        "lines": [
-        "662 Klášterní Skalice → Čelákovice 13:14, 15:14, 17:14, 19:14",
-        "662 → Čelákovice 12:14, 14:14, 16:14, 18:14"
+        "662 → Čelákovice :14"
        ]
       },
       {
@@ -1839,8 +1821,7 @@
        "stand": "C1",
        "note": "PID stand C · 25 m south",
        "lines": [
-        "662 Klášterní Skalice → Kouřim 12:14, 14:14, 16:14, 18:14",
-        "662 → Kouřim 13:14, 15:14, 17:14, 19:14",
+        "662 → Kouřim :14",
         "677 → Úvaly"
        ]
       },
@@ -1952,7 +1933,7 @@
         "460 → Bečváry",
         "460 → Dolní Chvatliny",
         "460 → Polní Voděrady",
-        "460 → Třebovle"
+        "460 → Plaňany"
        ]
       },
       {

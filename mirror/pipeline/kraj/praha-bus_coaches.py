@@ -8,6 +8,7 @@ for a Czech one (the plan's list took Vodice HR, Jesenice SLO, Krakovec UA). Cus
 Rule (owner, 11 Dec 2026): a coach goes on the sheet of its end away from Praha; one that crosses the border is in when it has more than one
 stop in Czechia. Its Czech end away from Praha decides the sheet (as Karvinsko took PRAHA-MINSK via Ostrava, and Ostrava: buses 000273):
 only a coach whose Czech stops are all in Praha has its card here. Day: Tue 15 Dec 2026, else the nearest day it runs (to Mon 21 Dec).
+JAN: coaches with a new timetable from January 2027 are read on the export of 30 Dec 2026 instead, from Tue 12 Jan (000213: a new version from 11 Jan).
 Interval: the one the real departures have (each exact on a slot, at most 8 slots, fewest slots with no coach, at most 480).
 Days: a JDF trip's day codes count from the day it leaves its first stop, so a coach from abroad that reaches Praha after midnight runs in
 Czechia a day (or more) later. Each trip is placed on the day of its first Czech call (cz_day: midnights counted along the trip as backward
@@ -24,14 +25,17 @@ def rows(b_): return list(csv.reader(io.StringIO(b_.decode('cp1250', 'replace').
 def d8(s):
     try: return dt.date(int(s[4:8]), int(s[2:4]), int(s[:2]))
     except Exception: return None
+JAN = {'000213'}
+ZJ = zipfile.ZipFile(os.path.join(PIPE, 'cr-plan', 'data', 'raw', 'jdf', '2026-12-30', 'JDF_bus.zip'))
+zof = lambda lic: ZJ if lic in JAN else Z
 VER = collections.defaultdict(list); RESTR = {}     # (licence, trip, stop) -> {'(' alighting only, ')' boarding only} (JDF fixed codes 21 / 22)
-for n in Z.namelist():
-    try: i = zipfile.ZipFile(io.BytesIO(Z.read(n)))
+for z_, n in [(Z, n) for n in Z.namelist()] + [(ZJ, n) for n in ZJ.namelist()]:
+    try: i = zipfile.ZipFile(io.BytesIO(z_.read(n)))
     except zipfile.BadZipFile: continue
     F = {x.lower(): x for x in i.namelist()}
     if 'linky.txt' not in F: continue
     for L in rows(i.read(F['linky.txt'])):
-        if L and L[0] in WANT:
+        if L and L[0] in WANT and z_ is zof(L[0]):
             ds = [x for x in (d8(c) for c in L[3:] if len(c) == 8 and c.isdigit()) if x and 2000 < x.year < 2100]
             if len(ds) >= 2: VER[L[0]].append((ds[0], ds[1], n, L[1]))
 def version(lic, day):
@@ -41,7 +45,7 @@ def mins(s): return int(s[:2]) * 60 + int(s[2:]) if len(s) == 4 and s.isdigit() 
 def trips(lic, day):
     v = version(lic, day)
     if not v: return None, []
-    i = zipfile.ZipFile(io.BytesIO(Z.read(v[2]))); F = {x.lower(): x for x in i.namelist()}; g = lambda k: rows(i.read(F[k])) if k in F else []
+    i = zipfile.ZipFile(io.BytesIO(zof(lic).read(v[2]))); F = {x.lower(): x for x in i.namelist()}; g = lambda k: rows(i.read(F[k])) if k in F else []
     zst = {r[0]: (','.join(x for x in r[1:4] if x), r[5] if len(r) > 5 else '', r[4] if len(r) > 4 else '') for r in g('zastavky.txt')}
     pk = {r[0]: r[1] for r in g('pevnykod.txt') if len(r) > 1}
     ck = collections.defaultdict(list)
@@ -102,6 +106,7 @@ def cz_of(t, line):
         c = t['cc'].get(s, ('', ''))[0]
         return c == 'CZ' if c else czech(s, line)
     return [x for x in t['raw'] if ok(x[0])]
+J0 = lambda lic: dt.timedelta(28 if lic in JAN else 0)                           # Tue 15 Dec -> Tue 12 Jan
 DAYS = [dt.date(2026, 12, 15) + dt.timedelta(k) for k in range(7)]             # Czech days looked at, from Tue 15 Dec
 STARTS = [dt.date(2026, 12, 13) + dt.timedelta(k) for k in range(9)]            # first-stop days that can reach them (and 14-20 Dec)
 def cz_off(t, line):
@@ -119,7 +124,7 @@ _TR = {}
 def czech_trips(lic, line):
     """[(Czech day, trip)] of every trip with two Czech calls, over the first-stop days STARTS"""
     if lic not in _TR:
-        _TR[lic] = [(d + dt.timedelta(cz_off(t, line)), t) for d in STARTS for t in trips(lic, d)[1] if len(cz_of(t, line)) >= 2]
+        _TR[lic] = [(d + dt.timedelta(cz_off(t, line)), t) for d in [x + J0(lic) for x in STARTS] for t in trips(lic, d)[1] if len(cz_of(t, line)) >= 2]
     return _TR[lic]
 OUT = {}; DEC = []
 PRAHA = lambda s, t: t['cc'].get(s, ('', ''))[1] == 'AB' or s.startswith('Praha')
@@ -137,7 +142,7 @@ def pick(deps):
 for line in ST['lines']:
     lic = line['lic'][0]; dirs = {}; info = dict(lic=lic, no=line['no'], name=line['name'], op=line['op'])
     CT = czech_trips(lic, line)
-    for day in DAYS:
+    for day in [x + J0(lic) for x in DAYS]:
         for cday, t in CT:
             if cday != day: continue
             k = t['sp'] % 2; cz = cz_of(t, line)
@@ -197,7 +202,7 @@ for line in ST['lines']:
     need = coaches
     rows_ = ''
     per = 1440 // P
-    WEEK = [dt.date(2026, 12, 14) + dt.timedelta(k) for k in range(7)]          # the days of the week of Tue 15 Dec each direction runs in Czechia
+    WEEK = [dt.date(2026, 12, 14) + J0(lic) + dt.timedelta(k) for k in range(7)]          # the days of the week of Tue 15 Dec each direction runs in Czechia
     def week(k):
         return sorted({d_ for d_, t in CT if t['sp'] % 2 == k and d_ in WEEK})
     for g, k in zip(legs, sorted(dirs)): g['week'] = week(k)
@@ -205,7 +210,7 @@ for line in ST['lines']:
         cell = lambda x: f'<span class="sv">{x}</span><small class="real">{" · ".join(hm((x + 61 + k * P) % 1440) for k in range(per))}</small>'
         part = len(g['week']) < 7
         fit = (f'{len(g["deps"])} real coach{"es" if len(g["deps"]) > 1 else ""} {"on the days it runs" if part else "a day"} ({", ".join(hm(d) for d in g["deps"])}'
-               + (f'; in the week of 14–20 Dec only on {", ".join(d_.strftime("%a") for d_ in g["week"])}' if part else '') + f'); {g["rt"]} min to {E(g["to"])}; '
+               + (f'; in the week of {"11–17 Jan" if lic in JAN else "14–20 Dec"} only on {", ".join(d_.strftime("%a") for d_ in g["week"])}' if part else '') + f'); {g["rt"]} min to {E(g["to"])}; '
                + f'{len(s) * per - len(g["deps"])} of the {len(s) * per} slots a day have no real coach')
         rows_ += (f'<tr><td>{E(g["fr"])} <span class="arr">→ {E(g["to"])}</span><br><span class="lp">terminus · 1 min early</span></td><td class="n sv">{P}</td><td class="n">{cell(s[0])}</td>'
                   f'<td>{" ".join(cell(x) for x in s[1:]) or "–"}</td><td class="fit">{fit}</td></tr>')

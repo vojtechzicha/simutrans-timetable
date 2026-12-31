@@ -1,6 +1,7 @@
 """The line designs of the Zlín · Otrokovice page: config.json -> lines, unmodelled, coverage_exceptions, owner_checks, network_state.
 Redesigned and reviewed 22 Dec 2026 by today's rules (city rules: each line at its own busiest two hours of the afternoon; plain intervals; runs where the
-passengers stay on are one line). The reasoning is in method-check-2026-12-22.md. Edit and rerun scripts/run.py --audits.
+passengers stay on are one line). Moved to the network of 1 Jan 2027 on 31 Dec 2026 (7 + 8, 9, 10, 14, 16; the other values stay). The reasoning is in
+method-check-2026-12-22.md and method-check-2027-01-01.md. Edit and rerun scripts/run.py --audits.
 
 A leg is built from real trips: seg(line, 'H:MM', from, to) is a piece of the trip that leaves its first stop at that time; run(...) joins the
 pieces into one leg, with their stops and their running time, so the stop list is always the road of the trips named in the call."""
@@ -52,41 +53,35 @@ OZ, OS, CEN = O + 'železniční stanice', O + 'Štěrkoviště', Z + 'Malenovic
 W1, W3 = ('14:00', '16:00'), ('15:00', '17:00')
 
 # ================================================================================================ trolleybuses
-line('007', [UP, BN, SKO, MIR, KOC],
- 'Trolleybuses 7 and 8 are the two directions of one line: 7 from Sportovní hala by Baťova nemocnice to Jižní Svahy, 8 back. Every 12 minutes from 13:56 '
- 'to 15:48, as here; every 15 before and until 17:30, then every 20. The timetable prints the last part of 8, from Baťova nemocnice to Sportovní hala, '
- 'as line 1; the passengers stay on. The 8s to Školní (17:01, 17:17, 19:29) run on as 2 to Baťova nemocnice. The 19:24 from Slunečná to Školní is a 9 '
- 'that runs on as 8, the 14:03 from náměstí Míru to Kocanda a 15 from Lesní Čtvrť that runs on as 7. Trips to Baťova nemocnice, vozovna go to the depot.',
+line('007', [UP, SKO, MIR, KOC],
+ 'Trolleybuses 7 and 8 are the two directions of one line: 7 from Sportovní hala by Školní and náměstí Míru to Jižní Svahy, 8 back by Školní, Kúty, Baťova '
+ 'nemocnice and Slovenská. Every 12 minutes from about 14:00 to 15:57, as here; every 15 before and after, then every 20 (8 from 16:49, 7 from 17:43). '
+ 'The 8s of 17:01, 17:17 and 19:29 end at Baťova nemocnice. Two 7s start at náměstí Míru: the 13:48 is a 15 from Lesní Čtvrť that runs on, the 19:30 a 9 from Baťova nemocnice.',
  sim('7 + 8', 12, 'Out as 7, back as 8. At both ends the last stop and the first stop are two stops of one loop.',
-     run(['007'], '14:08', seg('007', '14:56')), run(['008', '001'], '14:01', seg('008', '14:49'), seg('001', '15:10', BN))))
+     run(['007'], '14:09', seg('007', '14:57')), run(['008'], '14:01', seg('008', '14:49'))))
 
-line('009', [POL, MIR, SLU, STR],
- 'One trolleybus line with four numbers: 10 from poliklinika to náměstí Míru, on as 9 to Jižní Svahy, Středová; back as 9 to náměstí Míru, on as 13 to '
- 'Antonínova, next to poliklinika. The passengers stay on. One leaves Středová every 12 minutes from 14:05 to 15:52, every 15 before and after. Three of '
- 'them an afternoon (13:52, 14:28, 15:39) do not go to poliklinika but round by Slunečná, Školní and Baťova nemocnice and by Slovenská back to náměstí '
- 'Míru and Středová (printed as 9, 8, 1 and 9). So there are two Simutrans lines; together they leave Středová every 12 minutes. The 19:21 runs on at '
- 'Slunečná as 8 to Školní.',
- sim('10 + 9', 72, 'Five departures in 72 minutes at each end; the sixth slot is the trolleybus that goes round.',
-     run(['010', '009'], ['14:30', '14:42', '15:04', '15:16', '15:28'], seg('010', '15:06'), seg('009', '15:13'), starts=True),
-     run(['009', '013'], ['14:39', '14:51', '15:03', '15:15', '15:27'], seg('009', '15:03'), seg('013', '15:17'))),
- sim('9 Baťova nemocnice', 72, 'One trolleybus round: Středová – Školní – Kúty – Baťova nemocnice – Slovenská – náměstí Míru – Středová, 46 minutes.',
-     run(['009'], '15:39', seg('009', '15:39'), seg('008', '15:42', SLU), seg('001', '16:03', BN), seg('009', '16:13'), notvia=[MIR])))
+line('009', [STR, SKO, BN, MIR],
+ 'Trolleybus 9 goes round from Jižní Svahy, Středová by Školní, Slovenská, Baťova nemocnice, Kúty and náměstí Míru back to Středová, always this way round; '
+ '8 goes round the other way. One leaves Středová every 12 minutes from 13:37 to 15:23, every 15 before and until 17:22, then every 20. The 17:00, 17:25 '
+ 'and 18:58 go to the depot. The 19:21 from Středová runs on at Školní as 2 to Bartošova Čtvrť, the 19:21 from Baťova nemocnice at náměstí Míru as 7 to '
+ 'Kocanda.',
+ sim('9', 12, 'One round, 41 minutes, and 7 minutes at Středová.', run(['009'], '14:01', seg('009', '15:11', STR))))
 
 line('010', [CEN, POL, PRA, MIR],
- 'Trolleybus 10 Malenovice, Centro – Louky – náměstí Míru and straight back; at náměstí Míru it leaves in the minute it comes. From 14:05 to 15:36 it '
- 'leaves Malenovice every 17 to 20 minutes, here every 18. Before that the gaps are 13 to 30 minutes; the last one leaves at 15:58 and ends at náměstí '
- 'Práce. The 10s from poliklinika to náměstí Míru are on the card of 9, those from náměstí Práce on the card of 4. The 13:27 from náměstí Práce to '
- 'Malenovice is a 16 from Lesní Čtvrť that runs on as 10; the 15:16 from Malenovice runs on at náměstí Míru as 1 to Sportovní hala.',
- sim('10', 18, 'One round Malenovice – náměstí Míru – Malenovice.', run(['010'], '14:59', seg('010', '14:42', CEN), seg('010', '15:07', MIR))))
+ 'Trolleybus 10 Malenovice, Centro – Louky – náměstí Míru and straight back; at náměstí Míru it leaves in the minute it comes. It runs only in the early '
+ 'morning and from 12:40 to 16:18: from Malenovice 13:28, 14:05, 14:42, 15:16 and 15:58, from náměstí Míru 12:40, 13:53, 14:30 and 15:07. The last one ends '
+ 'at náměstí Práce. The 13:27 from náměstí Práce to Malenovice is a 16 from Lesní Čtvrť that runs on as 10; the 15:16 from Malenovice runs on at náměstí '
+ 'Míru as 1 to Sportovní hala.',
+ sim('10', 36, 'One round Malenovice – náměstí Míru – Malenovice.', run(['010'], '14:05', seg('010', '14:42', CEN), seg('010', '15:07', MIR))))
 
 line('004', [POD, UP, Z + 'Vršava', Z + 'Lešná, zoo', PRA, MIR],
  'Trolleybus 4 goes from Podhoří through the centre to Vršava, Kostelec, Lešná zoo and Štípa and back, every 30 minutes. Between them there is a short '
- 'round every 30 minutes: Podhoří – náměstí Práce as 5, on as 10 to náměstí Míru and as 4 back to Podhoří, the passengers stay on. Here one line runs '
- 'the long and the short round in turn. From 17:11 4 runs every 20 minutes and the short round ends. Around midday 5 runs to Vršava (12:08, 12:33) and '
- 'on as 4 back to Podhoří. The 5s from náměstí Práce to Sportovní hala (17:25, 17:55, 18:34, 19:14, 19:54) are trolleybuses of 14 that run on. Most of '
- 'its real trolleybuses have a battery or a generator, so they can also run without the wire.',
+ 'round every 30 minutes: Podhoří – náměstí Míru as 5 and on as 4 back to Podhoří, the passengers stay on. Here one line runs the long and the short '
+ 'round in turn. From 17:11 the short round ends and one leaves for Vršava and Lešná every 20 minutes, in turn printed as 5 to Vršava and on as 4 (17:11, '
+ '17:53, 18:33) and as 4 all the way; so do the 5s of 12:08 and 12:33. The 5 of 19:13 ends at Sportovní hala. Most of its real trolleybuses have a battery '
+ 'or a generator, so they can also run without the wire.',
  sim('4 + 5', 30, 'First the long round of 4, then the short one of 5.',
-     run(['004'], '15:16', seg('004', '15:16', POD)), run(['005', '010', '004'], '15:06', seg('005', '15:06'), seg('010', '15:16', PRA), seg('004', '15:23', MIR), notvia=[Z + 'Vršava']),
+     run(['004'], '15:16', seg('004', '15:16', POD)), run(['005', '004'], '15:06', seg('005', '15:06'), seg('004', '15:23', MIR), notvia=[Z + 'Vršava']),
      window=W3), anchor='16:00')
 
 line('003', [Z + 'Louky, točna', POL, MIR, Z + 'Lesní Čtvrť'],
@@ -101,29 +96,28 @@ line('015', [Z + 'Lesní Čtvrť', MIR, Z + 'Čepkov', Z + 'Mladcová, Bartošů
 
 line('013', [POL, SKO, Z + 'Lesní Čtvrť', MIR, ANT],
  'Trolleybus 13 poliklinika – Školní – Lazy – Lesní Čtvrť and back by náměstí Míru to Antonínova, next to poliklinika: a few extra trolleybuses beside 3 '
- 'and 15, here one an hour, set between them. The real ones run at uneven minutes: to Lesní Čtvrť 12:44, 13:24 and 13:32 (these three from Univerzitní '
- 'park), 13:53, 14:47, 15:18, back 13:40, 14:10, 15:05 and 19:10. Other trolleybuses leave Lesní Čtvrť and run on under another number: 13:00 (as 2 to '
- 'Otrokovice), 13:18 (as 10 to Malenovice), 13:56 (as 7 to Kocanda), 15:40 (as 1 to Sportovní hala), 17:21 (as 2 to Bartošova Čtvrť). Most trips printed '
- 'as 13, from náměstí Míru to Antonínova, are trolleybuses of 9, on its card.',
+ 'and 15, here one an hour, set between them. The real ones run at uneven minutes: to Lesní Čtvrť 12:44, 13:24 and 13:29 (these three from Univerzitní '
+ 'park), 13:53, 14:47, 15:18, back 13:37, 14:10 and 15:05. Other trolleybuses leave Lesní Čtvrť and run on under another number: 13:00 (as 2 to '
+ 'Otrokovice), 13:18 (as 10 to Malenovice), 13:41 (as 7 to Kocanda), 15:40 (as 1 to Sportovní hala), 17:21 (as 2 to Bartošova Čtvrť).',
  sim('13', 60, '', run(['013'], '14:47', seg('013', '14:47')), run(['013'], '14:10', seg('013', '14:10')), window=('13:30', '15:30')))
 
-line('014', [STR, Z + 'Čepkov', PRA, Z + 'Filmové Ateliéry, točna'],
- 'Trolleybus 14 Jižní Svahy, Středová – náměstí Práce – Lesní hřbitov – Filmové Ateliéry, every 24 minutes from 14:20 to 16:18. 16 runs in the middle '
- 'between them, so one of the two leaves Středová every 12 minutes, halfway between the 9s. Every 30 minutes before 14:00, every 15 to 40 after 16:18. '
- 'In the evening every second 14 from Středová runs on at náměstí Práce as 5 to Sportovní hala (17:14, 17:44, 18:23, 19:03, 19:43): not modelled. Most '
- 'of its real trolleybuses have a battery or a generator, so they can also run without the wire.',
- sim('14', 24, 'At Filmové Ateliéry the trolleybus leaves one minute after it comes, as the real ones do.',
-     run(['014'], '15:09', seg('014', '15:09')), run(['014'], '15:30', seg('014', '15:30'), lay=1)))
+line('014', [STR, Z + 'Čepkov', SKO, MIR, PRA, Z + 'Filmové Ateliéry, točna'],
+ 'Trolleybus 14 Jižní Svahy, Středová – Školní – náměstí Míru – náměstí Práce – Lesní hřbitov – Filmové Ateliéry, every 24 minutes from 14:07 to 15:19 and '
+ 'back from 14:17 to 15:05, about every 30 before and until 17:15, later every 40. 16 runs in the middle between them, so one of the two leaves Středová every 12 minutes, '
+ 'halfway between the 9s. In the evening more 14s run between Středová and Sportovní hala: 17:30, 18:08, 18:48 and 19:28, back 18:08, 18:48 and 19:28; not '
+ 'modelled. Most of its real trolleybuses have a battery or a generator, so they can also run without the wire.',
+ sim('14', 24, '', run(['014'], '14:07', seg('014', '14:55')), run(['014'], '14:17', seg('014', '15:05'))))
 line('016', [Z + 'Prštné, Náves', POL, PRA, STR],
- 'Trolleybus 16 Prštné – poliklinika – náměstí Práce – Jižní Svahy, Středová, every 24 minutes from 14:09 to 16:10, in the middle between the '
- 'trolleybuses of 14. Every 30 minutes before 14:00; after 16:10 only one trip each way (from Středová 16:42, from Prštné 17:07).',
- sim('16', 24, '', run(['016'], '15:22', seg('016', '15:22')), run(['016'], '15:21', seg('016', '15:21'))))
+ 'Trolleybus 16 Prštné – poliklinika – náměstí Práce – Jižní Svahy, Středová, every 24 minutes from 13:55 to 15:31 and from Prštné from 14:39 to 15:49, in '
+ 'the middle between the trolleybuses of 14. Every 30 minutes before; the last ones leave Středová at 16:01 and 16:31, Prštné at 16:26 and 17:04. The 14:19 '
+ 'from Prštné is an extra one.',
+ sim('16', 24, '', run(['016'], '14:39', seg('016', '15:03')), run(['016'], '14:43', seg('016', '15:07'))))
 
 line('001', [UP, Z + 'Příluky, nová zastávka', Z + 'Příluky, točna', SH],
  'Trolleybus 1 Sportovní hala – Slovenská – Příluky, hourly here with one trolleybus. 1, 11, 12 and 90 share the road to Příluky: together they leave '
  'Univerzitní park every 12 minutes in the main hours, really and here. The real 1 leaves at 13:57 and 14:57, back at 14:16, 15:28 and 16:33; the 16:19 '
- 'starts at náměstí Práce. From 17:03 it runs every 15 to 40 minutes, because 11 and 12 run less then: not modelled. Most trips printed as 1 (from '
- 'Baťova nemocnice) are trolleybuses of 8, on the card of 7. Two single 1s to Sportovní hala run on from other lines: 15:43 from náměstí Míru (a 10) and '
+ 'starts at náměstí Práce. From 17:03 it runs every 15 to 40 minutes, because 11 and 12 run less then: not modelled. The 1s '
+ 'from Podvesná XVII (12:51, 13:53, 19:49) come from the depot. Two single 1s to Sportovní hala run on from other lines: 15:43 from náměstí Míru (a 10) and '
  '15:44 from Slovenská (a 13). Most of its real trolleybuses have a battery or a generator, so they can also run without the wire.',
  sim('1', 60, '', run(['001'], '14:57', seg('001', '14:57')), run(['001'], '15:28', seg('001', '15:28', Z + 'Příluky, točna'))))
 LPZ, LNG = Z + 'Lužkovice, průmyslová zóna-točna', Z + 'Lužkovice, Na Gruntech'
@@ -148,8 +142,8 @@ line('002', [BC, BN, SKO, POL, Z + 'Malenovice, křižovatka', OZ, OPA, KOC],
  'minutes. Here one Simutrans line runs both: at Otrokovice everyone gets off, and the trolleybus that came as 2 leaves as 6, and the other way round. '
  'Some of the real ones do this every day. For the shift changes one trolleybus goes from Otrokovice railway station to průmyslový areál and back (5:57, '
  '13:57, 21:53), the only trolleybus there: a line of its own. The real one is a 2 that comes from Bartošova Čtvrť (13:15) and goes back there. Trips '
- 'that end at Baťova nemocnice go to the depot; those from Školní (17:12, 17:28, 19:40) are 8s that run on. The 13:07 from náměstí Míru to Otrokovice '
- 'and the 17:26 from Dlouhá to Bartošova Čtvrť are trolleybuses from Lesní Čtvrť (printed 16 and 13) that run on as 2.',
+ 'that end at Baťova nemocnice go to the depot. The 13:07 from náměstí Míru to Otrokovice and the 17:26 from Dlouhá to Bartošova Čtvrť are trolleybuses '
+ 'from Lesní Čtvrť (printed 16 and 13) that run on as 2, the 19:32 from Školní to Bartošova Čtvrť is a 9 that runs on.',
  sim('2 + 6', 12, 'Bartošova Čtvrť – Otrokovice as 2, on to Jižní Svahy as 6, back to Otrokovice as 6 and to Bartošova Čtvrť as 2.',
      run(['002'], '15:09', seg('002', '15:09')), run(['006'], '15:08', seg('006', '15:08')), run(['006'], '14:55', seg('006', '14:55')), run(['002'], '15:14', seg('002', '15:14'))),
  sim('2 průmyslový areál', 480, 'Railway station – průmyslový areál and back at the shift change. At 14:14 the real trolleybus goes on from the railway station as a 2.',
@@ -237,25 +231,20 @@ for L, on in {'006': '2', '008': '7', '005': '4', '036': '35', '051': '52', '053
 c['lines'] = LINES
 c['unmodelled'] = {
  '046': 'The round Velíková – Štípa – Kostelec – Velíková, every 30 minutes until 13:36 and every 40 from 17:10, when 36 and 35 do not run. Every stop is on 4 or on 36 + 35.',
- '091': 'Single trips by Příluky and Jaroslavice: 13:46 from Dřevnická, škola to Příluky, and 18:58 and 19:48 from Příluky, Za Kapličkou to the depot. Every stop is on 1, 2, 11, 12, 31 or 38.',
+ '091': 'Single trips by Příluky and Jaroslavice: 13:46 from Dřevnická, škola to Příluky, and 18:58 and 19:48 from Příluky, Za Kapličkou to the depot. Every stop is on 1, 2, 7 + 8, 11, 12, 31 or 38.',
  '092': 'The school bus Podhoří, škola – Prštné – Louky (13:15, 14:05, 15:20); the 13:36 and 14:36 from Louky, točna run on as 70 to Školní and to the depot. Every stop but Podhoří, škola is on 3, 4, 10 or 16.',
- '099': 'Early-morning and late-evening trolleybuses, no trip between 12:00 and 20:00. Every stop is on 2 + 6, 7 + 8, 10 + 9 or 155.',
+ '099': 'Early-morning and late-evening trolleybuses, no trip between 12:00 and 20:00. Every stop is on 2 + 6, 7 + 8, 9 or 155.',
  '057': 'Two late-evening trips Otrokovice – Bělov (22:06, back 22:22).'}
 c['coverage_exceptions'] = {Z + 'Podhoří, škola': 'School trips only: trolleybus 5 from Podhoří at 13:13 and 15:18, which meets the school bus 92 there, and 92 at 14:05.',
  **{O + x: 'One afternoon trip, the shift bus 70 from Štěrkoviště at 14:08. The regional lines 155 Otrokovice (on Kroměřížsko) and 385 + 185 (on Uherskohradišťsko) stop there.' for x in ('teplárna', 'pneumatikárna')}}
 c['owner_checks'] = [
  ['002', '2 and 6 are one line, 16 trolleybuses, which change from one to the other at Otrokovice. One or two of the real trolleybuses do this each day.',
   'Two lines with the same values, 9 + 8 trolleybuses.'],
- ['009', 'The round by Baťova nemocnice (13:52, 14:28, 15:39) has its own line, so 9 needs two lines, 11 values and 5 trolleybuses. All slots are within 2 minutes of the real ones.',
-  'One line 10 + 9 every 12 minutes (poliklinika :06, Středová :03), 2 values and 4 trolleybuses, without the round; all its stops are on 7 + 8 and 10 + 9.'],
- ['010', 'Every 18 minutes, within a minute of the real 14:05, 14:23, 14:42, 14:59, 15:16 and 15:36 from Malenovice.', 'These six times every 120 minutes, also 3 trolleybuses.'],
  ['004', 'The long and the short round are one line with 4 trolleybuses, 10 to 12 minutes at Podhoří after each round.', 'Two lines with the same values, 3 + 2 trolleybuses.'],
  ['003', '3 and 15 are two lines with 2 trolleybuses each, on the minutes of 15:00 – 17:00. The same real trolleybuses run both; from 13:20 to 15:05 they go from one to the other at Lesní Čtvrť in a minute.',
   'One line 3 + 15 on those earlier minutes, 3 trolleybuses, but with only 1 minute to turn at Lesní Čtvrť and at Louky; with 2 minutes it needs 6.'],
- ['013', 'Every 60 minutes, set in the middle between 3 and 15 at Lesní Čtvrť. The real ones of 13:30 – 15:30 are three each way: poliklinika 13:53, 14:47, 15:18, Lesní Čtvrť 13:40, 14:10, 15:05.',
-  'Without it, one trolleybus less; every stop is on 3, 15 or 10 + 9.'],
- ['014', 'Every 24 minutes, five each way in two hours, as 14 and 16 run in turn from 14:09 to 16:18; between 15:00 and 17:00 the real 14 has six each way, when 16 has fewer.',
-  'Středová 15:09, 15:33, 15:57, 16:12, 16:27, 16:58 and Filmové Ateliéry 15:06, 15:30, 15:54, 16:18, 16:33, 16:48 every 120 minutes, 4 trolleybuses.'],
+ ['013', 'Every 60 minutes, set in the middle between 3 and 15 at Lesní Čtvrť. The real ones of 13:30 – 15:30 are three each way: poliklinika 13:53, 14:47, 15:18, Lesní Čtvrť 13:37, 14:10, 15:05.',
+  'Without it, one trolleybus less; every stop is on 3, 15 or 31.'],
  ['001', 'Every 60 minutes: right for the hours when 1, 11, 12 and 90 together leave every 12 minutes. The real 14:16 from Příluky is 12 minutes earlier than here, the 16:33 5 minutes later; from 17:03 the real 1 runs more often.',
   'The real 17:03, 17:33, 17:48 and back 16:33, 17:35, 17:55 every 120 minutes, 3 trolleybuses.'],
  ['011', 'Two of three go to Na Gruntech and one to průmyslová zóna, every hour the same way. The real ones change the order, so the 14:09 to průmyslová zóna goes to Na Gruntech here.',
@@ -268,6 +257,6 @@ c['owner_checks'] = [
   'The Kvítkovice buses exactly, every 480 minutes with seven times each way, 2 buses, and one more bus for Baťov, Senior.'],
  ['032', 'To Kudlov always by náměstí Míru and Památník Tomáše Bati, so that stop has a bus.', 'Straight, from poliklinika at :08 every 40 minutes, also 3 buses; then Památník Tomáše Bati has no bus.']]
 c['network_state'] = [
- ['in', 'Timetables valid from 13 December 2026', 'Every line runs its regular timetable.']]
+ ['in', 'Timetables valid from 1 January 2027', 'Every line runs its regular timetable.']]
 json.dump(c, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('lines set:', len(LINES), 'Simutrans lines:', sum(len(x['sim']) for x in LINES.values()))

@@ -63,3 +63,7 @@ Not checked (no browser here). To check before publishing: ČD notices for 241 (
 
 #### Vehicles
 S81: ČD 814 RegioNova (vagonweb 2027). S82: Os 2249 / 2238 (Znojmo 14:57, Retz 16:17), ČD or ÖBB unit: no 2027 page yet.
+
+#### Added 28 Dec 2026: S81 Moravské Budějovice (l81b). Older lines above that call the short trains "not modelled" are out of date
+- Every 240, Znojmo 14:38 (98), Moravské Budějovice 16:38 (218); 4 h, 1 train. Os 24834 / 24837, both exact; Os 24836 (16:38 out) has no slot. Real / typed 12:00 – 20:00: Citonice 11 / 12, Šumná 13 / 12 (with the Sp), before 8. Every 120 would take 2 trains and give 16.
+- No meet on single track (`check_track.py`: 0 flags). At Moravské Budějovice it stands while S81 passes both ways: two tracks.

@@ -19,7 +19,10 @@ sys.path.insert(0, HKO); os.environ['ODIS_BASE'] = ROOT; sys.argv = sys.argv[:1]
 import lib
 
 FIXED = collections.Counter()
+# the town lines of Hranice, read for Tue 12 Jan 2027 (config.jdf.later): their versions of 2026 end on 31 December; data/raw/2027-01-12/jdf_later.zip keeps the regular files of the export of 30 Dec 2026
+LATER = lib.CONFIG['jdf'].get('later', {}); LDAY = datetime.date.fromisoformat(LATER['day']) if LATER else None
 def jdf_trips(tables, d):
+    if LATER and tables['Linky'][0][0] in LATER['lics']: d = LDAY
     trips = lib.tramlib.jdf_trips(tables, d)             # which trips run on the day: the shared rule
     # time codes 5 (odd weeks only) and 6 (even weeks only), which the shared rule drops with the rows that have no date: 535's 12:50
     # from Hranice ends at Vysoká in odd weeks (21, 24) and at Poruba in even ones (19, 22), one bus, not two
@@ -76,6 +79,7 @@ lib.jdf_tables = jdf_tables
 # takes the first; config.jdf.prefer_inner names the one to use (the version whose trips run every workday)
 PREF = lib.CONFIG['jdf'].get('prefer_inner', {}); _pick = lib.pick_version
 def pick_version(vs, d):
+    if vs and LATER and vs[0]['lic'] in LATER['lics']: d = LDAY
     v = _pick(vs, d)
     if v and v['lic'] in PREF:
         alt = [x for x in vs if x['inner'] == PREF[v['lic']] and x['valid_from'] == v['valid_from'] and x['valid_to'] == v['valid_to']]
@@ -83,6 +87,10 @@ def pick_version(vs, d):
     return v
 lib.pick_version = pick_version
 runpy.run_path(os.path.join(HKO, '02_timetable.py'), run_name='__main__')
+if LATER:          # the cards keep their titles
+    _c = lib.load('line_class.json')
+    for _l, _n in LATER['names'].items(): _c[_l]['name'] = _n
+    lib.save('line_class.json', _c)
 print('local fixes:', dict(FIXED))
 
 # the sheet's scope: every line of scope.json, its trips on the day as counted there (a line of two licences, 780403 + 920403, counts
@@ -100,6 +108,6 @@ for x in sc['lines']:
     if n != x['trips'] or any(not V.get(lic) for lic in x['lic']): bad.append((x['lic'], x['trips'], n))
     for lic in x['lic']:
         v = V.get(lic)
-        if v and not (v['valid_from'] <= sc['service_day'] <= v['valid_to']): bad.append((lic, 'not valid on the day', v['valid_from'], v['valid_to']))
+        if v and not (v['valid_from'] <= (LATER['day'] if lic in LATER.get('lics', []) else sc['service_day']) <= v['valid_to']): bad.append((lic, 'not valid on the day', v['valid_from'], v['valid_to']))
 print('scope check:', len(sc['lines']), 'lines,', 'all versions valid on', sc['service_day'], 'and trip counts equal' if not bad else bad,
       '; no version on the day (ended before it):', ended, '; partners of other sheets:', [(x['lic'][0], x['partner']) for x in sc['lines'] if x.get('partner')])

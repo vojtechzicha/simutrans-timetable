@@ -77,3 +77,11 @@ Not checked (no browser here). To check: ČD notices for 340 (Brno – Veselí �
 
 #### Vehicles (vagonweb 2027)
 S6: ČD 842 or 843 with two trailers. R56: ČD 842 + Bdtn757 + Bdtn756 planned (the save runs a 750.7 with Bdmtee coaches on R56 and 842 on S6).
+
+#### Added 28 Dec 2026: S6 Nemotice and S6 Kyjov (owner's rule of 19 Dec: real frequency, real ends). Older lines above that call these trains "not modelled" are out of date
+- **S6 Nemotice (l6n):** every 60, Brno hl. n. :43, Brno-Židenice :50 (the train turns round there), Nemotice :12, Brno-Židenice :34 empty to Brno hl. n. (in :38); 3 h, 3 trains. Os 4147 / 4148. Seven real trains out 12:49 – 18:43, four back 14:12 – 17:09.
+  It waits at Brno-Židenice, track 1 (used by nobody else): Brno hl. n. has up to 14 trains at once on 10 tracks when every page is built. Track 4 there is the only one free at :38 – :43 in both hours (S6 Sp stands on 6). Two real trains run on empty to Brno-Maloměřice.
+- **S6 Kyjov (l6k):** every 120, Kyjov L:04, Veselí nad Moravou S:25; 2 h, 1 train (ČD 810). Os 4175 / 4180. On track 1 at Veselí: S6 needs track 2 at L:56 while it stands there.
+- **Track:** in the save Brno-Slatina – Veselí nad Moravou has two tracks all the way (no tile shared by the two directions but 3 of 44 at Bzenec), so there is no single-track meet. `check_track.py` flags S6 x S6 Nemotice at Brno-Černovice odbočka: two different ways into Brno, false.
+- **Change lists:** Os340/2 (714) and Os340/3 (1905), tried with `registers/JMK/2026-12-28/try_changes.py`. The sets, in four steps that stand on the cards of S6, S6 Sp and S6 Nemotice: Sp340/2's two trains (five 843, four Bdtn756) to the depot and the line away; an 843 for the 842 in Os 4117 – 4119 (the "Řazení changes" of S6), Os 4120 off S6; S6 Nemotice gets Os 4120 and two sets of 842 + 2× Bdtn756; S6 Sp gets the last 842 with two new Bdtn756. Left over: two 843.
+- **Not read:** the 2027 formations of Os 4145 – 4157; the card says 842 with two trailers, which the owner has.

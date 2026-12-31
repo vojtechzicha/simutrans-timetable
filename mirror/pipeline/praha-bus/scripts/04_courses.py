@@ -215,6 +215,12 @@ def main():
                     ids = {x['id'] for x in c['chain'][-1]['cars'] if x['id']}
                     if k in got or c['chain'][-1]['set'] in used or (d != vd and not isx(L) and ids & busy): continue
                     got[k] = dict(c, source=d, am_only=False); used |= {x['set'] for x in c['chain']}
+        # state replace_buses[L][course] (31 Dec 2026, 278: standard buses instead of midibuses): the line runs another kind of bus now, so the
+        # course takes the state's bus, shown as designed with its note
+        for k, r_ in s.get('replace_buses', {}).get(L, {}).items():
+            cid = next(c_ for c_, v_ in V.items() if (str(v_['num']), v_['operator']) == (r_['num'], r_['operator']))
+            got[k] = dict(got[k], chain=[dict(set=r_['num'], cars=[car(r_['num'], cid)], note='')], swap=False, split=False, am=[], am_only=False,
+                          source='designed', why='kind', hist=[], kind_note=r_['note'])
         logged[L] = got
         for k in sorted(got, key=ckey):
             out.append(dict(line=L, **got[k]))

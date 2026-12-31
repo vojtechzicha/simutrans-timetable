@@ -904,6 +904,63 @@
    "367": "licence 100367; outer end Brandýs nad Labem (okres Praha-východ)"
   }
  },
+ "january": {
+  "zip": "data/raw/gtfs/2026-12-31/gtfs.zip",
+  "service_date": "20270112",
+  "why": "PID GTFS downloaded Thu 31 Dec 2026 (feed 31 Dec - 13 Jan). Service day Tue 12 Jan 2027, a school weekday. Only the new line 424 and the lines whose timetable changed for good since 15 Dec 2026, or whose works or missing trips stood in the export of 3 Dec, are read from it (data/_january_2027.py). Not taken: 480 and 482 (works to 28 July 2027), 487 (works to 30 Nov 2027), 450 (Počepice to 18 Jan), 302 (Vinořská, until further notice: the regular road of the draft stays), 324, 590, 616, 617, 627 and 650 (Slaný, Kvíc closed from 11 Jan).",
+  "lines": {
+   "benesovsko": [
+    "532",
+    "550",
+    "554",
+    "566",
+    "568",
+    "569",
+    "791",
+    "849"
+   ],
+   "berounsko": [
+    "380",
+    "631",
+    "634",
+    "638"
+   ],
+   "kladensko": [
+    "342",
+    "388",
+    "586",
+    "587",
+    "620",
+    "708"
+   ],
+   "kolinsko": [
+    "235004",
+    "460",
+    "822"
+   ],
+   "melnicko": [
+    "377"
+   ],
+   "mladoboleslavsko": [
+    "728"
+   ],
+   "praha-vychod": [
+    "343",
+    "484",
+    "655",
+    "657"
+   ],
+   "praha-zapad": [
+    "424",
+    "445",
+    "632"
+   ],
+   "pribramsko": [
+    "361",
+    "525"
+   ]
+  }
+ },
  "game_newer": {
   "melnicko": {
    "file": "praha-bus/data/raw/game/2026-12-28/lines_melnicko.json",

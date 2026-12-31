@@ -55,7 +55,7 @@ partners = ('<h2 id="partners">Buses that run on as another line</h2>' + LI(
     '511 → 495 at Březnice 17:45 (18, apart 18): the 495 trip is on 478 + 495 (card 495); 567 → 522 at Rožmitál 13:05, 522 → 495 13:45 and 495 → 522 14:35 '
     '(19, apart 18): 522 is its own line, the 567 12:13 is on 567 + 472 + 522, the 495 round on 495 + 521.',
     '<b>Dobříš:</b> 420 → 450 (14:45 → 15:25, to Milevsko) and 420 → 520 (16:05 → 16:45, to Kamýk): Simutrans lines 420 + 450 (card 450) and 420 + 520 (card 520).',
-    '<b>Nový Knín and Štěchovice:</b> 361 → 525 (16:58 → 17:05, 18:58 → 19:15): 361 + 525, card 361; 437 → 390 (13:42 → 13:55) and 338 → 437 (13:37 → 13:55): 437 + 390 and 338 + 437, card 437 (338 and 390 are on the Praha-západ page).',
+    '<b>Nový Knín and Štěchovice:</b> 361 → 525 (14:53 → 15:05, 18:58 → 19:15) and 525 → 361 (15:32 → 15:47): 361 + 525, card 361; 437 → 390 (13:42 → 13:55) and 338 → 437 (13:37 → 13:55): 437 + 390 and 338 + 437, card 437 (338 and 390 are on the Praha-západ page).',
     '<b>Sedlčany:</b> 754 → 516 (15:18 → 15:25): one circuit, 754 + 516, card 516; 549 ⇄ 450 at Petrovice (bus 7505): 549 + 450, card 450; 551 ⇄ 552 at Kamýk (17:08 → 17:10, 19:23): 551 + 552 (card 552) and 552 + 551 (card 551).',
     '<b>Jablonná, Milín, Klučenice, Bratřínov:</b> 500 → 510 (12:29, 18:19): 500 + 510 and 500 + 510 17:50, card 500; 407 → 471 (15:52 → 15:55) and 471 → 549 (18:46): 407 + 471 and 471 + 549, card 471; 314 → 748 (19:37 → 19:38): 314 + 748, card 314 (748 is on the Praha-západ page).',
     '<b>Příbram town:</b> 565 → 507 at Slivických bojovníků (13:11 → 13:13; the bus then runs 507 14:18 back to Jiráskovy sady): Simutrans line 565 + 507, card 507 (565 has no card). 505 → 503 (19:33), 508 → 501 (14:00 → 14:05) and 501 → 508 (14:38): one Simutrans line each, cards 503, 501 and 508. The 504, 509 and 512 buses (504 → 512 at 12:24, 13:59, 16:09 and 18:51 every day): each bus\'s afternoon is one line, cards 504, 509 and 512.',
@@ -67,7 +67,7 @@ src_sec = lambda i, nav: SEC.get(i) or dict(id=i, nav=nav, **{'from': SRC})
 rail_nm = T.rail_notmodelled([('notmodelled-6', ['Beyond the game', 'S60:', 'Březnice – Rožmitál']), ('notmodelled-7', ['210 Dobříš:'])])
 sp = dict(
     slug='pribramsko', status='active', page_title='Příbramsko', output='Příbramsko.html', title='Příbramsko',
-    eyebrow='Středočeský kraj · okres Příbram · timetable of Tuesday 15 Dec 2026',
+    eyebrow='Středočeský kraj · okres Příbram · timetable of Tuesday 12 Jan 2027',
     lede='The town buses of Příbram and the regional buses and trains of okres Příbram, with Dobříš and Sedlčany; the lines of the okres that are '
          'on other pages are listed under Every line. Buses as seen on Monday 2 Nov 2026, trains of an ordinary workday in January 2027.',
     stats=T.stats_of(SRC),

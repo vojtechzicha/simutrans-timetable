@@ -19,7 +19,7 @@ MERGED = {k: v for k, v in json.load(open(os.path.join(HERE, 'data', 'praha-bus_
 ids = [i for i in ids if i not in MERGED]
 # lines that ended with the Nákladové nádraží Žižkov – Ohrada tram closure on 18 Dec 2026 (trams again from 19 Dec): their cards go; X9 is on
 # the change list (praha-bus_sections.py, chg-lX9), X95 and X98 (night lines, no afternoon trips) had nothing in the game
-ENDED = ['lX9', 'lX95', 'lX98']
+ENDED = ['lX9', 'lX95', 'lX98', 'l214']      # 214 ended on 3 January 2027 (chg-l214)
 ids = [i for i in ids if i not in ENDED]
 REGIONAL = ['l333', 'l363', 'l318', 'l325', 'l364', 'l378']
 OTHER = ['lX25', 'lX94', 'lX130', 'lAE', 'lBB1', 'lBusAir', 'lIKEA']
@@ -75,10 +75,10 @@ if CO:
                        cards=[['%praha-bus', v['cid'], {'coach': k}] for k, v in sorted(CO.items())]))
 spec = dict(
     slug='praha-bus', page_title='Praha: buses', output='Praha buses.html', title='Praha: buses',
-    eyebrow='Hlavní město Praha · city sheet · PID timetable of Wed 30 Sep 2026, changed lines of Wed 4 Nov and Tue 15 Dec 2026 and Tue 5 Jan 2027',
+    eyebrow='Hlavní město Praha · city sheet · PID timetable of Wed 30 Sep 2026, changed lines of Wed 4 Nov and Tue 15 Dec 2026 and Tue 12 Jan 2027',
     lede=('The Prague city buses (PID 100–299) in the afternoon peak, with the regional lines that share their buses or run between them, the X lines, '
           'AE, BB1 + BB2, BusAir, IKEA and the coaches whose stops in Czechia are all in Praha; each card lists its stops in the order to build them. '
-          'Timetable of Wed 30 Sep 2026, lines changed since on that of Wed 4 Nov or Tue 15 Dec 2026 (378 on Tue 5 Jan 2027); each card’s stop list names its day. '
+          'Timetable of Wed 30 Sep 2026, lines changed since on that of Wed 4 Nov or Tue 15 Dec 2026 or Tue 12 Jan 2027 (378 on Tue 5 Jan); each card’s stop list names its day. '
           'Buses as recorded on Fri 25 Sep 2026, the X lines on 3–4 Nov, lines with no record as seen on the PID live map on 2–3 Nov.'),
     stats=[[str(len(CITY)), 'city lines'], [str(len(REGIONAL)), 'regional lines'], [str(len(OTHER)), 'other city lines']] + ([[str(len(CO)), 'coaches']] if CO else []),
     how=[CSS + '<b>Typing the values.</b> Offsets count from 01:00. Every terminus is a loop, so each value is 1 min early, with the real minute '

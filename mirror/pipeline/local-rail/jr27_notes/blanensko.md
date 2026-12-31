@@ -111,3 +111,10 @@ long-distance trains Ex3 52, 578, 579, RegioJet 1040, 1053).
 
 #### Works
 Not checked (no browser here). To check: ČD notices for 260 (Brno – Česká Třebová), 262 (Skalice – Boskovice).
+
+#### Change lists against the save of 28 Dec 2026 (no typed value of a card changed)
+- **What the owner did after 2 December** (the exports of 22 and 28 Dec are the same for these four lines): Os260/1's three JMK 530 sets are gone from the save, its times and stops are untouched; Os260/3 got a third departure every 2 h
+  (Brno hl. n. 19, Rájec-Jestřebí 8, sidings 12), the minutes of the 2026 trains Brno 15:19 / 17:19 and Rájec 15:08 / 17:08. Os260/2 (4 trains) and Sp260/1 (2) as before.
+- **S2:** list by the game's entry numbers now (it counted from 0), from the last entry to the first, on Os260/1 while Os260/2 runs on; trains 0 → 8, four of them new or the three taken off.
+- **S2 Rájec:** the list names the third departure as a difference and leaves it to the owner. In the game a round takes about 1 h 30 min (learned running times 37 min Brno – Blansko město, 38 back), so two trains cannot make three departures in 2 h.
+- Tried word for word: `registers/JMK/2026-12-28/try_changes_s2.py`.

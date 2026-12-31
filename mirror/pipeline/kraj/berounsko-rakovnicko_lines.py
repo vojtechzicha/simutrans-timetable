@@ -59,6 +59,7 @@ lines_html = ('<h2 id="lines">Every line of the two okresy</h2><ul class="sub" s
               + '<li><b>Trains:</b><ul>' + ''.join(f'<li>{x}</li>' for x in tr_li) + '</ul></li></ul>')
 partners = [
  '<b>631 ⇄ 649</b> at Nižbor, u lípy: one Simutrans line, 631 u lípy (card 631).',
+ '<b>631 ⇄ 638</b> at Všeradice (PID\'s vehicle blocks): 631 → 638 13:33 > 13:35, 14:40 > 14:42, 16:33 > 16:35 and 638 → 631 14:20 > 14:23, 15:20 > 15:23, 17:24 > 17:26: one Simutrans line, 631 + 638, every 180 (card 631).',
  '<b>581 → 561</b> at Senomaty: 12:03 > 12:04 at Senomaty, Hostokryje and 17:32 > 17:33 are one Simutrans line, 581 Senomaty (card 581), every 480; '
  '15:10 > 15:13 (the 14:07 from Pecínov, on through Rakovník) is on 581 Nové Strašecí. Named only: 561 → 581 13:17 > 13:18.',
  '<b>641 → 640</b> at Zdice, škola: Beroun 14:07, 16:07, 18:07 end at Zdice, škola (:28) and go on as 640 (14:43, 16:28, 18:28) to Jince or Hostomice; '
@@ -90,9 +91,8 @@ partners = [
  '<b>Once</b> (named only): 404 → 576 at Rakovník 18:25 > 18:30; 304 → 584 at Rakovník 12:11 > 12:15; 304 → 760 at Rakovník 22:10 > 22:35, in the evening; '
  '640 → 641 at Zdice, náměstí 13:57 > 13:57.',
  '<b>The same bus after a stand, no repeating minute</b> (named only): the 526 bus runs the 641 Zdice shorts at other times too (17:31 > 17:52; 14:27 > 14:30, 18:47 > 18:47); '
- '394 → 384 at Zdice, náměstí after 29 min (13:19 > 13:48, 14:19 > 14:48) and 384 → 394 14:34 > 15:03; at Beroun, autobusové nádraží 638 → 631 (13:29 > 14:00, 14:59 > 15:28, 16:11 > 16:28, '
- '18:03 > 18:04), 631 → 638 (13:58 > 13:59, 14:36 > 14:57, 16:31 > 17:01) and 631 → 637 (13:36 > 14:05, 17:25 > 18:00), a pool of the three lines on no '
- 'repeating minute; 544 ⇄ 545 at Zaječov and Hořovice.',
+ '394 → 384 at Zdice, náměstí after 29 min (13:19 > 13:48, 14:19 > 14:48) and 384 → 394 14:34 > 15:03; '
+ '544 ⇄ 545 at Zaječov and Hořovice.',
  '<b>A constant wait, but a connection, not the same bus</b> (on the live map of Tue 15 Dec 2026 no bus went from one line to the other there in the afternoon; '
  'the timetable data does not link these trips): 546 → 384 at Hořovice, náměstí B. Němcové (5 at 6 min), 394 → 526 at Zdice, náměstí (3 at 6 min), '
  '560 → 575 at Rakovník, autobusová stanice (3 at 6 min), 304 → 576, 581, 584 and 760 at Rakovník, autobusová stanice (4 min; the 304 buses ran 584 or 760 only '

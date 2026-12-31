@@ -94,3 +94,8 @@ Not checked (no browser here). To check: ČD notices for 246, 248, 330, 340, 343
 #### Vehicles to look up (vagonweb)
 S8 Os 4520 / 4521; S9 Os 4214 / 4215; S51 Os 14618 / 14619; S52 Os 14519 / 14520; S61 Os 24139 / 24140; S91 Os 2715 / 2716, 2717 / 2718;
 R13 823 / 822; ÖBB 22347 / 22336.
+
+#### Added 28 Dec 2026
+- **S51:** a train every hour: every 120, Břeclav 36 also 93, Podivín (towards Šakvice) 48 also 103, Šakvice 3 also 68; still 1 train. This is what the real unit does (12:33, 13:03, 13:36, 14:08, 14:35, 15:03). In odd hours RJ (Břeclav L:41) passes it at Podivín, where it has to stand on track 4 (the save has 2, the main track).
+  Real / typed 12:00 – 20:00 at Ladná 11 / 16, before 8.
+- **ÖBB Hohenau:** a start sentence. The train comes in at :29, in the minute of the departure: with both trains put in at Břeclav it settles as the card. Put in otherwise, both can end up standing 92 min at Hohenau on every round (my test: one at each end does so, the reviewer's: only both at Hohenau), so the card only says where to start.

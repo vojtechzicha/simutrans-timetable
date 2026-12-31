@@ -93,8 +93,6 @@ TEXT = {
   ['Every 480, 2 coaches: Žďár 5:50 – Pardubice – Hradec Králové, 130 minutes; Hradec Králové 14:00 back, 130 minutes.']),
 }
 CHECKS = [
- ['MHD Nové Město', 'The town timetable of January 2027 was not out yet on 22 December. Typed is the one valid until 31 December 2026. Line 5 has had its timetable for road works since 1 September, with one round (17:18); before the works it had two, 12:50 and 17:05.',
-  'look at the January timetable when it is out.'],
  ['130', 'As many buses as really to Bystřice, 11 each way. Left out are the short trips Žďár – Nové Město 13:52 and 14:30, 12 minutes or less from a bus here, and the 13:58 back and the 16:35 Bystřice – Nové Město, 30 minutes from one. The 19:45 from Žďár is 20 minutes from a bus here. The 19:45 really goes by Veselíčko and Slavkovice, the road of 136.',
   'a line of its own for the 16:35, 1 bus more.'],
  ['136', 'Typed every hour, 8 buses each way for 6 real ones; no real bus leaves Žďár at 18:26 or 19:22 or Zubří at 12:02, 17:06 or 19:06. The real buses from Žďár reach Petrovice, LOU at 13:37, 14:47, 15:47 and 16:47, here at 12:47, 14:47, 16:47 and 18:47. The run from the centre to LOU and back (13:38 and 13:47) is left out: 136 calls at LOU at 13:23 from the centre and at 14:47 towards it.',
@@ -123,17 +121,18 @@ CHECKS = [
   'the real minutes, every 480 with six times each way, 3 buses instead of 2.'],
  ['185', 'Typed every 120. The real 12:27 from Žďár and the 14:40 from Přibyslav are 15 minutes from a bus here. The short trips from Hřiště to Přibyslav, 13:50 and 15:40, are 30 and 40 minutes from one.',
   'the real minutes, every 480 with three times each way on both lines, the same 3 buses.'],
- ['845102', 'Typed every hour. The real 14:00 and 17:00 are 30 minutes from a bus here, the 17:50 20 and the 12:40 10; the evening trip from the centre to MEDIN (18:55) and back (18:58) is about 17. No real round leaves near 16:30 or 19:30.',
-  'the real minutes, every 480 with eight times (the 17:50 at 17:53), the same 1 bus.'],
+ ['845102', 'Typed every hour. The real 14:00, 17:00 and 18:00 are 30 minutes from a bus here, the 12:40 and the 17:40 10; the evening trip from the centre to MEDIN (18:55) and back (18:58) is about 17. No real round leaves near 16:30 or 19:30.',
+  'the real minutes, every 480 with eight times (the 18:00 at 18:03), the same 1 bus.'],
 ]
 EXC = {
  'Radostín nad Oslavou, škola': 'Two real buses of 117 each way go by the school; here 104 of the Velkomeziříčsko · Bystřicko page serves it every two hours. The other stops in Radostín are on 117.',
  'Jimramov, Trhonice, odbočka': 'A turn-off on the short road of the real 15:05 and 18:03 of 135. Trhonice itself is on 133 of the Velkomeziříčsko · Bystřicko page.'}
 UNMOD = {
  '845104': 'One morning trip, 6:23 from the hospital by Petrovice to the centre; its stops are on 136 and 130.',
- '845105': 'One round, 17:18 from the Dopravní terminál by Sporten to Pohledec and back; 135 takes the same road every hour, out at 17:08 and back from Pohledec at 17:45.'}
+ '845105': 'One round, 17:10 from the Dopravní terminál by Sporten to Pohledec and back; 135 takes the same road every hour, out at 17:08 and back from Pohledec at 17:45.'}
 STATE = [
  ['in', 'Timetables valid from 13 December 2026', 'Every regional line runs its regular timetable on 12 January; no diversion is in force.'],
  ['in', 'MHD Žďár nad Sázavou', 'The town timetable of 2027 has the same times as that of 2026.'],
+ ['in', 'MHD Nové Město na Moravě', 'The town timetable valid from 1 January 2027.'],
  ['out', 'Žďár nad Sázavou – Jámy – Radešínská Svratka – Mirošov – Moravec by TRADO-BUS (841119)', 'It runs on Saturdays only, on the road of 119.'],
  ['out', 'Lines of other pages in these towns', '141 Svratka – Polička on Svitavsko; 751 Hlinsko – Herálec and 755 Hlinsko – Svratka – Krouna on Chrudimsko.']]

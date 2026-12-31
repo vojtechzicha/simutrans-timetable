@@ -293,10 +293,10 @@ S['l99'] = dict(kind='need', designed={'5304': 'designed, not recorded that day:
 S['l52'] = dict(kind='text', tt=True)
 S['l78'] = dict(kind='text', tt='all', rows_new=[row('l78', 'Hrabová, průmyslová zóna jih', 'Poruba, Opavská', 20, ['15:03'], 910)])
 DU, MO = 'Dubina', 'Mošnov, Airport nádraží'
-S['l83'] = dict(kind='text', rows_new=[
-                    dict(fr=DU, to=MO, via=None, every=120, typed=[1], real=['13:02'], says='leaves', fit=dict(text='the trips: Mon 13:32, 19:09; Tue, Thu, Fri, Sun 12:57; Sat 9:04, 9:19; none on Wed')),
-                    dict(fr=MO, to=DU, via=None, every=120, typed=[100], real=['14:41'], says='leaves', fit=dict(text='the trips: Mon 15:40, 21:00; Tue, Thu, Fri, Sun 14:40; Sat 10:55, 11:25; none on Wed'))],
-                tt_rows=[(DU, MO, 'one or two trips a day, none on Wed', '12:57 (Mon 13:32, 19:09)', 18), (MO, DU, 'one or two trips a day, none on Wed', '14:40 (Mon 15:40, 21:00)', 18)])
+S['l83'] = dict(kind='text', chg=[('Nothing to type', 'every 120, both offsets and the bus stay; only the days of the real trips changed')], rows_new=[
+                    dict(fr=DU, to=MO, via=None, every=120, typed=[1], real=['13:02'], says='leaves', fit=dict(text='the trips: Mon 13:32, 19:09; Sat 9:04, 9:19; none on other days')),
+                    dict(fr=MO, to=DU, via=None, every=120, typed=[100], real=['14:41'], says='leaves', fit=dict(text='the trips: Mon 15:40, 21:00; Sat 10:55, 11:25; none on other days'))],
+                tt_rows=[(DU, MO, 'two trips on Mon, two on Sat', 'Mon 13:32, 19:09', 18), (MO, DU, 'two trips on Mon, two on Sat', 'Mon 15:40, 21:00', 18)])
 
 # sizes on the 15 Dec running times (pattern_need, a turn of at least 2 min)
 L2 = dict(lay=2)

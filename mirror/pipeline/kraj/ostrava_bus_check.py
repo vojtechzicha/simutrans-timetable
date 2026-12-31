@@ -52,7 +52,7 @@ for cid in want:
         if a != c: fail(cid, 'typed content differs from the published card', [x for x in zip(a[2] + a[3], c[2] + c[3]) if x[0] != x[1]][:2] or (a[:2], c[:2]))
         if hs != b.thash(old): fail(cid, 'does not carry the published card\'s hash')
         if REGS and REGS.get(cid, {}).get('hash') != hs: fail(cid, 'is not the card the owner ticked')
-        if 'id="chg-' + cid + '"' in page or 'class="chgbox"' in h: fail(cid, 'unchanged, but on the change list')
+        if ('id="chg-' + cid + '"' in page or 'class="chgbox"' in h) and (S.get(cid, {}).get('chg') or [['']])[0][0] != 'Nothing to type': fail(cid, 'unchanged, but on the change list')
     else:
         if hs == b.thash(old): fail(cid, 'has something to type but shows as built')
         e = re.search(rf'<li id="chg-{cid}">', page)

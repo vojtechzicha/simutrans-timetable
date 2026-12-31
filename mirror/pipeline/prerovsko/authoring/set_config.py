@@ -38,6 +38,8 @@ c.update(
   why=f'Scope: scope.json ({len(lic)} licences). Line number = the last three digits of the licence; 403 is one line under two licences (780403 FTL, 920403 ARRIVA). '
       'The town lines of Přerov and Hranice and the long-distance line 920930 keep the whole licence.',
   line_numbers=LN, prefer_inner={},
+  extra_zips=['data/raw/2027-01-12/jdf_later.zip'], later=dict(day='2027-01-12', lics=MHDH, why='The town lines of Hranice have a new timetable from 1 January 2027 (export of 30 Dec 2026): its regular version, valid to 11 Dec 2027. The version with the detour runs until 30 April 2027. ARRIVA no longer runs lines 6 and 7 (926006, 927007).',
+   names={'926001': 'Hranice,Kaufland-aut.stanoviště-Cement záv.-Struhlovsko-Masarykovo nám.-sportovní areál', '926002': 'Hranice, Lhotka-Hranice, aut.st.-Hranice, pošta-Teplice n.Bečvou-Hranice, Valšovice', '926003': 'Hranice,Schäfer-Hranice,aut.st.-Drahotuše-Slavíč', '926004': 'Hranice,Schäfer-Hranice,aut.st.-Hranice,Struhlovsko-Hranice,Masarykovo nám.-Hranice,domov seniorů', '926005': 'Hranice,aut.st.-Lhotka,náves', '926007': 'Hranice,Schäfer-pošta-Hranice,nemocnice-Hranice,Cement záv.-Hranice,aut.st.-Schäfer', '926008': 'Hranice,Schäfer-Máchova-Masaryk.nám.-domov seniorů-Hranice,nemocnice-Schäfer', '926013': 'Hranice,Kaufland-Hranice,aut.st.-Drahotuše-Slavíč'}),
   extra_lics={**{l: 'arriva' for l in ARR}, **{l: 'vojtila' for l in VOJ}, **{l: 'ftl' for l in FTL}, **{l: 'mhdprerov' for l in MHDP},
               **{l: 'mhdhranice' for l in MHDH}, **{l: 'mhdhranicearriva' for l in MHDHA}, **{l: 'coach' for l in COACH}}),
  line_labels={**{l: f'MHD Přerov {int(l[3:])}' for l in MHDP}, **{l: f'MHD Hranice {int(l[3:])}' for l in MHDH + MHDHA}, '920930': '920930'},
@@ -47,17 +49,16 @@ c.update(
   dict(id='ftl', name='Regional lines, FTL - First Transport Lines', prefix='NONE', kind='regional', ic='46345850', operator='FTL - First Transport Lines, a.s.', operator_short='FTL', branch='FTL', depot='', fleet=[], licences='Licence 780403'),
   dict(id='mhdprerov', name='MHD Přerov', prefix='NONE', kind='mhd', ic='25945408', town='Přerov', operator='ARRIVA autobusy a.s.', operator_short='ARRIVA', branch='ARRIVA autobusy', depot='', fleet=[], licences='Licences ' + ', '.join(MHDP)),
   dict(id='mhdhranice', name='MHD Hranice, Transdev Slezsko', prefix='NONE', kind='mhd', ic='45192081', town='Hranice', operator='Transdev Slezsko a.s.', operator_short='Transdev Slezsko', branch='Transdev Slezsko', depot='', fleet=[], licences='Licences ' + ', '.join(MHDH)),
-  dict(id='mhdhranicearriva', name='MHD Hranice, ARRIVA autobusy', prefix='NONE', kind='mhd', ic='25945408', town='Hranice', operator='ARRIVA autobusy a.s.', operator_short='ARRIVA', branch='ARRIVA autobusy', depot='', fleet=[], licences='Licences ' + ', '.join(MHDHA)),
   dict(id='coach', name='Long-distance line', prefix='NONE', kind='regional', ic='25945408', operator='ARRIVA autobusy a.s.', operator_short='ARRIVA', branch='ARRIVA autobusy', depot='', fleet=[], licences='Licence ' + ', '.join(COACH))],
  towns=['Teplice nad Bečvou', 'Teplice n.Bečvou', 'Přerov', 'Hranice'],
  towns_why='The town JDFs of Přerov and Hranice write most stops without the town; a stop whose first part is another municipality keeps it.',
  live=dict(dir='data/raw/live', fleet='data/derived/fleet.json', label='', note='No buses yet: they are assigned after the design.'),
  other_sheets={}, hubs=[])
-# the centre of Hranice (třída 1. máje, Slávie, pošta) is closed for a short time: diversion versions valid only to 18 Dec (920531) or to the end of
-# the town lines' versions on 31 Dec (the regular versions carry the same dates); a short diversion, so the regular timetables are read
+# the centre of Hranice (třída 1. máje, Slávie, pošta) is closed for a short time: diversion versions valid to 18 Dec, then to 30 April 2027 (920531 and the
+# town lines, whose regular versions run to 11 Dec 2027); the closure ends, so the regular timetables are read
 _why = 'Short diversion through the centre of Hranice (třída 1. máje, Slávie and pošta skipped, by Máchova and Studentská instead), valid {}; the regular timetable is read.'
-c['regular_not_diversion'] = {'920531': _why.format('13 - 18 Dec 2026'), **{l: _why.format('13 - 31 Dec 2026, the same dates as the regular version') for l in
-                              ('926002', '926003', '926005', '926006', '926007', '926008', '927007')}}
+c['regular_not_diversion'] = {'920531': _why.format('13 Dec 2026 - 30 Apr 2027'), **{l: _why.format('1 Jan - 30 Apr 2027') for l in
+                              ('926002', '926003', '926005', '926007', '926008')}}
 c.setdefault('terminus_alias', {}); c.setdefault('terminus_alias_why', '')
 for k, v in dict(lines={}, unmodelled={}, coverage_exceptions={}, owner_checks=[], network_state=[]).items(): c.setdefault(k, v)
 assert sorted(ARR + VOJ + FTL + MHDP + MHDH + MHDHA + COACH) == sorted(lic), 'every licence of scope.json has an area'

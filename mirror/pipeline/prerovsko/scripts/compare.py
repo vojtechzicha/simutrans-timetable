@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PIPE = os.pa
 sys.path.insert(0, os.path.join(PIPE, 'odis-regional-hko', 'scripts'))
 import lib
 S = {k: v for k, v in lib.load('schedule.json').items() if k[0] != '_'}; T = lib.load('trips.json')
-FOLD = {'926005': ['926002'], '926013': ['926003'], '925111': ['925101'], '926006': ['926004'], '926007': ['926004', '926008', '926003'], '927007': ['926004', '926003'], '925115': ['925105'],
+FOLD = {'926005': ['926002'], '926013': ['926003'], '925111': ['925101'], '926007': ['926004', '926008', '926003'], '925115': ['925105'],
         '520': ['519'], '535': ['536'], '926003': ['926004']}
 R = {L: [dict(sp=t['sp'], lic=t['lic'], st=[lib.AL(lib.nm(z)) for z in t['stops']], tm=t['times']) for t in tr] for L, tr in T.items()}
 def last(s, z): return len(s) - 1 - s[::-1].index(z)

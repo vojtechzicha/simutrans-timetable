@@ -1,10 +1,10 @@
 {
  "title": "Zlín · Otrokovice",
  "output_html": "Zlin.html",
- "snapshot": "2026-12-15",
- "vehicle_day": "2026-12-15",
- "vehicle_day_label_en": "Tuesday 15 Dec 2026",
- "network_state_label": "13 Dec 2026",
+ "snapshot": "2027-01-12",
+ "vehicle_day": "2027-01-12",
+ "vehicle_day_label_en": "Tuesday 12 Jan 2027",
+ "network_state_label": "1 Jan 2027",
  "fitwin": [
   300,
   1380
@@ -135,23 +135,21 @@
  ],
  "stop_name_fixed": {},
  "jdf": {
-  "zip": "../cr-plan/data/raw/jdf/2026-12-11/JDF_bus.zip",
+  "zip": "../cr-plan/data/raw/jdf/2026-12-30/JDF_bus.zip",
   "extra_zips": [
-   "../cr-plan/data/raw/jdf/2026-12-11/JDF_mestske.zip"
+   "../cr-plan/data/raw/jdf/2026-12-30/JDF_mestske.zip"
   ],
-  "export_label": "CIS JŘ bus and city exports of 9 Dec 2026",
+  "export_label": "CIS JŘ bus and city exports of 30 Dec 2026",
   "operator_ic": "60730153",
   "every_workday": true,
   "why": "Scope: scope.json (38 licences of DSZO). The trolleybus licences are in the city export, the bus licences in the bus export. Line key = the last three digits of the licence; the card shows the real number (825001 = 1, 826055 = 55).",
   "line_numbers": {},
   "extra_lics": {},
   "prefer_inner": {
-   "825035": "14733.zip",
-   "825036": "11771.zip",
-   "825046": "2282.zip",
-   "826055": "596.zip",
-   "826056": "12153.zip",
-   "826093": "12221.zip"
+   "825046": "5846.zip",
+   "826055": "1868.zip",
+   "826056": "4371.zip",
+   "826093": "1024.zip"
   }
  },
  "line_labels": {
@@ -278,12 +276,11 @@
   "007": {
    "core": [
     "Zlín, Univerzitní park",
-    "Zlín, Baťova nemocnice",
     "Zlín, Školní",
     "Zlín, náměstí Míru",
     "Zlín, Jižní Svahy, Kocanda"
    ],
-   "note": "Trolleybuses 7 and 8 are the two directions of one line: 7 from Sportovní hala by Baťova nemocnice to Jižní Svahy, 8 back. Every 12 minutes from 13:56 to 15:48, as here; every 15 before and until 17:30, then every 20. The timetable prints the last part of 8, from Baťova nemocnice to Sportovní hala, as line 1; the passengers stay on. The 8s to Školní (17:01, 17:17, 19:29) run on as 2 to Baťova nemocnice. The 19:24 from Slunečná to Školní is a 9 that runs on as 8, the 14:03 from náměstí Míru to Kocanda a 15 from Lesní Čtvrť that runs on as 7. Trips to Baťova nemocnice, vozovna go to the depot.",
+   "note": "Trolleybuses 7 and 8 are the two directions of one line: 7 from Sportovní hala by Školní and náměstí Míru to Jižní Svahy, 8 back by Školní, Kúty, Baťova nemocnice and Slovenská. Every 12 minutes from about 14:00 to 15:57, as here; every 15 before and after, then every 20 (8 from 16:49, 7 from 17:43). The 8s of 17:01, 17:17 and 19:29 end at Baťova nemocnice. Two 7s start at náměstí Míru: the 13:48 is a 15 from Lesní Čtvrť that runs on, the 19:30 a 9 from Baťova nemocnice.",
    "sim": [
     {
      "name": "7 + 8",
@@ -299,17 +296,6 @@
         "Zlín, Univerzitní park",
         "Zlín, náměstí Práce",
         "Zlín, Školní",
-        "Zlín, Slovenská",
-        "Zlín, Prostřední",
-        "Zlín, Spojovací",
-        "Zlín, Příční",
-        "Zlín, Baťova nemocnice, vozovna",
-        "Zlín, Baťova nemocnice",
-        "Zlín, Zálešná V",
-        "Zlín, Padělky IX",
-        "Zlín, Kúty",
-        "Zlín, Cigánov",
-        "Zlín, Dlouhá",
         "Zlín, náměstí Míru",
         "Zlín, u zámku",
         "Zlín, Čepkov",
@@ -321,17 +307,16 @@
         "Zlín, Valachův žleb",
         "Zlín, Jižní Svahy, Kocanda"
        ],
-       "rt": 35,
+       "rt": 21,
        "at": [
-        "14:08"
+        "14:09"
        ]
       },
       {
        "fr": "Zlín, Valachův žleb",
        "to": "Zlín, Sportovní hala",
        "lines": [
-        "008",
-        "001"
+        "008"
        ],
        "stops": [
         "Zlín, Valachův žleb",
@@ -360,7 +345,6 @@
         "Zlín, Sportovní hala"
        ],
        "rt": 37,
-       "core_to": "Zlín, Baťova nemocnice",
        "at": [
         "14:01"
        ]
@@ -377,88 +361,16 @@
   },
   "009": {
    "core": [
-    "Zlín, poliklinika",
-    "Zlín, náměstí Míru",
-    "Zlín, Slunečná",
-    "Zlín, Jižní Svahy, Středová"
+    "Zlín, Jižní Svahy, Středová",
+    "Zlín, Školní",
+    "Zlín, Baťova nemocnice",
+    "Zlín, náměstí Míru"
    ],
-   "note": "One trolleybus line with four numbers: 10 from poliklinika to náměstí Míru, on as 9 to Jižní Svahy, Středová; back as 9 to náměstí Míru, on as 13 to Antonínova, next to poliklinika. The passengers stay on. One leaves Středová every 12 minutes from 14:05 to 15:52, every 15 before and after. Three of them an afternoon (13:52, 14:28, 15:39) do not go to poliklinika but round by Slunečná, Školní and Baťova nemocnice and by Slovenská back to náměstí Míru and Středová (printed as 9, 8, 1 and 9). So there are two Simutrans lines; together they leave Středová every 12 minutes. The 19:21 runs on at Slunečná as 8 to Školní.",
+   "note": "Trolleybus 9 goes round from Jižní Svahy, Středová by Školní, Slovenská, Baťova nemocnice, Kúty and náměstí Míru back to Středová, always this way round; 8 goes round the other way. One leaves Středová every 12 minutes from 13:37 to 15:23, every 15 before and until 17:22, then every 20. The 17:00, 17:25 and 18:58 go to the depot. The 19:21 from Středová runs on at Školní as 2 to Bartošova Čtvrť, the 19:21 from Baťova nemocnice at náměstí Míru as 7 to Kocanda.",
    "sim": [
     {
-     "name": "10 + 9",
-     "every": 72,
-     "legs": [
-      {
-       "fr": "Zlín, poliklinika",
-       "to": "Zlín, Jižní Svahy, Středová",
-       "lines": [
-        "010",
-        "009"
-       ],
-       "stops": [
-        "Zlín, poliklinika",
-        "Zlín, náměstí Práce",
-        "Zlín, Školní",
-        "Zlín, náměstí Míru",
-        "Zlín, u zámku",
-        "Zlín, Čepkov",
-        "Zlín, Pod Babou",
-        "Zlín, Družstevní",
-        "Zlín, Slunečná",
-        "Zlín, Budovatelská",
-        "Zlín, Jižní Svahy, Středová"
-       ],
-       "rt": 19,
-       "core_to": "Zlín, náměstí Míru",
-       "at": [
-        "14:30",
-        "14:42",
-        "15:04",
-        "15:16",
-        "15:28"
-       ],
-       "starts": true
-      },
-      {
-       "fr": "Zlín, Jižní Svahy, Středová",
-       "to": "Zlín, Antonínova",
-       "lines": [
-        "009",
-        "013"
-       ],
-       "stops": [
-        "Zlín, Jižní Svahy, Středová",
-        "Zlín, Budovatelská",
-        "Zlín, Slunečná",
-        "Zlín, Družstevní",
-        "Zlín, Pod Babou",
-        "Zlín, Čepkov",
-        "Zlín, u zámku",
-        "Zlín, Školní",
-        "Zlín, náměstí Míru",
-        "Zlín, náměstí Práce",
-        "Zlín, Antonínova"
-       ],
-       "rt": 19,
-       "core_to": "Zlín, náměstí Míru",
-       "at": [
-        "14:39",
-        "14:51",
-        "15:03",
-        "15:15",
-        "15:27"
-       ]
-      }
-     ],
-     "why": "Five departures in 72 minutes at each end; the sixth slot is the trolleybus that goes round.",
-     "window": [
-      "14:00",
-      "16:00"
-     ]
-    },
-    {
-     "name": "9 Baťova nemocnice",
-     "every": 72,
+     "name": "9",
+     "every": 12,
      "legs": [
       {
        "fr": "Zlín, Jižní Svahy, Středová",
@@ -475,17 +387,17 @@
         "Zlín, Čepkov",
         "Zlín, u zámku",
         "Zlín, Školní",
-        "Zlín, Dlouhá",
-        "Zlín, Cigánov",
-        "Zlín, Kúty",
-        "Zlín, Padělky IX",
-        "Zlín, Zálešná V",
-        "Zlín, Baťova nemocnice",
-        "Zlín, Podvesná XVII",
-        "Zlín, Příční",
-        "Zlín, Spojovací",
-        "Zlín, Prostřední",
         "Zlín, Slovenská",
+        "Zlín, Prostřední",
+        "Zlín, Spojovací",
+        "Zlín, Příční",
+        "Zlín, Baťova nemocnice, vozovna",
+        "Zlín, Baťova nemocnice",
+        "Zlín, Zálešná V",
+        "Zlín, Padělky IX",
+        "Zlín, Kúty",
+        "Zlín, Cigánov",
+        "Zlín, Dlouhá",
         "Zlín, náměstí Míru",
         "Zlín, u zámku",
         "Zlín, Čepkov",
@@ -495,17 +407,13 @@
         "Zlín, Budovatelská",
         "Zlín, Jižní Svahy, Středová"
        ],
-       "rt": 46,
-       "core_to": "Zlín, Slunečná",
+       "rt": 41,
        "at": [
-        "15:39"
-       ],
-       "notvia": [
-        "Zlín, náměstí Míru"
+        "14:01"
        ]
       }
      ],
-     "why": "One trolleybus round: Středová – Školní – Kúty – Baťova nemocnice – Slovenská – náměstí Míru – Středová, 46 minutes.",
+     "why": "One round, 41 minutes, and 7 minutes at Středová.",
      "window": [
       "14:00",
       "16:00"
@@ -521,11 +429,11 @@
     "Zlín, náměstí Práce",
     "Zlín, náměstí Míru"
    ],
-   "note": "Trolleybus 10 Malenovice, Centro – Louky – náměstí Míru and straight back; at náměstí Míru it leaves in the minute it comes. From 14:05 to 15:36 it leaves Malenovice every 17 to 20 minutes, here every 18. Before that the gaps are 13 to 30 minutes; the last one leaves at 15:58 and ends at náměstí Práce. The 10s from poliklinika to náměstí Míru are on the card of 9, those from náměstí Práce on the card of 4. The 13:27 from náměstí Práce to Malenovice is a 16 from Lesní Čtvrť that runs on as 10; the 15:16 from Malenovice runs on at náměstí Míru as 1 to Sportovní hala.",
+   "note": "Trolleybus 10 Malenovice, Centro – Louky – náměstí Míru and straight back; at náměstí Míru it leaves in the minute it comes. It runs only in the early morning and from 12:40 to 16:18: from Malenovice 13:28, 14:05, 14:42, 15:16 and 15:58, from náměstí Míru 12:40, 13:53, 14:30 and 15:07. The last one ends at náměstí Práce. The 13:27 from náměstí Práce to Malenovice is a 16 from Lesní Čtvrť that runs on as 10; the 15:16 from Malenovice runs on at náměstí Míru as 1 to Sportovní hala.",
    "sim": [
     {
      "name": "10",
-     "every": 18,
+     "every": 36,
      "legs": [
       {
        "fr": "Zlín, Malenovice, Centro",
@@ -571,7 +479,7 @@
        "rt": 47,
        "core_to": "Zlín, náměstí Míru",
        "at": [
-        "14:59"
+        "14:05"
        ]
       }
      ],
@@ -593,7 +501,7 @@
     "Zlín, náměstí Práce",
     "Zlín, náměstí Míru"
    ],
-   "note": "Trolleybus 4 goes from Podhoří through the centre to Vršava, Kostelec, Lešná zoo and Štípa and back, every 30 minutes. Between them there is a short round every 30 minutes: Podhoří – náměstí Práce as 5, on as 10 to náměstí Míru and as 4 back to Podhoří, the passengers stay on. Here one line runs the long and the short round in turn. From 17:11 4 runs every 20 minutes and the short round ends. Around midday 5 runs to Vršava (12:08, 12:33) and on as 4 back to Podhoří. The 5s from náměstí Práce to Sportovní hala (17:25, 17:55, 18:34, 19:14, 19:54) are trolleybuses of 14 that run on. Most of its real trolleybuses have a battery or a generator, so they can also run without the wire.",
+   "note": "Trolleybus 4 goes from Podhoří through the centre to Vršava, Kostelec, Lešná zoo and Štípa and back, every 30 minutes. Between them there is a short round every 30 minutes: Podhoří – náměstí Míru as 5 and on as 4 back to Podhoří, the passengers stay on. Here one line runs the long and the short round in turn. From 17:11 the short round ends and one leaves for Vršava and Lešná every 20 minutes, in turn printed as 5 to Vršava and on as 4 (17:11, 17:53, 18:33) and as 4 all the way; so do the 5s of 12:08 and 12:33. The 5 of 19:13 ends at Sportovní hala. Most of its real trolleybuses have a battery or a generator, so they can also run without the wire.",
    "sim": [
     {
      "name": "4 + 5",
@@ -662,7 +570,6 @@
        "to": "Zlín, Podhoří, točna",
        "lines": [
         "005",
-        "010",
         "004"
        ],
        "stops": [
@@ -688,7 +595,7 @@
         "Zlín, Podhoří, točna"
        ],
        "rt": 30,
-       "core_to": "Zlín, náměstí Práce",
+       "core_to": "Zlín, náměstí Míru",
        "at": [
         "15:06"
        ],
@@ -865,7 +772,7 @@
     "Zlín, náměstí Míru",
     "Zlín, Antonínova"
    ],
-   "note": "Trolleybus 13 poliklinika – Školní – Lazy – Lesní Čtvrť and back by náměstí Míru to Antonínova, next to poliklinika: a few extra trolleybuses beside 3 and 15, here one an hour, set between them. The real ones run at uneven minutes: to Lesní Čtvrť 12:44, 13:24 and 13:32 (these three from Univerzitní park), 13:53, 14:47, 15:18, back 13:40, 14:10, 15:05 and 19:10. Other trolleybuses leave Lesní Čtvrť and run on under another number: 13:00 (as 2 to Otrokovice), 13:18 (as 10 to Malenovice), 13:56 (as 7 to Kocanda), 15:40 (as 1 to Sportovní hala), 17:21 (as 2 to Bartošova Čtvrť). Most trips printed as 13, from náměstí Míru to Antonínova, are trolleybuses of 9, on its card.",
+   "note": "Trolleybus 13 poliklinika – Školní – Lazy – Lesní Čtvrť and back by náměstí Míru to Antonínova, next to poliklinika: a few extra trolleybuses beside 3 and 15, here one an hour, set between them. The real ones run at uneven minutes: to Lesní Čtvrť 12:44, 13:24 and 13:29 (these three from Univerzitní park), 13:53, 14:47, 15:18, back 13:37, 14:10 and 15:05. Other trolleybuses leave Lesní Čtvrť and run on under another number: 13:00 (as 2 to Otrokovice), 13:18 (as 10 to Malenovice), 13:41 (as 7 to Kocanda), 15:40 (as 1 to Sportovní hala), 17:21 (as 2 to Bartošova Čtvrť).",
    "sim": [
     {
      "name": "13",
@@ -926,10 +833,12 @@
    "core": [
     "Zlín, Jižní Svahy, Středová",
     "Zlín, Čepkov",
+    "Zlín, Školní",
+    "Zlín, náměstí Míru",
     "Zlín, náměstí Práce",
     "Zlín, Filmové Ateliéry, točna"
    ],
-   "note": "Trolleybus 14 Jižní Svahy, Středová – náměstí Práce – Lesní hřbitov – Filmové Ateliéry, every 24 minutes from 14:20 to 16:18. 16 runs in the middle between them, so one of the two leaves Středová every 12 minutes, halfway between the 9s. Every 30 minutes before 14:00, every 15 to 40 after 16:18. In the evening every second 14 from Středová runs on at náměstí Práce as 5 to Sportovní hala (17:14, 17:44, 18:23, 19:03, 19:43): not modelled. Most of its real trolleybuses have a battery or a generator, so they can also run without the wire.",
+   "note": "Trolleybus 14 Jižní Svahy, Středová – Školní – náměstí Míru – náměstí Práce – Lesní hřbitov – Filmové Ateliéry, every 24 minutes from 14:07 to 15:19 and back from 14:17 to 15:05, about every 30 before and until 17:15, later every 40. 16 runs in the middle between them, so one of the two leaves Středová every 12 minutes, halfway between the 9s. In the evening more 14s run between Středová and Sportovní hala: 17:30, 18:08, 18:48 and 19:28, back 18:08, 18:48 and 19:28; not modelled. Most of its real trolleybuses have a battery or a generator, so they can also run without the wire.",
    "sim": [
     {
      "name": "14",
@@ -949,15 +858,20 @@
         "Zlín, Pod Babou",
         "Zlín, Čepkov",
         "Zlín, u zámku",
+        "Zlín, Školní",
+        "Zlín, náměstí Míru",
         "Zlín, náměstí Práce",
         "Zlín, Zimní stadion",
         "Zlín, U Majáku, křižovatka",
+        "Zlín, U Majáku, točna",
+        "Zlín, U Majáku, Ke Křibům",
         "Zlín, Lesní hřbitov",
+        "Zlín, Filmové Ateliéry, Fabiánka",
         "Zlín, Filmové Ateliéry, točna"
        ],
-       "rt": 20,
+       "rt": 28,
        "at": [
-        "15:09"
+        "14:07"
        ]
       },
       {
@@ -975,6 +889,8 @@
         "Zlín, U Majáku, křižovatka",
         "Zlín, Zimní stadion",
         "Zlín, náměstí Práce",
+        "Zlín, Školní",
+        "Zlín, náměstí Míru",
         "Zlín, u zámku",
         "Zlín, Čepkov",
         "Zlín, Pod Babou",
@@ -983,14 +899,13 @@
         "Zlín, Budovatelská",
         "Zlín, Jižní Svahy, Středová"
        ],
-       "rt": 25,
+       "rt": 28,
        "at": [
-        "15:30"
-       ],
-       "lay": 1
+        "14:17"
+       ]
       }
      ],
-     "why": "At Filmové Ateliéry the trolleybus leaves one minute after it comes, as the real ones do.",
+     "why": "",
      "window": [
       "14:00",
       "16:00"
@@ -1006,7 +921,7 @@
     "Zlín, náměstí Práce",
     "Zlín, Jižní Svahy, Středová"
    ],
-   "note": "Trolleybus 16 Prštné – poliklinika – náměstí Práce – Jižní Svahy, Středová, every 24 minutes from 14:09 to 16:10, in the middle between the trolleybuses of 14. Every 30 minutes before 14:00; after 16:10 only one trip each way (from Středová 16:42, from Prštné 17:07).",
+   "note": "Trolleybus 16 Prštné – poliklinika – náměstí Práce – Jižní Svahy, Středová, every 24 minutes from 13:55 to 15:31 and from Prštné from 14:39 to 15:49, in the middle between the trolleybuses of 14. Every 30 minutes before; the last ones leave Středová at 16:01 and 16:31, Prštné at 16:26 and 17:04. The 14:19 from Prštné is an extra one.",
    "sim": [
     {
      "name": "16",
@@ -1031,9 +946,9 @@
         "Zlín, Budovatelská",
         "Zlín, Jižní Svahy, Středová"
        ],
-       "rt": 21,
+       "rt": 19,
        "at": [
-        "15:22"
+        "14:39"
        ]
       },
       {
@@ -1055,9 +970,9 @@
         "Zlín, Zahradnická",
         "Zlín, Prštné, Náves"
        ],
-       "rt": 18,
+       "rt": 16,
        "at": [
-        "15:21"
+        "14:43"
        ]
       }
      ],
@@ -1077,7 +992,7 @@
     "Zlín, Příluky, točna",
     "Zlín, Sportovní hala"
    ],
-   "note": "Trolleybus 1 Sportovní hala – Slovenská – Příluky, hourly here with one trolleybus. 1, 11, 12 and 90 share the road to Příluky: together they leave Univerzitní park every 12 minutes in the main hours, really and here. The real 1 leaves at 13:57 and 14:57, back at 14:16, 15:28 and 16:33; the 16:19 starts at náměstí Práce. From 17:03 it runs every 15 to 40 minutes, because 11 and 12 run less then: not modelled. Most trips printed as 1 (from Baťova nemocnice) are trolleybuses of 8, on the card of 7. Two single 1s to Sportovní hala run on from other lines: 15:43 from náměstí Míru (a 10) and 15:44 from Slovenská (a 13). Most of its real trolleybuses have a battery or a generator, so they can also run without the wire.",
+   "note": "Trolleybus 1 Sportovní hala – Slovenská – Příluky, hourly here with one trolleybus. 1, 11, 12 and 90 share the road to Příluky: together they leave Univerzitní park every 12 minutes in the main hours, really and here. The real 1 leaves at 13:57 and 14:57, back at 14:16, 15:28 and 16:33; the 16:19 starts at náměstí Práce. From 17:03 it runs every 15 to 40 minutes, because 11 and 12 run less then: not modelled. The 1s from Podvesná XVII (12:51, 13:53, 19:49) come from the depot. Two single 1s to Sportovní hala run on from other lines: 15:43 from náměstí Míru (a 10) and 15:44 from Slovenská (a 13). Most of its real trolleybuses have a battery or a generator, so they can also run without the wire.",
    "sim": [
     {
      "name": "1",
@@ -1405,7 +1320,7 @@
     "Otrokovice, průmyslový areál",
     "Zlín, Jižní Svahy, Kocanda"
    ],
-   "note": "Trolleybuses 2 Bartošova Čtvrť – Baťova nemocnice – centre – Malenovice – Otrokovice and 6 Jižní Svahy – náměstí Práce – Malenovice – Otrokovice, each every 12 minutes from 13:45 to 15:45, every 15 before and until 16:45, then every 20. Between the centre and Otrokovice they take turns every 6 minutes. Here one Simutrans line runs both: at Otrokovice everyone gets off, and the trolleybus that came as 2 leaves as 6, and the other way round. Some of the real ones do this every day. For the shift changes one trolleybus goes from Otrokovice railway station to průmyslový areál and back (5:57, 13:57, 21:53), the only trolleybus there: a line of its own. The real one is a 2 that comes from Bartošova Čtvrť (13:15) and goes back there. Trips that end at Baťova nemocnice go to the depot; those from Školní (17:12, 17:28, 19:40) are 8s that run on. The 13:07 from náměstí Míru to Otrokovice and the 17:26 from Dlouhá to Bartošova Čtvrť are trolleybuses from Lesní Čtvrť (printed 16 and 13) that run on as 2.",
+   "note": "Trolleybuses 2 Bartošova Čtvrť – Baťova nemocnice – centre – Malenovice – Otrokovice and 6 Jižní Svahy – náměstí Práce – Malenovice – Otrokovice, each every 12 minutes from 13:45 to 15:45, every 15 before and until 16:45, then every 20. Between the centre and Otrokovice they take turns every 6 minutes. Here one Simutrans line runs both: at Otrokovice everyone gets off, and the trolleybus that came as 2 leaves as 6, and the other way round. Some of the real ones do this every day. For the shift changes one trolleybus goes from Otrokovice railway station to průmyslový areál and back (5:57, 13:57, 21:53), the only trolleybus there: a line of its own. The real one is a 2 that comes from Bartošova Čtvrť (13:15) and goes back there. Trips that end at Baťova nemocnice go to the depot. The 13:07 from náměstí Míru to Otrokovice and the 17:26 from Dlouhá to Bartošova Čtvrť are trolleybuses from Lesní Čtvrť (printed 16 and 13) that run on as 2, the 19:32 from Školní to Bartošova Čtvrť is a 9 that runs on.",
    "sim": [
     {
      "name": "2 + 6",
@@ -2824,9 +2739,9 @@
  },
  "unmodelled": {
   "046": "The round Velíková – Štípa – Kostelec – Velíková, every 30 minutes until 13:36 and every 40 from 17:10, when 36 and 35 do not run. Every stop is on 4 or on 36 + 35.",
-  "091": "Single trips by Příluky and Jaroslavice: 13:46 from Dřevnická, škola to Příluky, and 18:58 and 19:48 from Příluky, Za Kapličkou to the depot. Every stop is on 1, 2, 11, 12, 31 or 38.",
+  "091": "Single trips by Příluky and Jaroslavice: 13:46 from Dřevnická, škola to Příluky, and 18:58 and 19:48 from Příluky, Za Kapličkou to the depot. Every stop is on 1, 2, 7 + 8, 11, 12, 31 or 38.",
   "092": "The school bus Podhoří, škola – Prštné – Louky (13:15, 14:05, 15:20); the 13:36 and 14:36 from Louky, točna run on as 70 to Školní and to the depot. Every stop but Podhoří, škola is on 3, 4, 10 or 16.",
-  "099": "Early-morning and late-evening trolleybuses, no trip between 12:00 and 20:00. Every stop is on 2 + 6, 7 + 8, 10 + 9 or 155.",
+  "099": "Early-morning and late-evening trolleybuses, no trip between 12:00 and 20:00. Every stop is on 2 + 6, 7 + 8, 9 or 155.",
   "057": "Two late-evening trips Otrokovice – Bělov (22:06, back 22:22)."
  },
  "coverage_exceptions": {
@@ -2841,16 +2756,6 @@
    "Two lines with the same values, 9 + 8 trolleybuses."
   ],
   [
-   "009",
-   "The round by Baťova nemocnice (13:52, 14:28, 15:39) has its own line, so 9 needs two lines, 11 values and 5 trolleybuses. All slots are within 2 minutes of the real ones.",
-   "One line 10 + 9 every 12 minutes (poliklinika :06, Středová :03), 2 values and 4 trolleybuses, without the round; all its stops are on 7 + 8 and 10 + 9."
-  ],
-  [
-   "010",
-   "Every 18 minutes, within a minute of the real 14:05, 14:23, 14:42, 14:59, 15:16 and 15:36 from Malenovice.",
-   "These six times every 120 minutes, also 3 trolleybuses."
-  ],
-  [
    "004",
    "The long and the short round are one line with 4 trolleybuses, 10 to 12 minutes at Podhoří after each round.",
    "Two lines with the same values, 3 + 2 trolleybuses."
@@ -2862,13 +2767,8 @@
   ],
   [
    "013",
-   "Every 60 minutes, set in the middle between 3 and 15 at Lesní Čtvrť. The real ones of 13:30 – 15:30 are three each way: poliklinika 13:53, 14:47, 15:18, Lesní Čtvrť 13:40, 14:10, 15:05.",
-   "Without it, one trolleybus less; every stop is on 3, 15 or 10 + 9."
-  ],
-  [
-   "014",
-   "Every 24 minutes, five each way in two hours, as 14 and 16 run in turn from 14:09 to 16:18; between 15:00 and 17:00 the real 14 has six each way, when 16 has fewer.",
-   "Středová 15:09, 15:33, 15:57, 16:12, 16:27, 16:58 and Filmové Ateliéry 15:06, 15:30, 15:54, 16:18, 16:33, 16:48 every 120 minutes, 4 trolleybuses."
+   "Every 60 minutes, set in the middle between 3 and 15 at Lesní Čtvrť. The real ones of 13:30 – 15:30 are three each way: poliklinika 13:53, 14:47, 15:18, Lesní Čtvrť 13:37, 14:10, 15:05.",
+   "Without it, one trolleybus less; every stop is on 3, 15 or 31."
   ],
   [
    "001",
@@ -2909,7 +2809,7 @@
  "network_state": [
   [
    "in",
-   "Timetables valid from 13 December 2026",
+   "Timetables valid from 1 January 2027",
    "Every line runs its regular timetable."
   ]
  ]

@@ -200,7 +200,7 @@
     "Praha, Roztyly",
     "Křelovice"
    ],
-   "note": "Pelhřimov – Červená Řečice – Košetice – Čechtice – Loket, u dálnice – Praha, Roztyly (Vysočina operator). Exactly hourly all day: Roztyly :30, Pelhřimov :35. The Pelhřimov 15:35 and 17:35 trips end at Loket, u dálnice; they are read there and run to Prague in the game. Pelhřimov, Červená Řečice and Čechtice, Malá Paseka have no other line.",
+   "note": "Pelhřimov – Červená Řečice – Košetice – Čechtice – Loket, u dálnice – Praha, Roztyly (Vysočina operator). Exactly hourly all day: Roztyly :30, Pelhřimov :35. The Pelhřimov 15:35 and 17:35 trips end at Loket, u dálnice; they are read there and run to Prague in the game. Čechtice, Malá Paseka has no other line.",
    "sim": [
     {
      "name": "401",
@@ -2191,7 +2191,7 @@
     "Český Šternberk, Čejkovice",
     "Uhlířské Janovice, náměstí"
    ],
-   "note": "Benešov – Struhařov – Třebešice – Divišov – Český Šternberk – Uhlířské Janovice. Benešov :45 every hour, alternating: odd hours to Uhlířské Janovice (13:48, 15:45, 17:45), even hours to Český Šternberk, Čejkovice (12:45, 14:45, 16:45); back from Uhlířské Janovice :10 odd hours (13:10–19:10) and from Čejkovice :34 even hours (14:34, 16:34). One Simutrans line per end, each every 120 and exact. Pooling option (not applied): the buses alternate between the two ends at Benešov, which as one circuit would need 3 buses instead of 4.",
+   "note": "Benešov – Struhařov – Třebešice – Divišov – Český Šternberk – Uhlířské Janovice. Benešov :46 every hour, alternating: odd hours to Uhlířské Janovice (13:49, 15:46, 17:46), even hours to Český Šternberk, Čejkovice (12:46, 14:46, 16:46); back from Uhlířské Janovice :10 odd hours (13:10–19:10) and from Čejkovice :34 even hours (14:34, 16:34). One Simutrans line per end, each every 120 and exact. Pooling option (not applied): the buses alternate between the two ends at Benešov, which as one circuit would need 3 buses instead of 4.",
    "sim": [
     {
      "name": "791",
@@ -2201,7 +2201,7 @@
        "fr": "Benešov, Terminál",
        "to": "Uhlířské Janovice, náměstí",
        "at": [
-        "15:45"
+        "15:46"
        ]
       },
       {
@@ -2212,7 +2212,7 @@
        ]
       }
      ],
-     "why": "Benešov :45 odd hours → Uhlířské Janovice, náměstí (65 min, via Divišov, Český Šternberk and Zbizuby), Uhlířské Janovice :10 odd hours → Benešov (64 min). 2 buses."
+     "why": "Benešov :46 odd hours → Uhlířské Janovice, náměstí (64 min, via Divišov, Český Šternberk and Zbizuby), Uhlířské Janovice :10 odd hours → Benešov (64 min). 2 buses."
     },
     {
      "name": "791 Čejkovice",
@@ -2222,7 +2222,7 @@
        "fr": "Benešov, Terminál",
        "to": "Český Šternberk, Čejkovice",
        "at": [
-        "14:45"
+        "14:46"
        ]
       },
       {
@@ -2233,7 +2233,7 @@
        ]
       }
      ],
-     "why": "Benešov :45 even hours → Český Šternberk, Čejkovice (42 min), Čejkovice :34 even hours → Benešov (38 min). 2 buses (the bus waits 67 min at Čejkovice, as in the timetable)."
+     "why": "Benešov :46 even hours → Český Šternberk, Čejkovice (41 min), Čejkovice :34 even hours → Benešov (38 min). 2 buses (the bus waits 67 min at Čejkovice, as in the timetable)."
     }
    ],
    "timed_stops": [
@@ -3454,7 +3454,7 @@
     "Čechtice, Jeníkov",
     "Pravonín"
    ],
-   "note": "Vlašim – Bolina – Zdislavice – Miřetice – Chmelná – Čechtice, Jeníkov – Nakvasovice – Dobříkovice – Pravonín. Every 2 hours: Vlašim :45 even hours (14:45, 16:45), Pravonín :29 odd hours (15:29, 17:29), turning at Pravonín in 3 minutes. Off: Vlašim 12:45 → Jeníkov and back 13:21, Vlašim 18:50. The only service of Vlašim, Bolina.",
+   "note": "Vlašim – Bolina – Zdislavice – Miřetice – Chmelná – Čechtice, Jeníkov – Nakvasovice – Dobříkovice – Pravonín. Every 2 hours: Vlašim :45 even hours (14:45, 16:45), Pravonín :31 odd hours (15:31, 17:31), turning at Pravonín in 2 minutes. Off: Vlašim 12:45 → Jeníkov and back 13:23, Vlašim 18:50. The only service of Vlašim, Bolina.",
    "sim": [
     {
      "name": "849",
@@ -3471,11 +3471,11 @@
        "fr": "Pravonín",
        "to": "Vlašim, Terminál",
        "at": [
-        "15:29"
+        "15:31"
        ]
       }
      ],
-     "why": "Vlašim 16:45 → Pravonín (41 min, via Chmelná, Jeníkov, Nakvasovice and Dobříkovice), Pravonín 15:29 → Vlašim (41 min). One bus."
+     "why": "Vlašim 16:45 → Pravonín (44 min, via Chmelná, Jeníkov, Nakvasovice and Dobříkovice), Pravonín 15:31 → Vlašim (44 min). One bus."
     }
    ]
   },
@@ -3709,17 +3709,17 @@
     "Votice, železniční stanice",
     "Jankov, Bedřichovice"
    ],
-   "note": "Votice town shuttles (autobusové stanoviště – železniční stanice – Beztahov) and Votice – Neustupov – Jankov, Bedřichovice. The Bedřichovice round of the afternoon is Votice 15:10 → 15:44, Bedřichovice 15:57 → Votice 16:27: every 240, one bus, the only service of Bedřichovice, Čestín, Skrýšov, Broumovice, Vlčkovice and Votice, Amerika. Off: Votice 13:05; Bedřichovice 13:47. Listed: the town shuttles (stops on 550 and 554) and Votice, železniční stanice → Vlčkovice 17:10. Minutes from the pid.cz timetable valid from 13 Dec 2026: the data export lacks this line's weekday trips.",
+   "note": "Votice – Neustupov – Jankov, Bedřichovice every 2 hours, some trips from or to Votice, Beztahov. Votice, autobusové stanoviště 13:05 and 15:05, Bedřichovice 12:01, 14:01 and 16:01: every 120, exact, one bus, the only service of Bedřichovice, Čestín, Skrýšov, Broumovice, Vlčkovice and Votice, Amerika. Listed: Jankov 11:47 → Bedřichovice, Votice 17:20 → Vlčkovice.",
    "sim": [
     {
      "name": "532",
-     "every": 240,
+     "every": 120,
      "legs": [
       {
        "fr": "Votice, autobusové stanoviště",
        "to": "Jankov, Bedřichovice",
        "at": [
-        "15:10"
+        "15:05"
        ],
        "stops_via": [
         "Votice, Amerika"
@@ -3729,11 +3729,11 @@
        "fr": "Jankov, Bedřichovice",
        "to": "Votice, autobusové stanoviště",
        "at": [
-        "15:57"
+        "16:01"
        ]
       }
      ],
-     "why": "Votice, autobusové stanoviště 15:10 → Jankov, Bedřichovice (34 min, via Amerika, Ohrada, Broumovice, Vlčkovice and Čestín, as the 13:05 runs), Bedřichovice 15:57 → Votice (30 min). One bus."
+     "why": "Votice, autobusové stanoviště 13:05, 15:05 … → Jankov, Bedřichovice (35 min, via Amerika, Ohrada, Broumovice, Vlčkovice and Čestín), Bedřichovice 14:01, 16:01 … → Votice (31 min). One bus."
     }
    ]
   },
@@ -3746,7 +3746,7 @@
     "Votice, železniční stanice",
     "Votice, Beztahov"
    ],
-   "note": "Vlašim – Kondrac – Louňovice – Zvěstov – Ratměřice – Jankov – Votice, Beztahov (in Vlašim by Velíšská and Ovčiny). Hourly: Vlašim :17 (14:17, 16:17–18:17; 13:10 and 15:10 in between), Beztahov :53 (13:53–16:53). Modelled at :17 / :53 (16:00). The trips via Zvěstov, Roudný (Beztahov 14:53, 16:53, 18:28; Vlašim 13:10, 15:10) serve Roudný and Libouň, rozcestí Roudný, stops only 550 serves; the way back runs that road. Off: Vlašim 13:10, 15:10; Beztahov 18:28, 19:28. Minutes from the pid.cz timetable valid from 13 Dec 2026: the data export lacks this line's weekday trips.",
+   "note": "Vlašim – Kondrac – Louňovice – Zvěstov – Ratměřice – Jankov – Votice, Beztahov (in Vlašim by Velíšská and Ovčiny). Hourly: Vlašim :17 (14:17–16:17, 18:17; 13:10 and 17:10 in between), Beztahov :53 (13:53–16:53). Modelled at :17 / :53 (16:00). The trips via Zvěstov, Roudný (Beztahov 14:53, 16:53, 18:28; Vlašim 13:10, 17:10) serve Roudný and Libouň, rozcestí Roudný, stops only 550 serves; the way back runs that road. Off: Vlašim 13:10, 17:10; Beztahov 18:28, 19:28.",
    "sim": [
     {
      "name": "550",
@@ -3781,7 +3781,7 @@
     "Votice, Kaliště",
     "Heřmaničky, železniční stanice"
    ],
-   "note": "Votice – Kaliště and Votice – Smilkov – Heřmaničky, železniční stanice (the Smilkov trips run on to Heřmaničky), two hourly shuttles; the Heřmaničky :35 trips run on through Votice (:50, leaving :00) to Kaliště, and two buses alternate: Votice :00 → Kaliště, Kaliště :14 → Votice, Votice :05 → Heřmaničky, Heřmaničky :35 → Votice (13:00–17:50). The Votice 13:10, 15:05 and 17:05 run on to Heřmaničky, Velké Heřmanice and come back from there at 13:31, 15:31, 17:31 (Velké Heřmanice is on 556, Příbramsko sheet). One Simutrans line per end; one circuit would need the same two buses. Minutes from the pid.cz timetable valid from 13 Dec 2026: the data export lacks this line's weekday trips.",
+   "note": "Votice – Kaliště and Votice – Smilkov – Heřmaničky, železniční stanice (the Smilkov trips run on to Heřmaničky), two hourly shuttles; the Heřmaničky :35 trips run on through Votice (:50, leaving :00) to Kaliště, and two buses alternate: Votice :00 → Kaliště, Kaliště :14 → Votice, Votice :05 → Heřmaničky, Heřmaničky :35 → Votice (13:00–17:50). The Votice 13:10, 15:05 and 17:05 run on to Heřmaničky, Velké Heřmanice and come back from there at 13:31, 15:31, 17:31 (Velké Heřmanice is on 556, Příbramsko sheet). One Simutrans line per end; one circuit would need the same two buses.",
    "sim": [
     {
      "name": "554",
@@ -3844,7 +3844,7 @@
     "Vojkov, Sledovice",
     "Vojkov"
    ],
-   "note": "Votice – Olbramovice – Vrchotovy Janovice – Vojkov. Its afternoon round is Vojkov 14:15 → Votice and Votice 15:35 → Vojkov (the bus gets to Vojkov by the school trip Votice 13:05 → Vrchotovy Janovice, u sokolovny, on at 13:58 → Vojkov). Every 180 at these two trips (also Votice 6:35, and 9:35, which ends at Vojkov, Sledovice), exact. The only service of Vojkov, Sledovice, Minartice and Bezmíř. Off: Votice 13:05, Vrchotovy Janovice 13:58. Minutes from the pid.cz timetable valid from 13 Dec 2026: the data export lacks this line's weekday trips.",
+   "note": "Votice – Olbramovice – Vrchotovy Janovice – Vojkov. Its afternoon round is Vojkov 14:15 → Votice and Votice 15:35 → Vojkov (the bus gets to Vojkov by the school trip Votice 13:05 → Vrchotovy Janovice, u sokolovny, on at 13:58 → Vojkov). Every 180 at these two trips (also Votice 6:35, and 9:35, which ends at Vojkov, Sledovice), exact. The only service of Vojkov, Sledovice, Minartice and Bezmíř. Off: Votice 13:05, Vrchotovy Janovice 13:58.",
    "sim": [
     {
      "name": "566",
@@ -3876,7 +3876,7 @@
     "Mezno"
    ],
    "anchor": "14:30",
-   "note": "Miličín – Petrovice – Nové Dvory – Mezno – Miličín, a one-way circle (32 min): 11:15, 13:45, 14:45, 15:45. Its bus runs 459 Miličín – Votice and back between the 13:45 and 14:45 circles (PID's vehicle blocks; bus 7802 on 15 Dec): Simutrans line 568 + 459, every 480 with the three afternoon circles. The only service of Mezno and seven Miličín villages.",
+   "note": "Miličín – Petrovice – Nové Dvory – Mezno – Miličín, a one-way circle (32 min): 13:45, 14:45, 15:45. Its bus runs 459 Miličín – Votice and back between the 13:45 and 14:45 circles (PID's vehicle blocks; bus 7802 on 15 Dec): Simutrans line 568 + 459, every 480 with the three afternoon circles. The only service of Mezno and seven Miličín villages.",
    "sim": [
     {
      "name": "568 + 459",
@@ -4490,7 +4490,7 @@
     "Lukavec",
     "Čechtice"
    ],
-   "note": "Pacov – Bratřice – Mezilesí – Lukavec – Čechtice (Vysočina), and the Pacov town shuttle (železniční stanice – autobusové nádraží – Jetřichovská křižovatka). Every 2 hours: Pacov :18 even hours to Čechtice (12:18–16:18), Čechtice :50 even hours (12:50–16:50), exact. In the 1 h 40 min at Čechtice the bus runs a round of 866 to Košetice (in at :08, out as 866 at :23; back from Košetice at :35, out as 865 at :50; all three afternoon rounds on the live map of 15 Dec), so 865 and 866 are one Simutrans line, 865 + 866, on this card (865 has 24 stops, 866 12). The shuttle runs on the odd hours, železniční stanice :50 (13:50, 15:50, 17:50) and Jetřichovská křižovatka :58 (13:58, 15:58, 17:58), exact, by the same buses in their wait at Pacov (live map of 15 Dec), so it is part of 865 + 866 too. Off the pattern: the three school extras in the town, 14:39 from Pacov, strojírny, 14:46 from Jetřichovská křižovatka and 15:05 from železniční stanice (stops on 865).",
+   "note": "Pacov – Bratřice – Mezilesí – Lukavec – Čechtice (Vysočina), and the Pacov town shuttle (železniční stanice – autobusové nádraží – Jetřichovská křižovatka). Every 2 hours: Pacov :18 even hours to Čechtice (12:18–16:18), Čechtice :50 even hours (12:50–16:50), exact. In the 1 h 40 min at Čechtice the bus runs a round of 866 to Košetice (in at :08, out as 866 at :23; back from Košetice at :35, out as 865 at :50; all three afternoon rounds on the live map of 15 Dec), so 865 and 866 are one Simutrans line, 865 + 866, on this card (865 has 24 stops, 866 12). The shuttle runs on the odd hours, železniční stanice :50 (13:50, 15:50, 17:50) and Jetřichovská křižovatka :58 (13:58, 15:58, 17:58), exact, by the same buses in their wait at Pacov (live map of 15 Dec), so it is part of 865 + 866 too. Off the pattern: the three school extras in the town, 14:39 from Pacov, strojírny, 14:46 from Jetřichovská křižovatka and 15:05 from železniční stanice (stops on 865). The bus of 270 from Světlá nad Sázavou (17:51) runs on from Pacov at 19:34 to the railway station.",
    "sim": [
     {
      "name": "865 + 866",
@@ -4769,7 +4769,7 @@
     "Střezimíř, náměstí",
     "Mezno"
    ],
-   "note": "Votice – Miličín and a circle from Miličín by Červený Újezd, Ješetice, Střezimíř and Mezno back to Miličín (32 min); 569 no longer runs to Sedlec-Prčice (454 now runs Střezimíř – Červený Újezd – Sedlec-Prčice). The circle leaves Miličín at 9:15, 13:15, 15:15 and 17:15 (the 13:15 is the Votice 13:00 running on): every 120 at :15 odd hours, exact. The Votice – Miličín part is on 459. The only service of Ješetice, Ješetice, Radíč and Červený Újezd's Horní Borek, Zátiší, Deboreč, rozcestí Řikov and Nové Dvory. Minutes from the pid.cz timetable valid from 13 Dec 2026: the data export lacks this line's weekday trips.",
+   "note": "Votice – Miličín and a circle from Miličín by Červený Újezd, Ješetice, Střezimíř and Mezno back to Miličín (32 min); 569 no longer runs to Sedlec-Prčice (454 now runs Střezimíř – Červený Újezd – Sedlec-Prčice). The circle leaves Miličín at 9:15, 13:15, 15:15 and 17:15 (the 13:15 is the Votice 13:00 running on): every 120 at :15 odd hours, exact. The Votice – Miličín part is on 459. The only service of Ješetice, Ješetice, Radíč and Červený Újezd's Horní Borek, Zátiší, Deboreč, rozcestí Řikov and Nové Dvory.",
    "sim": [
     {
      "name": "569",
@@ -4974,7 +4974,7 @@
    "Run 332 Neveklov on to Budějovická in service, as the real bus does: the same 4 buses, but at 16:47 and 17:47 two buses then leave Jílové for Prague (the trunk's :47 slot and this one), and 18 more entries."
   ]
  ],
- "notes": "Okres Benešov with its Prague lines (332, 337, 339 from Budějovická; 382, 383 from Háje; 406, 426, 401, 408 from Roztyly) and the lines from the Jihočeský kraj and Vysočina that reach it (401, 408, 453, 455, 456, 457, 459, 846, 865, 866, 867). Every terminus is a loop: each typed value is the real minute − 1. Outstation lines (339, 382, 755: the buses sleep at the far end) are timed both ways at the inbound rate; their extra departures towards the far end are listed, as the owner set on 25 Oct 2026. Where the real timetable sends the arriving bus straight back (426 and 406 at Roztyly, 453 at Tábor and Mladá Vožice, 840, 841, MHD Benešov 3, 848 Zdiměřice), the leg has a 0-minute wait so the bus count follows the real turn; this assumes the fork's automatic Leave up to lets a bus that arrives on the real minute leave although the loop rule typed it 1 min earlier (an engine question, still to confirm). Vlašim, Terminál is a timed pulse at :50, when 426 leaves for Prague and 790, 455, 842 and others arrive (their 0-minute chains to 426 are this connection, not through buses). Through-running seen in the timetable, to confirm on the live map of 2 Nov: 337's Benešov – Nespeky shorts run on as 651 to Pyšely (all of them); 408 and 459 buses go on as 453 at Tábor (9 of 16, 5 of 11); the Sulice, Želivec shorts of 339 follow 335 arrivals (7 of 7); MHD Benešov 4 runs on the bus of 2's Terminál short trips (modelled as one line, MHD Benešov 2 + 4); MHD Benešov 1's Terminál – Albert short trips and 3 run through at Terminál both ways (modelled as one line, MHD Benešov 3 + 1 Terminál). Pooling (not applied): 426's Prague trips and its Benešov shorts turn into each other at Vlašim in about 10 minutes; 791's two ends alternate at Benešov (3 buses as one circuit instead of 4); 752 Týnec's shorts fit in the Jílové buses' 55-minute layover at Benešov (752 and 752 Týnec, 5 buses, about 3 pooled); 453 Vlašim runs with 453 at Tábor and Mladá Vožice (4 buses, 3 pooled). X390 (Rabyně – Slapy) replaces line 390's closed section over the Slapy dam until 31 Dec 2027 and is modelled as it runs. Alternative to 651 Nespeky, if the real working should show: one circuit 651 Benešov every 120 (Benešov 15:29 → Nespeky as 337, on at 15:48 → Pyšely as 651, Pyšely 14:55 → Nespeky, on at 15:02 → Benešov as 337), 1 bus, the same as now. Owner, 2 Nov 2026: places whose only afternoon service is PID Haló (on demand) get a Simutrans line from their fixed trips, at most every 480 (here 848 Zdiměřice, which also runs Haló 887's Novotinky and Býkovice loops).",
+ "notes": "Okres Benešov with its Prague lines (332, 337, 339 from Budějovická; 382, 383 from Háje; 406, 426, 401, 408 from Roztyly) and the lines from the Jihočeský kraj and Vysočina that reach it (401, 408, 453, 455, 456, 457, 459, 846, 865, 866, 867). Every terminus is a loop: each typed value is the real minute − 1. Outstation lines (339, 382, 755: the buses sleep at the far end) are timed both ways at the inbound rate; their extra departures towards the far end are listed, as the owner set on 25 Oct 2026. Where the real timetable sends the arriving bus straight back (426 and 406 at Roztyly, 453 at Tábor and Mladá Vožice, 840, 841, MHD Benešov 3, 848 Zdiměřice), the leg has a 0-minute wait so the bus count follows the real turn; this assumes the fork's automatic Leave up to lets a bus that arrives on the real minute leave although the loop rule typed it 1 min earlier (an engine question, still to confirm). Vlašim, Terminál is a timed pulse at :50, when 426 leaves for Prague and 790, 455, 842 and others arrive (their 0-minute chains to 426 are this connection, not through buses). Through-running seen in the timetable, to confirm on the live map of 2 Nov: 337's Benešov – Nespeky shorts run on as 651 to Pyšely (all of them); 408 and 459 buses go on as 453 at Tábor (9 of 16, 5 of 11); the Sulice, Želivec shorts of 339 follow 335 arrivals (7 of 7); MHD Benešov 4 runs on the bus of 2's Terminál short trips (modelled as one line, MHD Benešov 2 + 4); MHD Benešov 1's Terminál – Albert short trips and 3 run through at Terminál both ways (modelled as one line, MHD Benešov 3 + 1 Terminál). Pooling (not applied): 426's Prague trips and its Benešov shorts turn into each other at Vlašim in about 10 minutes; 791's two ends alternate at Benešov (3 buses as one circuit instead of 4); 752 Týnec's shorts fit in the Jílové buses' 55-minute layover at Benešov (752 and 752 Týnec, 5 buses, about 3 pooled); 453 Vlašim runs with 453 at Tábor and Mladá Vožice (4 buses, 3 pooled). X390 (Rabyně – Slapy) replaces line 390's closed section over the Slapy dam until 31 Dec 2027 and is modelled as it runs. Alternative to 651 Nespeky, if the real working should show: one circuit 651 Benešov every 120 (Benešov 15:29 → Nespeky as 337, on at 15:48 → Pyšely as 651, Pyšely 14:55 → Nespeky, on at 15:02 → Benešov as 337), 1 bus, the same as now. Owner, 2 Nov 2026: places whose only afternoon service is PID Haló (on demand) get a Simutrans line from their fixed trips, at most every 480 (here 848 Zdiměřice, which also runs Haló 887's Novotinky and Býkovice loops). Of the 12 January timetable: data/_design_2027_01_12.py.",
  "other_sheets": {
   "praha_bus": {
    "lines": [],
@@ -5098,8 +5098,9 @@
     "card": "791",
     "label": "791",
     "lines": [
-     "791 Čejkovice leaves Benešov, Terminál from stand 8 (the Stand cell was blank)",
-     "No typed value changes"
+     "791, Benešov, Terminál → Uhlířské Janovice: Every 120 stays, Offset 44 → 45 (real 13:49, 15:46, 17:46)",
+     "791 Čejkovice, Benešov, Terminál → Český Šternberk, Čejkovice: Every 120 stays, Offset 104 → 105 (real 12:46, 14:46, 16:46)",
+     "791 Čejkovice leaves Benešov, Terminál from stand 8 (the Stand cell was blank)"
     ]
    },
    {
@@ -5357,7 +5358,8 @@
     "card": "849",
     "label": "849",
     "lines": [
-     "Nothing to type: a spare-bus note changed (that bus now runs one of the new joint lines)"
+     "Pravonín → Vlašim, Terminál: Every 120 stays, Offset 28 → 30 (real 15:31, 17:31)",
+     "Vlašim → Pravonín, the stops and the bus stay"
     ]
    },
    {
@@ -5367,6 +5369,45 @@
      "New Simutrans line 795 + 776 on this card (the bus that runs the 776 loop at Zruč between two 795 trips): Vlašim, Terminál Every 480, Offset 249 (real 13:10) → Zruč nad Sázavou, Sázavan; there Every 480, Offset 314 (real 14:15), the 776 loop → Zruč again, Every 480, Offset 369 (real 15:10) → Vlašim. Build it from the card (its stop list is in typing order)",
      "Bus in: 7880 (Setra S 415 LE business), the bus of 776 on the Kutnohorsko page, whose loop this line now runs; game line 100776 (Zruč okružní) is not needed once this runs",
      "795 itself (every 60, 3 buses) does not change"
+    ]
+   },
+   {
+    "card": "532",
+    "label": "532",
+    "lines": [
+     "Votice, autobusové stanoviště → Jankov, Bedřichovice: Every 240 → 120, Offset 129 → 4 (real 13:05, 15:05)",
+     "Jankov, Bedřichovice → Votice, autobusové stanoviště: Every 240 → 120, Offset 176 → 60 (real 14:01, 16:01)",
+     "Votice → Bedřichovice, between Neustupov, Vlčkovice and Jankov: Neustupov, Královna; Jankov, Podolí; Jankov, Odlochovice; Ratměřice, u hřiště; Ratměřice, Habrovka (in your save: Neustupov, Broumovice again; Jankov, Otradovice; Jankov, pivovar)",
+     "Bedřichovice → Votice: the same five stops in the other order between Jankov and Neustupov, Vlčkovice, in place of Jankov, pivovar; Jankov, Otradovice; Neustupov, Broumovice",
+     "The bus stays"
+    ]
+   },
+   {
+    "card": "550",
+    "label": "550",
+    "lines": [
+     "Nothing to type: the line, its stops and its buses stay; the card now counts all its real departures"
+    ]
+   },
+   {
+    "card": "554",
+    "label": "554",
+    "lines": [
+     "Nothing to type: the line, its stops and its buses stay; the card now counts all its real departures"
+    ]
+   },
+   {
+    "card": "566",
+    "label": "566",
+    "lines": [
+     "Nothing to type: the line, its stops and its buses stay; the card now counts all its real departures"
+    ]
+   },
+   {
+    "card": "569",
+    "label": "569",
+    "lines": [
+     "Nothing to type: the line, its stops and its buses stay; the card now counts all its real departures"
     ]
    }
   ]
@@ -5616,8 +5657,8 @@
        "note": "PID stand 8 · 10 m south",
        "lines": [
         "750 → Louňovice pod Blaníkem 12:35, 14:35, 16:35, 18:35",
-        "791 Čejkovice → Český Šternberk 12:45, 14:45, 16:45, 18:45",
-        "791 → Uhlířské Janovice 13:45, 15:45, 17:45, 19:45",
+        "791 Čejkovice → Český Šternberk 12:46, 14:46, 16:46, 18:46",
+        "791 → Uhlířské Janovice 13:46, 15:46, 17:46, 19:46",
         "798 → Sázava 12:15, 14:15, 16:15, 18:15"
        ]
       }

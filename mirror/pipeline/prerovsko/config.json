@@ -276,7 +276,7 @@
   "zip": "../cr-plan/data/raw/jdf/2026-12-11/JDF_bus.zip",
   "export_label": "CIS JŘ bus export of 9 Dec 2026",
   "operator_ic": "NONE",
-  "why": "Scope: scope.json (60 licences). Line number = the last three digits of the licence; 403 is one line under two licences (780403 FTL, 920403 ARRIVA). The town lines of Přerov and Hranice and the long-distance line 920930 keep the whole licence.",
+  "why": "Scope: scope.json (58 licences). Line number = the last three digits of the licence; 403 is one line under two licences (780403 FTL, 920403 ARRIVA). The town lines of Přerov and Hranice and the long-distance line 920930 keep the whole licence.",
   "line_numbers": {
    "925101": "925101",
    "925102": "925102",
@@ -297,13 +297,38 @@
    "926007": "926007",
    "926008": "926008",
    "926013": "926013",
-   "926006": "926006",
-   "927007": "927007",
    "920930": "920930",
    "780403": "403",
    "920403": "403"
   },
   "prefer_inner": {},
+  "extra_zips": [
+   "data/raw/2027-01-12/jdf_later.zip"
+  ],
+  "later": {
+   "day": "2027-01-12",
+   "lics": [
+    "926001",
+    "926002",
+    "926003",
+    "926004",
+    "926005",
+    "926007",
+    "926008",
+    "926013"
+   ],
+   "why": "The town lines of Hranice have a new timetable from 1 January 2027 (export of 30 Dec 2026): its regular version, valid to 11 Dec 2027. The version with the detour runs until 30 April 2027. ARRIVA no longer runs lines 6 and 7 (926006, 927007).",
+   "names": {
+    "926001": "Hranice,Kaufland-aut.stanoviště-Cement záv.-Struhlovsko-Masarykovo nám.-sportovní areál",
+    "926002": "Hranice, Lhotka-Hranice, aut.st.-Hranice, pošta-Teplice n.Bečvou-Hranice, Valšovice",
+    "926003": "Hranice,Schäfer-Hranice,aut.st.-Drahotuše-Slavíč",
+    "926004": "Hranice,Schäfer-Hranice,aut.st.-Hranice,Struhlovsko-Hranice,Masarykovo nám.-Hranice,domov seniorů",
+    "926005": "Hranice,aut.st.-Lhotka,náves",
+    "926007": "Hranice,Schäfer-pošta-Hranice,nemocnice-Hranice,Cement záv.-Hranice,aut.st.-Schäfer",
+    "926008": "Hranice,Schäfer-Máchova-Masaryk.nám.-domov seniorů-Hranice,nemocnice-Schäfer",
+    "926013": "Hranice,Kaufland-Hranice,aut.st.-Drahotuše-Slavíč"
+   }
+  },
   "extra_lics": {
    "920403": "arriva",
    "920510": "arriva",
@@ -362,8 +387,6 @@
    "926007": "mhdhranice",
    "926008": "mhdhranice",
    "926013": "mhdhranice",
-   "926006": "mhdhranicearriva",
-   "927007": "mhdhranicearriva",
    "920930": "coach"
   }
  },
@@ -387,8 +410,6 @@
   "926007": "MHD Hranice 7",
   "926008": "MHD Hranice 8",
   "926013": "MHD Hranice 13",
-  "926006": "MHD Hranice 6",
-  "927007": "MHD Hranice 7",
   "920930": "920930"
  },
  "areas": [
@@ -458,20 +479,6 @@
    "depot": "",
    "fleet": [],
    "licences": "Licences 926001, 926002, 926003, 926004, 926005, 926007, 926008, 926013"
-  },
-  {
-   "id": "mhdhranicearriva",
-   "name": "MHD Hranice, ARRIVA autobusy",
-   "prefix": "NONE",
-   "kind": "mhd",
-   "ic": "25945408",
-   "town": "Hranice",
-   "operator": "ARRIVA autobusy a.s.",
-   "operator_short": "ARRIVA",
-   "branch": "ARRIVA autobusy",
-   "depot": "",
-   "fleet": [],
-   "licences": "Licences 926006, 927007"
   },
   {
    "id": "coach",
@@ -1345,7 +1352,7 @@
     "Hranice, autobusová stanice",
     "Hranice, sportovní areál"
    ],
-   "note": "Kaufland – bus station – Struhlovsko – sports ground every hour, on the real minutes; only the real 15:02 is 7 minutes later. The last real trips, 19:00 and 19:55, end at Struhlovsko and Motošín.",
+   "note": "Kaufland – bus station – Struhlovsko – sports ground every hour, on the real minutes; only the real 15:02 is 7 minutes later. The real 14:20 from the sports ground ends at Schäfer. The last real trips, 19:00 and 19:55, end at Struhlovsko and Motošín.",
    "sim": [
     {
      "name": "MHD Hranice 1",
@@ -1763,7 +1770,7 @@
     "Hranice, domov seniorů",
     "Hranice, Albert hypermarket"
    ],
-   "note": "Bus station – pošta – the old people's home – Hřbitovní – hospital – Albert every two hours. The real line has two trips each way, 13:05 and 15:10, back 13:35 and 15:40; the other slots stand for line 7, which joins the same stops with the home three times in the afternoon. In the afternoon it is the only bus of Partyzánská, Skalní and Sklený kopec.",
+   "note": "Bus station – pošta – the old people's home – Hřbitovní – hospital – Albert every two hours. The real line has two trips each way, 13:05 and 15:10, back 13:35 and 15:40, and the 13:40 to the home only; the other slots stand for line 7, which joins the same stops with the home four times in the afternoon. In the afternoon it is the only bus of Partyzánská, Skalní and Sklený kopec.",
    "sim": [
     {
      "name": "MHD Hranice 8",
@@ -5626,10 +5633,8 @@
  "unmodelled": {
   "925111": "Evening line, three trips between 19:00 and 20:00 (Kozlovice – bus station – Předmostí – Dluhonice). Its stops are on 101, 104, 105, 510 and 511, which here run through the evening; the direct ride from Kozlovice and Kopaniny to Dluhonice needs a change.",
   "926005": "Three trips from Lhotka to the bus station, probably the bus that comes to Lhotka as line 2. They are on MHD Hranice 2.",
-  "926006": "ARRIVA's town line, one trip to the old people's home (13:40) and back (14:05) in the afternoon. MHD Hranice 4 runs there every hour.",
-  "926007": "Transdev's line 7: bus station – home – Schäfer 14:20, Schäfer – bus station 14:45, Schäfer – home – Albert 16:08, bus station – home 18:45 and two hops of 2 minutes to Schäfer. MHD Hranice 3, 4 and 8 serve every stop, and 8 runs more often for it; between the bus station and Nová ulice there are 16 or 17 buses an afternoon each way instead of 19.",
-  "926013": "One trip each way of line 3 under another number: 13:28 from Slavíč and 19:14 from Struhlovsko. They are on MHD Hranice 3.",
-  "927007": "ARRIVA's line 7: bus station – Schäfer 13:44, a round by CVH 14:02, Schäfer – CVH – bus station 14:07. MHD Hranice 3 and 4 serve every stop."
+  "926007": "Home – bus station 14:03, Schäfer – bus station 14:07 and 14:46, a round from the bus station by the home 14:23, Schäfer – home – Albert 16:08, bus station – home 18:45 and two hops of 2 minutes to Schäfer. MHD Hranice 3, 4 and 8 serve every stop, and 8 runs more often for it; between the bus station and Nová ulice there are 16 or 17 buses an afternoon each way instead of 18 or 19.",
+  "926013": "One trip each way of line 3 under another number: 13:28 from Slavíč and 19:14 from Struhlovsko. They are on MHD Hranice 3."
  },
  "coverage_exceptions": {
   "Biskupice, hřbitov": "On this page only the real 403 of 16:10 from Prostějov to Tovačov stops there. 404 Biskupice (Prostějovsko) stops there on its way to Tovačov and Přerov, 14:15 from Prostějov.",
@@ -5695,7 +5700,7 @@
   ],
   [
    "926008",
-   "Typed every 120. Slots with no real bus within 20 minutes: Hranice 17:07 and 19:07; Albert hypermarket 17:37 and 19:37.",
+   "Typed every 120. Real trips more than 10 minutes from a slot: Hranice 13:40. Slots with no real bus within 20 minutes: Hranice 17:07 and 19:07; Albert hypermarket 17:37 and 19:37.",
    "only the real 13:05 and 15:10 and their ways back, every 480, the same bus; the trips of line 7 past Hřbitovní then have none."
   ],
   [
@@ -5865,7 +5870,7 @@
   ],
   [
    "926007",
-   "Line 7 has no card of its own. Between the bus station and Nová ulice there are 16 buses to the bus station and 17 from it, 12:00–20:00, for the real 19 each way: the four trips there of the two lines 7 all run between 14:02 and 15:02.",
+   "Line 7 has no card of its own. Between the bus station and Nová ulice there are 16 buses to the bus station and 17 from it, 12:00–20:00, for the real 19 and 18: the trips of line 7 there all run between 14:09 and 15:03.",
    "a line of its own for these trips, one bus more."
   ]
  ],
@@ -5877,18 +5882,18 @@
   ],
   [
    "in",
+   "MHD Hranice",
+   "The timetable valid from 1 January 2027."
+  ],
+  [
+   "in",
    "940, detour in Kojetín until 30 June 2027",
    "The detour timetable is typed: the stops Ingstav, Vyškovská and Popůvky, most are left out."
   ],
   [
    "out",
-   "Detour through the centre of Hranice, December 2026",
-   "A short detour (třída 1. máje, Slávie and pošta closed). The regular roads of 531 and the town lines are typed."
-  ],
-  [
-   "out",
-   "MHD Hranice, timetable to 31 December 2026",
-   "the town lines have a timetable only until the end of the year, and no newer one is out yet."
+   "Detour through the centre of Hranice until 30 April 2027",
+   "Třída 1. máje, Slávie and pošta are closed. Typed are the regular roads and times of the town lines and of 521, 531, 532, 535 – 539, 929, 949 and 950."
   ],
   [
    "out",
@@ -5897,14 +5902,12 @@
   ]
  ],
  "regular_not_diversion": {
-  "920531": "Short diversion through the centre of Hranice (třída 1. máje, Slávie and pošta skipped, by Máchova and Studentská instead), valid 13 - 18 Dec 2026; the regular timetable is read.",
-  "926002": "Short diversion through the centre of Hranice (třída 1. máje, Slávie and pošta skipped, by Máchova and Studentská instead), valid 13 - 31 Dec 2026, the same dates as the regular version; the regular timetable is read.",
-  "926003": "Short diversion through the centre of Hranice (třída 1. máje, Slávie and pošta skipped, by Máchova and Studentská instead), valid 13 - 31 Dec 2026, the same dates as the regular version; the regular timetable is read.",
-  "926005": "Short diversion through the centre of Hranice (třída 1. máje, Slávie and pošta skipped, by Máchova and Studentská instead), valid 13 - 31 Dec 2026, the same dates as the regular version; the regular timetable is read.",
-  "926006": "Short diversion through the centre of Hranice (třída 1. máje, Slávie and pošta skipped, by Máchova and Studentská instead), valid 13 - 31 Dec 2026, the same dates as the regular version; the regular timetable is read.",
-  "926007": "Short diversion through the centre of Hranice (třída 1. máje, Slávie and pošta skipped, by Máchova and Studentská instead), valid 13 - 31 Dec 2026, the same dates as the regular version; the regular timetable is read.",
-  "926008": "Short diversion through the centre of Hranice (třída 1. máje, Slávie and pošta skipped, by Máchova and Studentská instead), valid 13 - 31 Dec 2026, the same dates as the regular version; the regular timetable is read.",
-  "927007": "Short diversion through the centre of Hranice (třída 1. máje, Slávie and pošta skipped, by Máchova and Studentská instead), valid 13 - 31 Dec 2026, the same dates as the regular version; the regular timetable is read."
+  "920531": "Short diversion through the centre of Hranice (třída 1. máje, Slávie and pošta skipped, by Máchova and Studentská instead), valid 13 Dec 2026 - 30 Apr 2027; the regular timetable is read.",
+  "926002": "Short diversion through the centre of Hranice (třída 1. máje, Slávie and pošta skipped, by Máchova and Studentská instead), valid 1 Jan - 30 Apr 2027; the regular timetable is read.",
+  "926003": "Short diversion through the centre of Hranice (třída 1. máje, Slávie and pošta skipped, by Máchova and Studentská instead), valid 1 Jan - 30 Apr 2027; the regular timetable is read.",
+  "926005": "Short diversion through the centre of Hranice (třída 1. máje, Slávie and pošta skipped, by Máchova and Studentská instead), valid 1 Jan - 30 Apr 2027; the regular timetable is read.",
+  "926007": "Short diversion through the centre of Hranice (třída 1. máje, Slávie and pošta skipped, by Máchova and Studentská instead), valid 1 Jan - 30 Apr 2027; the regular timetable is read.",
+  "926008": "Short diversion through the centre of Hranice (třída 1. máje, Slávie and pošta skipped, by Máchova and Studentská instead), valid 1 Jan - 30 Apr 2027; the regular timetable is read."
  },
  "fit_whole_afternoon": true
 }

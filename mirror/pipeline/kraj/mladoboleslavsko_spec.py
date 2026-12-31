@@ -53,10 +53,10 @@ sections = [x for x in XS.get('top', [])] + [
     {'from': SRC, 'id': 'pak', 'nav': 'Pak128 objects'}] + [x for x in XS.get('bottom', [])]
 spec = dict(
     slug=SID, page_title='Mladoboleslavsko', output='Mladoboleslavsko.html', title='Mladoboleslavsko',
-    eyebrow='Středočeský kraj · okres Mladá Boleslav · buses: timetable of Tuesday 15 Dec 2026 · trains: workdays 11–15 Jan 2027',
+    eyebrow='Středočeský kraj · okres Mladá Boleslav · buses: timetable of Tuesday 12 Jan 2027 · trains: workdays 11–15 Jan 2027',
     lede=('The regional buses' + (', a coach' if CO else '') + ' and the trains of okres Mladá Boleslav, with the Prague lines 315, 345, 403 and 412 and the long lines of the Liberecký and Královéhradecký kraj that reach the okres. '
           'The town buses of Mladá Boleslav are on their own page. '
-          'Buses: PID timetable of Tuesday 15 Dec 2026, buses as seen on the PID live map on Monday 2 Nov 2026. '
+          'Buses: PID timetable of Tuesday 12 Jan 2027, buses as seen on the PID live map on Monday 2 Nov 2026. '
           + ('Coach: CIS JŘ timetable of Tuesday 15 Dec 2026, no bus recorded. ' if CO else '')
           + 'Trains: JR2027, an ordinary workday 11–15 Jan 2027. Each card lists its stops in the order to build them.'),
     stats=[[str(buses), 'buses needed'], [str(PID_SIM) + (f' + {len(CO)}' if CO else ''), 'bus lines in Simutrans'], [str(trains), 'trains needed']],

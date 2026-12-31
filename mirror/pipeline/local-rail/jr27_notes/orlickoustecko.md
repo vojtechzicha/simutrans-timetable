@@ -117,3 +117,7 @@ On this part's cards 106 (024 22, 024 Międzylesie 10, 025 4, Ex32 10, 270 Lanš
 
 #### Vehicles
 Read: `registers/PAK/2026-12-22/vagonweb.md`. Not found there: IC 262 and the Leo Express trains of 024 and 025; their unit is from the pak object's notes.
+
+#### 28 Dec 2026: 270 Lanškroun, Leave up to stays automatic
+- Looked at and left as it was: the owner wants no short "Leave up to" (17 Dec) and nothing on the list for a built train that runs on time (22 Dec); both trains are on time in the exports of 22 and 28 December.
+- "Also at" has no rule B. By the timetable a train is back at Česká Třebová 11 min after a departure (:19 after :08), in the game about 6. If the trains ever run a slot early here: 5 min at Česká Třebová and 20 at Lanškroun settle from any start (review, 200 random starts); 10 and 20 do not.

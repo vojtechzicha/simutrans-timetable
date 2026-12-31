@@ -373,6 +373,21 @@ timetable changed and no works notice still running on 15 Dec causes it; the tes
   (`data/raw/gtfs/2027-01-04-drafts`), read by `gtfs_lines_later` (its `long_names` sets the new route name). Both are on the change
   list. Replace by PID's export once it covers a school weekday from 4 Jan.
 
+## January 2027 (31 Dec 2026, same state file 2026-12-13)
+
+Third entry in `gtfs_lines_later`: PID export of 31 Dec, Tue 12 Jan 2027 (the export ends on 13 Jan). Whether a change lasts was read from the trips of 4, 5, 8, 12 and 13 Jan,
+the line versions with their dates in the national export of 30 Dec (a version identical to the one of 29 Aug that starts in January = exam weeks) and PID's notices (`pid.cz/zmeny/`,
+`pid.cz/feed/rss-vyluky/`: the server answers curl with a browser User-Agent).
+- **Moved:** AE, 110, 134, 141, 145, 159, 170, 185, 190, 204, 206, 224, 255, 259, 363, BB1 + BB2; 214 is gone (`gone` in the entry: no card, the game check says delete it). Reasons in the entry's `_why`.
+- **Left:** 107 and 143 (exam weeks), 117 / 121 / 203 (Sulická works to 30 Jun 2027), 154, 181, 182, 183, 211, 216, 241 (single trips), 318 (the hourly Trnová row now has its real rate), 378 (the drafts are
+  the export's trips, 64 of 64), BusAir (new version from 13 Dec: no trips 1–17 Jan, a few until 7 Mar, about hourly from 8 Mar).
+- **110:** 110A plain with two slots, 110B the circuit with the Třeboradice trip, 2 + 3 buses; four departures 1 min off because the timetable turns at Depo Hostivař in 1 min (exact: 6 buses).
+  **185:** both ends 1 min off because of a 0-min turn at Letňany (exact: 4 buses). **159** releases 2336, not 2337, so card 202 stays true.
+- **New keys:** `replace_buses[L][course]` (04, 05: a line that runs another kind of bus now; 278), `gone` in a `gtfs_lines_later` entry (02, 05), `entered` on an `ingame` line: the owner has typed it, so
+  `kraj/praha-bus_sections.py` drops it from the page's list. It stays in the state: the text of a card's hidden change box is part of the card's hash.
+- Coach 000213 reads its version from 11 Jan (`kraj/praha-bus_coaches.py` JAN).
+- `run.py` starts with `00_pak_objects.py`, which looks for the pak checkout of the old PC; this rebuild ran 02, 03, 04 and 05 by themselves.
+
 ## Pak session hand-off
 
 `06_pak_request.py` writes, for the pak session (simutrans-custom-czech-pak128-bd):

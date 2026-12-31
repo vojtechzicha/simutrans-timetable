@@ -103,9 +103,9 @@ if EXTRA.get('lines_html'): sections.append(dict(id='lines', nav='Every line', h
 if EXTRA.get('partners_html'): sections.append(dict(id='partners', nav='Through buses', html=EXTRA['partners_html']))
 sections += [merged('coverage', 'Coverage', 'Coverage'), merged('game', 'In the game: buses', 'Buses in the save'), merged('depots', 'Operators', 'Operators'), merged('pak', 'Pak128 objects', 'Pak128 objects')]
 spec = dict(slug=SID, page_title='Berounsko · Rakovnicko', output='Berounsko · Rakovnicko.html', title='Berounsko · Rakovnicko',
-            eyebrow='Středočeský kraj · okresy Beroun and Rakovník · buses: timetable of Tuesday 15 Dec 2026 · trains: 11–15 Jan 2027',
-            lede='The regional buses and the trains of okres Beroun and okres Rakovník on one page. Buses: the PID timetable of Tuesday 15 Dec 2026 '
-                 '(valid from 13 Dec), buses as seen on the PID live map on Monday 2 Nov 2026, designed ones from Tuesday 3 Nov. Trains: an ordinary workday '
+            eyebrow='Středočeský kraj · okresy Beroun and Rakovník · buses: timetable of Tuesday 12 Jan 2027 · trains: 11–15 Jan 2027',
+            lede='The regional buses and the trains of okres Beroun and okres Rakovník on one page. Buses: the PID timetable of Tuesday 12 Jan 2027'
+                 ', buses as seen on the PID live map on Monday 2 Nov 2026, designed ones from Tuesday 3 Nov. Trains: an ordinary workday '
                  'of 11–15 Jan 2027 (timetable 2027), compared with the save of 2 Dec 2026. Each bus card lists its stops in the order to build them.',
             stats=[[str(need), 'buses needed'], [str(nsim), 'bus lines in Simutrans']],
             how=['<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7). Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real minute is shown under it.',

@@ -1,8 +1,8 @@
 # Step 4 audit, ODIS regional sheets
 
-Timed legs: 161; ok 72, EMPTY 71, MORE 0, FEWER 18; failing legs FIXABLE 85, IRREGULAR 4. (-) = window slot without a real departure within 3 min.
+Timed legs: 163; ok 72, EMPTY 72, MORE 0, FEWER 19; failing legs FIXABLE 87, IRREGULAR 4. (-) = window slot without a real departure within 3 min.
 
-## znojemsko: 161 timed legs, 72 ok, 71 EMPTY, 0 MORE, 18 FEWER (0 auto, 161 hand); failing: 85 FIXABLE, 4 IRREGULAR
+## znojemsko: 163 timed legs, 72 ok, 72 EMPTY, 0 MORE, 19 FEWER (0 auto, 163 hand); failing: 87 FIXABLE, 4 IRREGULAR
 
 | Line | Simutrans line | Every | Entry | Class | Fit | Window slots | Real in window | Passing candidate |
 |---|---|---|---|---|---|---|---|---|
@@ -16,6 +16,8 @@ Timed legs: 161; ok 72, EMPTY 71, MORE 0, FEWER 18; failing legs FIXABLE 85, IRR
 | 815 | 815 Blanné | 120 | Blanné → nádraží | EMPTY | hand | 13:26(-) 15:26(-) 17:26(-) 19:26(-) | 12:56 17:16 | FIXABLE: every 480 1:16 4:56 (2 exact over the day) |
 | 183102 | 102 | 240 | Znojmo, nádraží → ÚAN Florenc | EMPTY | hand | 8:30(-) 12:30(-) 16:30 | 13:00 16:30 | FIXABLE: every 480 5:00 (1 exact over the day) |
 | 183102 | 102 | 240 | Praha, ÚAN Florenc → nádraží | EMPTY | hand | 8:00 12:00 16:00(-) | 8:00 12:00 18:00 | FIXABLE: every 360 0:00 (2 exact over the day) |
+| 108 | 108 rychlík | 60 | Brno, ÚAN Zvonařka → nádraží | FEWER | hand | 12:55 13:55 14:55 15:55 16:55 | 12:55 13:55 14:25 14:55 15:25 15:55 16:25 16:55 | FIXABLE: every 30 :25 (8 exact over the day) |
+| 108 | 108 rychlík | 60 | Znojmo, nádraží → ÚAN Zvonařka | EMPTY | hand | 12:57(-) 13:57(-) 14:57(-) 15:57(-) 16:57(-) | 15:42 | FIXABLE: every 480 7:42 (2 exact over the day) |
 | 108 | 108 + 158 Miroslav | 480 | Miroslav, autobusová stanice → rozcestí 4.0 | EMPTY | hand | 15:45(-) 17:47 | 17:47 | FIXABLE: every 480 1:47 (1 exact over the day) |
 | 108 | 108 + 158 Hostěradice | 480 | Hostěradice, náměstí → rozcestí 4.0 | EMPTY | hand | 12:59(-) |  | IRREGULAR |
 | 158 | 158 + 443 | 480 | Tavíkovice, hostinec → železniční stanice | FEWER | hand | 14:14 | 13:14 14:14 15:24 | FIXABLE: every 180 0:24 2:14 (6 exact over the day) |

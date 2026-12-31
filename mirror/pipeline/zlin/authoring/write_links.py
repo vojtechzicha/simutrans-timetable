@@ -1,6 +1,6 @@
 """through-links.tsv: every place where a DSZO trip ends and another one leaves the same stop in the same minute, the second trip leaving 12:00-20:00.
 The export has no run-on notes for DSZO: it cuts one run into pieces where the printed number changes. Evidence that the passengers stay on: the live map
-(registers/ZLK/live) keeps the first number and the first stop of the run over the cut (seen 22 Dec 19:31-20:30 for 8+1, 10+9, 9+13, 9+8, 14+5, 70+55, 70+38, 32+32, 11+11).
+(registers/ZLK/live) keeps the first number and the first stop of the run over the cut (seen 22 Dec 19:31-20:30 for 70+55, 70+38, 32+32, 11+11).
 mark: typed (which Simutrans line), dropped (named on the card of the first line, with the side effect that decided it), depot run, or turn, not a run-on.
 Run after scripts/run.py:  python3 -I -X utf8 authoring/write_links.py"""
 import collections, json, os
@@ -13,20 +13,17 @@ for L, tr in T.items():
         inn[(t['to'], t['arr'])].append((L, t))
         if 720 <= t['dep'] < 1200: out[(t['fr'], t['dep'])].append((L, t))
 LIVE = 'live map 22 Dec: same number and first stop over the cut'; TT = 'timetable only: same stop, same minute on every trip of the pattern'
+# Network of 1 Jan 2027: 8 and 9 are printed as one trip the whole way, 5 runs to náměstí Míru itself, 14 to Sportovní hala itself. The live map of 22 Dec still speaks for the cuts that stayed.
 # (first line, second line, stop, test(first, second), status, where, what typing it takes, evidence); the first pattern that fits a pair takes it
 D = lambda a, b: True
 def fr(x): return lambda a, b: s(a['fr']) == x
 def to(x): return lambda a, b: s(b['to']) == x
 ONCE = 'a line every 480 beside interval lines, the way back empty, one vehicle more'
 P = [
- ('009', '008', 'Slunečná', lambda a, b: s(b['to']) == 'Baťova nem.', 'typed', '9 Baťova nemocnice', '', LIVE + ' (19:21)'),
- ('008', '001', 'Baťova nem.', to('náměstí Míru'), 'typed', '9 Baťova nemocnice', '', TT),
- ('001', '009', 'náměstí Míru', fr('Baťova nem.'), 'typed', '9 Baťova nemocnice', '', TT),
- ('008', '001', 'Baťova nem.', to('Sportovní hala'), 'typed', '7 + 8', '', LIVE),
- ('010', '009', 'náměstí Míru', fr('poliklinika'), 'typed', '10 + 9', '', LIVE),
- ('009', '013', 'náměstí Míru', D, 'typed', '10 + 9', '', LIVE),
- ('005', '010', 'náměstí Práce', D, 'typed', '4 + 5', '', TT),
- ('010', '004', 'náměstí Míru', fr('náměstí Práce'), 'typed', '4 + 5', '', TT),
+ ('005', '004', 'náměstí Míru', D, 'typed', '4 + 5', '', TT),
+ ('009', '007', 'náměstí Míru', D, 'dropped', '7', 'once, in the evening: ' + ONCE, TT),
+ ('009', '002', 'Školní', D, 'dropped', '2', 'once, in the evening: ' + ONCE, TT),
+ ('004', '001', 'Univerzitní park', D, 'depot run', '4', '', TT),
  ('010', '010', 'náměstí Míru', lambda a, b: s(a['fr']) == s(b['to']) == 'Malenovice,Centro', 'typed', '10', '', TT),
  ('070', '055', 'Otrokovice,žel.st.', D, 'typed', '70', '', LIVE),
  ('032', '032', 'U Majáku,točna', D, 'typed', '32', '', LIVE),
@@ -41,11 +38,7 @@ P = [
  ('093', '055', 'Otrokovice,žel.st.', D, 'typed', '56 + 93 (waits 7 minutes at the railway station, then on to Štěrkoviště by Senior)', '', TT),
  ('156', '155', 'Otrokovice,Štěrkoviště', D, 'dropped', '56', 'the 15:39 is a slot of 56 + 93, which goes on to Kvítkovice; the 15:58 back is a trip of trolleybus 155', TT),
  ('051', '051', 'Malenovice,sklady', D, 'dropped', '52', 'outside the hours the card stands for: only after 16:00, when 51 no longer goes to Centro; a third line for the evening', 'same number'),
- ('014', '005', 'náměstí Práce', D, 'dropped', '14', 'outside the hours the card stands for: only 17:14 to 19:54; a line every 480 beside 14 and 4, one trolleybus more', LIVE),
- ('005', '004', 'Vršava', D, 'dropped', '4', 'outside the hours the card stands for: only until 13:33; a line every 480 beside 4 + 5, one trolleybus more', TT),
- ('009', '008', 'Slunečná', D, 'dropped', '9', 'once, in the evening: ' + ONCE, LIVE),
- ('008', '002', 'Školní', to('Bartošova Čtvrť'), 'turn, not a run-on', '', '', 'live map 22 Dec: a new run from Školní'),
- ('008', '002', 'Školní', D, 'dropped', '7', 'outside the hours the card stands for: only after 17:00, trips that end near the depot; the road from Valachův žleb to Baťova nemocnice is that of 7 + 8', LIVE),
+ ('005', '004', 'Vršava', D, 'dropped', '4', 'outside the hours the card stands for: until 13:11 and from 17:51; a line every 480 beside 4 + 5, one trolleybus more', TT),
  ('015', '007', 'náměstí Míru', D, 'dropped', '13', 'once: ' + ONCE, TT),
  ('016', '002', 'náměstí Míru', fr('Lesní Čtvrť'), 'dropped', '13', 'once: ' + ONCE, TT),
  ('016', '010', 'náměstí Práce', fr('Lesní Čtvrť'), 'dropped', '13', 'once: ' + ONCE, TT),
@@ -60,10 +53,9 @@ P = [
  ('005', '092', 'Podhoří,škola', D, 'turn, not a run-on', 'Left out (school bus)', '', 'a trolleybus and a bus: they meet there'),
  ('070', '055', 'Otrokovice,prům.areál', D, 'dropped', '55', 'once, a shift trip: ' + ONCE, TT),
  ('052', '070', 'Malenovice,křiž.', D, 'depot run', '52', '', TT),
- ('092', '070', 'Louky,křiž.', D, 'depot run', 'Left out', '', TT), ('009', '007', 'Školní', D, 'depot run', '7', '', TT), ('004', '007', 'Univerzitní park', D, 'depot run', '7', '', TT),
+ ('092', '070', 'Louky,křiž.', D, 'depot run', 'Left out', '', TT), 
  ('035', '070', 'Školní', D, 'depot run', '35, 34', '', TT), ('034', '035', 'náměstí Míru', D, 'depot run', '34', '', TT), ('035', '038', 'Školní', D, 'depot run', '34', '', TT),
  ('011', '001', 'Pančava-Gemini', D, 'depot run', '11', '', TT), ('090', '070', 'náměstí Práce', D, 'depot run', '90', '', TT),
- ('010', '010', 'náměstí Míru', D, 'dropped', '9', 'once, in the evening, same number: both pieces lie on 10 + 9', LIVE),
  ('090', '090', 'Želechovice n.Dřev.,točna u školy', D, 'typed', '90', '', 'same number'), ('012', '012', 'Želechovice n.Dřev.,křiž.', D, 'typed', '12', '', 'same number'),
 ]
 GAP = {('052', '051', 'Malenovice,točna'): 1}          # the second trip leaves a minute later on every trip

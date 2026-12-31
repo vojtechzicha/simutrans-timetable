@@ -1199,3 +1199,12 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   stood there as lines of their own with invented numbers (1D, 2P, 30Oh), and all value checks passed. When an old sheet becomes a page, check its form against today's rules too, not only its values.
 - **"Not recorded" is not "not built".** `pnpm built` said "Pardubice: not recorded, treat every line as built", and I told the owner that nothing there was built. Read the state word against the table in `rules/in-game.md` before saying it.
 - **Search by what the card shows, not by one id pattern.** A scan for ids like `line-11L` missed "58N+78N" and the coaches 308 and 802. List the badge of every card on every page, then test each number against the timetable's own line names.
+
+## 31 Dec — the timetables of January 2027
+- **Write "old" from the newest save, not from the card.** The Prague list was compared with the save of 4 December. Against the export of 29 December four of its entries were wrong: 145 had its values already, 159 and AE already had the new interval and bus count, and X9 "delete
+  100009" would have deleted tram 9, which has that number now. Name a game line for deletion only after looking it up in the newest export.
+- **A changed licence is seldom a changed card.** 116 licences had a new version for January; testing the typed departures of the cards against the old and the new trips left about 25 lines with something to do. Test the cards first, then read the notices.
+- **A timetable feed read on a holiday compares holidays.** The Brno feed of 23 December against 12 January showed 150 changed lines; the same feed's own 12 January showed two. Compare one ordinary Tuesday with another.
+- **An exam week is no change.** Prague 143 and 53 are thinner only from 12 January; on 5 January they ran as typed.
+- **A line missing in one export can come back.** Plzeň 43 was in no file of 22 December for January, so the page said it had ended; the export of 30 December and the operator's own feed have it until 2031. Look again before writing that a line has ended.
+

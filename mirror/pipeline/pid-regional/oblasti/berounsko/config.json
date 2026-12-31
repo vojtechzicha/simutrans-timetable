@@ -66,7 +66,7 @@
     "Beroun, Lidl",
     "Králův Dvůr, Počaply, Obchodní centrum"
    ],
-   "note": "Praha, Kukulova – Motol – Zličín – Chrášťany – Rudná – Loděnice – Beroun – Králův Dvůr, Počaply, Obchodní centrum. Every 30 all afternoon, exact: Kukulova :12 / :42 (13:12–18:42), Obchodní centrum :02 / :32 (14:02–18:32; hourly :27 before 14:00). Buses arrive at Praha, Vypich and leave from Praha, Kukulova (one terminus, timed at Kukulova). Off the pattern: Kukulova 12:17, Obchodní centrum 12:27, 13:27, 19:41; the Rudná, Vypich – Zličín / Vypich shorts (14:30, 15:05, 16:05) are listed, their stops are on 380.",
+   "note": "Praha, Kukulova – Motol – Zličín – Chrášťany – Rudná – Loděnice – Beroun – Králův Dvůr, Počaply, Obchodní centrum. Every 30 all afternoon, exact: Kukulova :12 / :42 (13:12–18:42), Obchodní centrum :02 / :32 (14:02–18:32; hourly :27 before 14:00). Buses arrive at Praha, Vypich and leave from Praha, Kukulova (one terminus, timed at Kukulova). Off the pattern: Obchodní centrum 12:27, 13:27, 19:41; the Rudná, Vypich – Zličín / Vypich shorts (14:30, 15:05, 16:05) are listed, their stops are on 380.",
    "sim": [
     {
      "name": "380",
@@ -640,7 +640,7 @@
     "Strašice, ObÚ",
     "Rokycany, autobusové nádraží"
    ],
-   "note": "Hořovice – Osek – Komárov – Jivina – Olešná – Cheznovice – Těně – Strašice – Dobřív – Rokycany (Plzeňský kraj). Hourly all afternoon, exact: Hořovice :09 (13:09–17:09), Rokycany :40 (13:40–17:40), 66 min each way. Listed: the Cheznovice, Olešná and Strašice shorts (12:09, 13:17, 18:40, 19:09, 20:00), all on 546's path. Jivina and the Dobřív, Hrádek, Kamenný Újezd and Rokycany stops have no other line.",
+   "note": "Hořovice – Osek – Komárov – Jivina – Olešná – Cheznovice – Těně – Strašice – Dobřív – Rokycany (Plzeňský kraj). Hourly all afternoon, exact: Hořovice :09 (13:09–17:09), Rokycany :40 (13:40–17:40), 66 min each way. Listed: the Cheznovice, Olešná and Strašice shorts (12:09, 13:17, 18:40, 19:09, 20:00), all on 546's path. Jivina has no other line. From Strašice to Rokycany the lines of Plzeň-sever · Rokycansko run too.",
    "sim": [
     {
      "name": "546",
@@ -670,7 +670,7 @@
     "Hořovice, náměstí B.Němcové",
     "Cerhovice, náměstí"
    ],
-   "note": "Hořovice – Osek, u Anýže – Kařízek – Kařez (Plzeňský kraj) – Cerhovice, five trips a day, one in the afternoon (Hořovice 14:40 → Cerhovice 15:14). Kařez, Kařez, u Jednoty, Kařízek and Osek, u Anýže have no other line, so it is kept every 480 on one bus's round. The Komárov trips (7:11, 9:50, 10:11) are listed.",
+   "note": "Hořovice – Osek, u Anýže – Kařízek – Kařez (Plzeňský kraj) – Cerhovice, five trips a day, one in the afternoon (Hořovice 14:40 → Cerhovice 15:14). Kařez, u Jednoty, Kařízek and Osek, u Anýže have no other line, so it is kept every 480 on one bus's round. The Komárov trips (7:11, 9:50, 10:11) are listed.",
    "sim": [
     {
      "name": "547",
@@ -788,42 +788,90 @@
     "Beroun, autobusové nádraží",
     "Králův Dvůr, u zámku",
     "Suchomasty",
-    "Všeradice, zámek"
+    "Všeradice",
+    "Libomyšl, Želkovice"
    ],
    "anchor": "15:00",
-   "note": "Nižbor, Šnárová – Hýskov – Beroun – Králův Dvůr – Tmaň – Suchomasty – Všeradice, zámek, a through line. Since 13 Dec it ends at Všeradice, zámek: out direct via Vinařice, back via Podbrdy, Vižina, Lážovice, Nové Dvory and Bykoš (Nesvačily and Skuhrov, Drahlovice are now on 634). From 14:32 the buses run Šnárová :32 → Beroun :00 → Všeradice, zámek (:35 to :45), back :45 → Beroun (:30 to :36), then Beroun :02 → Šnárová :30, three buses round each hour; modelled as that circuit every 60 at 15:00 (Beroun :00 also takes the Beroun starts 13:00 and 14:00). The Beroun, Závodí works (to 30 Apr 2027) are modelled as they run. Off: Všeradice, zámek 13:40, 16:40, 18:10. Listed: Šnárová 13:32 → Beroun, Králův Dvůr, u zámku 13:56 → Šnárová and Šnárová 17:36 → Tmaň. The short trips Beroun – Hýskov – Nižbor, u lípy are a second Simutrans line, 631 u lípy: out 13:25 and 14:21 from Králův Dvůr, u zámku (Beroun :32 and :28), 15:28 and 16:28 from Beroun, back 13:14, 14:14, 15:09 and 16:09, four each way until 16:30. Each of them runs on as 649 to Žloukovice and back on the same bus (2 Nov live map: 9563, 9794, 9610, 9565 and 9794 on 5 of 5 rounds), so 631 u lípy is one line with 649: Beroun → u lípy → Žloukovice and back.",
+   "note": "Nižbor, Šnárová – Hýskov – Beroun – Králův Dvůr – Tmaň – Suchomasty, on by Bykoš to Všeradice or to Libomyšl, Želkovice. Šnárová leaves at :32 every hour: 12:32, 13:32 and 15:32 to Všeradice, 14:32 and 16:32 to Želkovice. At Všeradice the buses go on as 638 to Beroun and come back the same way (PID’s vehicle blocks), so 631 and 638 are one Simutrans line, 631 + 638, every 180 with two departures; the Želkovice trips are a line of their own, 631 Želkovice, every 180. Together Šnárová every 60 at :32. The 13:32 also serves Málkov, Jednota, 7 min longer. The Beroun, Závodí works (to 30 Apr 2027) are modelled as they run. Off the pattern: Šnárová 16:32 (it ends at Želkovice; on 631 + 638 it runs to Všeradice), 17:36 → Tmaň, 18:36. Listed: Beroun – Hýskov 14:02, Nesvačily 12:18 → Beroun. The short trips Beroun – Hýskov – Nižbor, u lípy are 631 u lípy: out 13:25 and 14:21 from Králův Dvůr, u zámku (Beroun :32 and :28), 15:28 and 16:28 from Beroun, back 13:14, 14:14, 15:09 and 16:09. Each of them runs on as 649 to Žloukovice and back on the same bus, so 631 u lípy is one line with 649.",
    "sim": [
     {
-     "name": "631",
-     "every": 60,
+     "name": "631 + 638",
+     "every": 180,
+     "window": [
+      "12:30",
+      "16:30"
+     ],
      "legs": [
       {
        "fr": "Nižbor, Šnárová",
-       "to": "Všeradice, zámek",
-       "knot": "Beroun, autobusové nádraží",
-       "knot_at": [
-        0
-       ],
-       "stops_via": [
-        "Málkov, Jednota"
+       "to": "Všeradice",
+       "at": [
+        "12:32",
+        "13:32"
        ]
       },
       {
-       "fr": "Všeradice, zámek",
+       "fr": "Všeradice",
        "to": "Beroun, autobusové nádraží",
        "at": [
-        45
-       ]
+        "13:35",
+        "14:42"
+       ],
+       "lines": [
+        "638"
+       ],
+       "lay": 2
       },
       {
        "fr": "Beroun, autobusové nádraží",
+       "to": "Všeradice",
+       "at": [
+        "13:57",
+        "14:57"
+       ],
+       "lines": [
+        "638"
+       ],
+       "lay": 0
+      },
+      {
+       "fr": "Všeradice",
        "to": "Nižbor, Šnárová",
        "at": [
-        2
-       ]
+        "14:23",
+        "15:23"
+       ],
+       "core_to": "Beroun, autobusové nádraží"
       }
      ],
-     "why": "Šnárová :32 → Všeradice, zámek through Beroun (:00, the knot) and direct via Vinařice, with the Málkov, Jednota spur (as the 14:32 and 16:32), 70 min; Všeradice, zámek :45 → Beroun via Podbrdy, Vižina, Lážovice, Nové Dvory and Bykoš, 45 min (15:45 also via Málkov); Beroun :02 → Šnárová, 28 min. 3 buses."
+     "why": "One line with 638, as the real buses run: Šnárová 12:32, 13:32 → Beroun (:00) → Všeradice, 61 min; on as 638 at 13:35, 14:42 → Koněprusy → Beroun, 22 min; as 638 at 13:57, 14:57 back to Všeradice, 23 min; on as 631 at 14:23, 15:23 → Beroun → Šnárová, 65 min (the 15:23 ends at Beroun 16:00 and goes on at 16:02). Every 180 with both, 3 buses.",
+     "stop_list": true
+    },
+    {
+     "name": "631 Želkovice",
+     "every": 180,
+     "window": [
+      "14:00",
+      "17:00"
+     ],
+     "legs": [
+      {
+       "fr": "Nižbor, Šnárová",
+       "to": "Libomyšl, Želkovice",
+       "at": [
+        "14:32"
+       ]
+      },
+      {
+       "fr": "Libomyšl, Želkovice",
+       "to": "Nižbor, Šnárová",
+       "at": [
+        "16:17"
+       ],
+       "core_to": "Králův Dvůr, u zámku"
+      }
+     ],
+     "why": "Šnárová 14:32 → Beroun (15:00) → Málkov, Jednota → Suchomasty → Libomyšl, Želkovice, 70 min; Želkovice 16:17 → Šnárová, 74 min; every 180 (11:32, 14:32; 13:17, 16:17). One bus."
     },
     {
      "name": "631 u lípy",
@@ -881,8 +929,9 @@
    "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Beroun, autobusové nádraží": {
-     "Všeradice, zámek": "2",
-     "arrive": "arrives at Beroun, autobusové nádraží, stand 5b",
+     "Všeradice": "2 (as 638: 5a)",
+     "Libomyšl, Želkovice": "2",
+     "arrive": "arrives at Beroun, autobusové nádraží, stand 5b (as 638: stand 1)",
      "Nižbor, Šnárová": "4",
      "Nižbor, u lípy": "4"
     }
@@ -1011,10 +1060,10 @@
    "core": [
     "Hostomice, náměstí",
     "Osov, škola",
-    "Všeradice, zámek"
+    "Všeradice"
    ],
    "anchor": "16:30",
-   "note": "Hostomice – Neumětely – Lážovice – Všeradice, zámek, a one-way loop: out via Lážovice, Nové Dvory, Skuhrov, Drahlovice and Nesvačily (14 min), back via Podbrdy, Vižina and Osov (19 min). Since 13 Dec it ends at Všeradice, zámek (Všeradice, železniční zastávka is no longer served). Hostomice 13:20, 14:25, 16:25, 17:25; Všeradice, zámek 13:41, 14:44, 16:41, 17:41. Every 480 on the real minutes; the 17:25 round goes on at Hostomice as 640 18:10 to Jince (PID's vehicle block, bus 9447): the Simutrans line 634 + 640, and the Hostomice – Osov, škola short (13:00 / 13:09) goes on as 640 at 13:23 to Lochovice and as 642 at 13:38 to Hořovice (bus 9549): 634 + 640 + 642. Lážovice has no other line in the afternoon.",
+   "note": "Hostomice – Neumětely – Lážovice – Všeradice, a one-way loop: out via Lážovice, Nové Dvory (14 min), back via Podbrdy, Vižina and Osov (19 min). Hostomice 13:20, 14:25, 16:25, 17:25; Všeradice 13:41, 14:44, 16:41, 17:41. Every 480 on the real minutes; the 17:25 round goes on at Hostomice as 640 18:10 to Jince (PID's vehicle block, bus 9447): the Simutrans line 634 + 640, and the Hostomice – Osov, škola short (13:00 / 13:09) goes on as 640 at 13:23 to Lochovice and as 642 at 13:38 to Hořovice (bus 9549): 634 + 640 + 642. Lážovice has no other line in the afternoon.",
    "sim": [
     {
      "name": "634",
@@ -1022,7 +1071,7 @@
      "legs": [
       {
        "fr": "Hostomice, náměstí",
-       "to": "Všeradice, zámek",
+       "to": "Všeradice",
        "at": [
         "13:20",
         "14:25",
@@ -1035,7 +1084,7 @@
        ]
       },
       {
-       "fr": "Všeradice, zámek",
+       "fr": "Všeradice",
        "to": "Hostomice, náměstí",
        "at": [
         "13:41",
@@ -1049,7 +1098,7 @@
        ]
       }
      ],
-     "why": "Hostomice, náměstí 13:20, 14:25 and 16:25 → Všeradice, zámek; Všeradice 13:41, 14:44 and 16:41 back. Every 480 on the real minutes; the 17:25 round is 634 + 640.",
+     "why": "Hostomice, náměstí 13:20, 14:25 and 16:25 → Všeradice; Všeradice 13:41, 14:44 and 16:41 back. Every 480 on the real minutes; the 17:25 round is 634 + 640.",
      "window": [
       "12:00",
       "20:00"
@@ -1152,7 +1201,7 @@
      "legs": [
       {
        "fr": "Hostomice, náměstí",
-       "to": "Všeradice, zámek",
+       "to": "Všeradice",
        "at": [
         "17:25"
        ],
@@ -1169,7 +1218,7 @@
        ]
       },
       {
-       "fr": "Všeradice, zámek",
+       "fr": "Všeradice",
        "to": "Hostomice, náměstí",
        "at": [
         "17:41"
@@ -1214,7 +1263,7 @@
        "empty": true
       }
      ],
-     "why": "One line with 640, as the real bus runs (PID's vehicle block; bus 9447 on 15 Dec 2026, the same on 2 and 3 Nov): Hostomice, náměstí 17:25 → Všeradice, zámek as 634 (17:39), back at 17:41 (18:00), on as 640 at 18:10 → Jince, sokolovna (18:22). Everyone gets off there and the bus runs back to Hostomice empty (about 13 min; the real bus goes back as 640 at 18:31, a slot of line 640). Every 480, 1 bus.",
+     "why": "One line with 640, as the real bus runs (PID's vehicle block; bus 9447 on 15 Dec 2026, the same on 2 and 3 Nov): Hostomice, náměstí 17:25 → Všeradice as 634 (17:39), back at 17:41 (18:00), on as 640 at 18:10 → Jince, sokolovna (18:22). Everyone gets off there and the bus runs back to Hostomice empty (about 13 min; the real bus goes back as 640 at 18:31, a slot of line 640). Every 480, 1 bus.",
      "stop_list": true
     }
    ]
@@ -1382,9 +1431,9 @@
     "Broumy, radnice",
     "Branov",
     "Skryje",
-    "Liteň, náměstí"
+    "Všeradice"
    ],
-   "note": "Beroun – Králův Dvůr – Počaply – Trubín – Svatá – Kublov – Broumy, then on to Branov (via Karlova Ves) or Skryje (via Broumy, U dvora and Bušohrad); and Beroun – Koněprusy, jeskyně – Vinařice – Nesvačily – Liteň. Out of Beroun hourly at :30 with the end rotating: 13:30 Branov, 14:30 Broumy, 15:25 Skryje, 16:30 Branov, 17:30 Broumy (18:40 Broumy); back Branov 14:24, Broumy 15:53, Skryje 12:36, 16:26. Three Simutrans lines every 180, one per end, offset so Beroun keeps the :25 / :30 rotation; all slots exact. Liteň branch: Beroun 13:59, 14:57, 17:01 / Liteň 14:30, 15:42, 17:34 at no repeating minute; 638 Liteň every 120 on the 17:01 / 17:34 round (Koněprusy, jeskyně and Bykoš, odbočka Vinařice have no other line). Branov 12:05 and 17:25 → Roztoky, Placanda run on as 637 to Beroun: the Simutrans line 638 + 637 on card 637.",
+   "note": "Beroun – Králův Dvůr – Počaply – Trubín – Svatá – Kublov – Broumy, then on to Branov (via Karlova Ves) or Skryje (via Broumy, U dvora and Bušohrad); and Beroun – Koněprusy, jeskyně – Vinařice – Všeradice. Out of Beroun hourly at :30 with the end rotating: 13:30 Branov, 14:30 Broumy, 15:25 Skryje, 16:30 Branov, 17:30 Broumy (18:40 Broumy); back Branov 14:24, Broumy 15:53, Skryje 12:36, 16:26. Three Simutrans lines every 180, one per end, offset so Beroun keeps the :25 / :30 rotation; all slots exact. The Všeradice trips (Beroun 13:57, 14:57, 17:01, Všeradice 13:35, 14:42, 16:35) are run by 631 buses: Simutrans line 631 + 638, card 631. Branov 12:05 and 17:25 → Roztoky, Placanda run on as 637 to Beroun: the Simutrans line 638 + 637 on card 637.",
    "sim": [
     {
      "name": "638",
@@ -1464,27 +1513,6 @@
       }
      ],
      "why": "Beroun 15:25 → Skryje via Broumy, U dvora and Bušohrad, 50 min; Skryje 16:26 → Beroun, 53 min; every 180, window 15:00–17:00. 1 bus."
-    },
-    {
-     "name": "638 Liteň",
-     "every": 120,
-     "legs": [
-      {
-       "fr": "Beroun, autobusové nádraží",
-       "to": "Liteň, náměstí",
-       "at": [
-        "17:01"
-       ]
-      },
-      {
-       "fr": "Liteň, náměstí",
-       "to": "Beroun, autobusové nádraží",
-       "at": [
-        "17:34"
-       ]
-      }
-     ],
-     "why": "Beroun 17:01 → Liteň, náměstí via Koněprusy, jeskyně and Vinařice, 29 min; Liteň 17:34 → Beroun, 29 min; every 120 (13:59 / 14:30 and 14:57 / 15:42 off the pattern). 1 bus."
     }
    ],
    "stands": {
@@ -1492,8 +1520,7 @@
      "arrive": "arrives at Beroun, autobusové nádraží, stand 3",
      "Broumy, radnice": "3",
      "Branov": "3",
-     "Skryje": "3",
-     "Liteň, náměstí": "5a"
+     "Skryje": "3"
     }
    }
   },
@@ -2545,7 +2572,7 @@
    "Keep 639 Lštěň every 480 on the 6:52 trip (out from Hostomice untimed), +1 bus."
   ]
  ],
- "notes": "Okres Beroun (licence 210, Arriva Střední Čechy on every line) and the Prague lines whose outer end is here (380, 384, 394; 952 is a night line). Every terminus is a loop: typed values are the real minute − 1. Real 0–2-minute turns (526 at Zdice and Knížkovice, 529 Hvozdec, 531 Hořovice, železniční stanice, 544 Hořovice at Mrtník, 547 Cerhovice, 634 Všeradice, zámek, 643 Třenice) keep the real slots; the fork's automatic Leave up to lets the bus that arrives on the real minute leave (an engine question to confirm once). Through running seen in the timetable (0–5-min chains, to be confirmed by the 2 Nov live map; 649 with 631 u lípy is modelled as one line): 641 Beroun – Levín, farma – Zdice, škola running on as 640 (3 of 4); 526 arrivals at Zdice followed by 641 departures (7 of 17); 631 and 637 at Beroun, autobusové nádraží (7 of 19); 633 → 638 at Beroun (3 of 6); 638 → 637 at Roztoky, Placanda (2 of 2); 544 → 545 at Komárov, Buzuluk and 546 → 545 at Olešná (2 of 2 each); 642 → 639 at Lochovice (3 of 4); 548 → 642 at Praskolesy (2 of 2); 825 → 380, 384 and 636 at Loděnice (2 of 2); 394 with Prague 142 at Nové Butovice (26 of 37) and 384 with Prague 306 at Zličín (20 of 29). The 544 Hořovice 14:52 bus becomes the 544 shuttle at Zaječov (15:24 arrival, 16:08 departure; a chain the 0–5-min test misses). The three 638 ends chain on two buses in the timetable (Branov 14:24 → Beroun 15:14 → Skryje 15:25; Skryje 16:26 → Beroun 17:19 → Broumy 17:30; Broumy 15:53 → Beroun 16:28 → Branov 16:30); they are modelled as three exact lines (3 buses), and pooling them is an owner option (−1 bus, Branov and Skryje every 4 h). Each real line is its own Simutrans line here (except 649, which runs as part of 631 u lípy, as its buses do), so the per-line totals (64 buses) are higher than the operator's own; pooling at Beroun, Hořovice and Zdice is an owner option, not applied. Prague stops are covered by the Prague bus sheet. The Příbram stops 531 serves only on its Archiv and Zdaboř variants (Příbram, Archiv, II. and III. poliklinika, Na Cihelně, Československé armády, Seifertova, Zdaboř) are left to the Příbramsko sheet. 18 Dec 2026: 641 + 640 are the Simutrans lines 640 Beroun, 640 Beroun + 526 and 640 Beroun Hostomice on card 640 (every 480, one per bus; 640 itself every 120); the other run-ons in PID's vehicle blocks are Simutrans lines every 480 on the real minutes (633 + 637, 638 + 637, 639 + 640, 642 + 640, 634 + 640 + 642, 634 + 640, 642 + 639, 643 + 527, 394 + 384, 641 + 526, 526 + 641).",
+ "notes": "Okres Beroun (licence 210, Arriva Střední Čechy on every line) and the Prague lines whose outer end is here (380, 384, 394; 952 is a night line). Every terminus is a loop: typed values are the real minute − 1. Real 0–2-minute turns (526 at Zdice and Knížkovice, 529 Hvozdec, 531 Hořovice, železniční stanice, 544 Hořovice at Mrtník, 547 Cerhovice, 634 Všeradice, 643 Třenice) keep the real slots; the fork's automatic Leave up to lets the bus that arrives on the real minute leave (an engine question to confirm once). Through running seen in the timetable (0–5-min chains, to be confirmed by the 2 Nov live map; 649 with 631 u lípy is modelled as one line): 641 Beroun – Levín, farma – Zdice, škola running on as 640 (3 of 4); 526 arrivals at Zdice followed by 641 departures (7 of 17); 631 and 637 at Beroun, autobusové nádraží (7 of 19); 633 → 638 at Beroun (3 of 6); 638 → 637 at Roztoky, Placanda (2 of 2); 544 → 545 at Komárov, Buzuluk and 546 → 545 at Olešná (2 of 2 each); 642 → 639 at Lochovice (3 of 4); 548 → 642 at Praskolesy (2 of 2); 825 → 380, 384 and 636 at Loděnice (2 of 2); 394 with Prague 142 at Nové Butovice (26 of 37) and 384 with Prague 306 at Zličín (20 of 29). The 544 Hořovice 14:52 bus becomes the 544 shuttle at Zaječov (15:24 arrival, 16:08 departure; a chain the 0–5-min test misses). The three 638 ends chain on two buses in the timetable (Branov 14:24 → Beroun 15:14 → Skryje 15:25; Skryje 16:26 → Beroun 17:19 → Broumy 17:30; Broumy 15:53 → Beroun 16:28 → Branov 16:30); they are modelled as three exact lines (3 buses), and pooling them is an owner option (−1 bus, Branov and Skryje every 4 h). Each real line is its own Simutrans line here (except 649, which runs as part of 631 u lípy, as its buses do), so the per-line totals (64 buses) are higher than the operator's own; pooling at Beroun, Hořovice and Zdice is an owner option, not applied. Prague stops are covered by the Prague bus sheet. The Příbram stops 531 serves only on its Archiv and Zdaboř variants (Příbram, Archiv, II. and III. poliklinika, Na Cihelně, Československé armády, Seifertova, Zdaboř) are left to the Příbramsko sheet. 18 Dec 2026: 641 + 640 are the Simutrans lines 640 Beroun, 640 Beroun + 526 and 640 Beroun Hostomice on card 640 (every 480, one per bus; 640 itself every 120); the other run-ons in PID's vehicle blocks are Simutrans lines every 480 on the real minutes (633 + 637, 638 + 637, 639 + 640, 642 + 640, 634 + 640 + 642, 634 + 640, 642 + 639, 643 + 527, 394 + 384, 641 + 526, 526 + 641).",
  "other_sheets": {
   "praha_bus": {
    "lines": [],
@@ -2643,7 +2670,7 @@
  "sheet_intro": "Licence 210, Arriva Střední Čechy on every line, with the Prague lines 380, 384 and 394.",
  "sheet_good_to_know": [
   "The Příbram stops of 531's Archiv and Zdaboř trips are on the Příbramsko sheet.",
-  "Where the same bus runs on as another line, the two are one Simutrans line: 631 + 649 (631 u lípy), and, every 480 on the real minutes, 641 + 640 (640 Beroun, 640 Beroun + 526, 640 Beroun Hostomice, card 640), 633 + 637, 638 + 637, 639 + 640, 642 + 640, 634 + 640 + 642, 634 + 640, 642 + 639, 643 + 527, 394 + 384, 641 + 526, 526 + 641.",
+  "Where the same bus runs on as another line, the two are one Simutrans line: 631 + 649 (631 u lípy), 631 + 638, and, every 480 on the real minutes, 641 + 640 (640 Beroun, 640 Beroun + 526, 640 Beroun Hostomice, card 640), 633 + 637, 638 + 637, 639 + 640, 642 + 640, 634 + 640 + 642, 634 + 640, 642 + 639, 643 + 527, 394 + 384, 641 + 526, 526 + 641.",
   "Lines every 480 stand for hours between rounds at the stop where they start: park them in a waiting bay beside it (out to the stop 10 min before they leave)."
  ],
  "sheet_options": [
@@ -2661,6 +2688,7 @@
        "stand": "1",
        "note": "PID stand 1 · 10 m south-east",
        "lines": [
+        "631 + 638 ends here (as 638)",
         "637 ends here",
         "638 ends here",
         "641 ends here",
@@ -2676,8 +2704,8 @@
        "stand": "2",
        "note": "PID stand 2 · 10 m south-west",
        "lines": [
-        "631 ends here",
-        "631 → Všeradice :00"
+        "631 + 638 → Všeradice 13:00, 14:00, 16:00, 17:00",
+        "631 Želkovice → Želkovice 12:00, 15:00, 18:00"
        ]
       },
       {
@@ -2722,9 +2750,9 @@
         "630 → Unhošť",
         "631 ends here",
         "631 u lípy → Nižbor :28",
-        "631 → Nižbor :02",
         "633 → Beroun",
-        "861 → Beroun, autobusové nádraží 12:28, 13:16, 14:04, 14:52, 15:40, 16:28, 17:16, 18:04, 18:52, 19:40"
+        "861 → Beroun, autobusové nádraží 12:28, 13:16, 14:04, 14:52, 15:40, 16:28, 17:16, 18:04, 18:52, 19:40",
+        "631 + 638 and 631 Želkovice → Nižbor :02"
        ]
       }
      ]
@@ -2737,14 +2765,14 @@
        "note": "PID stand 5 · 15 m west",
        "lines": [
         "630 → Beroun",
-        "638 Liteň → Liteň 13:01, 15:01, 17:01, 19:01"
+        "631 + 638 → Všeradice, as 638 13:57, 14:57, 16:57, 17:57"
        ]
       },
       {
        "stand": "5b",
        "note": "",
        "lines": [
-        "631 ends here"
+        "631 u lípy ends here"
        ]
       }
      ]

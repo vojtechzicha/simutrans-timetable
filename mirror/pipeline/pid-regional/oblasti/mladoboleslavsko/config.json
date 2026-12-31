@@ -119,7 +119,7 @@
     "Mnichovo Hradiště, náměstí",
     "Liberec, autobusové nádraží"
    ],
-   "note": "Praha, Černý Most – Mladá Boleslav – Mnichovo Hradiště – Hodkovice nad Mohelkou – Liberec, hourly: Praha :30 (no 13:30) and Liberec, autobusové nádraží :40 (no 12:40; Mnichovo Hradiště, náměstí 13:23 fills it). Modelled at 16:00 by hand: 13:40–15:40 is busier only by the Mladá Boleslav – Mnichovo Hradiště short trips (13:43, 13:53, 14:30, typed on cards 734 and 733) and Praha 13:45 → Mladá Boleslav, listed. Those shorts run on 733 buses that come in at náměstí (PID's vehicle blocks): 13:43 (from Sezemice, in 13:42) and Mladá Boleslav 14:30 back on Simutrans line 734 + 733 + 345 (card 734); 13:53 (from Turnov, in 13:52) on 733 + 345 (card 733). The 17:30 from Praha goes on at Liberec as Liberec line 630 to Frýdlant (19:30; PID's vehicle block): not modelled, 630 is on no sheet yet.",
+   "note": "Praha, Černý Most – Mladá Boleslav – Mnichovo Hradiště – Hodkovice nad Mohelkou – Liberec, hourly: Praha :30 (no 13:30) and Liberec, autobusové nádraží :40 (no 12:40; Mnichovo Hradiště, náměstí 13:23 fills it). Modelled at 16:00 by hand: 13:40–15:40 is busier only by the Mladá Boleslav – Mnichovo Hradiště short trips (13:43, 13:53, 14:30, typed on cards 734 and 733) and Praha 13:45 → Mladá Boleslav, listed. Those shorts run on 733 buses that come in at náměstí (PID's vehicle blocks): 13:43 (from Sezemice, in 13:42) and Mladá Boleslav 14:30 back on Simutrans line 734 + 733 + 345 (card 734); 13:53 (from Turnov, in 13:52) on 733 + 345 (card 733). The 17:30 from Praha goes on at Liberec as Liberec line 630 to Frýdlant (19:30; PID's vehicle block): not modelled; 630 is named on the page Liberecko · Frýdlantsko.",
    "anchor": "16:00",
    "sim": [
     {
@@ -1334,6 +1334,9 @@
        "to": "Kopidlno, náměstí",
        "at": [
         "16:40"
+       ],
+       "stops_via": [
+        "Libáň, Křešice"
        ]
       }
      ],
@@ -1535,7 +1538,7 @@
     "Mšeno",
     "Mšeno, škola"
    ],
-   "note": "Mladá Boleslav – Krnsko – Strenice – Skalsko – Mšeno, every 2 hours from Mšeno at :08 even hours (exact all day), from Mladá Boleslav 12:45, 13:45, 14:40, 17:45. Modelled at its anchor 14:10. The way back runs the 6:06 trip’s loop through Mšeno, škola and Stránka (Tajná, Ostrý, rozcestí); Stránka, Ostrý, rozcestí has no other line (the 14:40 runs the same loop at the end of its trip). Off the pattern: Mladá Boleslav 12:45, 14:40.",
+   "note": "Mladá Boleslav – Krnsko – Strenice – Skalsko – Mšeno, every 2 hours from Mšeno at :10 even hours (exact all day), from Mladá Boleslav 12:45, 13:45, 14:40, 17:45. Modelled at its anchor 14:10. The way back runs the 6:20 trip’s loop through Mšeno, škola and Stránka (Tajná, Ostrý, rozcestí); Stránka, Ostrý, rozcestí has no other line (the 14:40 runs the same loop at the end of its trip). Off the pattern: Mladá Boleslav 12:45, 14:40.",
    "sim": [
     {
      "name": "728",
@@ -1552,14 +1555,14 @@
        "fr": "Mšeno",
        "to": "Mladá Boleslav, autobusové stanoviště",
        "at": [
-        "14:08"
+        "14:10"
        ],
        "stops_via": [
         "Stránka, Tajná"
        ]
       }
      ],
-     "why": "Mladá Boleslav :45 odd hours → Mšeno (62 min); Mšeno :08 even hours → Mladá Boleslav through Mšeno, škola and Stránka, the 6:06 trip’s path (81 min; the afternoon trips run direct in 66 min)."
+     "why": "Mladá Boleslav :45 odd hours → Vrátno → Mšeno (58 min); Mšeno :10 even hours → Mladá Boleslav through Mšeno, škola and Stránka, the 6:20 trip’s path (65 min; the afternoon trips run direct in 62 min)."
     }
    ]
   },
@@ -3260,6 +3263,23 @@
     "label": "738",
     "lines": [
      "Nothing to type on 738: its Simutrans line, stops and buses stay as built. Only a note in its bus list changed: 8603, seen on 738 but not needed there, now runs the new line 717 16:50 (card 717)."
+    ]
+   },
+   {
+    "card": "723",
+    "label": "723",
+    "lines": [
+     "One stop more on the way back: Libáň, Křešice, after entry 58 (Libáň, Psinice, transformátor), before Kopidlno, Ledkov. No time there.",
+     "The real 13:40 from Mladá Boleslav stops there (14:32); until now the line stopped there only towards Mladá Boleslav.",
+     "Times, offsets and buses stay."
+    ]
+   },
+   {
+    "card": "728",
+    "label": "728",
+    "lines": [
+     "Mšeno → Mladá Boleslav: Every 120 stays, Offset 67 → 69 (real 12:10, 14:10, 16:10)",
+     "Mladá Boleslav, all stops (your save has Vrátno, dolní část already) and the buses stay"
     ]
    }
   ]

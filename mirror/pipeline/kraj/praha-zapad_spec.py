@@ -12,7 +12,7 @@ import build as b
 SRC = 'pid-praha-zapad'
 K = json.load(open(os.path.join(b.REPO, 'data', 'kraje.json'), encoding='utf-8'))
 cards = next(s['cards'] for k in K['kraje'] for s in k['sheets'] if s['id'] == 'praha-zapad')
-bus = [c[1] for c in cards if c[0] == SRC]
+bus = sorted({c[1] for c in cards if c[0] == SRC} | {'l-424'}, key=lambda i: (len(i), i))   # 424: not in the repo's plan (data/kraje.json) yet, 31 Dec 2026
 rail = [c[1] for c in cards if c[0] == 'trains-pid']
 import benesovsko_text as T
 lab = lambda ids: [b.text_of(b.inner('a', b.src(SRC).article(i), 'badge')) for i in ids]
@@ -69,7 +69,7 @@ rail_nm = T.rail_notmodelled([('notmodelled-3', ['Praha times below', 'S54 outsi
 how = T.HOW
 sp = dict(
     slug='praha-zapad', status='active', page_title='Praha-západ', output='Praha-západ.html', title='Praha-západ',
-    eyebrow='Středočeský kraj · okres Praha-západ · timetable of Tuesday 15 Dec 2026',
+    eyebrow='Středočeský kraj · okres Praha-západ · timetable of Tuesday 12 Jan 2027',
     lede='The regional buses of okres Praha-západ and the trains S49, S54 and S65; the other lines and trains of the okres are on other pages, '
          'listed under Every line. Most of the buses are Prague lines; their Prague stops are on the Praha: buses page. Buses as seen on Monday '
          '2 Nov 2026, trains of an ordinary workday in January 2027.',

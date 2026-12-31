@@ -6605,7 +6605,7 @@
    "pipeline": "pipeline/kraj",
    "build": "praha-bus pipeline (state 2026-12-13); kraj: praha-bus_trips.py, _stops.py, _coaches.py, _switch.py, _feedcheck.py, _sections.py (all -I), praha-bus_spec.py, build.py praha-bus, praha-bus_check.py",
    "vehicleDay": "PID live map of 15 Dec 2026 and records (city buses)",
-   "networkDate": "PID timetable of Wed 30 Sep 2026 with the lines changed by 4 Nov, 15 Dec 2026 and 5 Jan 2027",
+   "networkDate": "PID GTFS of 31 Dec 2026, Tue 12 Jan 2027, for the changed lines; the others as before",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). It keeps its own built marks (kraj/build.py OWN_REGISTER); the marks of the sheets it replaced were carried over on 18 Dec 2026 (tools/carry-kraj-marks.mjs).",
    "publishes": [
     {
@@ -6627,6 +6627,11 @@
      "at": "2026-12-29T14:56:00.000Z",
      "version": 4,
      "note": "Pointers to the new pages of the Jihočeský kraj"
+    },
+    {
+     "at": "2026-12-31T19:48:42.000Z",
+     "version": 5,
+     "note": "January 2027: 110 to Depo Hostivař, 206, 214 gone and 14 more lines (change list against the save of 29 Dec)"
     }
    ]
   },
@@ -6669,7 +6674,7 @@
    "pipeline": "pipeline/kraj + pipeline/pid-regional",
    "build": "pid-regional: full chain (README \"How to update\"; scripts/04c_pins.py and 08e_hand_rows.py after 04 / 08c) for benesovsko; then the kraj page: its spec script, python3 kraj/build.py benesovsko, python3 kraj/check.py benesovsko and its own check (kraj/README.md)",
    "vehicleDay": "PID live map of Mon 2 Nov 2026 (15 Dec poll for the run-ons and the buses of new joint lines)",
-   "networkDate": "PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (trains: JR2027)",
+   "networkDate": "PID GTFS of 31 Dec 2026, service day Tue 12 Jan 2027 (trains: JR2027)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). It keeps its own built marks (kraj/build.py OWN_REGISTER); the marks of the sheets it replaced were carried over on 18 Dec 2026 (tools/carry-kraj-marks.mjs).",
    "publishes": [
     {
@@ -6736,6 +6741,11 @@
      "at": "2026-12-29T14:56:00.000Z",
      "version": 13,
      "note": "Pointers to the new pages of the Jihočeský kraj"
+    },
+    {
+     "at": "2026-12-31T19:48:42.000Z",
+     "version": 14,
+     "note": "January 2027: 532, 791, 849 and the Votice lines"
     }
    ]
   },
@@ -6754,7 +6764,7 @@
    "pipeline": "pipeline/kraj + pipeline/pid-regional",
    "build": "pid-regional: full chain (README \"How to update\"; scripts/04c_pins.py and 08e_hand_rows.py after 04 / 08c) for pribramsko; then the kraj page: its spec script, python3 kraj/build.py pribramsko, python3 kraj/check.py pribramsko and its own check (kraj/README.md)",
    "vehicleDay": "PID live map of Mon 2 Nov 2026 (15 Dec poll for the run-ons and the buses of new joint lines)",
-   "networkDate": "PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (trains: JR2027)",
+   "networkDate": "PID GTFS of 31 Dec 2026, service day Tue 12 Jan 2027 (trains: JR2027)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). It keeps its own built marks (kraj/build.py OWN_REGISTER); the marks of the sheets it replaced were carried over on 18 Dec 2026 (tools/carry-kraj-marks.mjs).",
    "publishes": [
     {
@@ -6826,6 +6836,11 @@
      "at": "2026-12-29T14:56:00.000Z",
      "version": 14,
      "note": "Pointers to the new pages of the Jihočeský kraj"
+    },
+    {
+     "at": "2026-12-31T19:48:42.000Z",
+     "version": 15,
+     "note": "January 2027: 525 and 361 + 525"
     }
    ]
   },
@@ -6844,7 +6859,7 @@
    "pipeline": "pipeline/kraj + pipeline/pid-regional",
    "build": "pid-regional: full chain (README \"How to update\"; scripts/04c_pins.py and 08e_hand_rows.py after 04 / 08c) for praha-zapad; then the kraj page: its spec script, python3 kraj/build.py praha-zapad, python3 kraj/check.py praha-zapad and its own check (kraj/README.md)",
    "vehicleDay": "PID live map of Mon 2 Nov 2026 (15 Dec poll for the run-ons and the buses of new joint lines)",
-   "networkDate": "PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (trains: JR2027)",
+   "networkDate": "PID GTFS of 31 Dec 2026, service day Tue 12 Jan 2027 (trains: JR2027)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). It keeps its own built marks (kraj/build.py OWN_REGISTER); the marks of the sheets it replaced were carried over on 18 Dec 2026 (tools/carry-kraj-marks.mjs).",
    "publishes": [
     {
@@ -6901,6 +6916,11 @@
      "at": "2026-12-29T08:38:00.000Z",
      "version": 11,
      "note": "210 follows the real trains again: two circuits through Praha hl. n. on real minutes, every train one 847"
+    },
+    {
+     "at": "2026-12-31T19:48:42.000Z",
+     "version": 12,
+     "note": "January 2027: 445, 632, new line 424"
     }
    ]
   },
@@ -6919,7 +6939,7 @@
    "pipeline": "pipeline/kraj + pipeline/pid-regional",
    "build": "pid-regional: full chain (README \"How to update\"; scripts/04c_pins.py and 08e_hand_rows.py after 04 / 08c) for berounsko, rakovnicko; then the kraj page: its spec script, python3 kraj/build.py berounsko-rakovnicko, python3 kraj/check.py berounsko-rakovnicko and its own check (kraj/README.md)",
    "vehicleDay": "PID live map of Mon 2 Nov 2026 (15 Dec poll for the run-ons and the buses of new joint lines)",
-   "networkDate": "PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (trains: JR2027)",
+   "networkDate": "PID GTFS of 31 Dec 2026, service day Tue 12 Jan 2027 (trains: JR2027)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). It keeps its own built marks (kraj/build.py OWN_REGISTER); the marks of the sheets it replaced were carried over on 18 Dec 2026 (tools/carry-kraj-marks.mjs).",
    "publishes": [
     {
@@ -6971,6 +6991,11 @@
      "at": "2026-12-28T13:48:00.000Z",
      "version": 10,
      "note": "The long railway closures of 2027"
+    },
+    {
+     "at": "2026-12-31T19:48:42.000Z",
+     "version": 11,
+     "note": "January 2027: 631 + 638 redesigned, 634 ends at Všeradice"
     }
    ]
   },
@@ -6989,7 +7014,7 @@
    "pipeline": "pipeline/kraj + pipeline/pid-regional",
    "build": "pid-regional: full chain (README \"How to update\"; scripts/04c_pins.py and 08e_hand_rows.py after 04 / 08c) for kladensko; then the kraj page: its spec script, python3 kraj/build.py kladensko, python3 kraj/check.py kladensko and its own check (kraj/README.md)",
    "vehicleDay": "PID live map of Mon 2 Nov 2026 (15 Dec poll for the run-ons and the buses of new joint lines)",
-   "networkDate": "PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (trains: JR2027)",
+   "networkDate": "PID GTFS of 31 Dec 2026, service day Tue 12 Jan 2027 (trains: JR2027)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). It keeps its own built marks (kraj/build.py OWN_REGISTER); the marks of the sheets it replaced were carried over on 18 Dec 2026 (tools/carry-kraj-marks.mjs).",
    "publishes": [
     {
@@ -7026,6 +7051,11 @@
      "at": "2026-12-28T13:48:00.000Z",
      "version": 7,
      "note": "The long railway closures of 2027"
+    },
+    {
+     "at": "2026-12-31T19:48:42.000Z",
+     "version": 8,
+     "note": "January 2027: 342, MHD Kladno 601 and the stops at Slaný"
     }
    ]
   },
@@ -7044,7 +7074,7 @@
    "pipeline": "pipeline/kraj + pipeline/pid-regional",
    "build": "pid-regional: full chain (README \"How to update\"; scripts/04c_pins.py and 08e_hand_rows.py after 04 / 08c) for melnicko; then the kraj page: its spec script, python3 kraj/build.py melnicko, python3 kraj/check.py melnicko and its own check (kraj/README.md)",
    "vehicleDay": "PID live map of Mon 2 Nov 2026 (15 Dec poll for the run-ons and the buses of new joint lines)",
-   "networkDate": "PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (trains: JR2027)",
+   "networkDate": "PID GTFS of 31 Dec 2026, service day Tue 12 Jan 2027 (trains: JR2027)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). It keeps its own built marks (kraj/build.py OWN_REGISTER); the marks of the sheets it replaced were carried over on 18 Dec 2026 (tools/carry-kraj-marks.mjs).",
    "publishes": [
     {
@@ -7101,6 +7131,11 @@
      "at": "2026-12-28T13:06:00.000Z",
      "version": 11,
      "note": "Vehicle sentences agree with the řazení changes"
+    },
+    {
+     "at": "2026-12-31T19:48:42.000Z",
+     "version": 12,
+     "note": "January 2027: 377"
     }
    ]
   },
@@ -7119,7 +7154,7 @@
    "pipeline": "pipeline/kraj + pipeline/pid-regional",
    "build": "pid-regional: full chain (README \"How to update\"; scripts/04c_pins.py and 08e_hand_rows.py after 04 / 08c) for mladoboleslavsko; then the kraj page: its spec script, python3 kraj/build.py mladoboleslavsko, python3 kraj/check.py mladoboleslavsko and its own check (kraj/README.md)",
    "vehicleDay": "PID live map of Mon 2 Nov 2026 (15 Dec poll for the run-ons and the buses of new joint lines)",
-   "networkDate": "PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (trains: JR2027)",
+   "networkDate": "PID GTFS of 31 Dec 2026, service day Tue 12 Jan 2027 (trains: JR2027)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). It keeps its own built marks (kraj/build.py OWN_REGISTER); the marks of the sheets it replaced were carried over on 18 Dec 2026 (tools/carry-kraj-marks.mjs).",
    "publishes": [
     {
@@ -7161,6 +7196,11 @@
      "at": "2026-12-28T13:48:00.000Z",
      "version": 8,
      "note": "The long railway closures of 2027"
+    },
+    {
+     "at": "2026-12-31T19:48:42.000Z",
+     "version": 9,
+     "note": "January 2027: 728"
     }
    ]
   },
@@ -7179,7 +7219,7 @@
    "pipeline": "pipeline/kraj + pipeline/pid-regional",
    "build": "pid-regional: full chain (README \"How to update\"; scripts/04c_pins.py and 08e_hand_rows.py after 04 / 08c) for nymbursko; then the kraj page: its spec script, python3 kraj/build.py nymbursko, python3 kraj/check.py nymbursko and its own check (kraj/README.md)",
    "vehicleDay": "PID live map of Mon 2 Nov 2026 (15 Dec poll for the run-ons and the buses of new joint lines)",
-   "networkDate": "PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (trains: JR2027)",
+   "networkDate": "PID GTFS of 31 Dec 2026, service day Tue 12 Jan 2027 (trains: JR2027)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). It keeps its own built marks (kraj/build.py OWN_REGISTER); the marks of the sheets it replaced were carried over on 18 Dec 2026 (tools/carry-kraj-marks.mjs).",
    "publishes": [
     {
@@ -7226,6 +7266,11 @@
      "at": "2026-12-28T13:06:00.000Z",
      "version": 9,
      "note": "Vehicle sentences agree with the řazení changes"
+    },
+    {
+     "at": "2026-12-31T19:48:42.000Z",
+     "version": 10,
+     "note": "January 2027: transfer stops"
     }
    ]
   },
@@ -7244,7 +7289,7 @@
    "pipeline": "pipeline/kraj + pipeline/pid-regional",
    "build": "pid-regional: full chain (README \"How to update\"; scripts/04c_pins.py and 08e_hand_rows.py after 04 / 08c) for kolinsko; then the kraj page: its spec script, python3 kraj/build.py kolinsko, python3 kraj/check.py kolinsko and its own check (kraj/README.md)",
    "vehicleDay": "PID live map of Mon 2 Nov 2026 (15 Dec poll for the run-ons and the buses of new joint lines)",
-   "networkDate": "PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (trains: JR2027)",
+   "networkDate": "PID GTFS of 31 Dec 2026, service day Tue 12 Jan 2027 (trains: JR2027)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). It keeps its own built marks (kraj/build.py OWN_REGISTER); the marks of the sheets it replaced were carried over on 18 Dec 2026 (tools/carry-kraj-marks.mjs).",
    "publishes": [
     {
@@ -7271,6 +7316,11 @@
      "at": "2026-12-28T10:27:00.000Z",
      "version": 5,
      "note": "train change lists compared with the save of 28 December 2026: what is typed already is off the list"
+    },
+    {
+     "at": "2026-12-31T19:48:42.000Z",
+     "version": 6,
+     "note": "January 2027: 460, 662, 822"
     }
    ]
   },
@@ -7289,7 +7339,7 @@
    "pipeline": "pipeline/kraj + pipeline/pid-regional",
    "build": "pid-regional: full chain (README \"How to update\"; scripts/04c_pins.py and 08e_hand_rows.py after 04 / 08c) for kutnohorsko; then the kraj page: its spec script, python3 kraj/build.py kutnohorsko, python3 kraj/check.py kutnohorsko and its own check (kraj/README.md)",
    "vehicleDay": "PID live map of Mon 2 Nov 2026 (15 Dec poll for the run-ons and the buses of new joint lines)",
-   "networkDate": "PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (trains: JR2027)",
+   "networkDate": "PID GTFS of 31 Dec 2026, service day Tue 12 Jan 2027 (trains: JR2027)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). It keeps its own built marks (kraj/build.py OWN_REGISTER); the marks of the sheets it replaced were carried over on 18 Dec 2026 (tools/carry-kraj-marks.mjs).",
    "publishes": [
     {
@@ -7336,6 +7386,11 @@
      "at": "2026-12-28T13:06:00.000Z",
      "version": 9,
      "note": "Vehicle sentences agree with the řazení changes"
+    },
+    {
+     "at": "2026-12-31T19:48:42.000Z",
+     "version": 10,
+     "note": "January 2027: transfer stops"
     }
    ]
   },
@@ -7354,7 +7409,7 @@
    "pipeline": "pipeline/kraj + pipeline/pid-regional",
    "build": "pid-regional: full chain (README \"How to update\"; scripts/04c_pins.py and 08e_hand_rows.py after 04 / 08c) for praha-vychod; then the kraj page: its spec script, python3 kraj/build.py praha-vychod, python3 kraj/check.py praha-vychod and its own check (kraj/README.md)",
    "vehicleDay": "PID live map of Mon 2 Nov 2026 (15 Dec poll for the run-ons and the buses of new joint lines)",
-   "networkDate": "PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (trains: JR2027)",
+   "networkDate": "PID GTFS of 31 Dec 2026, service day Tue 12 Jan 2027 (trains: JR2027)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). It keeps its own built marks (kraj/build.py OWN_REGISTER); the marks of the sheets it replaced were carried over on 18 Dec 2026 (tools/carry-kraj-marks.mjs).",
    "publishes": [
     {
@@ -7381,6 +7436,11 @@
      "at": "2026-12-28T13:48:00.000Z",
      "version": 5,
      "note": "The long railway closures of 2027"
+    },
+    {
+     "at": "2026-12-31T19:48:42.000Z",
+     "version": 6,
+     "note": "January 2027: 343 and 655, the Brandýs lines on the final timetable"
     }
    ]
   },
@@ -7400,7 +7460,7 @@
    "pipeline": "pipeline/kraj",
    "build": "python3 brno/scripts/run.py --state 2026-12-15; brno-trolleybus/scripts (README, state 2026-12-15); python3 kraj/brno_koleje_spec.py; python3 kraj/build.py brno-koleje; python3 kraj/check.py brno-koleje; python3 kraj/brno_koleje_check.py",
    "vehicleDay": "bmhd.cz records of Fri 25 Sep 2026",
-   "networkDate": "IDS JMK feed of 18 Dec 2026 (workday trips), Tue 15 Dec 2026",
+   "networkDate": "IDS JMK feed of 30 Dec 2026, Tue 12 Jan 2027 (trams); Tue 15 Dec 2026 (trolleybuses, the same afternoon trips)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md), designed and checked 18 Dec 2026 (designer, independent xhigh review, fixes, confirmation, kraj-wide cross-check). It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
     {
@@ -7422,6 +7482,11 @@
      "at": "2026-12-31T19:08:50.000Z",
      "version": 4,
      "note": "one card per real line: 30 and 37 have their branches on one card; no typed value changed"
+    },
+    {
+     "at": "2026-12-31T19:48:42.000Z",
+     "version": 5,
+     "note": "January 2027: 12 every 5, 1 leaves Ečerova a minute earlier (change list)"
     }
    ]
   },
@@ -7968,6 +8033,11 @@
      "at": "2026-12-28T12:19:00.000Z",
      "version": 4,
      "note": "section Stations and stops"
+    },
+    {
+     "at": "2026-12-31T19:48:42.000Z",
+     "version": 5,
+     "note": "83 runs only on Monday and Saturday from 4 January 2027"
     }
    ]
   },
@@ -8105,6 +8175,11 @@
      "at": "2026-12-28T21:34:00.000Z",
      "version": 13,
      "note": "RJ 1001 to 1045 keep their cars: out of the řazení changes"
+    },
+    {
+     "at": "2026-12-31T19:48:42.000Z",
+     "version": 14,
+     "note": "coach 109 on its timetable of 11 January 2027"
     }
    ]
   },
@@ -8276,6 +8351,11 @@
      "at": "2026-12-28T13:03:00.000Z",
      "version": 11,
      "note": "řazení changes of the trains in the save"
+    },
+    {
+     "at": "2026-12-31T19:48:42.000Z",
+     "version": 12,
+     "note": "725: second round from 11 January 2027"
     }
    ]
   },
@@ -8519,7 +8599,7 @@
    "pipeline": "pipeline/kraj",
    "build": "python3 registers/ZLK/pages.py <date> zlin (from pipeline/; without a page name: all five and the kraj-wide check). After a new live poll first: python3 -I registers/ZLK/live.py <date> <poll days of this timetable>; python3 -I registers/ZLK/fleet_build.py <date>. Not new_spec.py and build.py alone: pages.py adds the change lists of Ex2 and R18, the weekend and seasonal lines under Left out and the titles.",
    "vehicleDay": "seznam-autobusu.cz 1 Sep – 22 Dec 2026, DSZO duties 13–22 Dec 2026, IDZK live map 22 and 23 Dec 2026 (registers/ZLK/2026-12-22)",
-   "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 15 Dec 2026",
+   "networkDate": "CIS JŘ export of 30 Dec 2026, Tue 12 Jan 2027",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide check. Buses are handed out over the whole kraj, so none is on two pages (registers/ZLK/roster.py). It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
     {
@@ -8551,6 +8631,11 @@
      "at": "2026-12-28T09:33:00.000Z",
      "version": 6,
      "note": "stop 1 of a stop list has its line number where the number changes on the round"
+    },
+    {
+     "at": "2026-12-31T19:48:42.000Z",
+     "version": 7,
+     "note": "timetable of 1 January 2027: 9 a ring by Baťova nemocnice, 7, 10, 14 and 16 redesigned"
     }
    ]
   },
@@ -8921,7 +9006,7 @@
    "pipeline": "pipeline/kraj",
    "build": "python3 prerovsko/scripts/run.py --audits; python3 -X utf8 registers/OLK/roster.py 2026-12-22; python3 -X utf8 registers/OLK/page_extra.py 2026-12-22; python3 kraj/new_spec.py prerovsko --force; python3 kraj/build.py prerovsko; python3 kraj/check.py prerovsko (from pipeline/, check.py from kraj/)",
    "vehicleDay": "seznam-autobusu.cz records up to 22 Dec 2026 (registers/OLK/2026-12-22)",
-   "networkDate": "CIS JŘ export of 11 Dec 2026, Tue 15 Dec 2026 (trains: JR2027, 11–15 Jan 2027)",
+   "networkDate": "CIS JŘ export of 11 Dec 2026, Tue 15 Dec 2026 (MHD Hranice: export of 30 Dec, Tue 12 Jan 2027; trains: JR2027, 11–15 Jan 2027)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then a reading of the whole kraj. Buses are handed out over the whole kraj in one run (registers/OLK/roster.py), so none is on two pages. Trains: local-rail/jr27_olk.py and the five parts beside it. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
     {
@@ -8948,6 +9033,11 @@
      "at": "2026-12-28T13:02:00.000Z",
      "version": 5,
      "note": "řazení changes of the trains in the save"
+    },
+    {
+     "at": "2026-12-31T19:48:42.000Z",
+     "version": 6,
+     "note": "MHD Hranice on the timetable of 2027"
     }
    ]
   },
@@ -9055,7 +9145,7 @@
    "pipeline": "pipeline/kraj",
    "build": "SIMU_REPO=<clean clone> python3 -X utf8 registers/PLK/pages.py plzen-city (from pipeline/; --draft builds into a temporary folder)",
    "vehicleDay": "PMDP live map of 23 Dec 2026, fleet register of 29 Sep 2026 (registers/PLK)",
-   "networkDate": "PMDP's timetable feed of 18 Dec 2026, Tue 12 Jan 2027",
+   "networkDate": "PMDP's timetable feed of 18 Dec 2026 (43: of 31 Dec), Tue 12 Jan 2027",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22–23 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks. It keeps its own built marks (register in kraj/sheets/plzen-city.json).",
    "publishes": [
     {
@@ -9102,6 +9192,11 @@
      "at": "2026-12-28T11:21:00.000Z",
      "version": 9,
      "note": "17 stations have their own building or platform"
+    },
+    {
+     "at": "2026-12-31T19:48:42.000Z",
+     "version": 10,
+     "note": "line 43 added"
     }
    ]
   },
@@ -9591,7 +9686,7 @@
    "pipeline": "pipeline/kraj",
    "build": "python3 -X utf8 zdarsko/scripts/run.py --audits; python3 -I registers/VYS/roster.py 2026-12-22 (all seven pages); SIMU_REPO=<clean clone> python3 -X utf8 registers/VYS/pages.py zdarsko (from pipeline/; --draft builds into $VYS_DRAFTS)",
    "vehicleDay": "VDV live map of 22 and 23 Dec 2026 (registers/VYS/live)",
-   "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 12 Jan 2027 (trains: JR2027, 11–15 Jan 2027)",
+   "networkDate": "CIS JŘ export of 22 Dec 2026, town lines of 30 Dec, Tue 12 Jan 2027 (trains: JR2027, 11–15 Jan 2027)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22–23 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks and two last readers. Buses are handed out over the whole kraj in one run (registers/VYS/roster.py), so none is on two pages. Trains: local-rail/jr27_vysocina.py and the five parts beside it. It keeps its own built marks (register in kraj/sheets/zdarsko.json).",
    "publishes": [
     {
@@ -9618,6 +9713,11 @@
      "at": "2026-12-28T14:20:00.000Z",
      "version": 5,
      "note": "stations: all of the kraj's own buildings, platforms and bus stations are drawn"
+    },
+    {
+     "at": "2026-12-31T19:48:42.000Z",
+     "version": 6,
+     "note": "town timetables of 2027"
     }
    ]
   },

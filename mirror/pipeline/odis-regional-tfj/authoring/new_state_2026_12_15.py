@@ -50,6 +50,7 @@ import lines_2026_12_22 as NL                # every line, the left-out reasons 
 if os.path.exists(os.path.join(ST, 'data', 'derived', 'trips.json')):
     import importlib.util
     spec = importlib.util.spec_from_file_location('jlib', os.path.join(PIPE, 'ostrava', 'scripts', 'lib.py')); J = importlib.util.module_from_spec(spec); spec.loader.exec_module(J)
+    import later_725; later_725.run(J, ST)
     _n = J.make_nm(c); nm = lambda x: re.sub(r'\s+', ' ', _n(re.sub(r',\s*,', ',', x))).replace(' ,', ',').strip()
     import through_trips
     c['cross_trips'] = {k: 'data/derived/through_trips.json' for k in through_trips.run()}

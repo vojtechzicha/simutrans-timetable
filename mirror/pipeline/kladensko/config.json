@@ -2,9 +2,9 @@
  "title": "Kladensko",
  "output_html": "Kladensko.html",
  "snapshot": "2026-12-15",
- "vehicle_day": "2026-12-15",
- "vehicle_day_label_en": "Tuesday 15 Dec 2026",
- "network_state_label": "15 Dec 2026",
+ "vehicle_day": "2027-01-12",
+ "vehicle_day_label_en": "Tuesday 12 Jan 2027",
+ "network_state_label": "12 Jan 2027",
  "fitwin": [
   300,
   1380
@@ -63,8 +63,8 @@
  ],
  "stop_name_fixed": {},
  "jdf": {
-  "zip": "../cr-plan/data/raw/jdf/2026-12-11/JDF_bus.zip",
-  "export_label": "CIS JŘ bus export of 9 Dec 2026",
+  "zip": "../cr-plan/data/raw/jdf/2026-12-30/JDF_bus.zip",
+  "export_label": "CIS JŘ bus export of 30 Dec 2026",
   "operator_ic": "NONE",
   "why": "Scope: scope.json (12 licences of MHD Kladno, ARRIVA CITY a.s.), all in the bus export (none in the city-transport export). Each line keeps its whole licence as its key; the JDF has no LinExt, so the labels use the last three digits as the plan does (601 for 225601).",
   "line_numbers": {
@@ -155,7 +155,7 @@
     "Kladno, Okrsek 0",
     "Kladno, OAZA"
    ],
-   "note": "Most of the day two buses run across the town, read at náměstí Svobody: west at :02 and :32, east at :19 and :51 (Rakovnická :13, Smečenská :44). From 14:40 to 17:15 the line is busiest and has no regular minute: from náměstí Svobody west 15:37, 15:57, 16:17, 16:25, 16:37, 16:47, 17:07, east 15:36, 15:51, 16:16, 16:34, 16:51, 17:06, 17:19. It is timed there (the busiest two hours), as it runs: each west end its own Simutrans line, every 120 with the real departures of the two hours. The east end changes from trip to trip: Smečenská trips run to OAZA (15:44, 16:44, 16:59; the 16:09 turns at Okrsek 0) and back from Okrsek 0 (15:40, 16:30, 16:50; the 16:04 starts at OAZA); they are read where they pass Okrsek 0, and the line runs round OAZA, as the 16:04, so Pražská and Meta keep a bus both ways. Rakovnická trips run Okrsek 0 – Rakovnická (16:00, 16:20; back 16:28, 17:13). The short trips náměstí Svobody – OAZA (13:05, 14:05, 15:05; back 13:27, 14:27, 15:30) are run by 602 buses: they are on card MHD Kladno 602, Simutrans line 602 + 601. The 15:44 to OAZA is a 612 bus, once a day. One circuit over both west ends (Okrsek 0 twice in the schedule) would need 5 buses too: the waits at the east end stay the same. 601 Smečenská and 602 + 601 run the same road between náměstí Svobody and OAZA a minute or two apart, once an hour: towards OAZA in odd hours (602 + 601 out of náměstí Svobody at :05, 601 Smečenská past it at :06; real: 13:05 and 15:05 the 602 + 601 bus, 17:06 the Smečenská trip), and back in even hours (601 Smečenská out of OAZA at :26, 602 + 601 at :27; real: 14:27 the 602 + 601 bus, 16:30 a Smečenská trip from Okrsek 0, 12:26 and 18:26 none). Each time the real timetable has one bus at most, so the two typed buses stand for one: 601 Smečenská keeps its round to OAZA, and 602 + 601 runs every hour. Diversion for the Sítenský most works (since 16 Nov): no stop at C.Boudy (between Sítná and gymnasium).",
+   "note": "Most of the day two buses run across the town, read at náměstí Svobody: west at :02 and :32, east at :19 and :51 (Rakovnická :13, Smečenská :44). From 14:40 to 17:15 the line is busiest and has no regular minute: from náměstí Svobody west 15:37, 15:57, 16:17, 16:25, 16:37, 16:47, 17:07, east 15:36, 15:51, 16:16, 16:34, 16:51, 17:06, 17:19. It is timed there (the busiest two hours), as it runs: each west end its own Simutrans line, every 120 with the real departures of the two hours. The east end changes from trip to trip: Smečenská trips run to OAZA (15:44, 16:44, 16:59; the 16:09 turns at Okrsek 0) and back from Okrsek 0 (15:40, 16:30, 16:50; the 16:04 starts at OAZA); they are read where they pass Okrsek 0, and the line runs round OAZA, as the 16:04, so Pražská and Meta keep a bus both ways. Rakovnická trips run Okrsek 0 – Rakovnická (16:00, 16:18; back 16:28, 17:15). The short trips náměstí Svobody – OAZA (13:05, 14:05, 15:05; back 13:27, 14:27, 15:30) are run by 602 buses: they are on card MHD Kladno 602, Simutrans line 602 + 601. The 15:44 to OAZA is a 612 bus, once a day. One circuit over both west ends (Okrsek 0 twice in the schedule) would need 5 buses too: the waits at the east end stay the same. 601 Smečenská and 602 + 601 run the same road between náměstí Svobody and OAZA a minute or two apart, once an hour: towards OAZA in odd hours (602 + 601 out of náměstí Svobody at :05, 601 Smečenská past it at :06; real: 13:05 and 15:05 the 602 + 601 bus, 17:06 the Smečenská trip), and back in even hours (601 Smečenská out of OAZA at :26, 602 + 601 at :27; real: 14:27 the 602 + 601 bus, 16:30 a Smečenská trip from Okrsek 0, 12:26 and 18:26 none). Each time the real timetable has one bus at most, so the two typed buses stand for one: 601 Smečenská keeps its round to OAZA, and 602 + 601 runs every hour. Diversion for the Sítenský most works (since 16 Nov): no stop at C.Boudy (between Sítná and gymnasium).",
    "sim": [
     {
      "name": "601 Smečenská",
@@ -236,7 +236,7 @@
        "to": "Kladno, Rakovnická",
        "at": [
         "16:00",
-        "16:20"
+        "16:18"
        ],
        "stops": [
         "Kladno, Okrsek 0",
@@ -262,7 +262,7 @@
        "to": "Kladno, Okrsek 0",
        "at": [
         "16:28",
-        "17:13"
+        "17:15"
        ],
        "stops": [
         "Kladno, Rakovnická",
@@ -1216,8 +1216,8 @@
  "unmodelled": {
   "225613": "Three round trips in the early afternoon (OAZA 13:18, 14:01, 14:54; sokolovna 14:09, 14:32, 15:25), on the diversion for the Sítenský most works (via J.Hory, no stop at C.Boudy or Central). Every stop is on 603, 605, 609, 610 or 614.",
   "225608": "Two trips a day (u Kauflandu 5:06 → Belgická, Belgická 22:24 → u Kauflandu), none in the afternoon. Its stops are on 603, 612 and 614.",
-  "225607": "No trips from 14 to 21 December 2026 (the version valid then).",
-  "225611": "No trips from 14 to 21 December 2026: the version valid then (31 Aug – 31 Dec 2026) runs on no date at all."
+  "225607": "No trips on Tuesday 12 January 2027.",
+  "225611": "No trips on Tuesday 12 January 2027."
  },
  "coverage_exceptions": {},
  "owner_checks": [
@@ -1231,7 +1231,7 @@
   [
    "in",
    "Diversion timetables valid from 16 Nov 2026 (works on Sítenský most) on 601, 603, 610, 612, 613; from 25 Sep on 614; from 31 Aug on 605",
-   "These versions are the ones valid on Tuesday 15 Dec 2026 and are modelled as they run. Kladno, C.Boudy has no bus during the works; 610 and 613 run via J.Hory instead of Central."
+   "These versions are the ones valid on Tuesday 12 Jan 2027 and are modelled as they run. Kladno, C.Boudy has no bus during the works; 610 and 613 run via J.Hory instead of Central."
   ],
   [
    "out",

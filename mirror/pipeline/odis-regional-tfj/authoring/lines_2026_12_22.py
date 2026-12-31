@@ -205,7 +205,7 @@ def build():
     L = '724'
     line(L, sim(L, '724', 80, (ZS, 'centrální hřbitov', '12:53'), ('centrální hřbitov', ZS, '13:06', dict(lay=0))))
     L = '725'
-    line(L, sim(L, '725', 480, (ZS, 'Nová Tovární točna', '13:52'), ('Nová Tovární točna', ZS, '14:07')))
+    line(L, sim(L, '725', 480, (ZS, 'Nová Tovární točna', '13:52 17:50'), ('Nová Tovární točna', ZS, '14:07 18:07')))
     # --- Těšínsko
     CT, TR = 'Český Těšín, autobusová stanice', 'Třinec, autobusová stanice'
     L = '730'

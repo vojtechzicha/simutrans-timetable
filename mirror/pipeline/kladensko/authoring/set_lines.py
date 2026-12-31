@@ -50,7 +50,7 @@ line(CUR, ['Smečenská', 'Rakovnická', NS, 'Okrsek 0', 'OAZA'],
  '16:16, 16:34, 16:51, 17:06, 17:19. It is timed there (the busiest two hours), as it runs: each west end its own Simutrans line, every 120 with the real '
  'departures of the two hours. The east end changes from trip to trip: Smečenská trips run to OAZA (15:44, 16:44, 16:59; the 16:09 turns at Okrsek 0) and back from '
  'Okrsek 0 (15:40, 16:30, 16:50; the 16:04 starts at OAZA); they are read where they pass Okrsek 0, and the line runs round OAZA, as the 16:04, so Pražská and Meta '
- 'keep a bus both ways. Rakovnická trips run Okrsek 0 – Rakovnická (16:00, 16:20; back 16:28, 17:13). The short trips náměstí Svobody – OAZA (13:05, 14:05, '
+ 'keep a bus both ways. Rakovnická trips run Okrsek 0 – Rakovnická (16:00, 16:18; back 16:28, 17:15). The short trips náměstí Svobody – OAZA (13:05, 14:05, '
  '15:05; back 13:27, 14:27, 15:30) are run by 602 buses: they are on card MHD Kladno 602, Simutrans line 602 + 601. The 15:44 to OAZA is a 612 bus, once a day. '
  'One circuit over both west ends (Okrsek 0 twice in the schedule) would need 5 buses too: the waits at the east end stay the same. '
  '601 Smečenská and 602 + 601 run the same road between náměstí Svobody and OAZA a minute or two apart, once an hour: towards OAZA in odd hours '
@@ -64,7 +64,7 @@ line(CUR, ['Smečenská', 'Rakovnická', NS, 'Okrsek 0', 'OAZA'],
      leg('Smečenská', 'OAZA', ['15:44', '16:09', '16:44', '16:59'], core_to='Okrsek 0', sp=154),
      leg('OAZA', 'Smečenská', knot='Okrsek 0', knot_at=['15:40', '16:08', '16:30', '16:50'], knot_rt=4, sp=291)),
  sim('601 Rakovnická', 120, 'Okrsek 0 – Sítná – náměstí Svobody – Rozdělov – Rakovnická, 24 minutes, back 20 minutes; two departures each way in two hours, at the real minutes.',
-     leg('Okrsek 0', 'Rakovnická', ['16:00', '16:20'], sp=265), leg('Rakovnická', 'Okrsek 0', ['16:28', '17:13'], sp=272)))
+     leg('Okrsek 0', 'Rakovnická', ['16:00', '16:18'], sp=265), leg('Rakovnická', 'Okrsek 0', ['16:28', '17:15'], sp=272)))
 
 # ------------------------------------------------------------------------------------------------ 602
 CUR = '225602'
@@ -190,8 +190,8 @@ c['unmodelled'] = {
  '225613': 'Three round trips in the early afternoon (OAZA 13:18, 14:01, 14:54; sokolovna 14:09, 14:32, 15:25), on the diversion for the Sítenský most works '
             '(via J.Hory, no stop at C.Boudy or Central). Every stop is on 603, 605, 609, 610 or 614.',
  '225608': 'Two trips a day (u Kauflandu 5:06 → Belgická, Belgická 22:24 → u Kauflandu), none in the afternoon. Its stops are on 603, 612 and 614.',
- '225607': 'No trips from 14 to 21 December 2026 (the version valid then).',
- '225611': 'No trips from 14 to 21 December 2026: the version valid then (31 Aug – 31 Dec 2026) runs on no date at all.'}
+ '225607': 'No trips on Tuesday 12 January 2027.',
+ '225611': 'No trips on Tuesday 12 January 2027.'}
 c['coverage_exceptions'] = {}
 c['owner_checks'] = [
  ['225601', '601 is timed at its busiest two hours (15:30–17:30), every 120 with the real departures: Smečenská 4 each way, Rakovnická 2 each way, exact.',
@@ -199,7 +199,7 @@ c['owner_checks'] = [
   'and after 17:30, but 2 departures an hour each way where the busiest hours have 3 to 4; 2 buses.']]
 c['network_state'] = [
  ['in', 'Diversion timetables valid from 16 Nov 2026 (works on Sítenský most) on 601, 603, 610, 612, 613; from 25 Sep on 614; from 31 Aug on 605',
-  'These versions are the ones valid on Tuesday 15 Dec 2026 and are modelled as they run. Kladno, C.Boudy has no bus during the works; 610 and 613 run via J.Hory instead of Central.'],
+  'These versions are the ones valid on Tuesday 12 Jan 2027 and are modelled as they run. Kladno, C.Boudy has no bus during the works; 610 and 613 run via J.Hory instead of Central.'],
  ['out', '607 Okrsek 4 – Zimní stadion and 611 Okrsek 0 – Průmyslová', 'No trips on a Tuesday.']]
 json.dump(c, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('lines set:', len(LINES), 'Simutrans lines:', sum(len(x['sim']) for x in LINES.values()))

@@ -1,11 +1,10 @@
 """The reasons of every line, by hand, for method-check-2026-12-22.md (read by write_method_check.py): HEAD, R, TAIL."""
 HEAD = '''
-Timetable: CIS JŘ export of 22 Dec 2026, service day Tue 12 Jan 2027; the town lines 845001-845009 and 845101-845105 as on Tue 15 Dec 2026. Real trips: every trip that leaves its first stop 12:00-20:00. Typed: the slots in the same eight hours.
+Timetable: CIS JŘ export of 22 Dec 2026, service day Tue 12 Jan 2027; the town lines 845001-845009 as on Tue 15 Dec 2026, 845101-845105 from the export of 30 Dec 2026 (timetable from 1 January 2027). Real trips: every trip that leaves its first stop 12:00-20:00. Typed: the slots in the same eight hours.
 "Typed as" is the slot nearest to the trip on the road they share (minutes later +, earlier -). The draft of 12 Dec is in `_snapshots/vys-2026-12-22/zdarsko`, its method check is `method-check-2026-12-12.md`; it was used for stop names only.
 Counts below are real out / real back, short trips on the same road counted in. An interval where 4 or more run (one or both ways), the real minutes every 480 where 3 or fewer do. Bus counts of the other form: the real trips chained at the same stop, repeated every 480.
 
-Town versions: 845101-845103 the files valid from 13 Dec 2026 (no closure mark). 845104 and 845105 have a closure version (from 1 Oct and 1 Sep 2026) and a regular one of 1 Jan 2026; the closure versions run on 15 Dec and are read. 845105's has run for four months, so it counts as a long closure.
-It matters only for the rounds to Pohledec (17:18, or 12:50 and 17:05); both lie on 135, so line 5 is not typed either way. Žďár 845001-845009: the timetable of 2027 came out on 22 Dec and has the same times (`registers/VYS/2026-12-22/works_2027.md`, 3.1). 845101 trip 25 carries a date of 2006 in the export (6:23, reads as running); no effect in the afternoon.
+Town versions: 845101-845105 have one file each valid from 1 January 2027. Against December: 845102 17:30 -> 17:40 and 17:50 -> 18:00, 845105 17:18 -> 17:10, 845101 without the 6:23. Line 5 lies on 135, so it is not typed. Žďár 845001-845009: the timetable of 2027 came out on 22 Dec and has the same times (`registers/VYS/2026-12-22/works_2027.md`, 3.1).
 '''
 R = {
 '130': 'Žďár – Nové Město 13 / 11, Nové Město – Bystřice 11 / 11. Hourly at :05 in reality (three from Žďár at :02) and three peak buses at exact minutes on their own road (Jihlavská): 11 / 11. Every 40 for all would take 3 buses instead of 4, but loses the hourly minutes and the second road. The two direct trips to Nové Město (13:52, 14:30) have no stop of their own; 136 adds 8 / 8 on that stretch (real 19 / 17, typed 19 / 19).',
@@ -39,7 +38,7 @@ R = {
 '845001': 'The 14:50 of line 6 is the way back of line 1 (0 to 1 minute later at the same stop). Joined 1 bus with three rows; apart line 1 needs an empty way back and line 6 a second bus: 3 buses for the two lines instead of 2.',
 '845002': '8 / 8, exact.', '845003': "One round one way, three the other: four rows of one round each, 1 bus, exact. By the operator's notes the 15:10 and 18:10 leave out HETTICH, though the minutes are printed; the 13:09 ends there, but its bus has to come back to the bus station (13:46 in the same file), so the row runs on.", '845004': '7, hourly. Its 12:50 runs on as the 13:23 of 9 with a mark; dropped, see Run-ons.',
 '845005': '6, hourly; none after 17:13.', '845006': '2 / 2 beside the 14:50. Both to Tokoz, two rows, 1 bus.', '845007': '1 / 1, exact.', '845008': '8, exact.', '845009': 'Two rounds on two roads at the shift change, exact. HETTICH and Jamská are on line 3 too, but a shift trip keeps its minute.',
-'845101': '2, exact. The draft had lines 1, 2, 3 and 5 on one bus with 14 rows.', '845102': '8 rounds and a trip to MEDIN and back: every 60 at :30, the minute of four of them. The road of the 15:30, which has every stop but Německého and Blažíčkova (on line 1).', '845103': '3, exact. The road by Polní, which no other line serves.',
+'845101': '2, exact. The draft had lines 1, 2, 3 and 5 on one bus with 14 rows.', '845102': '8 rounds and a trip to MEDIN and back: every 60 at :30, the minute of three of them (four until December). The road of the 15:30, which has every stop but Německého and Blažíčkova (on line 1).', '845103': '3, exact. The road by Polní, which no other line serves.',
 '843168': '0 / 1 in the afternoon, 5:50 out in the morning. Both rows at the real minutes, as 610001 on Hradecko · Jičínsko.',
 }
 TAIL = '''

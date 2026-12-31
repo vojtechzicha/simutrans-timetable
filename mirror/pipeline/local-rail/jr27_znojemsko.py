@@ -1,6 +1,6 @@
 """JR2027 part: the trains of okres Znojmo for the Znojemsko sheet (Jihomoravský kraj, 18 Dec 2026), built like jr27_svitavsko.py.
 
-New cards: S81 (Znojmo – Moravské Budějovice – Okříšky), S82 (Znojmo – Šatov – Retz). No built card moves here.
+New cards: S81 (Znojmo – Moravské Budějovice – Okříšky), S81 Moravské Budějovice (the short trains, added 28 Dec 2026), S82 (Znojmo – Šatov – Retz). No built card moves here.
 Line names: CIS service 60NN = IDS JMK S NN, as the save labels its JMK lines ([S2] = 6002, [S41] = 6041 ...).
 Inventory, the save's state, through runs and checks: jr27_notes/znojemsko.md.
 
@@ -10,10 +10,11 @@ no card of this part and not in BUILT / ELSEWHERE / NOT_HERE.
 None of the two lines' track is in the save of 2 Dec 2026 (no save line calls at any station of okres Znojmo): full lines only.
 Design:
 - S81: every 2 h, Znojmo L:38, Okříšky L:02 (real 4-min turn at Okříšky), crossing at Šumná (:59 / :00). 2 vehicles.
+- S81 Moravské Budějovice: every 4 h, Znojmo 14:38, back 16:38, 1 vehicle (owner's rule of 19 Dec 2026: real frequency). Real 12:00 – 20:00 at Šumná 13 with the Sp, S81 alone 8,
+  with it 12. Every 2 h would take 2 vehicles and give 16.
 - S82: every 2 h, Znojmo S:57, Retz S:17. The extra peak pair (Znojmo 15:57, Retz 15:17) is listed. 1 vehicle.
 Checked against the planned 2027 unit rounds on vagonweb (19 Dec 2026; owner's decisions of 19 Dec 2026): S81 as it is, 2 trains; the
-Moravské Budějovice short trains (worked by the Okříšky units in their Znojmo stand) are two out and one back, no afternoon pattern: named,
-not modelled. S82 has no 2027 page yet (timetable fit only; its 2026 trains 2222 – 2265 are ÖBB REX3 with a Wiesel set).
+Moravské Budějovice short trains (worked by the Okříšky units in their Znojmo stand) are two out and one back: one pair is a card since 28 Dec 2026. S82 has no 2027 page yet (timetable fit only; its 2026 trains 2222 – 2265 are ÖBB REX3 with a Wiesel set).
 """
 import os
 import sys
@@ -44,9 +45,21 @@ LINES = [
             'Every 2 h from Znojmo at L:38 and from Okříšky at L:02.',
             'Single track: the two trains cross at Šumná (:59 – :00), so Šumná is timed both ways and needs two tracks.',
             'Turns: 4 min at Okříšky (in :58, out :02, the real minutes), 1 h 16 min at Znojmo.',
-            'In the Znojmo stand the real units twice run a short train to Moravské Budějovice: 14:38 (back 16:38, in 17:22) and 16:38 (stays the night there). Two out and one back, no pattern: not modelled (listed).',
+            'S81 Moravské Budějovice adds a train every 4 h as far as Moravské Budějovice.',
             'Okříšky is in okres Třebíč (Kraj Vysočina), on the Brno – Jihlava line.',
             'Vehicles: ČD 814 RegioNova, one unit (914 + 814; vagonweb 2027).', LEAVE[120],
+        ],
+    },
+    {
+        'id': 'l81b', 'name': 'S81 Moravské Budějovice', 'area': A_81, 'svc': ['6081', None], 'inv_svcs': {'none: S81 has the inventory of service 6081'}, 'every': 240,
+        'rep_out': '24834', 'rep_in': '24837', 'terminal': [ZN, MB],
+        'wait_points': {},
+        'notes': [
+            'Every 4 h from Znojmo at 14:38, 18:38 and so on, and from Moravské Budějovice at 12:38, 16:38 and so on. With S81 it gives Znojmo – Moravské Budějovice as many trains as in reality.',
+            'The real 14:38 and the 16:38 back are exact. The other real short train, Znojmo 16:38, stays at Moravské Budějovice for the night and has no slot.',
+            'Single track: it meets no train on the way. At Moravské Budějovice it stands 1 h 17 min while S81 passes both ways, so it needs a second track there.',
+            'Turns: 1 h 17 min at Moravské Budějovice, 1 h 16 min at Znojmo.',
+            'Vehicles: ČD 814 RegioNova, one unit (914 + 814), as S81.', LEAVE[240],
         ],
     },
     {
@@ -66,6 +79,7 @@ LINES = [
 # the save of 2 Dec 2026 (rail_lines.tsv, rail_line_entries.tsv): no save line calls at a station of okres Znojmo, Okříšky or Retz
 STATE = {
     'l81': {'state': 'none', 'build': True},
+    'l81b': {'state': 'none', 'build': True},
     'l82': {'state': 'none', 'build': True},
 }
 
@@ -127,7 +141,6 @@ ELSEWHERE = {
         '4526 4527 4528 4529 4530 4531 4560 4561',
 }
 NOT_HERE = {
-    'S81: short trains Znojmo – Moravské Budějovice (all their stops are on S81)': '24831 24832 24833 24834 24836 24837',
     'Sp Jihlava – Znojmo, once a day each way': '1930 1933',
 }
 
@@ -175,12 +188,12 @@ LISTED = both(
     # S82: nothing else
 )
 NOT_MODELLED = [
-    '<b>S81:</b> the short trains Znojmo – Moravské Budějovice (14:38, 16:38; back 16:38 and two in the morning: the Okříšky units in their Znojmo stand, two out and one back, no pattern) and Moravské Budějovice – Okříšky (one a day each way, in okres Třebíč).',
+    '<b>S81:</b> the trains Moravské Budějovice – Okříšky (one a day each way, in okres Třebíč).',
     '<b>Sp Jihlava – Znojmo:</b> Znojmo 4:52 – Jihlava and Jihlava 17:34 – Znojmo, once a day each way. It is the second unit of 227 Sp to and from Havlíčkův Brod and parts or joins at Jihlava (Jihlavsko, Trains to check).',
     '<b>Other trains in okres Znojmo:</b> S8 Břeclav – Znojmo (Břeclavsko · Hodonínsko) and S41 Brno – Moravský Krumlov – Hrušovany nad Jevišovkou (Brno-venkov).',
 ]
 SHARED = {
-    A_81: ['From Znojmo every 2 h at L:38 to Okříšky; at Okříšky the trains meet the Brno – Jihlava line.'],
+    A_81: ['From Znojmo every 2 h at L:38 to Okříšky, every 4 h at 14:38 to Moravské Budějovice; at Okříšky the trains meet the Brno – Jihlava line.'],
     A_82: ['From Znojmo every 2 h at S:57 to Retz. S8 from Břeclav also ends at Znojmo.'],
 }
 

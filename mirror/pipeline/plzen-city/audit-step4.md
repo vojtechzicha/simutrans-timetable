@@ -1,8 +1,8 @@
 # Step 4 audit, ODIS regional sheets
 
-Timed legs: 100; ok 53, EMPTY 40, MORE 5, FEWER 2; failing legs FIXABLE 37, IRREGULAR 10. (-) = window slot without a real departure within 3 min.
+Timed legs: 102; ok 55, EMPTY 40, MORE 5, FEWER 2; failing legs FIXABLE 37, IRREGULAR 10. (-) = window slot without a real departure within 3 min.
 
-## plzen-city: 100 timed legs, 53 ok, 40 EMPTY, 5 MORE, 2 FEWER (0 auto, 100 hand); failing: 37 FIXABLE, 10 IRREGULAR
+## plzen-city: 102 timed legs, 55 ok, 40 EMPTY, 5 MORE, 2 FEWER (0 auto, 102 hand); failing: 37 FIXABLE, 10 IRREGULAR
 
 | Line | Simutrans line | Every | Entry | Class | Fit | Window slots | Real in window | Passing candidate |
 |---|---|---|---|---|---|---|---|---|

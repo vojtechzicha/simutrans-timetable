@@ -47,6 +47,7 @@ AUTO = 'Leave up to: automatic.'
 ASIS = 'Leave up to: as in your game.'  # a built line that runs on time: nothing to type for it (kb/rules/in-game.md: fewest moves)
 MORE = 'Leave up to: 30 min on the new entries; those you have stay as they are.'  # the full line of a card with a built part
 V840 = 'Vehicles: one ČD 840 RegioSpider in the colours of the Liberecký kraj (libereckykraj).'
+V8413 = 'Vehicles: one ČD 841.3 RegioSpider in the colours of the Liberecký kraj (VZ-CeskeDrahy-841_3-libereckykraj).'          # L6, L62, L61: in service there since December 2026; the object since 28 Dec 2026
 V642 = 'Vehicles: one trilex 642 Desiro: 642A + 642B.'
 
 # --- the save of 28 Dec 2026 ----------------------------------------------------------------------------------------

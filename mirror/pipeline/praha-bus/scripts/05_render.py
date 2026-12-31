@@ -49,7 +49,7 @@ def main():
     def day(sd): return f'{int(sd[6:])} {MON[int(sd[4:6])]}'
     OBS = {k: v for k, v in s.get('observed_buses', {}).items() if not k.startswith('_')}
     dm_ = lambda iso: f'{int(iso[8:10])} {["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][int(iso[5:7])]}'
-    LATER = G.get('later') or {}; GONE = (s.get('gtfs_lines_from') or {}).get('gone_why', {})
+    LATER = G.get('later') or {}; GONE = dict((s.get('gtfs_lines_from') or {}).get('gone_why', {}), **{L: w for x in s.get('gtfs_lines_later') or [] for L, w in x.get('gone', {}).items()})
     XLN = sorted([L for L in LATER.get('lines', []) if xline(s, L)], key=lkey); LATER = dict(LATER, lines=[L for L in LATER.get('lines', []) if not xline(s, L)]) if LATER else LATER
     XN = [L for L in XLN if L not in s['x_lines'].get('also', [])]; XA = [L for L in XLN if L in s['x_lines'].get('also', [])]
     XL_ = s.get('x_lines', {})
@@ -388,7 +388,7 @@ def main():
             u = collections.OrderedDict()
             for r in rr:
                 k = (r['first'], r['last'])
-                if r['gap_min'] is not None and (k not in u or r['stops'] > u[k]['stops']): u[k] = r
+                if r['gap_min'] is not None and (k not in u or (r['stops'], r['n_reg']) > (u[k]['stops'], u[k]['n_reg'])): u[k] = r   # a tie: the busier branch, not the feed's trip order
             return '; '.join(f'{esc(r["first"])} – {esc(r["last"])}, {r["stops"]} stops, every {r["gap_min"]}–{r["gap_max"]} min' for r in u.values())
         by = collections.OrderedDict()
         for r in p.get('interleaved_by', []): by.setdefault(r['line'], []).append(r)
@@ -452,6 +452,7 @@ def main():
             if des and c.get('why') == 'fleet_seen_type':   # BB1 + BB2 (18 Nov 2026): a November line, so 25 Sep does not bar a car
                 notes.append(f'{nlog} course{"s are" if nlog != 1 else " is"} seen against {p.get("need")} needed at 16:00. A free active bus of a type seen on the line, '
                              f'on no other card and on no PID regional sheet (their buses come from the same November live map); it was out on {int(vd[8:])} Sep, which says nothing about the line’s November day.')
+            if des and c.get('why') == 'kind': notes.append(c['kind_note'])   # state replace_buses (278, 31 Dec 2026)
             if spare == 'surplus':
                 notes.append(f'Logged on {dm(c["source"])}; not needed at 16:00 (the line needs {p.get("need")}). Not counted.')
             if c.get('observed'): notes.append(c['observed'])

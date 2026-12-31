@@ -694,7 +694,7 @@
     "Nový Knín",
     "Dobříš, náměstí"
    ],
-   "note": "Praha, Smíchovské nádraží – Davle – Štěchovice – Slapy – Buš – Čím – Korkyně – Nový Knín – Mokrovraty – Stará Huť – Dobříš. Out of Prague hourly at :05, exact (12:05–17:05 to Dobříš; 18:05 and 19:05 end at Nový Knín); towards Prague from Dobříš 12:25, 14:05, 15:05, 16:15, 17:45, 19:35, about hourly but at uneven minutes. The buses sleep at Nový Knín and Dobříš (the first trips of the day start there, 4:25–7:20), but in the afternoon those from Dobříš turn and come back about hourly: read at Štěchovice 13:00–19:00 the line runs 6 trips out and 5 back, so the inbound rate is hourly (the 2 Nov sheet took every 120 from the single 16:15 in the 15:30–17:30 band). Hourly both ways in the line's window 14:00–16:00, exact: Smíchovské nádraží :05 and Dobříš :05 (14:05, 15:05), 4 buses. The window is set by hand (anchor 14:30): 14:00–16:00 and 15:00–17:00 are equally busy, and only 14:00–16:00 holds the hourly pairs at one minute. Off the pattern: Dobříš 12:25, 16:15, 17:45 and 19:35 (the uneven minutes). Listed: the Dobříš – Nový Knín shuttles (Dobříš 13:55 to Stará Huť, Karla Čapka, 14:35, 16:40, 18:40; Nový Knín 12:47, 15:47); their stops are on 361.",
+   "note": "Praha, Smíchovské nádraží – Davle – Štěchovice – Slapy – Buš – Čím – Korkyně – Nový Knín – Mokrovraty – Stará Huť – Dobříš. Out of Prague hourly at :05, exact (12:05–17:05 to Dobříš; 18:05 and 19:05 end at Nový Knín); towards Prague from Dobříš 12:25, 14:05, 15:05, 16:15, 17:45, 19:35, about hourly but at uneven minutes. The buses sleep at Nový Knín and Dobříš (the first trips of the day start there, 4:25–7:20), but in the afternoon those from Dobříš turn and come back about hourly: read at Štěchovice 13:00–19:00 the line runs 6 trips out and 5 back, so the inbound rate is hourly. Hourly both ways in the line's window 14:00–16:00, exact: Smíchovské nádraží :05 and Dobříš :05 (14:05, 15:05), 4 buses. The window is set by hand (anchor 14:30): 14:00–16:00 and 15:00–17:00 are equally busy, and only 14:00–16:00 holds the hourly pairs at one minute. Off the pattern: Dobříš 12:25, 16:15, 17:45 and 19:35 (the uneven minutes). The Dobříš 14:35 → Nový Knín and Nový Knín 15:47 → Dobříš run the 525 circle in between, and the Dobříš 18:40 goes on as 525 to Libčice: Simutrans line 361 + 525. Listed: Dobříš 13:55 to Stará Huť, Karla Čapka, and 16:40 to Nový Knín; their stops are on 361.",
    "sim": [
     {
      "name": "361",
@@ -726,7 +726,75 @@
        "fr": "Dobříš, náměstí",
        "to": "Nový Knín",
        "at": [
-        "16:40",
+        "14:35"
+       ],
+       "only": [
+        "14:35"
+       ],
+       "lines": [
+        "361"
+       ],
+       "rt": 18,
+       "stops": [
+        "Dobříš, náměstí",
+        "Dobříš, kostelíček",
+        "Dobříš, železniční stanice",
+        "Stará Huť, železniční zastávka",
+        "Stará Huť, Knínská",
+        "Mokrovraty, Pouště, rozcestí",
+        "Mokrovraty, vilová čtvrť",
+        "Mokrovraty",
+        "Mokrovraty, u statku",
+        "Nový Knín, Starý Knín",
+        "Nový Knín"
+       ],
+       "window": [
+        "14:35",
+        "14:36"
+       ]
+      },
+      {
+       "fr": "Nový Knín",
+       "to": "Nový Knín",
+       "core_to": "Nový Knín, Libčice",
+       "at": [
+        "15:05"
+       ],
+       "only": [
+        "15:05"
+       ],
+       "lines": [
+        "525"
+       ],
+       "window": [
+        "15:05",
+        "15:06"
+       ]
+      },
+      {
+       "fr": "Nový Knín",
+       "to": "Dobříš, náměstí",
+       "at": [
+        "15:47"
+       ],
+       "only": [
+        "15:47"
+       ],
+       "lines": [
+        "361"
+       ],
+       "window": [
+        "15:47",
+        "15:48"
+       ]
+      },
+      {
+       "fr": "Dobříš, náměstí",
+       "to": "Nový Knín",
+       "at": [
+        "18:40"
+       ],
+       "only": [
         "18:40"
        ],
        "lines": [
@@ -747,7 +815,7 @@
         "Nový Knín"
        ],
        "window": [
-        "16:40",
+        "18:40",
         "18:41"
        ]
       },
@@ -755,7 +823,9 @@
        "fr": "Nový Knín",
        "to": "Nový Knín, Libčice",
        "at": [
-        "17:05",
+        "19:15"
+       ],
+       "only": [
         "19:15"
        ],
        "lines": [
@@ -767,7 +837,7 @@
         "Nový Knín, Libčice"
        ],
        "window": [
-        "17:05",
+        "19:15",
         "19:16"
        ]
       },
@@ -783,7 +853,7 @@
        "empty": true
       }
      ],
-     "why": "One bus, as the real one runs (PID's vehicle block of 15 Dec; live map of 15 Dec): 361 16:40 náměstí → Nový Knín, 525 17:05 Nový Knín → Libčice; 361 18:40 náměstí → Nový Knín, 525 19:15 Nový Knín → Libčice. Everyone gets off at the end (All off) and the bus runs back empty (about 25 min). Every 480, 2 slots.",
+     "why": "One bus, as the real one runs (PID’s vehicle blocks): 361 14:35 náměstí → Nový Knín, the 525 circle 15:05 → 15:32, 361 15:47 → Dobříš; 361 18:40 náměstí → Nový Knín, 525 19:15 Nový Knín → Libčice. Everyone gets off there (All off) and the bus runs back empty (about 25 min). Every 480.",
      "stop_list": true
     }
    ],
@@ -8262,7 +8332,7 @@
     "Nový Knín",
     "Nový Knín, Libčice"
    ],
-   "note": "Circular Nový Knín – Libčice – Borotice, Dražetice – Chramiště – Kozí Hory – mlýn – Pod Sady – Nový Knín, about 25 min. Hourly at :05 (13:05, 14:05, 15:05, 17:05 (to Libčice only)), but 16:00 and 18:10. Every 120 with :05 at odd hours and 16:00 at even hours, exact (13:05, 15:05, 16:00, 17:05); 14:05 and 18:10 off. 1 bus. Works in Nový Knín, Kozohorská until 20 Dec 2026: Pod Sady is a temporary stop; from 21 Dec the line stops at Nový Knín, Starý Knín, Na Vyšehradě again.",
+   "note": "Circular Nový Knín – Libčice – Borotice, Dražetice – Chramiště – Kozí Hory – mlýn – Starý Knín, Na Vyšehradě – Nový Knín, 27 min: 13:05, 15:05, 16:05 and 18:15; 19:15 to Libčice only. The 15:05 and the 19:15 are 361 buses from Dobříš going on: Simutrans line 361 + 525, card 361.",
    "sim": [
     {
      "name": "525",
@@ -8274,14 +8344,16 @@
        "core_to": "Nový Knín, Libčice",
        "at": [
         "13:05",
-        "14:05",
+        "16:05",
+        "18:15"
+       ],
+       "skip": [
         "15:05",
-        "16:00",
-        "18:10"
+        "19:15"
        ]
       }
      ],
-     "why": "The Nový Knín – Libčice circle at its real afternoon minutes, every 480: 13:05, 14:05, 15:05, 16:00, 18:10 (one bus). The 17:05 and 19:15 are 361 buses from Dobříš going on (card 361, 361 + 525)."
+     "why": "The Nový Knín – Libčice circle at its real afternoon minutes, every 480: 13:05, 16:05, 18:15 (one bus). The 15:05 and 19:15 are 361 buses from Dobříš going on (card 361, 361 + 525)."
     }
    ],
    "stands": {
@@ -9208,8 +9280,8 @@
        "note": "PID stand 8 · 10 m south",
        "lines": [
         "750 → Louňovice pod Blaníkem 12:35, 14:35, 16:35, 18:35",
-        "791 Čejkovice → Český Šternberk 12:45, 14:45, 16:45, 18:45",
-        "791 → Uhlířské Janovice 13:45, 15:45, 17:45, 19:45",
+        "791 Čejkovice → Český Šternberk 12:46, 14:46, 16:46, 18:46",
+        "791 → Uhlířské Janovice 13:46, 15:46, 17:46, 19:46",
         "798 → Sázava 12:15, 14:15, 16:15, 18:15"
        ]
       }
@@ -9413,7 +9485,8 @@
         "338 + 437 ends here",
         "361 → Dobříš :12",
         "439 ends here",
-        "688 → Dobříš"
+        "688 → Dobříš",
+        "361 + 525 → Dobříš 15:47"
        ]
       },
       {
@@ -9443,8 +9516,9 @@
        "stand": "B2",
        "note": "",
        "lines": [
-        "361 + 525 → Nový Knín, Libčice 17:05, 19:15",
-        "525 → Nový Knín 13:05, 14:05, 15:05, 16:00, 18:10"
+        "361 + 525 → Nový Knín 15:05",
+        "361 + 525 → Nový Knín, Libčice 19:15",
+        "525 → Nový Knín 13:05, 16:05, 18:15"
        ]
       },
       {

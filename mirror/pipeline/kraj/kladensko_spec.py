@@ -125,10 +125,10 @@ sections = [s for s in sections if s.get('html', True)]
 cneed = sum(x['need'] for x in COACH.values())
 stats = [[str(need + town_need + cneed), 'buses and coaches needed'], [str(nsim + town_sim + len(COACH)), 'bus lines in Simutrans']]
 spec = dict(slug=SID, page_title='Kladensko', output='Kladensko.html', title='Kladensko',
-            eyebrow='Středočeský kraj · okres Kladno · buses: timetable of Tuesday 15 Dec 2026 · trains: 11–15 Jan 2027',
+            eyebrow='Středočeský kraj · okres Kladno · buses: timetable of Tuesday 12 Jan 2027 · trains: 11–15 Jan 2027',
             lede=('The town buses of Kladno, the regional buses, the coach and the trains of okres Kladno on one page. ' if town else 'The regional buses and the trains of okres Kladno on one page. ')
-                 + 'Regional buses: the PID timetable of Tuesday 15 Dec 2026 (valid from 13 Dec), buses as seen on the PID live map on Monday 2 Nov 2026, designed ones from Tuesday 3 Nov. '
-                 + ('Kladno town buses and the coach: the CIS JŘ bus timetables valid on Tuesday 15 Dec 2026 (export of 9 Dec); their buses are still to be picked. ' if town else '')
+                 + 'Regional buses: the PID timetable of Tuesday 12 Jan 2027, buses as seen on the PID live map on Monday 2 Nov 2026, designed ones from Tuesday 3 Nov. '
+                 + ('Kladno town buses and the coach: the CIS JŘ bus timetables valid on Tuesday 12 Jan 2027 (export of 30 Dec); their buses are still to be picked. ' if town else '')
                  + 'Trains: an ordinary workday of 11–15 Jan 2027 (timetable 2027), compared with the save of 2 Dec 2026. Each bus card lists its stops in the order to build them.',
             stats=stats,
             how=['<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7). Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real minute is shown under it. Every 0 = no timetable (the bus leaves on arrival).',

@@ -21,6 +21,9 @@ pnpm built --changed      # built lines whose card changed since the owner built
 | **not recorded** | The sheet is not in the register yet | Treat every line as **built**. An empty register is never permission. |
 | **not used** | Reference sheet, e.g. tram termini | Not built itself, but the tram pipelines read it: a change there can still change built tram lines. |
 
+**Changes are mentioned only for ticked lines** (owner, 31 Dec 2026: "adhere to tickers", "no need to mention changes anywhere if lines were not built"). A line without a tick, on a recorded page or on one never recorded,
+shows the current timetable and nothing about the old one: no change list, no "old → new", no "changed from January". The values that changed go in the session's report at most.
+
 A sheet with no line cards (Leo Express, RegioJet, the PID index, the first Pardubice sheet, the termini) is marked as one unit.
 
 "Built" means *rebuilt from the sheet*, not "exists in the save". The pre-fork ODIS lines (800xxx) exist in the save and are wrong

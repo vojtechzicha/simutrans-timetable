@@ -18,6 +18,7 @@ F = os.path.join(HERE, 'sheets', 'benesovsko.json')
 sp = json.load(open(F, encoding='utf-8'))
 import benesovsko_text as T
 sp.update(stats=T.stats_of('pid-benesovsko'), slug='benesovsko', status='active', page_title='Benešovsko', output='Benešovsko.html', title='Benešovsko', how=T.HOW,
+          eyebrow='Středočeský kraj · okres Benešov · timetable of Tuesday 12 Jan 2027',
           lede='The town buses of Benešov and the regional buses and trains of okres Benešov; the lines of the okres that are on other pages '
                'are listed under Every line. Buses as seen on Monday 2 Nov 2026, trains of an ordinary workday in January 2027.')
 TWO = ('Three Simutrans circuits share these trains: together they leave Praha hl. n. every hour, at :25 to Čisovice or Dobříš and at :55 '

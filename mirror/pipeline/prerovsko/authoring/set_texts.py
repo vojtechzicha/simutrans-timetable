@@ -8,11 +8,9 @@ S = json.load(open(os.path.join(ROOT, 'data', 'derived', 'schedule.json'), encod
 c['unmodelled'] = {
  '925111': 'Evening line, three trips between 19:00 and 20:00 (Kozlovice – bus station – Předmostí – Dluhonice). Its stops are on 101, 104, 105, 510 and 511, which here run through the evening; the direct ride from Kozlovice and Kopaniny to Dluhonice needs a change.',
  '926005': 'Three trips from Lhotka to the bus station, probably the bus that comes to Lhotka as line 2. They are on MHD Hranice 2.',
- '926006': 'ARRIVA\'s town line, one trip to the old people\'s home (13:40) and back (14:05) in the afternoon. MHD Hranice 4 runs there every hour.',
- '926007': 'Transdev\'s line 7: bus station – home – Schäfer 14:20, Schäfer – bus station 14:45, Schäfer – home – Albert 16:08, bus station – home 18:45 and two hops of 2 minutes to Schäfer. MHD Hranice 3, 4 and 8 serve every stop, '
-           'and 8 runs more often for it; between the bus station and Nová ulice there are 16 or 17 buses an afternoon each way instead of 19.',
- '926013': 'One trip each way of line 3 under another number: 13:28 from Slavíč and 19:14 from Struhlovsko. They are on MHD Hranice 3.',
- '927007': 'ARRIVA\'s line 7: bus station – Schäfer 13:44, a round by CVH 14:02, Schäfer – CVH – bus station 14:07. MHD Hranice 3 and 4 serve every stop.'}
+ '926007': 'Home – bus station 14:03, Schäfer – bus station 14:07 and 14:46, a round from the bus station by the home 14:23, Schäfer – home – Albert 16:08, bus station – home 18:45 and two hops of 2 minutes to Schäfer. MHD Hranice 3, 4 and 8 serve every stop, '
+           'and 8 runs more often for it; between the bus station and Nová ulice there are 16 or 17 buses an afternoon each way instead of 18 or 19.',
+ '926013': 'One trip each way of line 3 under another number: 13:28 from Slavíč and 19:14 from Struhlovsko. They are on MHD Hranice 3.'}
 c['coverage_exceptions'] = {
  'Biskupice, hřbitov': 'On this page only the real 403 of 16:10 from Prostějov to Tovačov stops there. 404 Biskupice (Prostějovsko) stops there on its way to Tovačov and Přerov, 14:15 from Prostějov.',
  'Klopotovice': 'On this page only the real 403 of 16:10 from Prostějov to Tovačov stops there. 404, 404 Biskupice and 405 (Prostějovsko) stop there.',
@@ -25,9 +23,9 @@ c['coverage_exceptions'] = {
  'Milotice nad Bečvou, u kaple': 'A stop on one school trip of 535 (15:45 from Špičky). Milotice, E-TECHNIK is on 535 and 536.'}
 c['network_state'] = [
  ['in', 'Timetables valid from 13 December 2026', 'Every line runs its regular timetable, except 940.'],
+ ['in', 'MHD Hranice', 'The timetable valid from 1 January 2027.'],
  ['in', '940, detour in Kojetín until 30 June 2027', 'The detour timetable is typed: the stops Ingstav, Vyškovská and Popůvky, most are left out.'],
- ['out', 'Detour through the centre of Hranice, December 2026', 'A short detour (třída 1. máje, Slávie and pošta closed). The regular roads of 531 and the town lines are typed.'],
- ['out', 'MHD Hranice, timetable to 31 December 2026', 'the town lines have a timetable only until the end of the year, and no newer one is out yet.'],
+ ['out', 'Detour through the centre of Hranice until 30 April 2027', 'Třída 1. máje, Slávie and pošta are closed. Typed are the regular roads and times of the town lines and of 521, 531, 532, 535 – 539, 929, 949 and 950.'],
  ['out', 'MHD Přerov 14 (925114) and MHD Hranice 12 (926012)', 'They run only at weekends and on holidays.']]
 
 # To check. The other way, with its buses: {n} = the buses the real trips alone need (compare.json), {b} = the buses of the line here
@@ -88,7 +86,7 @@ for L, x in S.items():
     alt = OWN.get(L) or (SAME if n == B else REAL).format(n=bus(n), b=(B if n != B else bus(B) if B > 1 else 'bus'), u=UNEVEN if D['uneven'][L] else '')
     if L in ('523', '929', '519'): alt = {'523': 'a line of its own for that round, one bus more', '929': 'the real trips from and to Bělotín, with empty runs, the same 2 buses', '519': 'every 90, the same bus: with 520 as many buses to Dolní Újezd as in reality, but 16 minutes from the real ones on average instead of 4'}[L]
     out.append([L, t.strip(), alt + '.'])
-out += [['926007', 'Line 7 has no card of its own. Between the bus station and Nová ulice there are 16 buses to the bus station and 17 from it, 12:00–20:00, for the real 19 each way: the four trips there of the two lines 7 all run between 14:02 and 15:02.', 'a line of its own for these trips, one bus more.']]
+out += [['926007', 'Line 7 has no card of its own. Between the bus station and Nová ulice there are 16 buses to the bus station and 17 from it, 12:00–20:00, for the real 19 and 18: the trips of line 7 there all run between 14:09 and 15:03.', 'a line of its own for these trips, one bus more.']]
 c['owner_checks'] = out
 sys.path.insert(0, os.path.join(PIPE, 'audit')); from history import clean_config; clean_config(c)
 json.dump(c, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

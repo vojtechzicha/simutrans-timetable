@@ -100,10 +100,10 @@ leftout = ('<h2 id="leftout">Coaches</h2><p class="sub">International coaches li
            + ''.join(f'<li><b>Left out:</b> {E(d["lic"])} {E(d["name"])}: one stop in Czechia (Praha, ÚAN Florenc; Bohumín is a customs point).</li>' for d in out)
            + '</ul>')
 
-# the 15 Dec differences of the cards on the 30 Sep timetable, as the feed check found them
-fc = {(x['card'], x['row']): x for x in FC}
+# the January differences of the cards on an older timetable, as the feed check found them (Tue 12 Jan 2027)
+fc = {(x['card'], x['row']): x for x in FC if 'row' in x}
 assert fc[('l104', 'Klukovice -> Na Hvězdárně')]['stops_new'] == ['Pod Trpcem'] and fc[('l104', 'Na Hvězdárně -> Klukovice')]['stops_new'] == ['Pod Trpcem', 'Do Chuchle']
-assert fc[('l170', 'Pražská čtvrť -> Jižní Město')]['stops_gone'] == ['Krčská'] and fc[('l206', 'Bazén Hloubětín -> Dolní Počernice')]['stops_gone'] == ['Poříčanská']
+
 NOTES = {
     'l104': 'On Tue 15 Dec 2026 104 also stops at Pod Trpcem both ways (next to Do Chuchle), and at Do Chuchle towards '
             'Klukovice; the stop lists above are of that day. Times and buses stay. Your game line 100104 lacks the new stops: see the box at the top. '
@@ -128,17 +128,24 @@ NOTES = {
             'would need 9 buses, the same as apart, so they are typed apart.',
     'l231': 'It runs on 120’s buses: a bus in from Pod Lochkovem leaves as 231 14 min later, for example 15:08 → 15:22 (card 120).',
     'l232': 'It runs on 120’s buses: a bus in from Pod Lochkovem leaves as 232, for example 12:00 → 12:26 (card 120).',
-    'l170': 'On Tue 15 Dec 2026 170 runs a detour towards Jižní Město (Budějovická works, from 18 Nov until further notice): by Antala Staška and '
-            'Poliklinika Budějovická instead of Krčská. The card keeps the regular route.',
-    'l206': 'On Tue 15 Dec 2026 Poříčanská is closed both ways (a temporary closure since 29 Aug, until further notice). The card keeps the stop.',
+    'l170': 'Branická is closed from 4 January 2027 for the building of metro D (PID expects until 2032), so 170 runs by Sulická and stops at Nádraží Krč. '
+            'Towards Jižní Město it also runs by Antala Staška instead of Krčská, until further notice.',
 }
 CHG_NOTES = {}
 items = [
     '<li><a href="#l161"><b>161</b></a>, Simutrans line 312K: Every 150 does not divide a day, so the pattern restarts at midnight. The same trips on '
     'Every 480: Bořislavka Offset 359, Also at 29 (15:00, 17:30); Tuchoměřice,komerční zóna Offset 401, Also at 81 (15:42, 18:22). Still 1 bus.</li>',
-    '<li><a href="#l107"><b>107</b></a>, <a href="#l180"><b>180</b></a>, <a href="#l184"><b>184</b></a>: check on pid.cz that they run on Tue 15 Dec '
-    'as the cards show. 107 may not run that day at all; 180 may lose 15 of its 90 trips of 13:00–19:00 (16:02 and 16:09 from Obchodní centrum '
-    'Zličín among them), and 184 7 of its 80.</li>',
+    '<li><a href="#l110"><b>110</b></a>: the timetable turns at Depo Hostivař in 1 min, the game needs 2, so four departures are typed 1 min off and 5 buses '
+    'are enough. On the exact minutes it needs 6. 100110A: Depo Hostivař Offset 10, Also at 40; Obchodní centrum Čakovice Offset 26, Also at 56; 3 buses. '
+    '100110: Depo Hostivař → Obchodní centrum Čakovice Offset 55, Obchodní centrum Čakovice → Depo Hostivař Offset 41, the other two as on the card; 3 buses.</li>',
+    '<li><a href="#l185"><b>185</b></a>: the timetable turns at Letňany in 0 min, so both ends are typed 1 min off and 3 buses are enough. On the exact minutes '
+    '(Letňany Offset 1, Třeboradice Offset 12) it needs 4.</li>',
+    '<li><a href="#lAE"><b>AE</b></a>: every 30 from 4 January. It ran every 20 in September and from 28 November to 3 January, so it may change again.</li>',
+    '<li><a href="#l107"><b>107</b></a>, <a href="#l143"><b>143</b></a>: from 4 and 11 January they run less (about every 6 and every 15), the same trips as at the end of '
+    'August, before the university term. The cards keep the term timetable.</li>',
+    '<li><a href="#lBusAir"><b>BusAir</b></a>: a new timetable from 13 December. It does not run from 1 to 17 January, then three trips to the airport and four back on workdays until 7 March, '
+    'and about every hour from 8 March. The card keeps the timetable of 4 November.</li>',
+    '<li><a href="#l236"><b>236</b></a>: from 4 January it stops at the other platform of Sídliště Bohnice towards Podhoří (stand A). No typed value changes.</li>',
     '<li><a href="#l364"><b>364 + 366 + 229</b></a>: the circuit turns at Depo Hostivař in 3 min and needs 7 buses. As the buses ran on Tue 15 Dec 2026 '
     '(about half an hour at Depo Hostivař each time) the rows go 229 :04, back :46, 366 :49, back :12, 229 :34, back :16, 364 :19, back :41, with the '
     'same values, and need 9 buses.</li>',
@@ -160,18 +167,23 @@ PIN = {
             '<li>Times and buses stay.</li></ul>',
 }
 ig = b.src('prague-bus-lines-check').h2('changes')
-assert ig.count('<ul class="chg">') == 1 and '<li id="chg-l139">' in ig and '<li id="chg-l333">' in ig and 'chg-l104' not in ig and '<li id="chg-l318">' in ig
-lede_end = 'Lines marked 4 January wait for that day.'
+assert ig.count('<ul class="chg">') == 1 and '<li id="chg-l110">' in ig and 'chg-l104' not in ig
+lede_end = 'the others by 4 January.'
 assert lede_end in ig
 ig = ig.replace(lede_end, lede_end + ' 104 still shows as built, but has something to type.', 1)
-ENDED_X9 = ('<li id="chg-lX9"><b>X9</b> (gone: the trams run again from 19 December)<ul><li>Delete its Simutrans line (100009 in your save) and its '
-            'stops that no other line uses.</li><li>Its buses leave it: 4058, 3723, 3672 (Kačerov, SOR NB 12), 3959 (Hostivař, SOR NB 12), 4157 (Hostivař, '
-            'Iveco Streetway 12M), and 3681 (Kačerov, SOR NB 12) if you gave it a sixth bus. 4058, 3723, 3959 and 4157 stay on 134, 244, 133 and 207 as their '
-            'cards show; the others go to the garage.</li></ul></li>')
-_x9 = ig.find('<li id="chg-lX9">')      # the sheet's own X9 entry (a bus note) gives way to the entry for the line's end
+# entries the owner has entered (state ingame `entered`; the cards are ticked with their present text) leave the page's list; their cards keep the hidden box, which is
+# part of the card's hash
+for x in json.load(open(os.path.join(os.path.dirname(HERE), 'praha-bus', 'states', '2026-12-13.json'), encoding='utf-8'))['ingame']['lines']:
+    if x.get('entered'):
+        _i = ig.find(f'<li id="chg-{x["id"]}">'); assert _i >= 0, x['id']; ig = ig[:_i] + ig[_i + len(b.element(ig, _i, 'li')):]
+_x9 = ig.find('<li id="chg-lX9">')      # the sheet's own X9 entry (a bus note) goes: the line has ended
 if _x9 >= 0: ig = ig[:_x9] + ig[_x9 + len(b.element(ig, _x9, 'li')):]
-ig = ig.replace('<li id="chg-l139">', ENDED_X9 + '<li id="chg-l139">', 1)
-ig = ig.replace('<li id="chg-l139">', '<li id="chg-l104"><a href="#l104"><b>104</b></a> (its stops of 15 December)' + PIN['l104'] + '</li><li id="chg-l139">', 1)
+ig = ig.replace('<li id="chg-l110">', '<li id="chg-l104"><a href="#l104"><b>104</b></a> (its stops of 15 December)' + PIN['l104'] + '</li><li id="chg-l110">', 1)
+ig = ig.replace('<a href="#l214"><b>214</b></a>', '<b>214</b>')      # its card is gone
+ig = ig.rstrip(); assert ig.endswith('</ul>')      # X9 is gone from the save of 29 Dec 2026 (100009 is tram 9): no entry
+# a coach has no card on the source sheet: its entry is this page's own
+_c = json.load(open(os.path.join(D, 'praha-bus_coaches.json'), encoding='utf-8'))['000213']; assert _c['typed'] == [[339], [394]], _c['typed']
+ig = ig[:-5] + ('<li id="chg-c-000213"><a href="#c-000213"><b>000213</b></a> (from 11 January)<ul><li>Praha, ÚAN Florenc → Praha, Hlavní nádraží: Offset 419 → 394</li></ul></li>') + '</ul>'
 json.dump(dict(through=through, leftout=leftout, tocheck=tocheck, ingame=ig, pin=PIN, notes=NOTES, chg_notes=CHG_NOTES,
                coach_sub='International coaches whose stops in Czechia are all in Praha: the part in Czechia, every 480 at the real minutes.'),
           open(os.path.join(D, 'praha-bus_sections.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)

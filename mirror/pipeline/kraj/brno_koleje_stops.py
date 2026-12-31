@@ -12,9 +12,9 @@ ends in 15:00-17:59 is named with its times. The listed stops are the feed's own
 Vozovna Komín and leaves from Komín, smyčka: both are listed). Consecutive stops of one name are typed once."""
 import collections, csv, io, json, os, re, sys, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__)); PIPE = os.path.dirname(HERE)
-STATE = '2026-12-15'
-FEED = os.path.join(PIPE, 'brno', 'data', 'raw', 'gtfs', '2026-12-18-workday', 'gtfs.zip')
-SRC = 'IDS JMK feed of 18 Dec 2026 (timetable from 13 Dec), workday trips'
+STATE = '2026-12-15'; TRAM_STATE = '2027-01-12'
+FEED = os.path.join(PIPE, 'brno', 'data', 'raw', 'gtfs', '2026-12-30', 'gtfs.zip'); DAY = '20270112'
+SRC = 'IDS JMK feed of 30 Dec 2026, trips of Tue 12 Jan 2027'
 hm = lambda m: '%d:%02d' % (m // 60, m % 60)
 mins = lambda s: int(s.split(':')[0]) * 60 + int(s.split(':')[1])
 load = lambda *p: json.load(open(os.path.join(PIPE, *p), encoding='utf-8'))
@@ -22,10 +22,16 @@ load = lambda *p: json.load(open(os.path.join(PIPE, *p), encoding='utf-8'))
 def feed():
     z = zipfile.ZipFile(FEED); T = lambda f: csv.DictReader(io.TextIOWrapper(z.open(f), 'utf-8-sig'))
     rt = {r['route_id']: r['route_short_name'] for r in T('routes.txt')}
-    tr = {r['trip_id']: rt[r['route_id']] for r in T('trips.txt')}
+    dow = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'][__import__('datetime').date(int(DAY[:4]), int(DAY[4:6]), int(DAY[6:])).weekday()]
+    on = {r['service_id'] for r in T('calendar.txt') if r[dow] == '1' and r['start_date'] <= DAY <= r['end_date']}
+    for r in T('calendar_dates.txt'):
+        if r['date'] == DAY: (on.add if r['exception_type'] == '1' else on.discard)(r['service_id'])
+    kind = {r['route_id']: r['route_type'] for r in T('routes.txt')}
+    tr = {r['trip_id']: rt[r['route_id']] for r in T('trips.txt') if r['service_id'] in on and kind[r['route_id']] in ('0', '800', '11')}
     nm = {r['stop_id']: r['stop_name'].replace('\xa0', ' ') for r in T('stops.txt')}
     S = collections.defaultdict(list)
-    for r in T('stop_times.txt'): S[r['trip_id']].append((int(r['stop_sequence']), nm[r['stop_id']], mins(r['departure_time']), mins(r['arrival_time'])))
+    for r in T('stop_times.txt'):
+        if r['trip_id'] in tr: S[r['trip_id']].append((int(r['stop_sequence']), nm[r['stop_id']], mins(r['departure_time']), mins(r['arrival_time'])))
     out = collections.defaultdict(list)
     for k, v in S.items():
         v.sort(); out[tr[k]].append(dict(id=k, stops=[(n, m) for _, n, m, _ in v], arr=v[-1][3]))
@@ -40,7 +46,7 @@ def dedup(seq):
 def jobs():
     """(card id, Simutrans line, line, from, to, every, real, first, last, alias)"""
     out = []
-    S = load('brno', 'states', STATE + '.json'); TT = load('brno', 'data', 'derived', STATE, 'timetable.json')
+    S = load('brno', 'states', TRAM_STATE + '.json'); TT = load('brno', 'data', 'derived', TRAM_STATE, 'timetable.json')
     for sl in S['simutrans_lines']:
         sc = next(x for x in TT['schedule'] if x['id'] == sl['id'])
         for (l, o, d), r in zip(sl['entries'], sc['rows']):

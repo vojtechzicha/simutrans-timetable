@@ -3918,6 +3918,68 @@
     }
    ]
   },
+  "43": {
+   "core": [
+    "Plzeň, Zátiší",
+    "Plzeň, Nová Hospoda",
+    "Plzeň, Macháčkova",
+    "Plzeň, Zadní Skvrňany"
+   ],
+   "note": "Bus 43 Zátiší – Nová Hospoda – Macháčkova – Zadní Skvrňany once an hour. The real buses run from 7:25 to 14:51; here it runs all day. Prostřední has no other bus.",
+   "sim": [
+    {
+     "name": "43",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Plzeň, Zátiší",
+       "to": "Plzeň, Zadní Skvrňany",
+       "at": [
+        15
+       ],
+       "stops": [
+        "Plzeň, Zátiší",
+        "Plzeň, Hřbitov Zátiší",
+        "Plzeň, Domažlická rondel",
+        "Plzeň, Nová Hospoda rondel",
+        "Plzeň, Nová Hospoda",
+        "Plzeň, Prostřední",
+        "Plzeň, Waltrova",
+        "Plzeň, Macháčkova",
+        "Plzeň, Lábkova",
+        "Plzeň, Zadní Skvrňany"
+       ],
+       "rt": 11
+      },
+      {
+       "fr": "Plzeň, Zadní Skvrňany",
+       "to": "Plzeň, Zátiší",
+       "at": [
+        40
+       ],
+       "stops": [
+        "Plzeň, Zadní Skvrňany",
+        "Plzeň, Lábkova",
+        "Plzeň, Macháčkova",
+        "Plzeň, Waltrova",
+        "Plzeň, Prostřední",
+        "Plzeň, Nová Hospoda",
+        "Plzeň, Domažlická rondel",
+        "Plzeň, Hřbitov Zátiší",
+        "Plzeň, Zátiší"
+       ],
+       "rt": 11
+      }
+     ],
+     "why": "Zátiší :15, Zadní Skvrňany :40, 11 minutes each way, 1 bus.",
+     "window": [
+      "12:00",
+      "15:00"
+     ]
+    }
+   ],
+   "anchor": "12:30"
+  },
   "51": {
    "core": [
     "Plzeň, Slovany",
@@ -4325,8 +4387,8 @@
   ],
   [
    "out",
-   "43 and 111",
-   "43 (Zátiší – Zadní Skvrňany) and 111 (CAN – NC Studentská) ended on 31 December 2026."
+   "111",
+   "111 (CAN – NC Studentská) ended on 31 December 2026."
   ],
   [
    "out",

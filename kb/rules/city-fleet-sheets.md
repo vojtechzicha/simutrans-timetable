@@ -172,6 +172,8 @@ is built from, check that its timetable is still the one in force (the Olomouc b
   Under the schedule, give each line its own heading row with its entries, and its own group of vehicles. Each game line
   belongs to exactly one Simutrans line, never two. The bus need is per Simutrans line, summed (Ostrava rule: circuits where
   they save ≥ 1 bus). Check the card at 390 px: an extra counter box in the header squeezed the route text.
+- **A line that runs in the afternoon stays, and runs all day** (owner, 31 Dec 2026, Zlín 10, really only 12:40–16:18 and early in the morning: "10 based on rules definitely remains and should remain all the time"). Never offer to
+  drop such a line to save vehicles, not even when every stop of it has another line.
 - **One card per real line, under its real number; a branch never gets a card or an invented number of its own** (owner, 31 Dec 2026, Pardubice
   "1D": "Is that real?" … "Why is it not a branch of 1? Like we do literally everywhere else?"). A branch is named after its end ("1 Dražkovice") inside
   the line's card. Coaches too (308 to Ostrava, Frýdek-Místek and Olomouc). The number is the one on the bus:

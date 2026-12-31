@@ -56,7 +56,7 @@ NOTES = {
  '722': 'Circle from the station over Svibice and Hrabinská; 721 runs it the other way round. The real 14:55 and 15:15 go round by the central cemetery; here 724 does.',
  '723': 'Station – Svibice – Horní Žukov.',
  '724': 'Station – central cemetery. The real 724 runs two rounds, 12:53 and 18:25, and four circles of 721 and 722 call at the cemetery in between; here 724 takes all six.',
- '725': 'Works bus station – Nová Tovární, one round.',
+ '725': 'Works bus station – Nová Tovární, two rounds.',
  '730': 'Express Havířov – Český Těšín – Třinec – Jablunkov: 14:35 from Havířov; the other way is the real 6:30 from Jablunkov.',
  '731': 'Český Těšín – Stanislavice – Albrechtice, one round. 731 Darkov is the miners’ shift bus from Svibice.',
  '732': 'Třinec – Český Těšín – Těrlicko – Havířov every 30. 732 + 783: every other bus runs on from Třinec as 783 to Jablunkov without a change of bus, and comes back the same way. In reality only four afternoon buses do so, the 16:27 from Havířov and the 11:57, 12:57 and 19:02 from Jablunkov; here it is every hour, up to half an hour from those. After 15:00 the real trips end at Podlesí, Těšínská, four stops short, and run hourly. The short trips Třinec – Český Těšín are part of it.',
