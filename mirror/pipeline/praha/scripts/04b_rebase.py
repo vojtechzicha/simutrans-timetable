@@ -10,6 +10,7 @@ state's courses.json); nothing is re-rostered from new records. Only the state's
   cancelled   whole line groups that disappear; each of their trams must be in moves or withdraw
   restore     {from: base course, why}: a tram the base state sent to the depot comes back to its line (change 'in',
               moved_from 'depot'). A base withdrawal that is not restored stays in the depot and leaves the sheet ('gone').
+  added       {course, set, types, depot, note, designed}: a tram of a new line (35, 1 Jan 2027); it must not run on any other line
   notes_from  a state whose course notes the moved trams get back (the 2026-12-22 state moves the 27 Sep trams back to
               their 27 Sep courses, so their 27 Sep notes apply again)
   compare_with + compare_lines + compare_except: proof printed (and asserted) that those lines now hold the same
@@ -71,6 +72,15 @@ def main():
         if n['group'] in cancelled and n['change'] is None:      # not needed / not counted cars of a cancelled line
             n['change'] = 'gone'
         out.append(n)
+    busy = {x: c['id'] for c in out if c['uncertain'] not in ('spare', 'am', 'withdrawn') and c['change'] not in ('gone', 'withdrawn') for x in c['final'].split('+')}
+    for a in ch.get('added', []):
+        cars = a['set'].split('+'); L, k = a['course'].split('/')
+        for x in cars: assert x not in busy, f'{x} for {a["course"]} already runs as {busy[x]}'; busy[x] = a['course']
+        for c in out:        # a car that stood as 'not needed' on another card leaves that card's spares only if the state says so
+            if c['uncertain'] == 'spare' and set(cars) & set(c['final'].split('+')): print(f'  {a["course"]}: {a["set"]} is also listed as not needed on {c["id"]}')
+        out.append(dict(id=a['course'], line=L, course=int(k), pm_line=L, group=L, chain=[a['set']], am=[], split=False, swap=False, transfer=None, raw_notes=[],
+                        veh=[dict(set=a['set'], cars=cars, types=a['types'], depots=[a['depot']] * len(cars), depot=a['depot'])], source=a.get('source', ''),
+                        uncertain='designed' if a.get('designed') else '', note=a['note'], final=a['set'], change=None))
     ids = [c['id'] for c in out if c['change'] != 'withdrawn']
     dup = {i for i in ids if ids.count(i) > 1}
     assert not dup, f'course ids used twice: {dup}'

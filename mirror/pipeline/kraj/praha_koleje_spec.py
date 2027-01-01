@@ -361,7 +361,7 @@ if 'nX25' in XL:
              '<li>if it has no X25: build it from its card on Praha: buses</li></ul></li>')
 LEAVE = [(k, v) for k, a in GAME.items() if not k.startswith('n') for v in a['veh'] if new_at.get(v) != SUCC.get(k, k)]
 n_moves = sum(1 for k, v in LEAVE if v in new_at); n_depot = sum(1 for k, v in LEAVE if v not in new_at)
-n_back = sum(1 for k, z in NEWF.items() if not k.startswith(('n', 'x')) for v in z['veh'] if v not in old_at)
+n_back = sum(1 for k, z in NEWF.items() if not k.startswith(('n', 'x')) and PRED.get(k, k) in GAME for v in z['veh'] if v not in old_at)
 TO_CHECK = ''.join(f'<li>{E(x)}</li>' for x in CH.get('to_check', []))
 SECTIONS = [
     dict(id='chg', nav='In the game', place='top', html=STYLE +
@@ -384,7 +384,7 @@ SECTIONS = [
          '</ul>'),
     dict(id='network', nav='Network state', place='top', html=
          '<h2 id="network">Network state</h2><ul class="sub" style="padding-left:20px">'
-         '<li><b>Trams:</b> the network from Sat 19 Dec 2026, after the closure Nákladové nádraží Žižkov – Ohrada. 7, 9, 10, 11 and 16 on the timetable of Tue 22 Dec; '
+         '<li><b>Trams:</b> the network from Sat 19 Dec 2026, after the closure Nákladové nádraží Žižkov – Ohrada. 7, 9, 10, 11, 16 and the new 35 on the timetable of Tue 22 Dec (35 has the same trips from 4 January 2027); '
          'the other lines keep their cards of 20 Oct (the same values on 22 Dec, except what To check lists). Trams of Fri 25 Sep, as in your game.</li>'
          '<li><b>X25:</b> timetable of Tue 22 Dec, the same departures as on its card; buses of Mon 12 Oct.</li>'
          '<li><b>Trolleybuses:</b> 51 and 53 on the timetable of 13 Dec 2026 (Tue 15 Dec), trolleybuses seen on Tue 3 Nov; 52, 58 and 59 on that of Tue 29 Sep, with the same trips on 22 Dec, trolleybuses of Fri 25 Sep. '

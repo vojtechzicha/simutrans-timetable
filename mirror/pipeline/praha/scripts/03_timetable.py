@@ -31,7 +31,7 @@ def main():
     alias = s.get('stop_aliases', {}); n = lambda x: alias.get(x, x)
     dstops = s.get('depot_stops', {'prefix': ['Vozovna'], 'names': []})
     isdep = lambda x: any(x.startswith(p) for p in dstops.get('prefix', [])) or x in dstops.get('names', [])
-    kinds = load(os.path.join(ASSETS, 'termini.json'))['termini']
+    kinds = {**load(os.path.join(ASSETS, 'termini.json'))['termini'], **s.get('termini', {})}     # state 'termini': kinds for this state only
     trips = [t for t in gtfs_trips(os.path.join(RAW, 'gtfs', g['raw'], 'gtfs.zip'), g['service_date']) if t['line'].isdigit() and int(t['line']) < s.get('night_from', 90)]
     for t in trips: t['o'], t['d'] = n(t['o']), n(t['d'])
     by_line = collections.defaultdict(list)

@@ -106,7 +106,8 @@
   "24",
   "25",
   "26",
-  "31"
+  "31",
+  "35"
  ],
  "pools": {
   "5/6": {
@@ -197,6 +198,10 @@
   "17": [
    "info",
    "Line 17 runs as two branches, each its own Simutrans line. Here the course numbers mark the branch: 17/1–17 (all bidirectional Tatra KT8D5.RN2P) run Březiněveská – Libuš, where the temporary stub needs bidirectional trams, and 17/21–37 run Vozovna Kobylisy – Levského. Each branch needs 15 sets by round trip; 17 are recorded on each."
+  ],
+  "35": [
+   "info",
+   "Temporary line on school days from Monday 4 January 2027, expected to run until the Seifertova works start in June 2027. At Bílá labuť everyone gets off, the tram waits in the Těšnov loop and then takes passengers at Bílá labuť: type the Bílá labuť entry at Těšnov, on Hold, as on your line 23. 5 trams are enough because they turn within 2 min at both ends. If they leave Vozovna Žižkov late, add a sixth."
   ]
  },
  "depot_order": [
@@ -348,7 +353,9 @@
  },
  "turnaround_min": {
   "31": 1,
-  "_why": "Brno review: at Vysočanská the timetable itself turns trams in 1 min; the default 3-min minimum inflated the need (7 instead of 5)."
+  "_why": "Brno review: at Vysočanská the timetable itself turns trams in 1 min; the default 3-min minimum inflated the need (7 instead of 5).",
+  "35": 0,
+  "_why_35": "The timetable turns 35 in the same minute at Vozovna Žižkov and in 2 min at Bílá labuť, and 5 courses are recorded (21 and 22 Dec 2026). The game drives the route about 3 min faster each way than the timetable, which leaves time for both loops."
  },
  "metro": {
   "route_type": "1",
@@ -409,6 +416,17 @@
     ],
     "approx": true,
     "why": "Every 30 min, approximate (up to 4 min off). The timetable runs 2 an hour with uneven gaps of 24–32 min: 15:22, 15:54, 16:26, 16:50, 17:22 (17:54 goes to Brusnice). :22 and :52 are its own minutes (15:22, 17:22); 16:26 is the farthest off."
+   }
+  },
+  "35": {
+   "_why": "1 Jan 2027: the single 16:21 departure (16:20 in the pattern) cut the fit in two.",
+   "Vozovna Žižkov": {
+    "every": 8,
+    "real": [
+     4
+    ],
+    "approx": true,
+    "why": "Every 8 min all afternoon. Only the 16:20 slot really leaves at 16:21."
    }
   }
  },
@@ -619,16 +637,71 @@
     "26/18"
    ]
   },
-  "not_modelled": [
-   "35 (Vozovna Žižkov – Bílá labuť): runs on Mon 21 and Tue 22 Dec only."
-  ],
+  "not_modelled": [],
   "verification": "",
   "cancelled_label": "Deleted",
   "to_check": [
-   "3, 17 and 20 leave Levského 1 min earlier on Tue 22 Dec (17 also Libuš), as they already did before the closure ended. The cards keep 20 Oct. To follow it: 3 Levského Offset 2 → 1 (real 7 → 6); 17 Levského Offset 0 → 7 (real 5 → 4) and Libuš Offset 1 → 0 (real 5 → 4); 20 Levského Offset 6 → 5 (real 3 → 2). Line 3 would then need 16 trams by round trip, one more than it has.",
-   "31 leaves Spojovací 1 min earlier on Mon 21 and Tue 22 Dec (:01, :09 …; Fri 18 Dec still :02, from Wed 23 Dec the holiday timetable runs every 10), so the timetable turns its trams there in the same minute they arrive. The card keeps :02 (Offset 5), which keeps a 1-min turn for its 5 trams; with Offset 4 (real 1) the game would need 6.",
-   "23 on Mon 21 and Tue 22 Dec: every 32 at both ends (Královka 15:13, 15:45 …; Bílá labuť 15:11, 15:43 …), and from Bílá labuť it first runs round via Těšnov, Vltavská, Strossmayerovo náměstí, Dlouhá třída and Náměstí Republiky, 43 min to Královka instead of 32; it then needs 4 cars, so 23/4 (6004, now not needed) would run. The round via Těšnov is in the timetable from Sat 19 Dec and on the holiday timetable from 23 Dec; whether it stays after New Year is not known. The card keeps every 30 and the 20 Oct route.",
+   "23 and 35 in the Těšnov loop: the loop has one track, so a tram that waits holds up the one behind it. 35 alone fits: one tram at a time, about 2 min each. 23 as it is now waits there 7 to 8 min, and about 6 in 10 of its turns would hold up a 35, by up to 5 min. The real 23 has not turned there since 19 Dec 2026: from Bílá labuť it goes on via Těšnov, Štvanice, Vltavská, Strossmayerovo náměstí, Nábřeží Kapitána Jaroše, Dlouhá třída and Náměstí Republiky to Masarykovo nádraží and back the usual way to Královka, every 32 min. To follow it before you build 35: 23 without the Hold at Těšnov and with these stops after Bílá labuť; Královka Every 30 → 32, Offset 20 (real 17; your game has Offset 12 now); no timed entry at Bílá labuť; the same 3 trams. The card of 23 keeps the old route until you decide.",
+   "3, 17 and 20 leave Levského 1 min earlier (17 also Libuš) in December and in January. The cards keep 20 Oct. To follow it: 3 Levského Offset 2 → 1 (real 7 → 6); 17 Levského Offset 0 → 7 (real 5 → 4) and Libuš Offset 1 → 0 (real 5 → 4); 20 Levského Offset 6 → 5 (real 3 → 2). Line 3 would then need 16 trams by round trip, one more than it has.",
+   "15 leaves Olšanské hřbitovy 1 min later since 21 Dec, in January too. The card keeps 20 Oct. To follow it: Offset 1 → 2 (real 6 → 7).",
+   "31 leaves Spojovací 1 min earlier since 21 Dec, in January too, so the timetable turns its trams there in the same minute they arrive. The card keeps :02 (Offset 5), which keeps a 1-min turn for its 5 trams; with Offset 4 (real 1) the game would need 6.",
    "13 still runs to Náměstí Bratří Synků instead of Zvonařka (works at Zvonařka since 2 Nov, until further notice). The card keeps Zvonařka."
+  ],
+  "added": [
+   {
+    "course": "35/1",
+    "set": "9535",
+    "types": [
+     "52T"
+    ],
+    "depot": "Hloubětín",
+    "source": "2026-12-21",
+    "note": "Ran 35/1 on Mon 21 Dec."
+   },
+   {
+    "course": "35/2",
+    "set": "8080+8074",
+    "types": [
+     "T3M.2",
+     "T3M.2"
+    ],
+    "depot": "Hloubětín",
+    "source": "2026-12-22",
+    "note": "Ran 35/2 on Mon 21 and Tue 22 Dec."
+   },
+   {
+    "course": "35/3",
+    "set": "9533",
+    "types": [
+     "52T"
+    ],
+    "depot": "Hloubětín",
+    "source": "2026-12-22",
+    "note": "Ran 35/3 on Tue 22 Dec."
+   },
+   {
+    "course": "35/4",
+    "set": "8526+8574",
+    "types": [
+     "T3R.P",
+     "T3R.P"
+    ],
+    "depot": "Hloubětín",
+    "designed": true,
+    "source": "stand-in",
+    "note": "Stands in for 8015 + 8088, which ran 35/4 on both days: those cars are on your line 7."
+   },
+   {
+    "course": "35/5",
+    "set": "9434",
+    "types": [
+     "15T7"
+    ],
+    "depot": "Žižkov",
+    "designed": true,
+    "source": "stand-in",
+    "note": "Stands in for 9424 and 9450, which ran 35/5: they are on your lines 9 and 22. Same type and depot."
+   }
   ]
  },
  "nad": {
@@ -683,5 +756,33 @@
    "ferry"
   ],
   "_why_tables": "Metro and ferries keep the 20 Oct tables: the metro is the same on 22 Dec, and the summer ferries P4, P5 and P6 do not run in December but stay in the game."
+ },
+ "termini": {
+  "Bílá labuť": {
+   "kind": "loop",
+   "description": "street stop; the tram turns in the Těšnov loop, in reality and in the owner's game (snapshot of 1 Jan 2027), where the departure is held"
+  }
+ },
+ "vehicle_overrides": {
+  "9533": {
+   "type": "52T",
+   "types": [
+    "52T"
+   ],
+   "paint": "schéma PID, šedá s červenými svislými pruhy",
+   "depot": "Hloubětín",
+   "year": "2026",
+   "state": "zar"
+  },
+  "9535": {
+   "type": "52T",
+   "types": [
+    "52T"
+   ],
+   "paint": "schéma PID, šedá s červenými svislými pruhy",
+   "depot": "Hloubětín",
+   "year": "2026",
+   "state": "zar"
+  }
  }
 }

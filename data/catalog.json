@@ -6566,11 +6566,11 @@
    "region": "Hlavní město Praha",
    "kind": "kraj",
    "planId": "praha-koleje",
-   "summary": "The Prague tram and trolleybus sheets on one page; the trams back on their lines after the Žižkov – Ohrada closure, with the change list. 376 trams needed, 49 trolleybuses needed.",
+   "summary": "The Prague tram and trolleybus sheets on one page; the trams back on their lines after the Žižkov – Ohrada closure, with the change list. Line 35 added in January 2027. 381 trams needed, 49 trolleybuses needed.",
    "pipeline": "pipeline/kraj",
    "build": "python3 praha/scripts/run.py --state 2026-12-22; python3 kraj/praha_koleje_spec.py; python3 kraj/build.py praha-koleje; python3 kraj/check.py praha-koleje; python3 kraj/praha_koleje_check.py",
    "vehicleDay": "Trams: the 27 Sep cars, moved back after the Žižkov – Ohrada closure (trams from Sat 19 Dec 2026); trolleybuses: 13 Dec state",
-   "networkDate": "PID GTFS of 18 Dec 2026, service day Tue 22 Dec 2026 (trams); 13 Dec timetable (trolleybuses)",
+   "networkDate": "PID GTFS of 18 Dec 2026, service day Tue 22 Dec 2026 (trams; 35 has the same trips from 4 Jan 2027); 13 Dec timetable (trolleybuses)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). It keeps its own built marks (kraj/build.py OWN_REGISTER); the marks of the sheets it replaced were carried over on 18 Dec 2026 (tools/carry-kraj-marks.mjs).",
    "publishes": [
     {
@@ -6587,6 +6587,11 @@
      "at": "2026-12-28T09:33:00.000Z",
      "version": 3,
      "note": "stop 1 of a stop list has its line number where the number changes on the round"
+    },
+    {
+     "at": "2027-01-01T22:55:00.000Z",
+     "version": 4,
+     "note": "tram 35 Vozovna Žižkov – Bílá labuť added; To check: 23 and 35 in the Těšnov loop, January values of 3, 15, 17, 20 and 31"
     }
    ]
   },

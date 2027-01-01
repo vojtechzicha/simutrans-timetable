@@ -6,7 +6,7 @@ python3 -I -B kraj/praha_koleje_stops.py          (reads PID GTFS exports: run i
 Each card keeps the timetable of its own state, so its stops come from that state's export:
 - trams: the tram sheet's state 2026-12-22 (the closure ended). Its timetable.json says per line which export and day the card's rows
   come from ("src"): 7, 9, 10, 11 and 16 from the export of 18 Dec (Tue 22 Dec 2026), every other line kept from state 2026-10-12
-  (export of 13 Oct, Tue 20 Oct 2026); the replacement bus X25: the export of 18 Dec, Tue 22 Dec;
+  (export of 13 Oct, Tue 20 Oct 2026); 35 from the export of 18 Dec (the same trips in January 2027); the replacement bus X25: the export of 18 Dec, Tue 22 Dec;
 - trolleybuses 51 and 53: the trolleybus state 2026-12-13 (export of 2 Dec, Tue 15 Dec 2026);
 - trolleybuses 52, 58 and 59: the same state, which keeps them on the export of 28 Sep (Tue 29 Sep 2026; same trips on 15 Dec).
 A row's variant is the one its own typed minutes run: the trips of the row's ends (the pipeline's stop aliases applied to the ends
@@ -21,7 +21,8 @@ vehicles), from the same export."""
 import collections, csv, io, json, os, re, sys, zipfile, datetime as dt, html as H
 HERE = os.path.dirname(os.path.abspath(__file__)); PIPE = os.path.dirname(HERE); ROOT = os.path.dirname(PIPE)
 REPO = os.path.expanduser('~/Developer/github-vojtechzicha/simutrans-timetable')
-IDX = {s['slug']: s for s in json.load(open(os.path.join(REPO, 'data', 'sheets.json'), encoding='utf-8'))['sheets']}
+# the source sheets left the site index (retired): read from the working folder
+FILE = lambda slug: os.path.join(ROOT, {'prague-tram-peak-fleet': 'Prague Tram Peak Fleet.html', 'prague-trolleybus-peak-fleet': 'Prague Trolleybus Peak Fleet.html'}[slug])
 hm = lambda m: '%d:%02d' % (m // 60, m % 60)
 
 def text_of(h):
@@ -29,7 +30,7 @@ def text_of(h):
     return re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', ' ', h))).strip()
 
 def article(slug, cid):
-    s = open(os.path.join(ROOT, IDX[slug]['file']), encoding='utf-8').read()
+    s = open(FILE(slug), encoding='utf-8').read()
     m = re.search(rf'<article\b[^>]*\bid="{re.escape(cid)}"[^>]*>', s)
     return s[m.start():s.index('</article>', m.start())]
 
@@ -115,7 +116,7 @@ def entry(tt, line, o, d):
 
 jobs = []    # (cid, sim, line, o, d, every, real, first, last, src key, alias)
 # the tram cards of the working-folder sheet (the repo index lists the 12 Oct cards until the next pnpm sync); deleted lines (x30, x37) have no stops
-_TH = open(os.path.join(ROOT, IDX[TRAM]['file']), encoding='utf-8').read()
+_TH = open(FILE(TRAM), encoding='utf-8').read()
 TRAM_IDS = [m.group(1) for m in re.finditer(r'<article class="lc[^"]*" id="([^"]+)"', _TH) if not m.group(1).startswith('x')]
 for cid in TRAM_IDS:
     h = article(TRAM, cid); lb = text_of(re.search(r'<span class="lb[^"]*">([\s\S]*?)</span>', h).group(1))
@@ -126,7 +127,7 @@ for cid in TRAM_IDS:
         continue
     for sim, line, o, d in card_rows(h, lb):
         x = entry(TT, line, o, d); jobs.append((cid, sim, line, o, d, x['every'], x['real'], x['first'], x['last'], TSRC[line], AL_TRAM))
-for cid in [l['id'] for l in IDX[TROL]['lines']]:
+for cid in re.findall(r'<article class="lc[^"]*" id="([^"]+)"', open(FILE(TROL), encoding='utf-8').read()):
     h = article(TROL, cid); lb = text_of(re.search(r'<span class="lb[^"]*">([\s\S]*?)</span>', h).group(1))
     for sim, line, o, d in card_rows(h, lb):
         x = entry(TB, line, o, d); jobs.append((cid, sim, line, o, d, x['every'], x['real'], x['first'], x['last'], 'trol2' if line in LATER else 'trol', AL_TROL))

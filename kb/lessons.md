@@ -1210,3 +1210,9 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 
 ## 1 Jan 2027 — M2 at Věžky
 - **A station closed to passengers for a year is no regular stop.** The works list said "No M2 stop at Věžky", but the card kept a regular stop because the trains cross there. Owner: "they cross there without any hold unless you need there to wait - so only in the back one it should say hold". Only the waiting train gets an entry (Hold); the other runs through.
+
+## 1 Jan 2027 — Prague tram 35
+- **"Runs on two days only" can be the edge of the export.** 35 was left out in December because the feed had it on Mon 21 and Tue 22 Dec only: the last two school days before the holidays. It is back from 4 January, and the January round of 31 Dec missed it, because that round tested the lines on the cards.
+  Before a line is left out for its few days, read the operator's notice; after every new export compare the list of line numbers with the cards, "Left out" included.
+- **Count trams with the timetable's own turns.** The default 3-min turn gave 7, a quick count 6; the records show 5 courses, and the timetable turns in 0 and 2 min.
+- **Two lines in a loop with one track:** the tram that waits in front holds up the other line. Check each line's stand against the other's interval (every 30 against every 8 drifts through all phases), not only whether the trams fit. Owner: "can we safely use it with 23 and 35".

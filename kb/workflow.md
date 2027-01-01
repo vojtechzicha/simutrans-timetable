@@ -50,6 +50,7 @@ Known refresh triggers:
 - **13 Dec 2026** national timetable change (JR2027): most city feeds. The rail sheets are already on JR2027 (Trains PID / ODIS /
   long distance, 2 Dec 2026), the twelve PID regional sheets on the 13 Dec timetable since 3 Dec (Tue 15 Dec, buses of 2 Nov kept).
   When an export holds the Votice lines' weekday trips (532, 550, 553, 554, 564, 566, 569), recheck them (`pid-regional` README).
+- **June 2027** (day not set) Seifertova works start in Prague: tram 35 ends, other trams between Hlavní nádraží and Lipanská change. 35 runs on school days only: read it on an ordinary school day.
 - **31 Aug 2027** end of the Masarykovo nádraží works (PID 237441): S4 and S5 + S45 back to Masarykovo on Trains PID
   (`jr27_s4.py`, `jr27_s5.py`); check for a follow-on notice first.
 - **About 21–23 Dec 2026** PID's export reaches Mon 4 Jan 2027 (Brandýs changes): the Praha-východ lines, 377 and 378 run on PID's
