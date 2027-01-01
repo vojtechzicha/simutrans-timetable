@@ -119,6 +119,8 @@ for slug in ('prague-tram-peak-fleet', 'prague-trolleybus-peak-fleet'):
         if True:
             sims = {g['sim'] for g in legs}
             if new.count('<div class="stops">') != len(sims) or not sims: fail(cid, 'stop lists', new.count('<div class="stops">'), sims)
+            for x in sims:      # a label of an entry is not a game line (23, 1 Jan 2027: 'through stop · no time')
+                if 'stop' in x or 'loop' in x: fail(cid, 'a label taken for a Simutrans line', x)
             ols = [re.findall(r'<li>([\s\S]*?)</li>', o) for o in re.findall(r'<ol>([\s\S]*?)</ol>', new)]
             ols = [[T(re.sub(r'<small>[\s\S]*?</small>', '', x)) for x in o] for o in ols]
             for g in legs:
@@ -252,10 +254,23 @@ def entry(cid_):
     i = ul.find(f'<li id="chg-{cid_}"'); return T(b.element(ul, i, 'li')) if i >= 0 else None
 lab = lambda k, src: (src[k]['label'] if src is GAME else T(re.search(r'<span class="lb[^"]*">([\s\S]*?)</span>', NOW[k]).group(1))).split(' ')[0]
 n_ent = 0
+G23 = json.load(open(os.path.join(b.HERE, 'data', 'tram-save-2027-01-01-l23.json'), encoding='utf-8'))
 for ok, g_ in GAME.items():
     if ok.startswith('n'): continue
     k = SUCC.get(ok, ok)
     e = entry(k)
+    if k == 'l23':      # against the game of 1 Jan 2027, not the 12 Oct card: every timed entry named, the new stops as on the card, the same trams
+        vn, rn = facts(NOW[k]); kv = next(r for r in rn if r[0] == 'Královka'); gk = next(x for x in G23['entries'] if x['halt'] == 'Královka' and x['every'])
+        if e is None: fail(k, 'no entry'); continue
+        if f'Every {gk["every"]} → {kv[2]}, Offset {gk["offsets"][0]} → {kv[3]}' not in e: fail(k, 'Královka values', gk, kv)
+        for x in G23['entries']:
+            if x['every'] and f'{x["halt"]}, Hold, Every {x["every"]}, Offset {x["offsets"][0]}: delete' not in e and x['halt'] != 'Královka': fail(k, 'timed entry not named', x)
+        rt = next(g for g in STOPS['l23'] if g['fr'] == 'Bílá labuť')['stops']; had = [x['halt'].split(' [')[0] for x in G23['entries']]
+        new_ = rt[1:rt.index('Masarykovo nádraží')]
+        if [x for x in new_ if x not in e] or not new_: fail(k, 'new stops not in its entry', new_)
+        if [x for x in rt + STOPS['l23'][0]['stops'] if x not in had and x not in new_]: fail(k, 'card stops neither in the game nor new', [x for x in rt if x not in had and x not in new_])
+        if set(vn) != set(g_['veh']) or len(vn) != G23['trams']: fail(k, 'trams', vn)
+        n_ent += 1; continue
     if k not in NOW or k.startswith('x'):     # deleted line: every tram named with where it goes
         if e is None: fail(ok, 'deleted line without an entry'); continue
         if f'delete Simutrans line {g_["label"]}' not in e: fail(ok, 'entry does not delete the line')

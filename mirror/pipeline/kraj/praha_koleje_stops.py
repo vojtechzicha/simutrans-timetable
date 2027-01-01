@@ -49,7 +49,7 @@ def card_rows(h, label):
         ent = c[ix['Terminus entry']]
         o, d = [x.strip() for x in text_of(re.sub(r'<span class="lp[^"]*">[\s\S]*?</span>', '', re.split(r'<span class="lp', ent, maxsplit=1)[0])).split('→')]
         sm = [text_of(x) for x in re.findall(r'<span class="lp st">([\s\S]*?)</span>', ent)]
-        sm = [x for x in sm if not x.startswith('no loop') and not re.match(r'(stop|entry) \d+ of the', x)]   # pool / circuit order labels are not lines
+        sm = [x for x in sm if not x.startswith(('no loop', 'through stop')) and not re.match(r'(stop|entry) \d+ of the', x)]   # pool / circuit order labels are not lines
         line = text_of(c[ix['Line']]) if 'Line' in ix else label
         out.append((sm[0] if sm else (sim or label), line, o, d))
     return out
@@ -154,7 +154,7 @@ for cid, sim, line, o, d, every, real, first, last, sk, al in jobs:
         # same stops in another order: [x, y] = this variant stops at y before x
         order = [] if wo or al_ else [[s[i + 1], s[i]] for i in range(len(s) - 1) if best.index(s[i]) > best.index(s[i + 1])][:3]
         oth.append(dict(times=v, without=wo, also=al_, order=order))
-    out.setdefault(cid, []).append(dict(sim=sim, line=line, fr=o, to=d, stops=list(best), times=times, other=oth, src=SRC[sk][2],
+    out.setdefault(cid, []).append(dict(sim=sim, line=line, fr=o, to=d, stops=list(best), times=times, other=oth, src=SRC[sk][2], **({'untimed': True} if (TT['lines'].get(line, {}) if cid in TRAM_IDS and not cid.startswith('nX') else {}) and entry(TT, line, o, d).get('untimed') else {}),
                                         first_name=best[0], last_name=best[-1]))
 if bad: sys.exit('rows with no trip at their own minutes: %s' % bad)
 

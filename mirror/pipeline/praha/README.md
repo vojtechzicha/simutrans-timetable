@@ -90,9 +90,17 @@ The closure Nákladové nádraží Žižkov – Ohrada ended on Fri 18 Dec 2026;
 - **Trams:** 9535, 9533 (52T, newer than the September register) and 8080 + 8074 as recorded; 8015 + 8088, 9424 and 9450 run on built lines, so 8526 + 8574 and 9434 (not needed on 7 and 9) stand in.
 - **The Těšnov loop** in the game (snapshot of 1 Jan): Hold stop at 2504,2048; 22 tiles from Bílá labuť eastbound, 11 tiles back to Bílá labuť westbound; six tiles to queue on, one track, no passing. In reality one track, six T-cars (prazsketramvaje.cz). Entering trams cross the westbound track of 3, 8 and 24.
   35 alone: one tram at a time. With 23 as built (every 30, Offset 21, 7–8 min stand): a simulation holds up a 35 on about 6 of 10 turns of 23, by up to 5 min; at most 3 trams in the loop.
-- **23 since 19 Dec 2026** does not turn there: Bílá labuť – Těšnov – Štvanice – Vltavská – Strossmayerovo náměstí – Dlouhá třída – Náměstí Republiky – Masarykovo nádraží, every 32 (Královka real 17, Bílá labuť real 15 of 32), round 96 min = 3 trams when nothing is timed at Bílá labuť. All tracks for it exist in the game. Under To check; 23 is built and the owner decides.
+- **23 since 19 Dec 2026** does not turn there: Bílá labuť – Těšnov – Štvanice – Vltavská – Strossmayerovo náměstí – Dlouhá třída – Náměstí Republiky – Masarykovo nádraží, every 32 (Královka real 17, Bílá labuť real 15 of 32), round 96 min = 3 trams when nothing is timed at Bílá labuť. All tracks for it exist in the game. Owner, 1 Jan 2027: yes, change the card (next section).
 - **Other lines on 12 Jan 2027:** typed values differ only on 3, 13, 15, 17, 20, 23 and 31, all already so on 21 and 22 Dec and all under To check.
 - `kraj/praha_koleje_stops.py` read the tram sheet through the site index and broke when that sheet was retired; it now reads the working folder.
+
+## Line 23 on its real route (1 Jan 2027, in state 2026-12-22)
+
+Owner, 1 Jan 2027, after the Těšnov question: "yes" to moving 23. Out of `keep_lines`, so it runs on the 22 Dec trips (the same on 12 Jan 2027).
+
+- Every 32, timed at Královka only (real 17, typed 20). Bílá labuť is `untimed` in `schedule_overrides` (new: the row shows no values and its stop is not bold): a tram waiting there would stand on the running track of 3, 5, 8, 24 and 35. `turnaround_min` 0, round 96 min, the same 3 trams.
+- In the game it drives the round in about 69 min and stands about 27 min at Královka, in a loop no other line uses. The long stand is safe: the engine never gives a used slot out again (`can_take_departure_slot`, read 1 Jan 2027).
+- The change list compares with the game of 1 Jan 2027 (`kraj/data/tram-save-2027-01-01-l23.json`), not with the 12 Oct card: the game had Hold at Těšnov 30/21 and Královka 30/12. New stops: those of 12 (Těšnov to Strossmayerovo náměstí) and of 26 (Nábřeží Kapitána Jaroše to Náměstí Republiky).
 
 ## Method check 25 Oct 2026 (state 2026-10-12)
 

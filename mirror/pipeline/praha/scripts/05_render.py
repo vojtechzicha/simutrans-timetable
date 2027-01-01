@@ -119,6 +119,10 @@ def main():
                 lab = f'<td class="k">{i}</td>' if len(ids) > 1 else ''
                 if r.get('short'): sub = 'short working · own Simutrans line (trams enter service here)'
                 subt = f'<span class="lp st">{esc(sub)}</span>' if sub else ''
+                if r.get('untimed'):
+                    rows.append(f'<tr>{lab}<td>{esc(r["o"])} <span class="arr">→</span> {esc(r["d"])}{subt}<span class="lp st">through stop · no time</span></td><td class="num sv">—</td>'
+                                f'<td class="num sv">—</td><td class="sv">—</td><td class="sv">—</td><td class="fit">{esc(r["untimed"])}</td></tr>')
+                    continue
                 rows.append(f'<tr>{lab}<td>{esc(r["o"])} <span class="arr">→</span> {esc(r["d"])}{subt}{ltag}</td><td class="num sv">{r["every"]}</td>'
                             f'<td class="num sv">{r["set"][0]}{real_o}</td><td class="sv">{esc(also)}{real_a}</td><td class="sv">auto</td><td class="fit">{fit}{dtxt}</td></tr>')
         for i in ids:

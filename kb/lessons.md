@@ -1216,3 +1216,5 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   Before a line is left out for its few days, read the operator's notice; after every new export compare the list of line numbers with the cards, "Left out" included.
 - **Count trams with the timetable's own turns.** The default 3-min turn gave 7, a quick count 6; the records show 5 courses, and the timetable turns in 0 and 2 min.
 - **Two lines in a loop with one track:** the tram that waits in front holds up the other line. Check each line's stand against the other's interval (every 30 against every 8 drifts through all phases), not only whether the trams fit. Owner: "can we safely use it with 23 and 35".
+- **Read the finished card, also when every check is green.** A new label in an entry ("through stop · no time") was read as the name of a game line and cut the stop list of 23 in two; the checks compared the list with itself. The check now refuses such names.
+- **A line that goes on round a block has no terminus there**: time it only where it can wait (23: Královka), never at a stop on the running track.

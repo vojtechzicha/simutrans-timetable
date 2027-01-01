@@ -103,6 +103,7 @@ def main():
                          first=lo, last=hi, n=len(fit), outside=sorted(x for x in real if not lo <= x <= hi),
                          missing=[] if o_.get('approx') else sorted(real & set(range(lo, hi + 1)) - slots),
                          extra=[] if o_.get('approx') else sorted(slots - real))
+                if o_.get('untimed'): r['untimed'] = o_['untimed']     # a through stop: shown without values, the real minutes stay for the stop list
         # tram counts
         c16, _ = chain_at(ts, 960)
         mn = None

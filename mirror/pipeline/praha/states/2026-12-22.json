@@ -189,7 +189,7 @@
   ],
   "23": [
    "info",
-   "Nostalgic PID line with museum cars. It already ran the switched route Královka – Bílá labuť on 25 Sep (since 19 Sep) with its usual 4 courses, the same number as on the old Zvonařka route (9–11 Sep), so no resizing is needed."
+   "Nostalgic PID line with museum cars. It does not turn at Bílá labuť: it goes on round the block via Těšnov, Vltavská, Dlouhá třída and Náměstí Republiky to Masarykovo nádraží, and waits only at Královka."
   ],
   "22": [
    "info",
@@ -201,7 +201,7 @@
   ],
   "35": [
    "info",
-   "Temporary line on school days from Monday 4 January 2027, expected to run until the Seifertova works start in June 2027. At Bílá labuť everyone gets off, the tram waits in the Těšnov loop and then takes passengers at Bílá labuť: type the Bílá labuť entry at Těšnov, on Hold, as on your line 23. 5 trams are enough because they turn within 2 min at both ends. If they leave Vozovna Žižkov late, add a sixth."
+   "Temporary line on school days from Monday 4 January 2027, expected to run until the Seifertova works start in June 2027. At Bílá labuť everyone gets off, the tram waits in the Těšnov loop and then takes passengers at Bílá labuť: type the Bílá labuť entry at Těšnov, on Hold, at the loop stop line 23 used until now. 5 trams are enough because they turn within 2 min at both ends. If they leave Vozovna Žižkov late, add a sixth."
   ]
  },
  "depot_order": [
@@ -355,7 +355,9 @@
   "31": 1,
   "_why": "Brno review: at Vysočanská the timetable itself turns trams in 1 min; the default 3-min minimum inflated the need (7 instead of 5).",
   "35": 0,
-  "_why_35": "The timetable turns 35 in the same minute at Vozovna Žižkov and in 2 min at Bílá labuť, and 5 courses are recorded (21 and 22 Dec 2026). The game drives the route about 3 min faster each way than the timetable, which leaves time for both loops."
+  "_why_35": "The timetable turns 35 in the same minute at Vozovna Žižkov and in 2 min at Bílá labuť, and 5 courses are recorded (21 and 22 Dec 2026). The game drives the route about 3 min faster each way than the timetable, which leaves time for both loops.",
+  "23": 0,
+  "_why_23": "Bílá labuť is a through stop since 19 Dec 2026: the tram goes on round the block in the minute it arrives."
  },
  "metro": {
   "route_type": "1",
@@ -400,22 +402,23 @@
    }
   },
   "23": {
-   "_why": "Method check 25 Oct 2026: the fit gave Královka every 60 with three slots (3 trams an hour, 3 departures) and Bílá labuť every 32 (1.9 an hour), which cannot run. Line 23 runs 2 an hour all afternoon with gaps of 24–32 min (three trams on an 88–90 min round), so both ends get every 30. Considered and rejected: every 120 with four slots (exact 15:12–17:12 and 15:22–17:22, but only 5 departures on 4 slots) and every 32 (8 min off at either end).",
+   "_why": "Owner, 1 Jan 2027: 23 on its real route since 19 Dec (round via Vltavská and Dlouhá třída), so that the one-track Těšnov loop is free for 35. Every 32 at both ends, as the timetable runs.",
    "Královka": {
-    "every": 30,
+    "every": 32,
     "real": [
-     12
+     17
     ],
     "approx": true,
-    "why": "Every 30 min, approximate (up to 4 min off). The timetable runs 2 an hour with uneven gaps of 24–32 min: 15:12, 15:44, 16:08, 16:40, 17:12, 17:42, 18:08. :12 and :42 are its own minutes (15:12, 17:12, 17:42); 16:08 is the farthest off."
+    "why": "Every 32 min, as the timetable runs. 17:56 is 3 min late."
    },
    "Bílá labuť": {
-    "every": 30,
+    "every": 32,
     "real": [
-     22
+     15
     ],
     "approx": true,
-    "why": "Every 30 min, approximate (up to 4 min off). The timetable runs 2 an hour with uneven gaps of 24–32 min: 15:22, 15:54, 16:26, 16:50, 17:22 (17:54 goes to Brusnice). :22 and :52 are its own minutes (15:22, 17:22); 16:26 is the farthest off."
+    "why": "Every 32 min.",
+    "untimed": "No time here: the tram stops and goes straight on. Real 15:11, 15:43, 16:15 and so on, every 32 min."
    }
   },
   "35": {
@@ -641,7 +644,6 @@
   "verification": "",
   "cancelled_label": "Deleted",
   "to_check": [
-   "23 and 35 in the Těšnov loop: the loop has one track, so a tram that waits holds up the one behind it. 35 alone fits: one tram at a time, about 2 min each. 23 as it is now waits there 7 to 8 min, and about 6 in 10 of its turns would hold up a 35, by up to 5 min. The real 23 has not turned there since 19 Dec 2026: from Bílá labuť it goes on via Těšnov, Štvanice, Vltavská, Strossmayerovo náměstí, Nábřeží Kapitána Jaroše, Dlouhá třída and Náměstí Republiky to Masarykovo nádraží and back the usual way to Královka, every 32 min. To follow it before you build 35: 23 without the Hold at Těšnov and with these stops after Bílá labuť; Královka Every 30 → 32, Offset 20 (real 17; your game has Offset 12 now); no timed entry at Bílá labuť; the same 3 trams. The card of 23 keeps the old route until you decide.",
    "3, 17 and 20 leave Levského 1 min earlier (17 also Libuš) in December and in January. The cards keep 20 Oct. To follow it: 3 Levského Offset 2 → 1 (real 7 → 6); 17 Levského Offset 0 → 7 (real 5 → 4) and Libuš Offset 1 → 0 (real 5 → 4); 20 Levského Offset 6 → 5 (real 3 → 2). Line 3 would then need 16 trams by round trip, one more than it has.",
    "15 leaves Olšanské hřbitovy 1 min later since 21 Dec, in January too. The card keeps 20 Oct. To follow it: Offset 1 → 2 (real 6 → 7).",
    "31 leaves Spojovací 1 min earlier since 21 Dec, in January too, so the timetable turns its trams there in the same minute they arrive. The card keeps :02 (Offset 5), which keeps a 1-min turn for its 5 trams; with Offset 4 (real 1) the game would need 6.",
@@ -744,7 +746,6 @@
    "20",
    "21",
    "22",
-   "23",
    "24",
    "25",
    "26",

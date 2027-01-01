@@ -286,8 +286,20 @@ for ok, a in GAME.items():          # cards of the game with no card now: delete
         f'delete Simutrans line {a["label"]}: the closure line ended on 18 Dec 2026',
         f'its trams ({len(outs)}), ' + grouped(outs, lambda v: where(v, new_at, NEWF, 'to'))])
     STATUS[ok] = 'deleted'
+# 23 (owner, 1 Jan 2027): on its real route, against the game of 1 Jan 2027 (data/tram-save-2027-01-01-l23.json), not the 12 Oct card
+G23 = json.load(open(os.path.join(HERE, 'data', 'tram-save-2027-01-01-l23.json'), encoding='utf-8')); e23 = G23['entries']
+hold = e23[0]; kr = next(e for e in e23 if e['halt'] == 'Královka' and e['every']); zk = next(r for r in NEWF['l23']['rows'] if r['o'] == 'Královka')
+assert hold['halt'] == 'Těšnov' and hold['stop_type'] == 5 and e23[1]['halt'] == 'Bílá labuť' and e23[-1]['halt'] == 'Bílá labuť' and e23[-1]['stop_type'] == 2
+ENTRIES['l23'] = (f'<a href="#l23"><b>{E(NEWF["l23"]["label"])}</b></a>, round via Vltavská instead of the Těšnov loop: do this before you build 35', [
+    f'Těšnov, Hold, Every {hold["every"]}, Offset {hold["offsets"][0]}: delete the entry',
+    'Bílá labuť after it, towards Masarykovo nádraží: delete the entry',
+    'Bílá labuť coming from Masarykovo nádraží: All off → normal stop, no time',
+    'after it add: Těšnov, Štvanice, Vltavská, Strossmayerovo náměstí (the stops of 12 towards Sídliště Barrandov), Nábřeží Kapitána Jaroše, Dlouhá třída, Náměstí Republiky (the stops of 26 towards Nádraží Hostivař); then Masarykovo nádraží and on as now',
+    f'Královka → Bílá labuť: Every {kr["every"]} → {zk["every"]}, Offset {kr["offsets"][0]} → {zk["offset"]} (real {zk["real"]})',
+    f'the same {NEWF["l23"]["n"]} trams'])
+STATUS['l23'] = 'route'; assert int(NEWF['l23']['n']) == G23['trams']
 def chg_ul(items): return '<ul>' + ''.join(f'<li>{E(x)}</li>' for x in items) + '</ul>'
-ORDER = [l['id'] for l in tram] + sorted((k for k in ENTRIES if k not in NEWF), key=lambda k: (k.startswith('n'), num(GAME[k]['label'])))
+ORDER = ['l23'] + [l['id'] for l in tram if l['id'] != 'l23'] + sorted((k for k in ENTRIES if k not in NEWF), key=lambda k: (k.startswith('n'), num(GAME[k]['label'])))
 TRAM_LIST = ''.join(f'<li id="chg-{k}">{ENTRIES[k][0]}{chg_ul(ENTRIES[k][1])}</li>' for k in ORDER if k in ENTRIES)
 json.dump({k: dict(ul=chg_ul(v[1]), pred=PRED.get(k, k)) for k, v in ENTRIES.items()}, open(os.path.join(HERE, 'data', 'praha-koleje_chg.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 GONE_IDS = sorted(k for k in MARKS if k not in WF)              # register marks left with no card (for the coordinator)
@@ -365,7 +377,7 @@ n_back = sum(1 for k, z in NEWF.items() if not k.startswith(('n', 'x')) and PRED
 TO_CHECK = ''.join(f'<li>{E(x)}</li>' for x in CH.get('to_check', []))
 SECTIONS = [
     dict(id='chg', nav='In the game', place='top', html=STYLE +
-         '<h2 id="chg">In the game</h2><p class="sub">Trams: the closure Nákladové nádraží Žižkov – Ohrada ended on 18 December 2026. '
+         '<h2 id="chg">In the game</h2><p class="sub"><b>New on 1 January 2027: 23</b>, listed first, against your game of that day. The rest of the list is from December. Trams: the closure Nákladové nádraží Žižkov – Ohrada ended on 18 December 2026. '
          'Lines 7, 9, 10 and 11 return to their routes, 16 runs again, 30 and 37 go; the trams that moved for the closure go back to their lines of 27 September '
          f'({n_moves} trams change line, {n_depot} go to the depot, {n_back} come back from it). Listed against the tram cards as you built them. '
          'Most built tram lines also move their offsets to the 01:00 count: your game, checked on 19 December 2026, still counts them from midnight. '
@@ -384,7 +396,7 @@ SECTIONS = [
          '</ul>'),
     dict(id='network', nav='Network state', place='top', html=
          '<h2 id="network">Network state</h2><ul class="sub" style="padding-left:20px">'
-         '<li><b>Trams:</b> the network from Sat 19 Dec 2026, after the closure Nákladové nádraží Žižkov – Ohrada. 7, 9, 10, 11, 16 and the new 35 on the timetable of Tue 22 Dec (35 has the same trips from 4 January 2027); '
+         '<li><b>Trams:</b> the network from Sat 19 Dec 2026, after the closure Nákladové nádraží Žižkov – Ohrada. 7, 9, 10, 11, 16 23 and the new 35 on the timetable of Tue 22 Dec (23 and 35 have the same trips from 4 January 2027); '
          'the other lines keep their cards of 20 Oct (the same values on 22 Dec, except what To check lists). Trams of Fri 25 Sep, as in your game.</li>'
          '<li><b>X25:</b> timetable of Tue 22 Dec, the same departures as on its card; buses of Mon 12 Oct.</li>'
          '<li><b>Trolleybuses:</b> 51 and 53 on the timetable of 13 Dec 2026 (Tue 15 Dec), trolleybuses seen on Tue 3 Nov; 52, 58 and 59 on that of Tue 29 Sep, with the same trips on 22 Dec, trolleybuses of Fri 25 Sep. '
