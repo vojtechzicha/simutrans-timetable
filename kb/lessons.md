@@ -1208,3 +1208,5 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **An exam week is no change.** Prague 143 and 53 are thinner only from 12 January; on 5 January they ran as typed.
 - **A line missing in one export can come back.** Plzeň 43 was in no file of 22 December for January, so the page said it had ended; the export of 30 December and the operator's own feed have it until 2031. Look again before writing that a line has ended.
 
+## 1 Jan 2027 — M2 at Věžky
+- **A station closed to passengers for a year is no regular stop.** The works list said "No M2 stop at Věžky", but the card kept a regular stop because the trains cross there. Owner: "they cross there without any hold unless you need there to wait - so only in the back one it should say hold". Only the waiting train gets an entry (Hold); the other runs through.

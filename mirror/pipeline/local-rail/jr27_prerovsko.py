@@ -8,10 +8,21 @@ A_M7 = 'Olomouc – Přerov – Hranice na Moravě – Vsetín'
 A_M2 = 'Přerov – Kojetín – Nezamyslice – Vyškov'
 VY, NE, NM, VZ, IV, CH = 'Vyškov na Moravě', 'Nezamyslice', 'Němčice nad Hanou', 'Věžky', 'Ivanovice na Hané', 'Chropyně'
 OWN, R8X = 'crossing with the other M2 train', 'crossing with R8'
+HOLD = OWN + ', stop type hold (nobody gets on or off)'
 IMP = 'important station'
 UNIT = 'Vehicles: ČD 640.2 RegioPanter, three cars: 640.2 + 642.2 + 641.2 (2026 formation), as in the save.'
 T7 = {(HR, HM): '2 at 5557,2854', (HR, DR): '3', (DR, HR): '3', (DR, LI): '2', (LI, DR): '4 at 5412,2886', (LI, 'Osek nad Bečvou'): '2',
       (VM, 'Brňov'): '1 at 5759,2954', (VM, 'Lhotka nad Bečvou'): '2 at 5760,2954', (VS, 'Jablůnka'): '2'}
+
+
+def make(by, wd):
+    # no passengers at Věžky 13 Dec 2026 – 11 Dec 2027 (works Kojetín – Přerov, registers/OLK/2026-12-22/works_2027.md). Owner, 1 Jan 2027: the trains out do not wait
+    # there, so they run through; only the trains back, which wait for the crossing, stop, as Hold. From 12 Dec 2027: the real legs again and no 'types'.
+    for n in ('23826', '23828'):
+        by[n + ' through'] = dict(by[n], stops=[s for s in by[n]['stops'] if s['name'] != VZ])
+
+
+k.MAKE.append(make)
 
 LINES = [
     {
@@ -41,16 +52,16 @@ LINES = [
     {
         # the real M2 has been two trains since 13 Dec 2026: no unit runs through Přerov (see jr27_olomoucko.line_m2). One circuit over both ends: 3 trains, two lines would need 4
         'id': 'lm2v', 'name': 'M2 Vyškov', 'area': A_M2, 'svc': ['7102', '6071'], 'every': 120, 'circuit': True, 'B': f'{VY} / {NE}', 'min_turn': 5, 'terminal': [PR, VY, NE],
-        'legs': ['23826', '23835', '23828', '23837'],
-        'wait_points': {('23826', NM): OWN, ('23828', NM): OWN, ('23835', VZ): OWN, ('23837', VZ): OWN,
+        'legs': ['23826 through', '23835', '23828 through', '23837'], 'types': {(VZ, PR): 'hold'},
+        'wait_points': {('23826', NM): OWN, ('23828', NM): OWN, ('23835', VZ): HOLD, ('23837', VZ): HOLD,
                         ('23826', IV): R8X, ('23835', IV): R8X, ('23835', CH): R8X, ('23837', CH): R8X},
-        'tracks': {(PR, VZ): '9', (VZ, PR): '2', (NM, 'Měrovice nad Hanou'): '3 at 5125,3113', (NE, 'Chvalkovice na Hané'): '3', (NE, NM, 1): '3', (NE, NM, 3): '2j'},
+        'tracks': {(PR, CH): '9', (VZ, PR): '2', (NM, 'Měrovice nad Hanou'): '3 at 5125,3113', (NE, 'Chvalkovice na Hané'): '3', (NE, NM, 1): '3', (NE, NM, 3): '2j'},
         'notes': ['From Přerov every hour at :52, in odd hours to Vyškov, in even hours to Nezamyslice; back from Vyškov at L:03 and from Nezamyslice at S:25, in Přerov at :09.',
                   'At Přerov passengers change to and from M2 to Olomouc and Uničov (Olomoucko). In 2026 the trains ran through, as your two lines do; since 13 December 2026 nearly every daytime train starts or ends at Přerov because of the works Přerov – Kojetín.',
                   'One line over both ends, one round after the other, so 3 trains are enough; as two lines they would need 4.',
                   'Turns: 43 min at Přerov each time, 7 min at Vyškov, 50 min at Nezamyslice.',
                   'Single track: the two M2 trains cross at Němčice nad Hanou (:29 – :30) and Věžky (:00). R8 crosses them at Ivanovice na Hané both ways and at Chropyně on the way back; on the way out they wait for it at Chropyně for 2 min only (no timetable there).',
-                  'Until 11 December 2027 the trains do not take passengers at Věžky, but they still cross there: keep the stop.',
+                  'Until 11 December 2027 the trains do not take passengers at Věžky. Towards Vyškov and Nezamyslice they run through; towards Přerov they wait there for the other M2 train, stop type Hold.',
                   'Chropyně is in okres Kroměříž, Němčice nad Hanou and Nezamyslice in okres Prostějov, Chvalkovice na Hané – Vyškov in okres Vyškov. The trains from Vyškov are S71 of IDS JMK.',
                   'Tracks: Přerov 9, the short track at 5314,2991 beside the S9 track; Věžky 2 and Němčice nad Hanou 3 (at 5125,3113) towards Přerov; Nezamyslice 3 for the Vyškov trains and 2j for the ones that turn there, because M1 stands on 1 at :20 – :40.',
                   UNIT, LEAVE],
@@ -83,7 +94,7 @@ GONE = {}
 DELETE = {2438: 'Os304 Kojetín - Tovačov has no trains, and no passenger train runs there: delete it.'}
 
 WORKS = ('<b>Works in 2027.</b> Lipník nad Bečvou – Drahotuše is closed from 15 February to 25 March: buses Lipník – Hranice, at times from Přerov, instead of M7. From 1 September to 26 October one track is closed between Prosenice and Lipník, with buses for some M7 trains. '
-         'The trains run past Věžky until 11 December 2027. Vsetín – Horní Lideč is closed until 8 April: Ex2, not M7. The cards show the regular timetable.')
+         'Vsetín – Horní Lideč is closed until 8 April: Ex2, not M7. The cards show the regular timetable, but M2 Vyškov has no passengers at Věžky until 11 December 2027.')
 
 if __name__ == '__main__':
     import jr27_prerovsko as me
